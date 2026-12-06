@@ -1,7 +1,8 @@
 import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
 import {active, idOf, moduleId, state, utils} from "../../legendary-consumables.mjs";
 import {buttons, promptSession} from "../../prompts.mjs";
+import {registerRequest, requestUser} from "../../user-requests.mjs";
+import {confirmGMAction} from "../../spend-permissions.mjs";
 
 async function endBreath(marker, options) {
     if (state(marker).secondBreath && state(marker).saves > 0)
@@ -16,8 +17,6 @@ async function endBreath(marker, options) {
 let breathClaims = new Set();
 
 let spendingBreath = new Set();
-
-let socket;
 
 let breathDamage = new WeakSet();
 
@@ -57,7 +56,7 @@ function replaceBreathDamage(damage, hp, temp) {
     });
 }
 
-async function spendBreath(tokenUuid, itemId, oldHP, oldTempHP) {
+async function spendBreath(sender, tokenUuid, itemId, oldHP, oldTempHP) {
     let doc = await fromUuid(tokenUuid);
     let actor = doc?.actor,
         item = actor?.items.get(itemId);
@@ -75,6 +74,9 @@ async function spendBreath(tokenUuid, itemId, oldHP, oldTempHP) {
         return false;
     spendingBreath.add(actor.uuid);
     try {
+        if (sender.id !== game.user.id && !await confirmGMAction(sender, actor, "Run the Draught of the Second Breath activity as GM and spend its use and Reaction")) return false;
+        if (actor.system.attributes.hp.value !== oldHP || (actor.system.attributes.hp.temp ?? 0) !== (oldTempHP ?? 0) ||
+            !item.system.uses.value || active(actor, "secondBreath") || utils().actorUtils.hasUsedReaction(actor)) return false;
         let result = await utils().workflowUtils.completeActivityUse(
             item.system.activities.contents[0],
             {
@@ -120,8 +122,8 @@ async function offerBreath(item, token, workflow, damage) {
         let gm = game.users.activeGM;
         let spent =
             gm && !gm.isSelf
-                ? await socket?.executeAsUser("spendLegendarySecondBreath", gm.id, ...args)
-                : await spendBreath(...args);
+                ? await requestUser(gm.id, "secondBreath", args)
+                : await spendBreath(game.user, ...args);
         if (!spent) return;
         breathDamage.add(damage);
         replaceBreathDamage(
@@ -152,10 +154,7 @@ async function holdBreath(marker, token, damage) {
     await utils().genericUtils.setFlag(marker, moduleId, "saves", (state(marker).saves ?? 0) + 1);
 }
 
-Hooks.once("socketlib.ready", () => {
-    socket = globalThis.socketlib?.registerModule(moduleId);
-    socket?.register("spendLegendarySecondBreath", spendBreath);
-});
+registerRequest("secondBreath", (sender, args) => game.user.id === game.users.activeGM?.id && spendBreath(sender, ...args));
 
 export {endBreath, holdBreath, offerBreath};
 

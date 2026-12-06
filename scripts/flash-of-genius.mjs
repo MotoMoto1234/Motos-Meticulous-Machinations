@@ -1,6 +1,8 @@
 import {buttons, promptSession} from "./prompts.mjs";
 import {hasIngeniousMovement, managedMovement, offerIngeniousMovement, wrapIngeniousMovement} from "./ingenious-movement.mjs";
 import {defersSaveReactions, registerSaveReactions} from "./save-reactions.mjs";
+import {registerRequest, requestUser} from "./user-requests.mjs";
+import {confirmGMAction} from "./spend-permissions.mjs";
 
 const moduleId = "motos-meticulous-machinations";
 const cprId = "chris-premades";
@@ -9,7 +11,6 @@ const setting = "flashOfGeniusRequests";
 const socketAction = "useMachinationsFlashOfGenius";
 const offeredSaves = new WeakSet();
 const claims = new Map();
-let socket;
 
 const cpr = () => chrisPremades.utils;
 const enabled = () => game.settings.get(moduleId, setting);
@@ -53,7 +54,7 @@ function savingThrowPending(workflowId, target) {
         workflow.currentAction === workflow.WorkflowState_WaitForSaves);
 }
 
-function commitFlash({sourceUuid, targetUuid, itemId, bonus, workflowId}) {
+function commitFlash(sender, {sourceUuid, targetUuid, itemId, bonus, workflowId}) {
     if (!game.user.isGM || game.user.id !== game.users.activeGM?.id || !enabled()) return;
     const source = fromUuidSync(sourceUuid)?.object;
     const target = fromUuidSync(targetUuid)?.object;
@@ -70,7 +71,7 @@ function commitFlash({sourceUuid, targetUuid, itemId, bonus, workflowId}) {
             if (current?.item.id === itemId && current.bonus === bonus) return current;
         };
         const candidate = available();
-        if (!candidate) return;
+        if (!candidate || !await confirmGMAction(sender, source.actor, "Run the Flash of Genius activity as GM and spend its use and Reaction")) return;
         const artificer = promptSession(source.actor, () => !!available());
         if (!candidate.self) {
             const approval = await buttons(artificer, "Flash of Genius",
@@ -120,8 +121,8 @@ async function useFlash(candidate, target, workflowId) {
         workflowId
     };
     try {
-        if (gm.id === game.user.id) return await commitFlash(data);
-        return await socket?.executeAsUser(socketAction, gm.id, data);
+        if (gm.id === game.user.id) return await commitFlash(game.user, data);
+        return await requestUser(gm.id, socketAction, data);
     } catch (error) {
         console.warn("Machinations could not complete Flash of Genius", error);
     }
@@ -236,10 +237,7 @@ Hooks.once("init", () => {
     });
 });
 
-Hooks.once("socketlib.ready", () => {
-    socket = globalThis.socketlib?.registerModule(moduleId);
-    socket?.register(socketAction, commitFlash);
-});
+registerRequest(socketAction, commitFlash);
 
 Hooks.once("ready", () => {
     const {macroUtils} = globalThis.chrisPremades?.utils ?? {};

@@ -1,8 +1,10 @@
-import {bendAnimation, wildModule} from "./wild-magic-data.mjs";
+import {registerRequest, requestUser} from "./user-requests.mjs";
+import {confirmGMAction, ownsActor} from "./spend-permissions.mjs";
+import {bendAnimation} from "./wild-magic-data.mjs";
 import {animate, announce, choice, configuration, die, effectOf, escape, feature, mods, tokenOf} from "./wild-magic-utils.mjs";
 
 const claims = new Map();
-let socket;
+
 const rollSeen = new WeakSet();
 
 export function sorceryPool(actor) {
@@ -20,13 +22,14 @@ function canBend(source, rolling, {automatic = true, alreadyMarked = false} = {}
         (!rolling || source.document.parent === rolling.document.parent && mods().tokenUtils.canSee(source, rolling));
 }
 
-async function claim(actorUuid, sourceUuid, rollingUuid, alreadyMarked) {
+async function claim(sender, actorUuid, sourceUuid, rollingUuid, alreadyMarked) {
     const previous = claims.get(actorUuid) ?? Promise.resolve();
     const current = previous.catch(() => {}).then(async () => {
         const actor = await fromUuid(actorUuid);
         const source = sourceUuid ? (await fromUuid(sourceUuid))?.object : {actor};
         const rolling = rollingUuid ? (await fromUuid(rollingUuid))?.object : undefined;
-        if (!actor?.isOwner || source?.actor?.uuid !== actor.uuid || (rollingUuid && !rolling) ||
+        if (!actor || source?.actor?.uuid !== actor.uuid ||
+            (!ownsActor(sender, actor) && !await confirmGMAction(sender, actor, "Spend one Sorcery Point for Bend Luck")) || (rollingUuid && !rolling) ||
             !canBend(source, rolling, {automatic: !alreadyMarked, alreadyMarked})) return false;
         const pool = sorceryPool(actor);
         const spent = pool.system.uses.spent;
@@ -47,7 +50,7 @@ async function claim(actorUuid, sourceUuid, rollingUuid, alreadyMarked) {
 async function spend(source, rolling, marked = false) {
     const args = [source.actor.uuid, source.document?.uuid, rolling?.document?.uuid, marked];
     const gm = game.users.activeGM;
-    return gm && !gm.isSelf ? await socket?.executeAsUser("claimMachinationsBendLuck",gm.id,...args) : await claim(...args);
+    return gm && !gm.isSelf ? await requestUser(gm.id,"bendLuck",args) : await claim(game.user,...args);
 }
 
 export async function bendRolledD20(roll, actor, token, rollMode, valid = () => true, rollerId) {
@@ -115,7 +118,4 @@ export async function clearTides(actor) {
     if (effect) await mods().genericUtils.remove(effect);
 }
 
-Hooks.once("socketlib.ready", () => {
-    socket = globalThis.socketlib?.registerModule(wildModule);
-    socket?.register("claimMachinationsBendLuck",claim);
-});
+registerRequest("bendLuck", (sender, args) => game.user.id === game.users.activeGM?.id && claim(sender, ...args));

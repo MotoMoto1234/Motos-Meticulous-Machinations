@@ -1,4 +1,6 @@
 import {ask, buttons, promptSession} from "./prompts.mjs";
+import {registerRequest, requestUser} from "./user-requests.mjs";
+import {confirmGMAction, ownsActor} from "./spend-permissions.mjs";
 import {chargeDistance, pushDestination} from "./charger-movement.mjs";
 import {isHealingShot} from "./items/uncommon/shared/healing-arrow.mjs";
 import {shiftRulerBudget, shiftRulerStyle} from "./tactical-shift.mjs";
@@ -8,7 +10,6 @@ const cpr = "chris-premades";
 const snapshots = new WeakMap();
 const queues = new Map();
 const dashed = new WeakSet();
-let socket;
 let dashRegistered = false;
 
 const feat = actor => actor?.items.find(item => item.flags?.[moduleId]?.charger);
@@ -57,6 +58,15 @@ function captureAttack(workflow) {
         barrier: stateOf(combatant, turn).barrier});
 }
 
+function traveledToward(token, target, history, barrier, item) {
+    let grid = token.document.parent.grid;
+    let toward = {x: target.center.x - token.w / 2, y: target.center.y - token.h / 2, elevation: target.document.elevation};
+    return chargeDistance(history, {
+        measure: path => token.document.measureMovementPath(path).distance, scale: grid.size / grid.distance,
+        target: toward, barrier, distanceOnly: item.flags[cpr]?.config?.chargerMovement === "distance"
+    });
+}
+
 function available(workflow) {
     const plan = workflow && snapshots.get(workflow);
     if (!plan || workflow.aborted || workflow.isFumble || !isAttackAction(workflow) || isHealingShot(workflow) ||
@@ -65,19 +75,13 @@ function available(workflow) {
     const token = workflow.token;
     if (!item || !token) return;
     const grid = token.document.parent.grid;
-    const distanceOnly = item.flags[cpr]?.config?.chargerMovement === "distance";
     const {actorUtils} = chrisPremades.utils;
     const size = actorUtils.getSize(workflow.actor);
     const hits = new Set([...(workflow.hitTargets ?? []), ...(workflow.hitTargetsEC ?? [])]);
     const eligible = [];
     for (const target of hits) {
         if (!target.actor || target === token || target.document.parent !== token.document.parent) continue;
-        // Compare the path's token positions with the target in the same coordinate space.
-        const toward = {x: target.center.x - token.w / 2, y: target.center.y - token.h / 2, elevation: target.document.elevation};
-        const traveled = chargeDistance(plan.history, {
-            measure: path => token.document.measureMovementPath(path).distance,
-            scale: grid.size / grid.distance, target: toward, barrier: plan.barrier, distanceOnly
-        });
+        const traveled = traveledToward(token, target, plan.history, plan.barrier, item);
         if (traveled + 0.001 < feet(10, grid.units)) continue;
         const targetSize = actorUtils.getSize(target.actor);
         const push = Number.isInteger(size) && Number.isInteger(targetSize) && targetSize <= size + 1;
@@ -86,11 +90,11 @@ function available(workflow) {
     return eligible.length ? {...plan, damage: hits.size === 1, eligible} : undefined;
 }
 
-async function updateTurn(combatantUuid, turn, change) {
+async function updateTurn(sender, {combatantUuid, turn, change}) {
     const previous = queues.get(combatantUuid) ?? Promise.resolve();
     const next = previous.catch(() => {}).then(async () => {
         const combatant = await fromUuid(combatantUuid);
-        if (!combatant?.isOwner || currentTurn(combatant) !== turn || !feat(combatant.actor)) return false;
+        if (!combatant || !ownsActor(sender, combatant.actor) || !turn || currentTurn(combatant) !== turn || !feat(combatant.actor)) return false;
         const state = stateOf(combatant, turn);
         if (change.use) {
             if (state.used || combatant.token.movementHistory.at(-1)?.movementId !== change.movement) return false;
@@ -99,13 +103,28 @@ async function updateTurn(combatantUuid, turn, change) {
                 const {actorUtils} = chrisPremades.utils;
                 const targetSize = target?.actor && actorUtils.getSize(target.actor);
                 const sourceSize = actorUtils.getSize(combatant.actor);
-                if (!Number.isInteger(targetSize) || !Number.isInteger(sourceSize) ||
+                let amount = change.push.feet;
+                if (!Number.isFinite(amount) || amount <= 0 || amount > 10 || !target?.object || !combatant.token.object ||
+                    !Number.isInteger(targetSize) || !Number.isInteger(sourceSize) ||
                     target.parent !== combatant.token.parent || target.uuid === combatant.token.uuid ||
                     target.x !== change.push.from.x || target.y !== change.push.from.y || target.elevation !== change.push.from.elevation ||
                     targetSize > sourceSize + 1) return false;
+                if (!ownsActor(sender, target.actor)) {
+                    let accepted = await confirmGMAction(sender, combatant.actor, `Push ${target.name} up to ${amount} feet with Charger`);
+                    if (!accepted) return false;
+                }
+                if (currentTurn(combatant) !== turn || stateOf(combatant, turn).used ||
+                    combatant.token.movementHistory.at(-1)?.movementId !== change.movement ||
+                    target.x !== change.push.from.x || target.y !== change.push.from.y || target.elevation !== change.push.from.elevation) return false;
+                let item = feat(combatant.actor);
+                let units = target.parent.grid.units;
+                if (!item || traveledToward(combatant.token.object, target.object, combatant.token.movementHistory,
+                    state.barrier, item) + 0.001 < feet(10, units)) return false;
+                let to = pushDestination(combatant.token.object, target.object, feet(amount, units));
+                if (!to) return false;
                 await combatant.setFlag(moduleId, "charger", {...state, used: true});
                 try {
-                    const moved = await target.move({...change.push.to, action: "displace"}, {constrainOptions: {ignoreCost: true}});
+                    const moved = await target.move({...to, action: "displace"}, {constrainOptions: {ignoreCost: true}});
                     if (moved && (target.x !== change.push.from.x || target.y !== change.push.from.y)) return true;
                 } catch (error) {
                     console.warn("Machinations Charger push failed", error);
@@ -129,10 +148,9 @@ async function updateTurn(combatantUuid, turn, change) {
 async function changeTurn(combatant, turn, change) {
     const gm = game.users.activeGM;
     try {
-        if (gm && gm.id !== game.user.id) {
-            return await socket?.executeAsUser("machinationsChargerTurn", gm.id, combatant.uuid, turn, change);
-        }
-        return await updateTurn(combatant.uuid, turn, change);
+        let data = {combatantUuid: combatant.uuid, turn, change};
+        if (gm && gm.id !== game.user.id) return await requestUser(gm.id, "chargerTurn", data);
+        return await updateTurn(game.user, data);
     } catch (error) {
         console.error("Machinations could not update Charger", error);
         return false;
@@ -180,7 +198,7 @@ async function chooseCharge({workflow}) {
             ui.notifications.info("Charger could not push the target from its current position.");
             return "0";
         }
-        change.push = {uuid: document.uuid, from: {x: document.x, y: document.y, elevation: document.elevation}, to};
+        change.push = {uuid: document.uuid, from: {x: document.x, y: document.y, elevation: document.elevation}, feet: amount};
     }
     if (!await changeTurn(plan.combatant, plan.turn, change)) return "0";
     return selection === "damage" ? "1d8" : "0[Charger Push]";
@@ -278,10 +296,7 @@ function registerDash() {
 }
 
 Hooks.once("cprReady", registerDash);
-Hooks.once("socketlib.ready", () => {
-    socket = globalThis.socketlib?.registerModule(moduleId);
-    socket?.register("machinationsChargerTurn", updateTurn);
-});
+registerRequest("chargerTurn", (sender, data) => game.user.id === game.users.activeGM?.id && updateTurn(sender, data));
 Hooks.once("ready", () => {
     CONFIG.MachinationsCharger = {eligible: workflow => Boolean(available(workflow)), choose: chooseCharge};
     Hooks.on("midi-qol.preAttackRoll", captureAttack);

@@ -1,3 +1,6 @@
+import {registerRequest, requestUser} from "./user-requests.mjs";
+import {canSpend, ownsActor} from "./spend-permissions.mjs";
+
 const moduleId = "motos-meticulous-machinations";
 const cpr = "chris-premades";
 const pooledPath = `flags.${moduleId}.usesLuckyPool`;
@@ -6,7 +9,7 @@ const protectedId = "protectedOrigin";
 const baseFormula = "@prof";
 const stackedFormula = "2 * @prof";
 const queues = new Map();
-let socket;
+
 
 const identifier = item => item?.flags?.[cpr]?.info?.identifier;
 const isLuckFeat = id => id === luckyId || id === protectedId;
@@ -65,12 +68,14 @@ function enqueue(actorUuid, run) {
     });
 }
 
-function syncLuckPool(actorUuid, removed) {
-    return enqueue(actorUuid, actor => reconcile(actor, removed));
+function syncLuckPool(sender, {actorUuid, removed}) {
+    if (removed && (!isLuckFeat(removed.identifier) || !Number.isSafeInteger(removed.spent) || removed.spent < 0)) return false;
+    return enqueue(actorUuid, actor => ownsActor(sender, actor) && reconcile(actor, removed));
 }
 
-function consumeLuckPoint(actorUuid, itemId) {
+function consumeLuckPoint(sender, {actorUuid, itemId, proof}) {
     return enqueue(actorUuid, async actor => {
+        if (!await canSpend(sender, actor, "luck", itemId, proof)) return false;
         await reconcile(actor);
         const item = actor.items.get(itemId);
         if (!isLuckFeat(identifier(item)) || luckPoints(item) < 1) return false;
@@ -80,16 +85,16 @@ function consumeLuckPoint(actorUuid, itemId) {
     });
 }
 
-function onAuthority(actor, handler, local, ...args) {
+function onAuthority(actor, handler, local, data) {
     const gm = game.users.activeGM;
-    if (gm && gm.id !== game.user.id) return socket?.executeAsUser(handler, gm.id, actor.uuid, ...args);
-    if (actor.isOwner) return local(actor.uuid, ...args);
+    if (gm && gm.id !== game.user.id) return requestUser(gm.id, handler, {actorUuid: actor.uuid, ...data});
+    if (actor.isOwner) return local(game.user, {actorUuid: actor.uuid, ...data});
 }
 
-export async function spendLuckPoint(item) {
+export async function spendLuckPoint(item, proof) {
     if (!item?.actor) return false;
     try {
-        return await onAuthority(item.actor, "consumeMachinationsLuckPoint", consumeLuckPoint, item.id) === true;
+        return await onAuthority(item.actor, "consumeMachinationsLuckPoint", consumeLuckPoint, {itemId: item.id, proof}) === true;
     } catch (error) {
         console.error("Machinations could not spend the Luck Point", error);
         return false;
@@ -98,15 +103,12 @@ export async function spendLuckPoint(item) {
 
 function syncOwnedItem(item, options, userId, removed) {
     if (userId !== game.user.id || options.mmmLuckPool || !item.actor || !isLuckFeat(removed?.identifier ?? identifier(item))) return;
-    return Promise.resolve(onAuthority(item.actor, "syncMachinationsLuckPool", syncLuckPool, removed))
+    return Promise.resolve(onAuthority(item.actor, "syncMachinationsLuckPool", syncLuckPool, {removed}))
         .catch(error => console.error("Machinations could not sync the Luck Point pool", error));
 }
 
-Hooks.once("socketlib.ready", () => {
-    socket = socketlib.registerModule(moduleId);
-    socket.register("syncMachinationsLuckPool", syncLuckPool);
-    socket.register("consumeMachinationsLuckPoint", consumeLuckPoint);
-});
+registerRequest("syncMachinationsLuckPool", (sender, data) => game.user.id === game.users.activeGM?.id && syncLuckPool(sender, data));
+registerRequest("consumeMachinationsLuckPoint", (sender, data) => game.user.id === game.users.activeGM?.id && consumeLuckPoint(sender, data));
 
 Hooks.on("createItem", (item, options, userId) => syncOwnedItem(item, options, userId));
 Hooks.on("deleteItem", (item, options, userId) => {

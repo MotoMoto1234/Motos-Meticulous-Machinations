@@ -1,7 +1,9 @@
+import {registerRequest, requestUser} from "./user-requests.mjs";
+import {confirmGMAction} from "./spend-permissions.mjs";
+
 const moduleId = "motos-meticulous-machinations";
 const casting = new Set();
 let pendingCasts = new Map();
-let socket;
 
 function claimPendingCast(id) {
     let pending = pendingCasts.get(id);
@@ -10,7 +12,7 @@ function claimPendingCast(id) {
     return pending.valid();
 }
 
-async function castOnGM({spellUuid, reactorUuid, slotKey, request, hostId}) {
+async function castOnGM(sender, {spellUuid, reactorUuid, slotKey, request}) {
     if (game.user.id !== game.users.activeGM?.id || !game.user.isGM || !request?.id || typeof slotKey !== "string") return false;
     const [spell, reactor, source] = await Promise.all([
         fromUuid(spellUuid), fromUuid(reactorUuid), fromUuid(request.sourceTokenUuid)
@@ -37,9 +39,10 @@ async function castOnGM({spellUuid, reactorUuid, slotKey, request, hostId}) {
     casting.add(actor.uuid);
     let saved;
     try {
-        if (!game.users.get(hostId)?.active) return false;
+        let hostId = sender.id;
+        if (!game.users.get(hostId)?.active || !await confirmGMAction(sender, actor, "Run the Weavebend activity as GM and spend its slot and Reaction")) return false;
         let approved = hostId === game.user.id ? claimPendingCast(request.id)
-            : await socket?.executeAsUser("claimMachinationsWeavebend", hostId, request.id);
+            : await requestUser(hostId, "claimWeavebend", request.id);
         if (!approved || game.user.id !== game.users.activeGM?.id || !available()) return false;
         saved = Array.from(game.user.targets, token => token.id);
         const result = await activity.use({
@@ -65,20 +68,17 @@ async function castManagedWeavebend(payload, valid = () => true) {
     let id = payload.request?.id;
     if (!id || !gm?.active || !valid() || pendingCasts.has(id)) return false;
     pendingCasts.set(id, {valid, claimed: false});
-    let data = {...payload, hostId: game.user.id};
+
     try {
-        if (game.user.id === gm.id) return await castOnGM(data);
-        return await socket?.executeAsUser("castMachinationsWeavebend", gm.id, data);
+        if (game.user.id === gm.id) return await castOnGM(game.user, payload);
+        return await requestUser(gm.id, "castWeavebend", payload);
     } finally {
         pendingCasts.delete(id);
     }
 }
 
-Hooks.once("socketlib.ready", () => {
-    socket = globalThis.socketlib?.registerModule(moduleId);
-    socket?.register("castMachinationsWeavebend", castOnGM);
-    socket?.register("claimMachinationsWeavebend", claimPendingCast);
-});
+registerRequest("castWeavebend", castOnGM);
+registerRequest("claimWeavebend", (sender, id) => sender.id === game.users.activeGM?.id && claimPendingCast(id));
 Hooks.once("ready", () => {
     const mod = game.modules.get(moduleId);
     mod.api = {...mod.api, castManagedWeavebend};

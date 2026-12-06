@@ -19,7 +19,7 @@ function findFeats(actor) {
     return {lucky, protector};
 }
 
-async function offer(item, heading, detail, action, valid = () => true, userId) {
+async function offer(item, heading, detail, action, valid = () => true, userId, authorization = {}) {
     const eligible = () => valid() && luckPoints(item) > 0;
     if (!eligible()) return false;
     const guardian = item.flags["chris-premades"].info.identifier === protectedId;
@@ -32,9 +32,10 @@ async function offer(item, heading, detail, action, valid = () => true, userId) 
     </section>`;
     const session = promptSession(item.actor, eligible);
     if (userId) session.userId = userId;
+    Object.assign(authorization, {action: "luck", actorUuid: item.actor.uuid, itemId: item.id});
     const selection = await buttons(session, item.name, content, [
         [action, "spend"], ["Keep my Luck Point", "decline"]
-    ]);
+    ], {spend: authorization});
     return selection === "spend" && eligible();
 }
 
@@ -147,9 +148,10 @@ async function imposeDisadvantage(workflow, roll) {
     const {DISADVANTAGE, NORMAL} = CONFIG.Dice.D20Roll.ADV_MODE;
     if (roll.hasDisadvantage || (roll.options.advantageMode === NORMAL && workflow.tracker.hasDisadvantage)) return;
     const valid = () => !workflow.aborted && workflow.targets?.size === 1 && workflow.targets.has(defender);
+    let authorization = {};
     if (!await offer(feat, "Turn the Odds",
         "A creature is about to attack you. Spend 1 Luck Point to impose Disadvantage on this attack roll?",
-        "Impose Disadvantage", valid) || !await spendLuckPoint(feat)) return;
+        "Impose Disadvantage", valid, undefined, authorization) || !await spendLuckPoint(feat, authorization.proof)) return;
     if (roll.hasAdvantage) roll.options.mmmLuckCancelledDisadvantage = true;
     roll.options.disadvantage = true;
     roll.options.advantageMode = roll.hasAdvantage ? NORMAL : DISADVANTAGE;
@@ -157,15 +159,15 @@ async function imposeDisadvantage(workflow, roll) {
     workflow.tracker.disadvantage.add("luckyOrigin", feat.name);
 }
 
-async function applyOwnLuck(item, roll, valid = () => true) {
+async function applyOwnLuck(item, roll, valid = () => true, proof) {
     const kept = keptResult(roll);
     if (!kept || !valid()) return false;
     const id = itemId(item);
     if (id === luckyId) {
-        if (!await grantRolledAdvantage(roll, () => valid() && spendLuckPoint(item))) return false;
+        if (!await grantRolledAdvantage(roll, () => valid() && spendLuckPoint(item, proof))) return false;
     } else {
         const reroll = await addedDie(roll, 1, false).evaluate();
-        if (!valid() || !await spendLuckPoint(item)) return false;
+        if (!valid() || !await spendLuckPoint(item, proof)) return false;
         roll.d20.results.push(...reroll.results);
         kept.rerolled = true;
         kept.active = false;
@@ -198,21 +200,22 @@ async function useNativeOption(id, {actor, args, workflow}) {
 }
 
 async function finishD20(roll, {lucky, protector}, workflow, userId) {
+    let authorization = {};
     if (lucky) {
         const valid = () => canUseOwnLuck(lucky, roll, workflow);
         if (valid() && await offer(lucky, "Tilt the Odds",
             `Your total was <strong>${roll.total}</strong>. ${roll.hasDisadvantage
                 ? "Spend 1 Luck Point to cancel Disadvantage and use the first die rolled?"
-                : "Spend 1 Luck Point to gain Advantage on this test?"}`, "Use Lucky", valid, userId)) {
-            await applyOwnLuck(lucky, roll, valid);
+                : "Spend 1 Luck Point to gain Advantage on this test?"}`, "Use Lucky", valid, userId, authorization)) {
+            await applyOwnLuck(lucky, roll, valid, authorization.proof);
         }
     }
     if (protector) {
         const valid = () => canUseOwnLuck(protector, roll, workflow);
         if (valid() && await offer(protector, "A Guardian's Second Chance",
             `Your kept d20 showed <strong>${keptResult(roll).result}</strong>. Spend 1 Luck Point to reroll that die? You must use the new result.`,
-            "Reroll the d20", valid, userId)) {
-            await applyOwnLuck(protector, roll, valid);
+            "Reroll the d20", valid, userId, authorization)) {
+            await applyOwnLuck(protector, roll, valid, authorization.proof);
         }
     }
 }
@@ -325,9 +328,10 @@ async function animateStabilize(item, token) {
 async function stabilize(item, token, workflow, damage) {
     const actor = item.actor;
     const valid = () => lethalDamage(actor, workflow, damage);
+    let authorization = {};
     if (!valid() || !await offer(item, "Held at the Threshold",
         "This damage would put you at 0 HP. Spend 1 Luck Point to stay at 1 HP?",
-        "Stay at 1 HP", valid) || !await spendLuckPoint(item)) return;
+        "Stay at 1 HP", valid, undefined, authorization) || !await spendLuckPoint(item, authorization.proof)) return;
 
     // Preserve temporary HP loss, other damage types, and any simultaneous healing.
     const reduction = damage.healingAdjustedTotalDamage - (damage.oldHP - 1 + damage.oldTempHP);

@@ -1,3 +1,5 @@
+import {registerRequest, requestUser} from "./user-requests.mjs";
+import {confirmGMAction, ownsActor} from "./spend-permissions.mjs";
 import {buttons, promptSession} from "./prompts.mjs";
 
 const moduleId = "motos-meticulous-machinations";
@@ -6,7 +8,7 @@ const coilId = "guardianCoil";
 const summonId = "tentacleOfTheDeeps";
 const handled = new WeakSet();
 const claims = new Map();
-let socket;
+
 
 const coilFor = actor => chrisPremades.utils.itemUtils.getItemByIdentifier(actor, coilId);
 const escape = text => foundry.utils.escapeHTML(text);
@@ -37,11 +39,13 @@ function eligibleTentacle(source, target, scene) {
     });
 }
 
-async function claimReaction(actorUuid) {
+async function claimReaction(sender, actorUuid) {
     const prior = claims.get(actorUuid) ?? Promise.resolve();
     const claim = prior.catch(() => {}).then(async () => {
         const actor = await fromUuid(actorUuid);
-        if (!actor?.isOwner || !coilFor(actor) || MidiQOL.hasUsedReaction(actor) ||
+        if (!actor || !coilFor(actor)) return false;
+        if (!ownsActor(sender, actor) && !await confirmGMAction(sender, actor, "Spend the Guardian Coil Reaction")) return false;
+        if (!coilFor(actor) || MidiQOL.hasUsedReaction(actor) ||
             MidiQOL.checkIncapacitated(actor, false, false)) return false;
         await MidiQOL.setReactionUsed(actor);
         return true;
@@ -57,8 +61,8 @@ async function claimReaction(actorUuid) {
 async function spendReaction(actor) {
     const gm = game.users.activeGM;
     try {
-        if (gm && gm.id !== game.user.id) return await socket?.executeAsUser("claimMachinationsGuardianCoil", gm.id, actor.uuid);
-        return await claimReaction(actor.uuid);
+        if (gm && gm.id !== game.user.id) return await requestUser(gm.id, "guardianCoil", actor.uuid);
+        return await claimReaction(game.user, actor.uuid);
     } catch (error) {
         console.warn("Machinations could not spend the Guardian Coil Reaction", error);
         return false;
@@ -155,10 +159,7 @@ async function offer({trigger, workflow, ditem: damage}) {
     });
 }
 
-Hooks.once("socketlib.ready", () => {
-    socket = globalThis.socketlib?.registerModule(moduleId);
-    socket?.register("claimMachinationsGuardianCoil", claimReaction);
-});
+registerRequest("guardianCoil", (sender, uuid) => game.user.id === game.users.activeGM?.id && claimReaction(sender, uuid));
 Hooks.once("ready", () => {
     const module = game.modules.get(moduleId);
     module.api = {...module.api, guardianCoil: {offer}};

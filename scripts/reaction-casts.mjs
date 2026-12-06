@@ -1,8 +1,11 @@
+import {registerRequest, requestUser} from "./user-requests.mjs";
+import {canSpend, ownsActor} from "./spend-permissions.mjs";
+
 let moduleId = "motos-meticulous-machinations";
 let spending = new Set();
 let eligibleCasts = {shieldingWord: "shieldingWordRequest", nobleSacrifice: "nobleSacrificeRequest",
     orrosMarkOfFateCustom: "orrosRequest"};
-let socket;
+
 
 export function reactionSlots(activity) {
     if (!activity) return [];
@@ -22,16 +25,15 @@ export function castReaction(activity, target, slotKey, options) {
     let gm = game.users.activeGM;
     if (!gm?.active) return;
     let request = {activityUuid: activity.uuid, targetUuid: target.document.uuid, slotKey, options};
-    return game.user.id === gm.id ? castOnGM(request) : socket?.executeAsUser("castMachinationsReactionActivity", gm.id, request);
+    return castOnOwner(request);
 }
 
-async function castOnGM({activityUuid, targetUuid, slotKey, options}) {
-    if (game.user.id !== game.users.activeGM?.id) return false;
+async function castOnOwner({activityUuid, targetUuid, slotKey, options}) {
     let activity = fromUuidSync(activityUuid);
     let target = fromUuidSync(targetUuid)?.object;
     let actor = activity?.actor;
     let key = eligibleCasts[activity?.item?.flags?.["chris-premades"]?.info?.identifier];
-    if (!actor || !target?.actor || !key || !options?.[key] || spending.has(actor.uuid) ||
+    if (!ownsActor(game.user, actor) || !target?.actor || !key || !options?.[key] || spending.has(actor.uuid) ||
         chrisPremades.utils.actorUtils.hasUsedReaction(actor) || MidiQOL.checkIncapacitated(actor, false, false) ||
         !reactionSlots(activity).some(slot => slot.key === slotKey)) return false;
     spending.add(actor.uuid);
@@ -54,12 +56,12 @@ async function castOnGM({activityUuid, targetUuid, slotKey, options}) {
     }
 }
 
-async function claimReaction(actorUuid, feature) {
+async function claimReaction(sender, {actorUuid, feature, proof}) {
     if (game.user.id !== game.users.activeGM?.id || spending.has(actorUuid)) return false;
     spending.add(actorUuid);
     try {
         let actor = await fromUuid(actorUuid);
-        if (!actor?.isOwner || chrisPremades.utils.actorUtils.hasUsedReaction(actor) ||
+        if (!actor || !await canSpend(sender, actor, feature, undefined, proof) || chrisPremades.utils.actorUtils.hasUsedReaction(actor) ||
             MidiQOL.checkIncapacitated(actor, false, false)) return false;
         let sources = feature === "defenderHoneyEffect" ? actor.effects : actor.items;
         if (!["defenderHoneyEffect", "persistentDrakeInfusedStrikes", "persistentSteelDeflect", "ragefulNimbusRetribution"].includes(feature) ||
@@ -71,18 +73,14 @@ async function claimReaction(actorUuid, feature) {
     }
 }
 
-async function spendReaction(actor, feature) {
+async function spendReaction(actor, feature, proof) {
     let gm = game.users.activeGM;
     if (!gm?.active) return false;
-    return game.user.id === gm.id ? claimReaction(actor.uuid, feature)
-        : socket?.executeAsUser("claimMachinationsReaction", gm.id, actor.uuid, feature);
+    let data = {actorUuid: actor.uuid, feature, proof};
+    return game.user.id === gm.id ? claimReaction(game.user, data) : requestUser(gm.id, "claimReaction", data);
 }
 
-Hooks.once("socketlib.ready", () => {
-    socket = globalThis.socketlib?.registerModule(moduleId);
-    socket?.register("claimMachinationsReaction", claimReaction);
-    socket?.register("castMachinationsReactionActivity", castOnGM);
-});
+registerRequest("claimReaction", claimReaction);
 
 Hooks.once("ready", () => {
     let mod = game.modules.get(moduleId);

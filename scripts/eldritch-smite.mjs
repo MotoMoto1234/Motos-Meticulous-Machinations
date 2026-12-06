@@ -1,3 +1,5 @@
+import {registerRequest, requestUser} from "./user-requests.mjs";
+import {ownsActor} from "./spend-permissions.mjs";
 import {buttons, promptSession} from "./prompts.mjs";
 import {isPactWeapon} from "./pact-weapon.mjs";
 import {isHealingShot} from "./items/uncommon/shared/healing-arrow.mjs";
@@ -52,12 +54,12 @@ function wholeCR(actor) {
     return Number.isFinite(value) ? Math.ceil(value) : -1;
 }
 
-async function spendPactSlot({actorUuid, itemId, combatUuid, turn, workflowId, level, manual}) {
+async function spendPactSlot(sender, {actorUuid, itemId, combatUuid, turn, workflowId, level, manual}) {
     const previous = claims.get(actorUuid) ?? Promise.resolve();
     const claim = previous.catch(() => {}).then(async () => {
         const actor = await fromUuid(actorUuid);
         const item = actor?.items?.get(itemId);
-        if (!actor?.isOwner || identifier(item) !== smiteId) return false;
+        if (!ownsActor(sender, actor) || identifier(item) !== smiteId) return false;
         const combat = combatUuid ? await fromUuid(combatUuid) : undefined;
         if (turn !== turnKey(combat) || usedOnTurn(actor, turn) ||
             actor.flags[moduleId]?.[spentKey]?.workflowId === workflowId) return false;
@@ -82,8 +84,8 @@ async function claimSlot(item, workflow, plan, level, manual = false) {
         workflowId: workflow.id, level, manual};
     const gm = game.users.activeGM;
     try {
-        if (gm && gm.id !== game.user.id) return await socket?.executeAsUser("spendMachinationsEldritchSmite", gm.id, data);
-        return await spendPactSlot(data);
+        if (gm && gm.id !== game.user.id) return await requestUser(gm.id, "spendPactSlot", data);
+        return await spendPactSlot(game.user, data);
     } catch (error) {
         console.error("Machinations could not spend an Eldritch Smite slot", error);
         return false;
@@ -298,9 +300,11 @@ async function manualSmite(item, workflow) {
     if (choice.endsWith(":prone") && proneEligible(target)) await chrisPremades.utils.effectUtils.applyConditions(target.actor, ["prone"]);
 }
 
+registerRequest("spendPactSlot", (sender, data) => game.user.id === game.users.activeGM?.id && spendPactSlot(sender, data));
+
 Hooks.once("socketlib.ready", () => {
     socket = globalThis.socketlib?.registerModule(moduleId);
-    socket?.register("spendMachinationsEldritchSmite", spendPactSlot);
+
     socket?.register("playMachinationsEldritchSmiteScreenEffect", playScreenEffectOnClient);
 });
 

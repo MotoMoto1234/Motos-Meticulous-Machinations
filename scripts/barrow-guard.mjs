@@ -1,5 +1,7 @@
 import {buttons, promptSession} from "./prompts.mjs";
 import {registerDarkRider, riderPower} from "./dark-rider.mjs";
+import {registerRequest, requestUser} from "./user-requests.mjs";
+import {confirmGMAction, ownsActor} from "./spend-permissions.mjs";
 
 export const moduleId = "motos-meticulous-machinations";
 const cpr = "chris-premades";
@@ -17,7 +19,6 @@ const locks = new Map();
 const guarded = new WeakSet();
 const deathOffers = new Map();
 const retaliation = new WeakMap();
-let socket;
 
 export const utils = () => globalThis.chrisPremades.utils;
 export const feature = (actor, id = deathKnight) => actor?.items?.find(item => item.flags[cpr]?.info?.identifier === id);
@@ -70,12 +71,13 @@ export async function animate(item, key, target) {
     }
 }
 
-async function commit(actorUuid, operation) {
+async function commit(sender, actorUuid, operation) {
     const earlier = locks.get(actorUuid) ?? Promise.resolve();
     const task = earlier.catch(() => {}).then(async () => {
         const actor = await fromUuid(actorUuid);
         const item = feature(actor);
-        if (!item?.isOwner) return false;
+        if (!item || !["guard", "shriek", "mortal", "whisper", "summon", "unSummon", "restore", "initiative", "refund", "soul", "dash", "phantom"].includes(operation)) return false;
+        if (!ownsActor(sender, actor) && !await confirmGMAction(sender, actor, "Apply the Barrow Guard resource change: " + operation)) return false;
         const {value, spent, max} = item.system.uses;
         const mount = item.system.activities.get(activityIds.summon);
         const reaction = ["guard", "shriek", "mortal"].includes(operation);
@@ -127,8 +129,8 @@ async function commit(actorUuid, operation) {
 
 export function useResource(actor, operation) {
     const gm = activeGM();
-    if (gm && gm.id !== game.user.id) return socket?.executeAsUser("mmmBarrowGuardResource", gm.id, actor.uuid, operation);
-    return commit(actor.uuid, operation);
+    if (gm && gm.id !== game.user.id) return requestUser(gm.id, "barrowGuard", {actorUuid: actor.uuid, operation});
+    return commit(game.user, actor.uuid, operation);
 }
 
 export function damage(targets, total, type, item) {
@@ -409,10 +411,7 @@ async function itemUse(workflow) {
     return riderPower(workflow);
 }
 
-Hooks.once("socketlib.ready", () => {
-    socket = globalThis.socketlib?.registerModule(moduleId);
-    socket?.register("mmmBarrowGuardResource", commit);
-});
+registerRequest("barrowGuard", (sender, {actorUuid, operation}) => game.user.id === game.users.activeGM?.id && commit(sender, actorUuid, operation));
 
 Hooks.once("ready", () => {
     const module = game.modules.get(moduleId);

@@ -1,10 +1,12 @@
 import {ask, promptSession} from "./prompts.mjs";
+import {requestUser, registerRequest} from "./user-requests.mjs";
+import {ownsActor} from "./spend-permissions.mjs";
+import {localMediaPath} from "./local-media.mjs";
 
 let moduleId = "motos-meticulous-machinations";
 let rerollFlag = "flags.midi-qol.optional.mmmEncouragingSong";
 let songEffectId = "mmmEncourageSong";
 let soundAction = "playMachinationsEncouragingSong";
-let socket;
 let promptedRests = new WeakSet();
 let replayedSongs = new WeakSet();
 let escape = value => foundry.utils.escapeHTML(String(value));
@@ -89,11 +91,22 @@ async function playSongLocally(src, reprise) {
     }
 }
 
-async function broadcastSong(src, reprise = false) {
-    if (!src) return;
+async function playConfiguredSong(sender, {uuid, reprise}) {
+    let source = await fromUuid(uuid);
+    let actor = source?.parent;
+    if (actor?.documentName !== "Actor" || !ownsActor(sender, actor)) return;
+    if (reprise && (source.documentName !== "ActiveEffect" || !source.flags[moduleId]?.encouragingSong)) return;
+    let item = reprise ? await fromUuid(source.origin) : source;
+    if (item?.documentName !== "Item" || item.flags["chris-premades"]?.info?.identifier !== "musician") return;
+    let path = chrisPremades.utils.itemUtils.getConfig(item, "encouragingSongSound");
+    let src = localMediaPath(typeof path === "string" ? path.trim() : "", ["mp3", "wav", "ogg", "opus", "webm", "flac", "m4a", "aac"]);
+    if (src) await playSongLocally(src, reprise);
+}
+
+async function broadcastSong(source, reprise = false) {
     try {
-        if (socket) await socket.executeForEveryone(soundAction, src, reprise);
-        else await playSongLocally(src, reprise);
+        await Promise.all(game.users.filter(user => user.active).map(user =>
+            requestUser(user.id, soundAction, {uuid: source.uuid, reprise})));
     } catch (error) {
         console.warn("Machinations could not broadcast the Encouraging Song sound", error);
     }
@@ -103,7 +116,7 @@ function playReprise({actor, workflow}) {
     let effect = songEffect(workflow?.actor ?? actor);
     if (effect && !replayedSongs.has(effect)) {
         replayedSongs.add(effect);
-        void broadcastSong(effect.flags[moduleId].soundPath, true);
+        void broadcastSong(effect, true);
     }
     return "reroll-kh";
 }
@@ -138,7 +151,7 @@ async function perform(item, performer, rest) {
     if (!recipients.length) return;
     let sound = chrisPremades.utils.itemUtils.getConfig(item, "encouragingSongSound");
     let soundPath = typeof sound === "string" ? sound.trim() : "";
-    void broadcastSong(soundPath);
+    if (soundPath) void broadcastSong(item);
     let granted = [];
     for (let {actor, label} of recipients) {
         let recipient = current.get(actor.uuid);
@@ -161,10 +174,7 @@ async function perform(item, performer, rest) {
     }
 }
 
-Hooks.once("socketlib.ready", () => {
-    socket = globalThis.socketlib?.registerModule(moduleId);
-    socket?.register(soundAction, playSongLocally);
-});
+registerRequest(soundAction, playConfiguredSong);
 
 Hooks.once("ready", () => {
     let module = game.modules.get(moduleId);

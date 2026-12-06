@@ -1,10 +1,13 @@
+import {notifyUser, registerNotice, registerRequest, requestUser} from "./user-requests.mjs";
+import {promptParts, receivedPrompt} from "./prompt-data.mjs";
+import {allowSpend, spendButton} from "./spend-permissions.mjs";
+
 const moduleId = "motos-meticulous-machinations";
 const pendingPlayers = new Map();
 const openWindows = new Map();
 const cancelledWindows = new Set();
 const earlyCountdowns = new Map();
 const reconnectClosures = new Map();
-let socket;
 
 function playerTimeout(multiplier) {
     const seconds = Number(MidiQOL.configSettings().reactionTimeout);
@@ -199,7 +202,7 @@ async function pickPoint(spec, control) {
     return point.cancelled ? {status: "closed"} : {status: "answered", response: {x: point.x, y: point.y}};
 }
 
-async function displayPrompt({id, recipient, spec, timeout, countdown}) {
+async function displayPrompt({id, recipient, spec, timeout, countdown, spend}, sender = game.user) {
     if (recipient !== game.user.id || cancelledWindows.delete(id) || openWindows.has(id)) {
         return {status: "unavailable"};
     }
@@ -213,26 +216,33 @@ async function displayPrompt({id, recipient, spec, timeout, countdown}) {
     const early = earlyCountdowns.get(id);
     earlyCountdowns.delete(id);
     if (countdown && early?.host === countdown.host && early.revision > countdown.revision) countdown = early;
-    const window = {cancel, countdown};
+    const window = {cancel, countdown, senderId: sender.id};
     if (countdown) control.countdown = () => window.countdown;
     openWindows.set(id, window);
     const timer = Number.isFinite(deadline) ? setTimeout(cancel, timeout) : undefined;
     try {
-        return await (spec.point ? pickPoint(spec, control) : showDialog(spec, control));
+        let choice = spend && spendButton(spec, spend, sender);
+        let reply = await (spec.point ? pickPoint(spec, control) : showDialog(spec, control));
+        if (choice && reply.status === "answered" && reply.response?.buttons === choice && !control.expired())
+            reply.proof = allowSpend(sender, spend);
+        return reply;
     } finally {
         clearTimeout(timer);
         openWindows.delete(id);
     }
 }
 
-function sendPrompt(userId, spec, timeout, signal, onTimer) {
+function sendPrompt(userId, spec, timeout, signal, onTimer, spend) {
     if (signal?.aborted) return Promise.resolve({status: "cancelled"});
     const id = foundry.utils.randomID();
     const managed = !!(timeout && onTimer);
-    const payload = {id, recipient: userId, spec, timeout: managed ? undefined : timeout};
+    const payload = {id, recipient: userId, spec, timeout: managed ? undefined : timeout, spend};
     const local = userId === game.user.id;
-    if (!local && !socket) return Promise.resolve({status: "unavailable"});
-    const answer = () => local ? displayPrompt(payload) : socket.executeAsUser("displayMachinationsPrompt", userId, payload);
+    const answer = () => {
+        if (local) return displayPrompt({...payload, id: game.user.id + ":" + id});
+        let {content, ...fields} = spec;
+        return requestUser(userId, "displayPrompt", {...payload, spec: {...fields, parts: promptParts(content)}});
+    };
     const result = Promise.resolve().then(answer).catch(error => {
         console.warn("Machinations prompt recipient unavailable", error);
         return {status: "unavailable"};
@@ -247,8 +257,8 @@ function sendPrompt(userId, spec, timeout, signal, onTimer) {
             if (managed) {
                 // The host owns expiration so the recipient cannot time out while a pause is in transit.
                 countdown = hostCountdown(timeout, abandon, state => {
-                    if (local) updatePromptCountdown(id, state);
-                    else Promise.resolve().then(() => socket.executeAsUser("updateMachinationsPromptCountdown", userId, id, state))
+                    if (local) updatePromptCountdown(game.user.id + ":" + id, state);
+                    else Promise.resolve().then(() => notifyUser(userId, "promptCountdown", {id, state}))
                         .catch(error => console.warn("Machinations countdown update failed", error));
                 });
                 payload.countdown = countdown.state();
@@ -263,7 +273,7 @@ function sendPrompt(userId, spec, timeout, signal, onTimer) {
     return Promise.race([result, watchdog]).then(reply => {
         const expired = countdown ? countdown.expired() : Date.now() >= deadline;
         if (signal?.aborted || (timeout && (expired || !["answered", "closed"].includes(reply?.status)))) {
-            if (local) closePrompt(id);
+            if (local) closePrompt(game.user.id + ":" + id);
             else requestClose(userId, id);
             return {status: signal?.aborted ? "cancelled" : "expired"};
         }
@@ -288,7 +298,7 @@ function requestClose(userId, id) {
         enqueue();
         return;
     }
-    Promise.resolve().then(() => socket.executeAsUser("closeMachinationsPrompt", userId, id)).catch(enqueue);
+    Promise.resolve().then(() => notifyUser(userId, "closePrompt", id)).catch(enqueue);
 }
 
 function withFallbackButton(inputs = [], button) {
@@ -299,15 +309,16 @@ function withFallbackButton(inputs = [], button) {
 }
 
 export async function ask(session, spec, {
-    notice = false, timeoutMultiplier = 1, fallbackButton, fallbackMessage, signal, onFallback, onTimer
+    notice = false, timeoutMultiplier = 1, fallbackButton, fallbackMessage, signal, onFallback, onTimer, spend
 } = {}) {
     if (signal?.aborted || !session.valid()) return null;
     let recipient = game.users.get(session.userId);
     let reply;
     if (recipient?.active && !session.fallback) {
-        reply = await sendPrompt(recipient.id, spec, recipient.isGM ? undefined : playerTimeout(timeoutMultiplier), signal, onTimer);
+        reply = await sendPrompt(recipient.id, spec, recipient.isGM ? undefined : playerTimeout(timeoutMultiplier), signal, onTimer, spend);
         if (signal?.aborted) return null;
         if (reply?.status === "answered" || reply?.status === "closed" || recipient.isGM || notice) {
+            if (spend) spend.proof = reply?.proof;
             return session.valid() ? reply?.response ?? null : null;
         }
     }
@@ -326,7 +337,8 @@ export async function ask(session, spec, {
         content: gmBanner(session.actorName, session.ownerName, fallbackMessage) + (spec.content ?? "")
     };
     if (fallbackButton) fallbackSpec.inputs = withFallbackButton(spec.inputs, fallbackButton);
-    const result = await sendPrompt(gm.id, fallbackSpec, undefined, signal);
+    const result = await sendPrompt(gm.id, fallbackSpec, undefined, signal, undefined, spend);
+    if (spend) spend.proof = result?.proof;
     return !signal?.aborted && session.valid() ? result?.response ?? null : null;
 }
 
@@ -343,11 +355,28 @@ Hooks.once("ready", () => {
     const mod = game.modules.get(moduleId);
     mod.api = {...mod.api, prompts: {promptSession, ask, buttons}};
 });
-Hooks.once("socketlib.ready", () => {
-    socket = globalThis.socketlib?.registerModule(moduleId);
-    socket?.register("displayMachinationsPrompt", displayPrompt);
-    socket?.register("closeMachinationsPrompt", closePrompt);
-    socket?.register("updateMachinationsPromptCountdown", updatePromptCountdown);
+function validId(id) {
+    return typeof id === "string" && /^[a-zA-Z0-9]{1,64}$/.test(id);
+}
+
+function validCountdown(state, sender) {
+    return state?.host === sender.id && Number.isSafeInteger(state.revision) && Number.isFinite(state.deadline) &&
+        (state.frozen === null || Number.isFinite(state.frozen));
+}
+
+registerRequest("displayPrompt", (sender, payload) => {
+    if (!validId(payload?.id) || payload.recipient !== game.user.id ||
+        (payload.countdown && !validCountdown(payload.countdown, sender)) ||
+        [...openWindows.values()].filter(window => window.senderId === sender.id).length >= 8) return {status: "unavailable"};
+    let spec = receivedPrompt(payload.spec, sender, !!payload.countdown);
+    return displayPrompt({...payload, id: sender.id + ":" + payload.id, spec}, sender);
+});
+registerNotice("closePrompt", (sender, id) => {
+    if (validId(id)) closePrompt(sender.id + ":" + id);
+});
+registerNotice("promptCountdown", (sender, data) => {
+    let {id, state} = data ?? {};
+    if (validId(id) && validCountdown(state, sender)) updatePromptCountdown(sender.id + ":" + id, state);
 });
 Hooks.on("userConnected", (user, active) => {
     if (active) {
@@ -358,6 +387,7 @@ Hooks.on("userConnected", (user, active) => {
         }
         return;
     }
+    for (let entry of openWindows.values()) if (entry.senderId === user.id) entry.cancel();
     for (const request of pendingPlayers.values()) {
         if (request.userId === user.id) request.abandon();
     }

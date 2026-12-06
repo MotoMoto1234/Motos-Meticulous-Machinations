@@ -1,3 +1,5 @@
+import {registerRequest, requestUser} from "./user-requests.mjs";
+import {canSpend} from "./spend-permissions.mjs";
 import {buttons, promptSession} from "./prompts.mjs";
 
 const moduleId = "motos-meticulous-machinations";
@@ -6,7 +8,7 @@ const identifier = "mmmIndomitable2024";
 const reviewed = "mmmIndomitableReviewed";
 const oldGpsId = "7ca704b5-7d13-4240-a4dc-fa908dc7bd10";
 const spends = new Map();
-let socket;
+
 
 const fighterLevel = actor => Number(actor?.classes?.fighter?.system.levels) || 0;
 const isFeature = item => item?.flags[cpr]?.info?.identifier === identifier;
@@ -41,12 +43,12 @@ function nativeEligible(messageData) {
     }
 }
 
-async function commit(actorUuid, itemId) {
+async function commit(sender, {actorUuid, itemId, proof}) {
     const previous = spends.get(actorUuid) ?? Promise.resolve();
     const task = previous.catch(() => {}).then(async () => {
         const actor = await fromUuid(actorUuid);
         const item = actor?.items.get(itemId);
-        if (!item?.isOwner || !isFeature(item) || !fighterLevel(actor) || !(item.system.uses.value > 0)) return false;
+        if (!isFeature(item) || !await canSpend(sender, actor, "indomitable", itemId, proof) || !fighterLevel(actor) || !(item.system.uses.value > 0)) return false;
         await item.update({"system.uses.spent": item.system.uses.spent + 1});
         return true;
     });
@@ -58,10 +60,10 @@ async function commit(actorUuid, itemId) {
     }
 }
 
-function spend(actor, item) {
+function spend(actor, item, proof) {
     const gm = game.users.activeGM;
-    if (gm && gm.id !== game.user.id) return socket?.executeAsUser("mmmSpendIndomitable", gm.id, actor.uuid, item.id);
-    return commit(actor.uuid, item.id);
+    if (gm && gm.id !== game.user.id) return requestUser(gm.id, "spendIndomitable", {actorUuid: actor.uuid, itemId: item.id, proof});
+    return commit(game.user, {actorUuid: actor.uuid, itemId: item.id, proof});
 }
 
 function promptContent(actor, roll, dc, remaining, level, death) {
@@ -92,9 +94,10 @@ async function offer(item, roll, {target, mode, confirmed, death, workflow} = {}
         if (!recipient) return roll;
         session.userId = recipient;
     }
+    let authorization = {action: "indomitable", actorUuid: actor.uuid, itemId: item.id};
     const answer = await buttons(session, "Indomitable", promptContent(actor, roll, dc, item.system.uses.value, level, death),
         [[`Reroll with +${level}`, "reroll"], ["Keep the Original", "keep"]],
-        {notice: rollMode === "selfroll"});
+        {notice: rollMode === "selfroll", spend: authorization});
     if (answer !== "reroll" || !valid()) return roll;
 
     let result;
@@ -104,7 +107,7 @@ async function offer(item, roll, {target, mode, confirmed, death, workflow} = {}
         result = MidiQOL.addRollTo(reroll, bonus);
         result.options = {...result.options, [reviewed]: true, mmmIndomitableReroll: true, rollMode};
         if (roll.flags) result.flags = foundry.utils.deepClone(roll.flags);
-        if (!valid() || !await spend(actor, item)) return roll;
+        if (!valid() || !await spend(actor, item, authorization.proof)) return roll;
     } catch (error) {
         console.warn("Machinations could not apply Indomitable", error);
         return roll;
@@ -148,10 +151,7 @@ async function cleanGps(item) {
     }
 }
 
-Hooks.once("socketlib.ready", () => {
-    socket = globalThis.socketlib?.registerModule(moduleId);
-    socket?.register("mmmSpendIndomitable", commit);
-});
+registerRequest("spendIndomitable", (sender, data) => game.user.id === game.users.activeGM?.id && commit(sender, data));
 
 Hooks.once("init", () => Hooks.on("dnd5e.rollDeathSave", correctDeathFumble));
 

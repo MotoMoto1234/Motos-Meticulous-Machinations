@@ -80,6 +80,7 @@ async function requestDefenderHoneyProtection(
         let {defender, honey} = selected;
         if (!eligible(defender, victim, honey)) continue;
         let ready = () => valid() && eligible(defender, victim, honey);
+        let authorization = {action: "defenderHoneyEffect", actorUuid: defender.actor.uuid};
         let approval = await prompts.buttons(
             prompts.promptSession(defender.actor, ready),
             "Defender Honey - Answer the Call",
@@ -92,7 +93,7 @@ async function requestDefenderHoneyProtection(
             [
                 ["Protect them - spend my Reaction", "protect"],
                 ["I cannot intervene", "decline"]
-            ]
+            ], {spend: authorization}
         );
         if (approval !== "protect" || !ready()) continue;
         let originalTargets = new Set(workflow.targets);
@@ -123,7 +124,7 @@ async function requestDefenderHoneyProtection(
             if (previousNoReaction === undefined) delete workflow.workflowOptions.noProvokeReaction;
             else workflow.workflowOptions.noProvokeReaction = previousNoReaction;
         }
-        if (!ready() || !(await reactionApi.reactionCasts.spendReaction(defender.actor, "defenderHoneyEffect")))
+        if (!ready() || !(await reactionApi.reactionCasts.spendReaction(defender.actor, "defenderHoneyEffect", authorization.proof)))
             return;
         workflow.targets.delete(victim);
         workflow.targets.add(defender);

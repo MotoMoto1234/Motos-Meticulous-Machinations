@@ -1,0 +1,286 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "saveEmberBellyII": {
+        "type": "utility",
+        "_id": "saveEmberBellyII",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "Consume an Oil Flask with the Cast",
+          "command": "let oil = workflow.actor.items.find(item => {\n    if (!(item.system.quantity >= 1)) return false;\n    let names = [item.system.identifier, item.system.type?.baseItem, item.name.slugify()];\n    return names.some(name => [\"oil\", \"oil-flask\", \"flask-of-oil\", \"oilflask\"].includes(name));\n});\nif (!oil) {\n    ui.notifications.warn(\"Ember Belly requires a flask of Oil in your inventory.\");\n    return false;\n}\nlet targets = rolledActivity.consumption.targets.map(target => target.toObject());\ntargets.push({type: \"material\", target: oil.id, value: \"1\", scaling: {mode: \"\", formula: \"\"}});\nrolledActivity.item.updateSource({[`system.activities.${rolledActivity.id}.consumption.targets`]: targets});"
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "otherActivityAsParentType": true,
+        "name": "Swallow the Oil",
+        "roll": {
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "ember-belly",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "8",
+      "units": "hour"
+    },
+    "level": 2,
+    "materials": {
+      "value": "a flask of oil, which the spell consumes",
+      "consumed": true,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "somatic",
+      "material"
+    ],
+    "range": {
+      "units": "self"
+    },
+    "school": "evo",
+    "target": {
+      "affects": {
+        "type": "self",
+        "choice": false
+      },
+      "template": {
+        "contiguous": false,
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "prepared": 0
+  },
+  "effects": [
+    {
+      "_id": "emberBellyReady1",
+      "name": "Ember Belly - Ready to Exhale",
+      "img": "icons/creatures/abilities/dragon-fire-breath-orange.webp",
+      "description": "",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "changes": [],
+      "flags": {
+        "dae": {
+          "showIcon": true,
+          "stackable": "multi"
+        },
+        "chris-premades": {
+          "info": {
+            "identifier": "emberBellyReady"
+          },
+          "embeddedMacros": [
+            {
+              "name": "Remove the Associated Breath Activity",
+              "type": "effect",
+              "pass": "deleted",
+              "priority": 50,
+              "macro": "let effect = trigger.target;\nlet charge = effect.flags[\"chris-premades\"]?.emberBelly;\nlet feature = effect.parent.items.get(charge?.featureId);\nif (feature && feature.flags[\"chris-premades\"]?.emberBelly?.id === charge?.id) await genericUtils.remove(feature);\n\n"
+            }
+          ]
+        }
+      },
+      "system": {},
+      "duration": {
+        "startTime": null,
+        "combat": null
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!Cii5O6bhO9tupmjo.emberBellyReady1"
+    }
+  ],
+  "name": "Ember Belly",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "onUseMacroName": "[preItemRoll]ActivityMacro-saveEmberBellyII"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "emberBelly",
+        "version": "1.1",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "emberBellyCast": "saveEmberBellyII"
+      },
+      "config": {
+        "playAnimation": true,
+        "breathAnimation": "jb2a.breath_weapons.fire.line.orange"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Animations",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "breathAnimation",
+          "label": "Ember Belly Fire Line Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.breath_weapons.fire.line.orange",
+          "category": "animation"
+        }
+      ],
+      "embeddedMacros": [
+        {
+          "name": "Grant the Stored Ember Belly Breath",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let emberChargeTemplate = {\"type\":\"feat\",\"name\":\"Ember Belly - Exhale\",\"img\":\"icons/creatures/abilities/dragon-fire-breath-orange.webp\",\"system\":{\"type\":{\"value\":\"feat\"},\"description\":{\"value\":\"<p>Exhale once as a Bonus Action in a 5-foot-wide, 30-foot-long line. Creatures make a Dexterity save against 2d10 Fire damage, taking half on a success.</p>\"},\"activities\":{\"saveExhaleEmber1\":{\"type\":\"save\",\"_id\":\"saveExhaleEmber1\",\"sort\":0,\"activation\":{\"type\":\"bonus\",\"value\":1,\"override\":true},\"consumption\":{\"spellSlot\":false,\"targets\":[{\"type\":\"activityUses\",\"target\":\"\",\"value\":\"1\"}]},\"description\":{\"chatFlavor\":\"\"},\"duration\":{\"units\":\"inst\",\"override\":true},\"effects\":[],\"range\":{\"units\":\"self\",\"override\":true},\"target\":{\"template\":{\"count\":\"\",\"contiguous\":false,\"type\":\"line\",\"size\":\"30\",\"width\":\"5\",\"height\":\"\",\"units\":\"ft\"},\"affects\":{\"type\":\"creature\",\"special\":\"-self\"},\"override\":true,\"prompt\":true},\"uses\":{\"max\":\"1\",\"spent\":0,\"recovery\":[]},\"damage\":{\"parts\":[{\"number\":2,\"denomination\":10,\"bonus\":\"\",\"types\":[\"fire\"],\"custom\":{\"enabled\":false,\"formula\":\"\"},\"scaling\":{\"mode\":\"\",\"number\":null,\"formula\":\"\"}}],\"onSave\":\"half\",\"critical\":{\"allow\":false}},\"save\":{\"ability\":[\"dex\"],\"dc\":{\"calculation\":\"\",\"formula\":\"10\"}},\"useConditionText\":\"\",\"useConditionReason\":\"\",\"effectConditionText\":\"\",\"macroData\":{\"name\":\"\",\"command\":\"\"},\"ignoreTraits\":{\"idi\":false,\"idr\":false,\"idv\":false,\"ida\":false,\"idm\":false},\"midiProperties\":{\"ignoreTraits\":[],\"triggeredActivityId\":\"none\",\"triggeredActivityConditionText\":\"\",\"triggeredActivityTargets\":\"targets\",\"triggeredActivityRollAs\":\"self\",\"confirmTargets\":\"default\",\"automationOnly\":false,\"identifier\":\"\",\"autoTargetType\":\"any\",\"autoTargetAction\":\"default\",\"otherActivityCompatible\":false,\"displayActivityName\":false,\"rollMode\":\"default\",\"chooseEffects\":false,\"ignoreFullCover\":false,\"removeChatButtons\":\"default\",\"magicEffect\":true,\"magicDamage\":true,\"noConcentrationCheck\":false,\"autoCEEffects\":\"default\",\"triggeredActivityConsume\":true,\"triggeredActivityConfigure\":true,\"autoConsume\":false,\"forceConsumeDialog\":\"default\",\"forceRollDialog\":\"default\",\"forceDamageDialog\":\"default\",\"otherActivityAsParentType\":true,\"toggleEffect\":false,\"skipConcentrationCheck\":false},\"isOverTimeFlag\":false,\"overTimeProperties\":{\"saveRemoves\":true,\"preRemoveConditionText\":\"\",\"postRemoveConditionText\":\"\",\"rollAs\":\"target\"},\"otherActivityId\":\"none\",\"friendlySave\":\"default\",\"flags\":{},\"visibility\":{\"level\":{},\"requireAttunement\":false,\"requireIdentification\":false,\"requireMagic\":false},\"otherActivityAsParentType\":true,\"name\":\"Exhale Embers\"}}},\"effects\":[],\"flags\":{\"chris-premades\":{\"info\":{\"identifier\":\"emberBellyExhale\"},\"activityIdentifiers\":{\"emberBellyExhale\":\"saveExhaleEmber1\"},\"embeddedMacros\":[{\"name\":\"Require an Active Ember Belly Charge\",\"type\":\"midi-item\",\"pass\":\"preTargeting\",\"priority\":50,\"macro\":\"let charge = activity.item.flags[\\\"chris-premades\\\"]?.emberBelly;\\nlet source = charge && actor.effects.find(effect => effect.active && effect.flags[\\\"chris-premades\\\"]?.emberBelly?.id === charge.id);\\nif (!source || game.time.worldTime >= charge.expiresAt || !(activity.uses.value > 0)) {\\n    ui.notifications.warn(\\\"This Ember Belly breath has already been used or has expired.\\\");\\n    return true;\\n}\\n\\n\"},{\"name\":\"Animate the Ember Belly Line\",\"type\":\"midi-item\",\"pass\":\"preambleComplete\",\"priority\":50,\"macro\":\"let template = workflow.template;\\nif (!template || !itemUtils.getConfig(workflow.item, \\\"playAnimation\\\")) return;\\nlet file = String(itemUtils.getConfig(workflow.item, \\\"breathAnimation\\\") ?? \\\"\\\").trim();\\nif (!file) return;\\nlet scene = template.parent;\\nlet angle = Math.toRadians(template.direction);\\nlet length = template.distance / scene.grid.distance * scene.grid.size;\\nlet origin = {x: template.x, y: template.y, elevation: template.elevation};\\nlet end = {x: origin.x + Math.cos(angle) * length, y: origin.y + Math.sin(angle) * length, elevation: origin.elevation};\\ntry {\\n    if (file.startsWith(\\\"jb2a.\\\") && !Sequencer.Database.entryExists(file)) return;\\n    new Sequence().effect().file(file).atLocation(origin).stretchTo(end).belowTokens().play()\\n        .catch(error => console.warn(\\\"Ember Belly animation\\\", error));\\n} catch (error) { console.warn(\\\"Ember Belly animation\\\", error); }\\n\\n\"},{\"name\":\"End the Ember Belly Charge\",\"type\":\"midi-item\",\"pass\":\"rollFinished\",\"priority\":50,\"macro\":\"if (workflow.aborted || !workflow.templateUuids.length) return;\\nlet charge = workflow.item.flags[\\\"chris-premades\\\"]?.emberBelly;\\nif (!charge) return;\\nlet effect = workflow.actor.effects.find(effect => effect.flags[\\\"chris-premades\\\"]?.emberBelly?.id === charge.id);\\nif (charge.kind === \\\"spell\\\" && effect) await genericUtils.remove(effect);\\nlet feature = workflow.actor.items.get(workflow.item.id);\\nif (charge.kind === \\\"feast\\\" && feature?.flags[\\\"chris-premades\\\"]?.emberBelly?.id === charge.id) await genericUtils.remove(feature);\\n\\n\"}]}}};\nlet emberBreathId = \"saveExhaleEmber1\";\nasync function grantEmberCharge(actor, spell, dc, kind, seconds, startTime) {\n    let identifier = kind === \"feast\" ? \"tamhGonsFeastBenefit\" : \"emberBellyReady\";\n    let earlier = actor.effects.filter(effect => effect.flags[\"chris-premades\"]?.info?.identifier === identifier);\n    let id = foundry.utils.randomID();\n    let data = foundry.utils.deepClone(emberChargeTemplate);\n    if (kind === \"feast\") data.name = \"Festival Feast - Ember Belly\";\n    let breath = data.system.activities[emberBreathId];\n    breath.save.dc.formula = String(dc);\n    let flags = data.flags[\"chris-premades\"];\n    flags.emberBelly = {id, kind, expiresAt: startTime + seconds};\n    flags.config = {playAnimation: itemUtils.getConfig(spell, \"playAnimation\"), breathAnimation: itemUtils.getConfig(spell, \"breathAnimation\")};\n    let [feature] = await genericUtils.createEmbeddedDocuments(actor, \"Item\", [data]);\n    if (!feature) return;\n    let effect;\n    try {\n        let source = spell.effects.find(candidate => candidate.flags[\"chris-premades\"]?.info?.identifier === identifier);\n        let effectData = source.toObject();\n        delete effectData._id;\n        effectData.origin = spell.uuid;\n        effectData.duration = {seconds, startTime};\n        effectData.flags[\"chris-premades\"].emberBelly = {...flags.emberBelly, featureId: feature.id};\n        [effect] = await genericUtils.createEmbeddedDocuments(actor, \"ActiveEffect\", [effectData]);\n        if (!effect) throw new Error(\"The active effect could not be created.\");\n        if (earlier.length) await genericUtils.deleteEmbeddedDocuments(actor, \"ActiveEffect\", earlier.map(doc => doc.id));\n    } catch (error) {\n        if (effect && actor.effects.has(effect.id)) await genericUtils.remove(effect);\n        if (actor.items.has(feature.id)) await genericUtils.remove(feature);\n        throw error;\n    }\n    return effect;\n}\n\nif (workflow.aborted || workflow.emberBellyReady) return;\nworkflow.emberBellyReady = true;\nlet dc = itemUtils.getSaveDC(workflow.item);\nif (!Number.isFinite(dc)) return;\nawait grantEmberCharge(workflow.actor, workflow.item, dc, \"spell\", 8 * 3600, game.time.worldTime);\n\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/creatures/abilities/dragon-fire-breath-orange.webp",
+  "folder": "a8ac1467bc3c1f42",
+  "_id": "Cii5O6bhO9tupmjo",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!Cii5O6bhO9tupmjo"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "Borrowed Luck",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "borrowed-luck",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 9,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "borrowedLuck",
+        "version": "1.0"
+      }
+    }
+  },
+  "folder": "ae6adeada7548179",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "_id": "zc7V8QoPlpE8KSbm",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!zc7V8QoPlpE8KSbm"
+}

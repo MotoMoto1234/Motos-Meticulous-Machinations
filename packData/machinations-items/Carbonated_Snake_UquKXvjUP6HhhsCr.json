@@ -1,0 +1,171 @@
+{
+  "_id": "UquKXvjUP6HhhsCr",
+  "name": "Carbonated Snake",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilityCarboSnak": {
+        "_id": "utilityCarboSnak",
+        "name": "Release Poisonous Snake",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "value": 10,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [],
+        "profiles": [
+          {
+            "_id": "7e9748c7c0e6be29",
+            "name": "Release Poisonous Snake",
+            "count": "1",
+            "uuid": "Compendium.dnd5e.monsters.Actor.D5rwVIxmfFrdyyxT"
+          }
+        ],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        }
+      },
+      "ebdea38bdf006478": {
+        "_id": "ebdea38bdf006478",
+        "name": "Open Summon",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "carbonated-snake",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "carbonatedSnake",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonCarbonatedSnake"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Release Poisonous Snake",
+        "seconds": 0,
+        "summon": "monsters.D5rwVIxmfFrdyyxT",
+        "range": 10,
+        "retainSummon": true,
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 2800000,
+  "effects": [],
+  "_key": "!items!UquKXvjUP6HhhsCr"
+}

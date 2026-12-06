@@ -1,0 +1,17 @@
+{
+  "_id": "e201bffcff541fc9",
+  "name": "Gunslinger",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 5000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!e201bffcff541fc9"
+}

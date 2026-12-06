@@ -1,0 +1,155 @@
+{
+  "_id": "zLhkh9xb4GML0Xy5",
+  "name": "Arrow of Anchoring",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "627fb2900fbec098",
+      "type": "base",
+      "name": "Grappled by Arrow",
+      "img": "icons/svg/item-bag.svg",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "statuses": [
+        "grappled"
+      ],
+      "changes": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_key": "!items.effects!zLhkh9xb4GML0Xy5.627fb2900fbec098"
+    }
+  ],
+  "system": {
+    "activities": {
+      "8549eac20562f607": {
+        "_id": "8549eac20562f607",
+        "name": "Resist Anchoring",
+        "type": "save",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [
+          {
+            "_id": "627fb2900fbec098",
+            "onSave": false
+          }
+        ],
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "magicEffect": true
+        },
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "13"
+          }
+        }
+      }
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "arrow-of-anchoring",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 1,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": []
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "arrow"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "arrowOfAnchoring",
+        "version": "1.2",
+        "rules": "legacy"
+      },
+      "activityIdentifiers": {
+        "ammunitionRider": "8549eac20562f607"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommonAmmo": "anchor"
+    },
+    "dae": {
+      "macro": {
+        "name": "Arrow of Anchoring",
+        "type": "script",
+        "scope": "global",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.selected(workflow, macroItem, midiData.macroPass);"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postRollFinished]ItemMacro"
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "31e9da14a1a0a8be",
+  "sort": 100000,
+  "_key": "!items!zLhkh9xb4GML0Xy5"
+}

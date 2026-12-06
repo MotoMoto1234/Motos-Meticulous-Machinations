@@ -1,0 +1,223 @@
+{
+  "_id": "Zg6h4Sdc8SLOBN2M",
+  "name": "Tunnel Vision",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "damageTunneVisio": {
+        "_id": "damageTunneVisio",
+        "name": "Drink Yourself",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "39063c63ef803b4b"
+          }
+        ]
+      },
+      "eef4b41f64fd4aa6": {
+        "_id": "eef4b41f64fd4aa6",
+        "name": "Feed To Other",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "39063c63ef803b4b"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "tunnel-vision",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "tunnelVision",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonTunnelVision"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Drink Yourself",
+        "drink": true,
+        "seconds": 60,
+        "changes": [
+          {
+            "key": "system.attributes.ac.bonus",
+            "value": "-2",
+            "mode": 2,
+            "priority": 20
+          }
+        ],
+        "special": "uncommonTunnel",
+        "feedId": "eef4b41f64fd4aa6",
+        "granted": [],
+        "nativeBenefit": true
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 11700000,
+  "effects": [
+    {
+      "_id": "39063c63ef803b4b",
+      "name": "Tunnel Vision",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [
+        {
+          "key": "system.attributes.ac.bonus",
+          "value": "-2",
+          "mode": 2,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        },
+        "motos-meticulous-machinations": {
+          "commonEffect": {
+            "kind": "uncommonTunnel"
+          }
+        },
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmUncommonTunnelVisionTunnelVisionEffect"
+              ]
+            }
+          }
+        }
+      },
+      "_key": "!items.effects!Zg6h4Sdc8SLOBN2M.39063c63ef803b4b"
+    }
+  ],
+  "_key": "!items!Zg6h4Sdc8SLOBN2M"
+}

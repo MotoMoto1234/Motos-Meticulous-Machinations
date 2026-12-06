@@ -1,0 +1,174 @@
+{
+  "_id": "Us1HHcYyyotbDk9k",
+  "name": "Potion of Soft Steps",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilityPotOfSoSt": {
+        "_id": "utilityPotOfSoSt",
+        "name": "Drink Yourself",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "minute",
+          "value": "10",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      },
+      "360a94a0e05330d4": {
+        "_id": "360a94a0e05330d4",
+        "name": "Feed To Other",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "minute",
+          "value": "10",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "potion-of-soft-steps",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "potionOfSoftSteps",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonPotionOfSoftSteps"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Drink Yourself",
+        "seconds": 600,
+        "drink": true,
+        "changes": [
+          {
+            "key": "system.skills.ste.bonuses.check",
+            "value": "2",
+            "mode": 2,
+            "priority": 20
+          }
+        ],
+        "label": "Light steps · no tracks",
+        "feedId": "360a94a0e05330d4",
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 11000000,
+  "effects": [],
+  "_key": "!items!Us1HHcYyyotbDk9k"
+}

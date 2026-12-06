@@ -1,0 +1,327 @@
+{
+  "_id": "n7lCwXqJrPL9jkb0",
+  "name": "Multiattack",
+  "type": "feat",
+  "img": "icons/skills/melee/strike-weapons-orange.webp",
+  "folder": "7ba4da05e5a073b9",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "utilityMulaction": {
+        "type": "utility",
+        "_id": "utilityMulaction",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "any",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": ""
+      },
+      "bNj7O02OwRj2uOHJ": {
+        "type": "utility",
+        "_id": "bNj7O02OwRj2uOHJ",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "End Turn",
+        "img": "icons/svg/cancel.svg"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "<p>On its turn, this creature can choose a number of actions equal to its proficiency bonus minus 1, then choose one bonus action. The picker lets the controller skip a choice or end the turn.</p>",
+      "chat": ""
+    },
+    "identifier": "multiattack",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "embeddedMacros": [
+        {
+          "type": "combat",
+          "name": "UseMultiattack",
+          "macro": "await MidiQOL.completeItemUse(trigger.entity);",
+          "priority": "500",
+          "pass": "turnStart"
+        },
+        {
+          "type": "midi-item",
+          "name": "MultiattackUse",
+          "macro": "let actionAttackPrompts = workflow.actor.system.attributes.prof - 1;\nlet blockedStatuses = [\n    \"dead\",\n    \"bleeding-out\",\n    \"incapacitated\",\n    \"stable\"\n];\nif (!blockedStatuses.some(status => workflow.actor.statuses.has(status))) {\n    let sheet = workflow.actor.sheet;\n    let tidy = game.modules.get(\"tidy5e-sheet\");\n    if (!tidy?.api?.isTidy5eNpcSheet(sheet) || typeof sheet._prepareContext !== \"function\") {\n        ui.notifications.warn(\"Challenge-Based Multiattack requires a Tidy5e NPC sheet.\");\n        return;\n    }\n    let sections;\n    try {\n        let context = await sheet._prepareContext({});\n        sections = Array.isArray(context.actions) ? context.actions : context.features;\n        if (!Array.isArray(sections)) throw new Error(\"Tidy did not provide action sections.\");\n    } catch (error) {\n        console.error(\"Challenge-Based Multiattack could not read the sheet sections.\", error);\n        ui.notifications.error(\"Challenge-Based Multiattack could not read this Tidy sheet. See the console for details.\");\n        return;\n    }\n    function sectionItems(key) {\n        let documents = new Map();\n        for (let section of sections) {\n            if (section.key !== key || section.show === false) continue;\n            for (let entry of section.actions ?? section.items ?? []) {\n                let item = workflow.actor.items.get((entry.item ?? entry).id);\n                if (!item || item.id === workflow.item.id) continue;\n                documents.set(item.id, item);\n            }\n        }\n        return [...documents.values()];\n    }\n    let actionItems = sectionItems(\"action\");\n    let bonusItems = sectionItems(\"bonus\");\n    if (!actionItems.length && !bonusItems.length) {\n        ui.notifications.warn(\"Challenge-Based Multiattack found no other items in the sheet's Actions or Bonus Actions sections.\");\n        return;\n    }\n    let userId = socketUtils.firstOwner(workflow.actor, true);\n    let biographyAnchor = \"\";\n    let biography = workflow.actor.system.details?.biography?.value;\n    if (typeof biography === \"string\" && biography.trim()) {\n        try {\n            let enriched = await foundry.applications.ux.TextEditor.implementation.enrichHTML(biography, {\n                relativeTo: workflow.actor,\n                rollData: workflow.actor.getRollData(),\n                secrets: false\n            });\n            let content = document.createElement(\"section\");\n            content.style.cssText = \"max-width: min(480px, calc(100vw - 48px)); max-height: 60vh; overflow: auto; text-align: left;\";\n            content.innerHTML = foundry.utils.cleanHTML(enriched);\n            if (content.textContent.trim() || content.querySelector(\"img, video, audio, iframe, table, hr\")) {\n                let anchor = document.createElement(\"a\");\n                anchor.tabIndex = 0;\n                anchor.setAttribute(\"aria-label\", `${workflow.actor.name}: biography`);\n                anchor.dataset.tooltipHtml = content.outerHTML;\n                anchor.dataset.tooltipDirection = \"RIGHT\";\n                anchor.style.marginLeft = \"0.5rem\";\n                let icon = document.createElement(\"i\");\n                icon.className = \"fa-solid fa-book-open\";\n                icon.setAttribute(\"aria-hidden\", \"true\");\n                anchor.append(icon, document.createTextNode(\" Biography\"));\n                biographyAnchor = ` ${anchor.outerHTML}`;\n            }\n        } catch (error) {\n            console.warn(\"Challenge-Based Multiattack could not prepare the biography tooltip.\", error);\n        }\n    }\n    let endTurn = workflow.item.system.activities\n        ?.find(activity => activity.name === \"End Turn\");\n    function dialogContent(phase, current = 0, total = 0, selectedItem) {\n        let escape = value => String(value ?? \"\").replace(/[&<>\"']/g, character => ({\n            \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", \"\\\"\": \"&quot;\", \"'\": \"&#39;\"\n        })[character]);\n        let panelId = `multiattack-${foundry.utils.randomID()}`;\n        let selector = `.application:has(#${panelId})`;\n        let finishing = phase === \"finish\";\n        let bonus = phase === \"bonus\";\n        let accent = finishing ? \"#a9bbd6\" : bonus ? \"#f2c879\" : \"#76ddcc\";\n        let heading = selectedItem ? `Choose an activity for ${selectedItem.name}`\n            : finishing ? \"Finish your turn?\" : bonus ? \"Choose a bonus action\" : \"Choose an action\";\n        let label = finishing ? \"Turn review\" : bonus ? \"Bonus action\" : \"Action sequence\";\n        let portrait = workflow.actor.img;\n        let progress = finishing ? \"\" : `<span class=\"ma-progress\" aria-label=\"Prompt ${current} of ${total}\">${Array.from({length: total}, (_, index) => `<span class=\"ma-step ${index + 1 === current ? \"ma-current\" : index + 1 < current ? \"ma-past\" : \"\"}\">${index + 1}</span>`).join(\"\")}</span>`;\n        return `<style>\n            ${selector} { --ma-accent: ${accent}; width: 440px !important; max-width: calc(100vw - 32px); }\n            ${selector} .window-content { background: radial-gradient(ellipse at top left, #203c40, #111923 70%); color: #eff6f5; padding: 16px; }\n            ${selector} .content { margin: 0; }\n            #${panelId} { display: block; padding: 4px 0 14px; }\n            #${panelId} .ma-identity { display: flex; align-items: center; gap: 14px; margin-bottom: 17px; }\n            #${panelId} .ma-portrait { width: 58px; height: 58px; flex: 0 0 58px; object-fit: cover; border-radius: 13px; border: 1px solid var(--ma-accent); box-shadow: 0 0 16px #0006; }\n            #${panelId} .ma-kicker { display: block; color: var(--ma-accent); text-transform: uppercase; letter-spacing: .17em; font-size: 10px; }\n            #${panelId} .ma-name { display: block; margin-top: 4px; font-size: 23px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }\n            #${panelId} .ma-heading { display: block; font-size: 17px; margin-bottom: 12px; color: #eff6f5; }\n            #${panelId} .ma-progress { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }\n            #${panelId} .ma-step { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #46565f; color: #a8b7bf; background: #14212a; font-size: 12px; }\n            #${panelId} .ma-past { border-color: var(--ma-accent); color: var(--ma-accent); }\n            #${panelId} .ma-current { background: var(--ma-accent); color: #111923; border-color: var(--ma-accent); font-weight: bold; box-shadow: 0 0 12px #ffffff25; }\n            #${panelId} .ma-hint { display: block; padding: 11px 13px; border-left: 2px solid var(--ma-accent); border-radius: 0 8px 8px 0; background: #ffffff08; color: #bccdd0; font-size: 12px; line-height: 1.6; }\n            #${panelId} a { color: var(--ma-accent); white-space: nowrap; }\n            ${selector} .form-group > .flex-col { gap: 9px; width: 100%; }\n            ${selector} button.form-button { min-height: 56px; margin: 0; padding: 8px 12px; border: 1px solid #486068; border-radius: 10px; background: linear-gradient(115deg, #24383f, #19252e); color: #eff6f5; transition: background .15s, border-color .15s, box-shadow .15s; }\n            ${selector} button.form-button:hover, ${selector} button.form-button:focus-visible { background: #30474d; border-color: var(--ma-accent); box-shadow: 0 0 10px #ffffff15; outline: 2px solid var(--ma-accent); outline-offset: 2px; }\n            ${selector} .button-image { width: 38px; height: 38px; object-fit: cover; border-radius: 8px; border: 1px solid #ffffff25; }\n            ${selector} .button-text { flex: 1; text-align: left; white-space: normal; overflow-wrap: anywhere; font-weight: 600; }\n            ${selector} button[name=\"endTurn\"] { border-color: #b59771; background: #352e27; }\n            ${selector} button[name=\"notYet\"] { background: #1b2c32; }\n            ${endTurn ? `${selector} button[name=\"${escape(endTurn.id)}\"] { border-style: dashed; border-color: #b59771; background: #302c28; }` : \"\"}\n        </style>\n        <span id=\"${panelId}\">\n            <span class=\"ma-identity\">${portrait ? `<img class=\"ma-portrait\" src=\"${escape(portrait)}\" alt=\"\">` : \"\"}<span><span class=\"ma-kicker\">${label}</span><span class=\"ma-name\">${escape(workflow.actor.name)}</span></span></span>\n            <span class=\"ma-heading\">${escape(heading)}</span>\n            ${progress}\n            <span class=\"ma-hint\">${finishing ? \"Ready to pass initiative? Choose Not Yet to keep your turn.\" : `Prompt ${current} of ${total}. Change your target before choosing an attack.`}${biographyAnchor}</span>\n        </span>`;\n    }\n    let skip = {id: \"multiattack-skip\", name: \"Skip\", img: \"icons/svg/cancel.svg\"};\n    let actionActions = actionItems.length ? [...actionItems, skip, endTurn].filter(Boolean) : [];\n    let bonusActions = bonusItems.length ? [...bonusItems, skip, endTurn].filter(Boolean) : [];\n    let combat = game.combat;\n    let combatantId = combat?.combatant?.id;\n    let round = combat?.round;\n    let turn = combat?.turn;\n    async function endCurrentTurn() {\n        if (combat?.started && game.combat === combat\n            && combat.combatant?.id === combatantId\n            && combat.round === round && combat.turn === turn) {\n            await combat.nextTurn();\n        }\n    }\n    async function useSelectedItem(selectedItem, phase, current, total) {\n        let usage = {midiOptions: {asUser: userId}};\n        let activities = selectedItem.system.activities;\n        let riders = selectedItem.flags.dnd5e?.riders?.activity ?? [];\n        if (userId === game.user.id || (selectedItem.type === \"spell\" && selectedItem.system.linkedActivity)\n            || !activities?.some(activity => activity.canUse !== false\n                && !riders.includes(activity.id) && !activity.midiProperties?.automationOnly)) {\n            await MidiQOL.completeItemUse(selectedItem, usage);\n            return;\n        }\n        let choices = await MidiQOL.apps.MidiActivityChoiceDialog.getActivities(selectedItem);\n        let selectedActivity = choices.length > 1\n            ? await dialogUtils.selectDocumentDialog(\n                workflow.item.name,\n                dialogContent(phase, current, total, selectedItem),\n                choices.map(choice => activities.get(choice.id)),\n                {showUses: true, userId}\n            )\n            : choices[0];\n        if (!selectedActivity) return;\n        let activity = selectedItem.system.activities.get(selectedActivity.id);\n        if (activity) await MidiQOL.completeActivityUse(activity, usage);\n    }\n    async function runAttackPrompts(numberOfPrompts, availableActions, phase) {\n        if (!availableActions.length) return false;\n        for (let promptNumber = 1; promptNumber <= numberOfPrompts; promptNumber++) {\n            let selection = await dialogUtils.selectDocumentDialog(\n                workflow.item.name,\n                dialogContent(phase, promptNumber, numberOfPrompts),\n                availableActions,\n                {\n                    showUses: true,\n                    userId\n                }\n            );\n            if (!selection || selection === skip) continue;\n            if (endTurn && selection === endTurn) {\n                await endCurrentTurn();\n                return true;\n            }\n            await useSelectedItem(selection, phase, promptNumber, numberOfPrompts);\n        }\n        return false;\n    }\n    let turnEnded = await runAttackPrompts(\n        actionAttackPrompts,\n        actionActions,\n        \"action\"\n    );\n    if (turnEnded) return;\n    turnEnded = await runAttackPrompts(\n        1,\n        bonusActions,\n        \"bonus\"\n    );\n    if (turnEnded) return;\n\n    if (!combat?.started) return;\n    let endTurnSelection = await dialogUtils.buttonDialog(\n        workflow.item.name,\n        dialogContent(\"finish\"),\n        [[\"End Turn\", \"endTurn\"], [\"Not Yet\", \"notYet\"]],\n        {userId}\n    );\n    if (endTurnSelection === \"endTurn\") await endCurrentTurn();\n}",
+          "priority": "50",
+          "pass": "rollFinished"
+        }
+      ],
+      "info": {
+        "identifier": "challengeBasedMultiattack",
+        "version": "1.0",
+        "rules": "modern"
+      }
+    }
+  },
+  "_key": "!items!n7lCwXqJrPL9jkb0"
+}

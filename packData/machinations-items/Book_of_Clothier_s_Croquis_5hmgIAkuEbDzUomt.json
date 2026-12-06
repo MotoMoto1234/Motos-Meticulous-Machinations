@@ -1,0 +1,152 @@
+{
+  "_id": "5hmgIAkuEbDzUomt",
+  "name": "Book of Clothier's Croquis",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "utilityBooOfClCr": {
+        "_id": "utilityBooOfClCr",
+        "name": "Draw and Charge a Page",
+        "type": "utility",
+        "activation": {
+          "type": "minute",
+          "value": 10,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      },
+      "5c42c7abe0391a8f": {
+        "_id": "5c42c7abe0391a8f",
+        "name": "Count Contents",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "book-of-clothiers-croquis",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "bookOfClothiersCroquis",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonBookOfClothiersCroquis"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Draw and Charge a Page",
+        "stock": "2d6+8",
+        "action": "minute",
+        "seconds": 0,
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "c030bc1936f2a23b",
+  "sort": 14500000,
+  "effects": [],
+  "_key": "!items!5hmgIAkuEbDzUomt"
+}

@@ -1,0 +1,243 @@
+{
+  "_id": "DR3c0bgktXcPdeLu",
+  "name": "Soarsled",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "876b4528997da88c": {
+        "_id": "876b4528997da88c",
+        "name": "Ride in Manifest Zone",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      },
+      "3de2b8edf4d45f6f": {
+        "_id": "3de2b8edf4d45f6f",
+        "name": "Ride Outside Zone",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": []
+      },
+      "b083a5e6d545718f": {
+        "_id": "b083a5e6d545718f",
+        "name": "Accelerate Sled",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      },
+      "c60767e63fb0e907": {
+        "_id": "c60767e63fb0e907",
+        "name": "Step Off",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      },
+      "3539a984f81d4a8d": {
+        "_id": "3539a984f81d4a8d",
+        "name": "Recharge in Manifest Zone",
+        "type": "utility",
+        "activation": {
+          "type": "hour",
+          "value": 8,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "soarsled",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "soarsled",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonSoarsled"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommon": {
+        "special": "sled"
+      }
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "c030bc1936f2a23b",
+  "sort": 18200000,
+  "effects": [],
+  "_key": "!items!DR3c0bgktXcPdeLu"
+}

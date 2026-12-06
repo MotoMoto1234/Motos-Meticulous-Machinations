@@ -1,0 +1,121 @@
+{
+  "_id": "qEqXBr85w69VbwrR",
+  "name": "Unbreakable Arrow",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "4db1bbc146499e2e": {
+        "_id": "4db1bbc146499e2e",
+        "name": "Retrieve Ammunition",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [],
+        "midiProperties": {
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "unbreakable-arrow",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "arrow"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "unbreakableArrow",
+        "version": "1.2",
+        "rules": "legacy"
+      },
+      "embeddedActivityMacros": {
+        "4db1bbc146499e2e": [
+          {
+            "type": "midi-item",
+            "name": "Retrieve Ammunition",
+            "pass": "rollFinished",
+            "priority": 50,
+            "macro": "return await game.modules.get(\"motos-meticulous-machinations\").api.unbreakableAmmunition.retrieve(workflow);"
+          }
+        ]
+      }
+    },
+    "motos-meticulous-machinations": {
+      "unbreakableRecovery": {
+        "activity": "4db1bbc146499e2e"
+      }
+    }
+  },
+  "img": "icons/weapons/ammunition/arrow-head-war.webp",
+  "folder": "b4222426f6a9f0bf",
+  "sort": 14800000,
+  "_key": "!items!qEqXBr85w69VbwrR"
+}

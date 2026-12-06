@@ -1,0 +1,191 @@
+{
+  "_id": "12EnUG4PfjbfAHOx",
+  "name": "Storm Boomerang",
+  "type": "weapon",
+  "system": {
+    "activities": {
+      "attackStormBoome": {
+        "_id": "attackStormBoome",
+        "name": "Throw Boomerang",
+        "type": "attack",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "prompt": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [],
+        "attack": {
+          "ability": "",
+          "bonus": "",
+          "critical": {},
+          "flat": false,
+          "type": {
+            "value": "ranged",
+            "classification": "weapon"
+          }
+        },
+        "damage": {
+          "includeBase": true,
+          "parts": []
+        }
+      },
+      "2643bffe2b8a8977": {
+        "_id": "2643bffe2b8a8977",
+        "name": "Recharge at Air Node",
+        "type": "utility",
+        "activation": {
+          "type": "hour",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "storm-boomerang",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "ammunition": {},
+    "armor": {},
+    "damage": {
+      "base": {
+        "number": 1,
+        "denomination": 4,
+        "bonus": "",
+        "types": [
+          "bludgeoning"
+        ],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "mode": "",
+          "number": null,
+          "formula": ""
+        }
+      },
+      "versatile": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "properties": [
+      "mgc"
+    ],
+    "proficient": null,
+    "range": {
+      "value": 60,
+      "long": 120,
+      "units": "ft",
+      "reach": null
+    },
+    "type": {
+      "value": "simpleR",
+      "baseItem": "boomerang"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "stormBoomerang",
+        "version": "1.2",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonStormBoomerang"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmThrowBoomerang": "attackStormBoome"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommon": {
+        "special": "storm"
+      }
+    }
+  },
+  "img": "icons/weapons/thrown/shuriken-double-red.webp",
+  "folder": "MMMWeapons000001",
+  "sort": 18500000,
+  "effects": [],
+  "_key": "!items!12EnUG4PfjbfAHOx"
+}

@@ -1,0 +1,208 @@
+{
+  "_id": "UfPizyTps3Znq1qW",
+  "name": "Vilesmog Bomb",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "503e86a5316f5965": {
+        "_id": "503e86a5316f5965",
+        "name": "Throw Vial",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": 30,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature"
+          },
+          "template": {
+            "type": "sphere",
+            "size": "15",
+            "units": "ft",
+            "count": "1"
+          }
+        },
+        "duration": {
+          "override": true,
+          "value": "2",
+          "units": "round"
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": []
+      },
+      "6dd5e36b1ffccd4b": {
+        "_id": "6dd5e36b1ffccd4b",
+        "name": "Enter or Start Turn in Vapor",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": 30,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [
+          {
+            "_id": "02e5944e4b6701a2",
+            "onSave": false
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "vilesmog-bomb",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "vilesmogBomb",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonVilesmogBomb"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmThrowVial": "503e86a5316f5965"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "cloud": {
+        "packItem": "Compendium.motos-meticulous-machinations.machinations-items.Item.UfPizyTps3Znq1qW",
+        "exposure": "6dd5e36b1ffccd4b",
+        "seconds": 12,
+        "firstEntry": false
+      }
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "c030bc1936f2a23b",
+  "sort": 14800000,
+  "effects": [
+    {
+      "_id": "02e5944e4b6701a2",
+      "type": "base",
+      "name": "Vilesmog",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [
+        {
+          "key": "system.traits.di.value",
+          "value": "-poison",
+          "mode": 0,
+          "priority": 50
+        },
+        {
+          "key": "system.traits.dr.value",
+          "value": "-poison",
+          "mode": 0,
+          "priority": 50
+        },
+        {
+          "key": "system.traits.dv.value",
+          "value": "poison",
+          "mode": 2,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_key": "!items.effects!UfPizyTps3Znq1qW.02e5944e4b6701a2"
+    }
+  ],
+  "_key": "!items!UfPizyTps3Znq1qW"
+}

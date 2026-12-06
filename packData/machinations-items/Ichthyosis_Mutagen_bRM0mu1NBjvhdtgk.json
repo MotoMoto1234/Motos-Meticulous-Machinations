@@ -1,0 +1,201 @@
+{
+  "_id": "bRM0mu1NBjvhdtgk",
+  "name": "Ichthyosis Mutagen",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "651b020c909bf034",
+      "name": "Ichthyosis Mutagen",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [
+        {
+          "key": "system.attributes.ac.min",
+          "value": "11 + @abilities.dex.mod",
+          "mode": 4,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.disadvantage.ability.save.dex",
+          "value": "1",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.OverTime",
+          "value": "turn=start,damageRoll=2,damageType=healing,label=Skin Regeneration",
+          "mode": 0,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        }
+      },
+      "_key": "!items.effects!bRM0mu1NBjvhdtgk.651b020c909bf034"
+    }
+  ],
+  "system": {
+    "activities": {
+      "LI8boDDJQaJLFscY": {
+        "_id": "LI8boDDJQaJLFscY",
+        "name": "Drink Mutagen",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "651b020c909bf034"
+          }
+        ]
+      },
+      "294e6f5880de736e": {
+        "_id": "294e6f5880de736e",
+        "name": "Feed Mutagen",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": 5,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "651b020c909bf034"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "ichthyosis-mutagen",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "ichthyosisMutagen",
+        "version": "1.1",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommon": {
+        "special": "mutagen"
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 9950000,
+  "_key": "!items!bRM0mu1NBjvhdtgk"
+}

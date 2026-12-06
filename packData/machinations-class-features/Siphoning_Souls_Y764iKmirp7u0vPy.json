@@ -1,0 +1,114 @@
+{
+  "_id": "Y764iKmirp7u0vPy",
+  "name": "Siphoning Souls",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "folder": "BarrowGuard00001",
+  "sort": 1000,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "siphoning-souls",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 7,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "BarrowWhisper001",
+      "name": "Whisper of the Departed",
+      "img": "systems/dnd5e/icons/svg/items/feature.svg",
+      "type": "base",
+      "description": "",
+      "disabled": false,
+      "transfer": true,
+      "duration": {},
+      "statuses": [],
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmWhisperOfTheDeparted.label",
+          "mode": 5,
+          "value": "Whisper of the Departed - Spend a Draugr Die",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmWhisperOfTheDeparted.count",
+          "mode": 5,
+          "value": "every",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmWhisperOfTheDeparted.activation",
+          "mode": 5,
+          "value": "items.some(item => item.flags?.[\"chris-premades\"]?.info?.identifier === \"barrowGuardDeathKnight\" && item.uses?.value > 0) && (CONFIG.MachinationsBarrowGuard?.whisperEligible(options?.messageData) ?? false)",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmWhisperOfTheDeparted.check.all",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsBarrowGuard.whisper",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmWhisperOfTheDeparted.skill.all",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsBarrowGuard.whisper",
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!Y764iKmirp7u0vPy.BarrowWhisper001"
+    }
+  ],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "barrowGuardSiphoningSouls",
+        "rules": "modern",
+        "version": "1.0",
+        "hasAnimation": false
+      }
+    }
+  },
+  "_key": "!items!Y764iKmirp7u0vPy"
+}

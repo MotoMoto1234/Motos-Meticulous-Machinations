@@ -1,0 +1,211 @@
+{
+  "_id": "zXEPlJRodWJIKc6z",
+  "name": "Elixir of Jipampa",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilityEliOfJipI": {
+        "_id": "utilityEliOfJipI",
+        "name": "Drink Yourself",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "day",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      },
+      "3f5f78ec02d12788": {
+        "_id": "3f5f78ec02d12788",
+        "name": "Feed To Other",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "day",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "elixir-of-jipampa",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "elixirOfJipampa",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonElixirOfJipampa"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Drink Yourself",
+        "drink": true,
+        "seconds": 86400,
+        "changes": [
+          {
+            "key": "system.attributes.init.bonus",
+            "value": "5",
+            "mode": 2,
+            "priority": 20
+          }
+        ],
+        "special": "uncommonReaction",
+        "feedId": "3f5f78ec02d12788",
+        "granted": [
+          {
+            "activity": {
+              "_id": "e438970b0482d0d5",
+              "name": "Take Second Reaction",
+              "type": "utility",
+              "activation": {
+                "type": "special",
+                "value": 1,
+                "override": true
+              },
+              "target": {
+                "override": true,
+                "prompt": false,
+                "affects": {
+                  "type": "self"
+                }
+              },
+              "range": {
+                "units": "self",
+                "override": true
+              },
+              "duration": {
+                "units": "inst",
+                "override": true
+              },
+              "consumption": {
+                "spellSlot": false,
+                "targets": []
+              },
+              "effects": []
+            },
+            "rule": {
+              "name": "Take Second Reaction",
+              "end": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 9900000,
+  "effects": [],
+  "_key": "!items!zXEPlJRodWJIKc6z"
+}

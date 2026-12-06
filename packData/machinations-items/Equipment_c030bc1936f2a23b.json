@@ -1,0 +1,17 @@
+{
+  "_id": "c030bc1936f2a23b",
+  "name": "Equipment",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 4000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!c030bc1936f2a23b"
+}

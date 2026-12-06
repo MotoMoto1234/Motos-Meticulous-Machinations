@@ -1,0 +1,180 @@
+{
+  "name": "Get Jinxed",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {
+      "sinnerImbue00001": {
+        "_id": "sinnerImbue00001",
+        "name": "Imbue Jinx Weapon",
+        "type": "utility",
+        "activation": {
+          "type": "hour",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "description": {},
+        "midiProperties": {
+          "confirmTargets": "never",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "sort": 0,
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "flags": {},
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "get-jinxed",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "getJinxed",
+        "version": "1.2"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Imbue Existing Jinx Weapon",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let sinnerEscape = value => String(value).replace(/[&<>]/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\"})[character]);\nlet sinnerPanel = (heading, body) => `<section style=\"box-sizing:border-box;border:1px solid #ab8754;border-radius:14px;padding:20px;background:linear-gradient(145deg,#171321,#30202b,#142a25);color:#f3e8d2;line-height:1.6;overflow-wrap:anywhere;\"><div style=\"font-size:10px;letter-spacing:3px;color:#d6b576;\">CARDS &bull; BONES &bull; BORROWED FORTUNE</div><h2 style=\"border:0;color:#ead198;\"><i class=\"fas fa-dice\"></i> ${heading}</h2>${body}</section>`;\n\nif (workflow.aborted) return;\nlet weapons = workflow.actor.items.filter(weapon => weapon.type === \"weapon\" && constants.weaponTypes.includes(weapon.system.type.value) && weapon.system.prof.hasProficiency);\nif (!weapons.length) return ui.notifications.warn(\"No proficient Simple or Martial weapon is available to imbue.\");\nlet owner = socketUtils.firstOwner(workflow.actor);\nif (!owner?.active) return;\nlet pickerStyle = `<style>\n.application:has(.sinner-weapon-picker){width:min(540px,calc(100vw - 40px)) !important;min-width:0 !important;max-width:calc(100vw - 40px) !important;max-height:90vh !important}\n.application:has(.sinner-weapon-picker) .window-content,.application:has(.sinner-weapon-picker) .dialog-content{min-width:0;overflow-y:auto}\n.application:has(.sinner-weapon-picker) .form-group,.application:has(.sinner-weapon-picker) .flex-col{min-width:0;width:100%}\n.application:has(.sinner-weapon-picker) .form-button{display:flex;align-items:center;gap:12px;width:100%;min-width:0;height:auto !important;min-height:48px;white-space:normal;padding:8px 12px;box-sizing:border-box}\n.application:has(.sinner-weapon-picker) .button-image{width:36px;height:36px;flex:0 0 36px;object-fit:contain}\n.application:has(.sinner-weapon-picker) .button-text{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left;margin:0}\n</style><span class=\"sinner-weapon-picker\" hidden></span>`;\nlet selected = await dialogUtils.selectDocumentDialog(\"Get Jinxed - Bind a Weapon\", pickerStyle + sinnerPanel(\"A Weapon With a Debt to Collect\", \"<p>Choose the weapon imbued during your <strong>one-hour ritual</strong>. Its normal weapon damage becomes <strong>Force</strong>. Your previous jinx weapon loses this enchantment.</p><p>Complete the ritual and supply a Gaming Set manually. This activity does not advance world time.</p>\"), weapons, {userId: owner.id});\nif (!selected || !selected.system.prof.hasProficiency) return;\nlet previous = Array.from(workflow.actor.items).flatMap(weapon => Array.from(weapon.effects).filter(effect => effect.flags[\"chris-premades\"]?.info?.identifier === \"sinnerJinxWeapon\"));\nlet changes = [{key: \"system.damage.base.types\", mode: 5, value: \"[\\\"force\\\"]\", priority: 30},\n    {key: \"system.properties\", mode: 2, value: \"[\\\"mgc\\\"]\", priority: 30}];\nif (selected.system.damage.versatile) changes.push({key: \"system.damage.versatile.types\", mode: 5, value: \"[\\\"force\\\"]\", priority: 30});\nfor (let activity of selected.system.activities.getByType(\"attack\")) {\n    if (!activity.damage.includeBase && activity.damage.parts.length) {\n        let parts = foundry.utils.deepClone(selected.toObject().system.activities[activity.id].damage.parts);\n        parts[0].types = [\"force\"];\n        changes.push({key: \"system.activities.\" + activity.id + \".damage.parts\", mode: 5, value: JSON.stringify(parts), priority: 30});\n    }\n}\nlet created = await itemUtils.enchantItem(selected, {name: \"Jinx Weapon\", origin: workflow.item.uuid, img: workflow.item.img, description: \"\", changes,\n    flags: {\"chris-premades\": {info: {identifier: \"sinnerJinxWeapon\", version: \"1.0\"}}}}, {identifier: \"sinnerJinxWeapon\", parentEntity: workflow.item});\nif (!created) return;\nfor (let effect of previous) await genericUtils.remove(effect);\nawait ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({token: workflow.token}), content: sinnerPanel(\"The Pact Is Bound\", \"<p><strong>\" + sinnerEscape(selected.name) + \"</strong> is now your jinx weapon. Its normal damage is Force. Existing bonuses, mastery, ammunition, and separate damage riders are retained.</p>\")});\n"
+        }
+      ]
+    }
+  },
+  "folder": "ae6adeada7548179",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "_id": "RRcemUSJ0On6oUPI",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!RRcemUSJ0On6oUPI"
+}

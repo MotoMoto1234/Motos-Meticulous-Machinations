@@ -1,0 +1,163 @@
+{
+  "folder": "c030bc1936f2a23b",
+  "name": "Razoring",
+  "type": "equipment",
+  "img": "icons/equipment/finger/ring-fish-silver.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "equipment-2",
+    "source": {
+      "revision": 1,
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "",
+    "attunement": "required",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": null,
+    "type": {
+      "value": "ring",
+      "baseItem": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Razoring",
+      "img": "icons/equipment/finger/ring-fish-silver.webp",
+      "origin": null,
+      "_id": "95uwvmklg8ICe9IY",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "flags.world.razoring.outgoingCriticalThresholdAdjustment",
+          "mode": 2,
+          "value": "-1",
+          "priority": 20
+        },
+        {
+          "key": "flags.world.razoring.incomingCriticalThresholdAdjustment",
+          "mode": 2,
+          "value": "-1",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.onUseMacroName",
+          "mode": 0,
+          "value": "ItemMacro,preCheckHits",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.onUseMacroName",
+          "mode": 0,
+          "value": "ItemMacro,isAttacked",
+          "priority": 20
+        }
+      ],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "combat": null,
+        "seconds": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {
+            "statuses": []
+          }
+        },
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": false,
+          "disableIncapacitated": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!4566320c7c0001d7.95uwvmklg8ICe9IY"
+    }
+  ],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "razoring",
+        "version": "1.1"
+      }
+    },
+    "dae": {
+      "macro": {
+        "name": "Razoring",
+        "type": "script",
+        "img": "icons/equipment/finger/ring-fish-silver.webp",
+        "command": "let roll = workflow.attackRoll;\nif (!workflow.activity?.attack || !roll) return;\n\nlet defenderToken = workflow.targets?.first();\nlet outgoing = Number(workflow.actor?.flags.world?.razoring?.outgoingCriticalThresholdAdjustment ?? 0);\nlet incoming = Number(defenderToken?.actor?.flags.world?.razoring?.incomingCriticalThresholdAdjustment ?? 0);\nlet adjustment = outgoing + incoming;\nif (!Number.isFinite(adjustment) || adjustment >= 0) return;\n\nlet d20 = roll.terms[0];\nlet naturalRoll = Number(d20?.results?.find(result => result.active)?.result ?? d20?.total);\nlet baseThreshold = Number(roll.options.criticalSuccess ?? 20);\nlet grantedThreshold = defenderToken?.actor?.flags[\"midi-qol\"]?.grants?.criticalThreshold;\nif (grantedThreshold) {\n  workflow.diceRoll = naturalRoll;\n  let context = MidiQOL.createConditionData({workflow, target: defenderToken, actor: workflow.actor});\n  let evaluated = await MidiQOL.evalCondition(grantedThreshold, context, {errorReturn: baseThreshold, async: true});\n  if (Number.isNumeric(evaluated)) baseThreshold = Math.min(baseThreshold, Number(evaluated));\n}\n\nlet adjustedThreshold = Math.max(2, baseThreshold + adjustment);\nif (naturalRoll >= adjustedThreshold && naturalRoll < baseThreshold) {\n  workflow.attackRollModifierTracker.critical.setNatural(\"razoring\", \"Razoring (\" + adjustedThreshold + \"+)\");\n}"
+      }
+    }
+  },
+  "_id": "4566320c7c0001d7",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!4566320c7c0001d7"
+}

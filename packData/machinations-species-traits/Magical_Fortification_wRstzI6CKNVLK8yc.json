@@ -1,0 +1,162 @@
+{
+  "_id": "wRstzI6CKNVLK8yc",
+  "name": "Magical Fortification",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "magical-fortification",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "55291084023df7ef",
+      "name": "Magical Fortification",
+      "img": "systems/dnd5e/icons/svg/items/feature.svg",
+      "type": "base",
+      "disabled": false,
+      "transfer": true,
+      "description": "",
+      "duration": {},
+      "statuses": [],
+      "origin": null,
+      "changes": [
+        {
+          "key": "flags.midi-qol.magicResistance.str",
+          "value": "(target?.items ?? items).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"str\")",
+          "mode": 0,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.magicResistance.dex",
+          "value": "(target?.items ?? items).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"dex\")",
+          "mode": 0,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.magicResistance.con",
+          "value": "(target?.items ?? items).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"con\")",
+          "mode": 0,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.magicResistance.int",
+          "value": "(target?.items ?? items).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"int\")",
+          "mode": 0,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.magicResistance.wis",
+          "value": "(target?.items ?? items).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"wis\")",
+          "mode": 0,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.magicResistance.cha",
+          "value": "(target?.items ?? items).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"cha\")",
+          "mode": 0,
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!wRstzI6CKNVLK8yc.55291084023df7ef"
+    }
+  ],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "arisenMagicalFortification",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": false
+      },
+      "customConfig": [
+        {
+          "value": "protectedAbility",
+          "label": "Saving Throw Ability",
+          "type": "select",
+          "default": "none",
+          "category": "mechanics",
+          "options": [
+            {
+              "value": "none",
+              "label": "Choose an ability"
+            },
+            {
+              "value": "str",
+              "label": "Strength"
+            },
+            {
+              "value": "dex",
+              "label": "Dexterity"
+            },
+            {
+              "value": "con",
+              "label": "Constitution"
+            },
+            {
+              "value": "int",
+              "label": "Intelligence"
+            },
+            {
+              "value": "wis",
+              "label": "Wisdom"
+            },
+            {
+              "value": "cha",
+              "label": "Charisma"
+            }
+          ]
+        }
+      ],
+      "config": {
+        "protectedAbility": "none"
+      }
+    }
+  },
+  "folder": "20963d488131870a",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!wRstzI6CKNVLK8yc"
+}

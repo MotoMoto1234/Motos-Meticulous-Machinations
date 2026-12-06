@@ -1,0 +1,189 @@
+{
+  "name": "Acidlight Firearm Bullet",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "136f61a1003f0766",
+      "type": "base",
+      "name": "Lodged",
+      "img": "icons/weapons/ammunition/bullets-cartridge-shell-gray.webp",
+      "transfer": false,
+      "disabled": false,
+      "changes": [
+        {
+          "key": "system.traits.ci.value",
+          "mode": 2,
+          "value": "invisible",
+          "priority": 20
+        }
+      ],
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "acidlightTemplate": "lodged"
+        },
+        "chris-premades": {
+          "macros": {
+            "effect": [
+              "mmmAcidlightLodged"
+            ]
+          }
+        },
+        "dae": {
+          "stackable": "multi"
+        }
+      },
+      "_key": "!items.effects!1jNZhJr8wtgyEssp.136f61a1003f0766"
+    },
+    {
+      "_id": "8a282f6aa1c6ee5a",
+      "type": "base",
+      "name": "Lit",
+      "img": "icons/weapons/ammunition/bullets-cartridge-shell-gray.webp",
+      "transfer": false,
+      "disabled": false,
+      "changes": [
+        {
+          "key": "flags.midi-qol.OverTime",
+          "mode": 0,
+          "value": "turn=start,allowIncapacitated=true,damageRoll=1d4,damageType=acid,label=Acidlight",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.disadvantage.skill.ste",
+          "mode": 0,
+          "value": "1",
+          "priority": 20
+        }
+      ],
+      "duration": {
+        "seconds": 60
+      },
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "acidlightTemplate": "burning"
+        },
+        "chris-premades": {
+          "macros": {
+            "effect": [
+              "mmmAcidlightBurning"
+            ],
+            "time": [
+              "mmmAcidlightBurning"
+            ],
+            "combat": [
+              "mmmAcidlightBurning"
+            ]
+          }
+        },
+        "dae": {
+          "stackable": "multi"
+        }
+      },
+      "_key": "!items.effects!1jNZhJr8wtgyEssp.8a282f6aa1c6ee5a"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "acidlight-firearm-bullet",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "replace": false,
+      "base": {
+        "number": null,
+        "denomination": null,
+        "bonus": "",
+        "types": [],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "firearmBullet"
+    }
+  },
+  "flags": {
+    "infusions": {
+      "maps": [],
+      "applied": [],
+      "infused": false
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "tidy5e-sheet": {
+      "section": "Expendables",
+      "actionSection": "Expendables"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "acidlightFirearmBullet",
+        "version": "1.2"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postActiveEffects]ItemMacro"
+    },
+    "dae": {
+      "macro": {
+        "name": "Acidlight Firearm Bullet",
+        "type": "script",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.acidlight(workflow, macroItem);"
+      }
+    }
+  },
+  "img": "icons/weapons/ammunition/bullets-cartridge-shell-gray.webp",
+  "folder": "38b8d37c4bbf979f",
+  "_id": "1jNZhJr8wtgyEssp",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!1jNZhJr8wtgyEssp"
+}

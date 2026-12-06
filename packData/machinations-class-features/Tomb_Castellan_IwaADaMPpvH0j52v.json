@@ -1,0 +1,133 @@
+{
+  "_id": "IwaADaMPpvH0j52v",
+  "name": "Tomb Castellan",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "folder": "BarrowGuard00001",
+  "sort": 2000,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "saveTombCPCclNe0": {
+        "_id": "saveTombCPCclNe0",
+        "name": "Phantom Charger",
+        "type": "save",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "",
+            "choice": true
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "value": "",
+          "units": "any",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "description": {
+          "value": ""
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false,
+          "automationOnly": true,
+          "magicEffect": true,
+          "magicDamage": true
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "con",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "types": [
+                "necrotic"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "0"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "tomb-castellan",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 10,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "barrowGuardTombCastellan",
+        "rules": "modern",
+        "version": "1.0",
+        "hasAnimation": false
+      }
+    }
+  },
+  "_key": "!items!IwaADaMPpvH0j52v"
+}

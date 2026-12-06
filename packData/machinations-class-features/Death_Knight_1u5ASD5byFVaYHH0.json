@@ -1,0 +1,430 @@
+{
+  "_id": "1u5ASD5byFVaYHH0",
+  "name": "Death Knight",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "folder": "BarrowGuard00001",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "utilityDKDRclNe2": {
+        "_id": "utilityDKDRclNe2",
+        "name": "Dark Rider",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1",
+            "choice": true
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "value": "",
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "description": {
+          "value": ""
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": [
+            {
+              "period": "sr",
+              "type": "recoverAll"
+            },
+            {
+              "period": "lr",
+              "type": "recoverAll"
+            }
+          ]
+        }
+      },
+      "BarrowRestore001": {
+        "_id": "BarrowRestore001",
+        "name": "Restore Dark Rider (Spend One Draugr Die)",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1",
+            "choice": true
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "value": "",
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "description": {
+          "value": ""
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "BarrowMount00001": {
+        "_id": "BarrowMount00001",
+        "name": "Mount / Dismount (Self or Chosen Passenger)",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "",
+            "choice": true
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "value": "",
+          "units": "any",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "description": {
+          "value": ""
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "BarrowDismiss001": {
+        "_id": "BarrowDismiss001",
+        "name": "Dismiss Dark Rider",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1",
+            "choice": true
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "value": "",
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "description": {
+          "value": ""
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "saveDeatKSRclNe1": {
+        "_id": "saveDeatKSRclNe1",
+        "name": "Soul Reaper (Replace One Attack)",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": true
+          },
+          "template": {},
+          "prompt": true,
+          "override": true
+        },
+        "range": {
+          "value": "60",
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "description": {
+          "value": ""
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "saveBarrGDDclNe0": {
+        "_id": "saveBarrGDDclNe0",
+        "name": "Soul Reaper",
+        "type": "save",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "",
+            "choice": true
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "value": "",
+          "units": "any",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "description": {
+          "value": ""
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false,
+          "automationOnly": true,
+          "magicEffect": true,
+          "magicDamage": true
+        },
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "con",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "types": [
+                "necrotic"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "0"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "max": "4 + 2*min(1,max(0,@classes.fighter.levels - 4)) + 2*min(1,max(0,@classes.fighter.levels - 8)) + 2*min(1,max(0,@classes.fighter.levels - 12)) + 2*min(1,max(0,@classes.fighter.levels - 16))",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "formula",
+          "formula": "1"
+        },
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "death-knight",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "barrowGuardDeathKnight",
+        "rules": "modern",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "embeddedMacros": [
+        {
+          "name": "Barrow Guard Activities",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "await game.modules.get(\"motos-meticulous-machinations\")?.api?.barrowGuard?.itemUse(workflow);"
+        },
+        {
+          "name": "Grave Guard",
+          "type": "midi-actor",
+          "pass": "targetApplyDamage",
+          "priority": 65,
+          "macro": "await game.modules.get(\"motos-meticulous-machinations\")?.api?.barrowGuard?.graveGuard({trigger,workflow,ditem});"
+        }
+      ],
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Barrow Guard Animations",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "riderAnimation",
+          "label": "Dark Rider and Phantom Charger Animation Key or Filepath",
+          "type": "text",
+          "category": "animation",
+          "default": "jb2a.particles.outward.purple.01.03"
+        },
+        {
+          "value": "guardAnimation",
+          "label": "Grave Guard Animation Key or Filepath",
+          "type": "text",
+          "category": "animation",
+          "default": "jb2a.shield.02.complete.01.white"
+        },
+        {
+          "value": "soulAnimation",
+          "label": "Soul Reaper and Spectral Shrieking Animation Key or Filepath",
+          "type": "text",
+          "category": "animation",
+          "default": "jb2a.impact.009.purple"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "riderAnimation": "jb2a.particles.outward.purple.01.03",
+        "guardAnimation": "jb2a.shield.02.complete.01.white",
+        "soulAnimation": "jb2a.impact.009.purple"
+      }
+    }
+  },
+  "_key": "!items!1u5ASD5byFVaYHH0"
+}

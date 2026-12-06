@@ -1,0 +1,170 @@
+{
+  "_id": "cvJ0EheysyX5UaNP",
+  "name": "Messenger Owl Seed",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "3679e54b1f855bf0": {
+        "_id": "3679e54b1f855bf0",
+        "name": "Send Owl Messenger",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [],
+        "profiles": [
+          {
+            "_id": "daa70aed5aa9f2f9",
+            "name": "Send Owl Messenger",
+            "count": "1",
+            "uuid": "Compendium.dnd5e.actors24.Actor.mmOwl00000000000"
+          }
+        ],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        }
+      },
+      "96e6dd260292d6ec": {
+        "_id": "96e6dd260292d6ec",
+        "name": "Open Summon",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "messenger-owl-seed",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "messengerOwlSeed",
+        "version": "1.2",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonMessengerOwlSeed"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Send Owl Messenger",
+        "seconds": 0,
+        "summon": "actors24.mmOwl00000000000",
+        "range": 5,
+        "special": "seedMount",
+        "message": "The owl can carry 1 lb up to 30 miles, then wait four hours for a reply.",
+        "retainSummon": true,
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/commodities/gems/pearl-purple-rough.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 300000,
+  "effects": [],
+  "_key": "!items!cvJ0EheysyX5UaNP"
+}

@@ -1,0 +1,278 @@
+{
+  "_id": "0zusOFigxgpm68qj",
+  "name": "Gem of Brightness",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "saveGemOfBrigIII": {
+        "_id": "saveGemOfBrigIII",
+        "name": "Toggle Light",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      },
+      "973e34a8e17c2158": {
+        "_id": "973e34a8e17c2158",
+        "name": "Blind One Creature",
+        "type": "save",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": 60,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "2215db3d50e9637a",
+            "onSave": false
+          }
+        ],
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "15"
+          }
+        }
+      },
+      "4a45474732d2a7f5": {
+        "_id": "4a45474732d2a7f5",
+        "name": "Blind in a Cone",
+        "type": "save",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature"
+          },
+          "template": {
+            "type": "cone",
+            "size": "30",
+            "units": "ft",
+            "count": "1"
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "5",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "d938f3e378bd79c8",
+            "onSave": false
+          }
+        ],
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "15"
+          }
+        }
+      }
+    },
+    "uses": {
+      "max": "50",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "gem-of-brightness",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "gemOfBrightness",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonGemOfBrightness"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommon": {
+        "gem": true
+      }
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "c030bc1936f2a23b",
+  "sort": 15700000,
+  "effects": [
+    {
+      "_id": "2215db3d50e9637a",
+      "type": "base",
+      "name": "Blinded by the Gem",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.OverTime",
+          "value": "turn=end,rollType=save,saveAbility=con,saveDC=15,saveRemove=true,label=Repeat save",
+          "mode": 0,
+          "priority": 20
+        }
+      ],
+      "statuses": [
+        "blinded"
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_key": "!items.effects!0zusOFigxgpm68qj.2215db3d50e9637a"
+    },
+    {
+      "_id": "d938f3e378bd79c8",
+      "type": "base",
+      "name": "Blinded by the Gem",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.OverTime",
+          "value": "turn=end,rollType=save,saveAbility=con,saveDC=15,saveRemove=true,label=Repeat save",
+          "mode": 0,
+          "priority": 20
+        }
+      ],
+      "statuses": [
+        "blinded"
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_key": "!items.effects!0zusOFigxgpm68qj.d938f3e378bd79c8"
+    }
+  ],
+  "_key": "!items!0zusOFigxgpm68qj"
+}

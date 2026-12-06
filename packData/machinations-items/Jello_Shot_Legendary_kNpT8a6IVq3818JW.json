@@ -1,0 +1,125 @@
+{
+  "_id": "kNpT8a6IVq3818JW",
+  "name": "Jello Shot (Legendary)",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "damageJellShoLeg": {
+        "_id": "damageJellShoLeg",
+        "type": "utility",
+        "name": "Share Meal",
+        "activation": {
+          "type": "minute",
+          "value": 10,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "duration": {
+          "value": "8",
+          "units": "hour",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "autoDestroy": true,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "jello-shot-legendary",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "food",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "jelloShotLegendary",
+        "version": "1.2",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmLegendaryJelloShot"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/consumables/food/candy-pattie-pink-white.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 150000,
+  "effects": [],
+  "_key": "!items!kNpT8a6IVq3818JW"
+}

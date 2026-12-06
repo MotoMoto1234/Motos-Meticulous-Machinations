@@ -1,0 +1,142 @@
+{
+  "_id": "Rp91osOJyjHxzpNb",
+  "name": "Roake's Clay Urn",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "saveRoakClayUrnI": {
+        "_id": "saveRoakClayUrnI",
+        "name": "Present Urn",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      },
+      "1429cbd4d6c84ceb": {
+        "_id": "1429cbd4d6c84ceb",
+        "name": "Break Seal",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "roakes-clay-urn",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "roakesClayUrn",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonRoakesClayUrn"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "spiritItem": "urn"
+    }
+  },
+  "img": "icons/containers/kitchenware/vase-clay-etched-brown.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 17300000,
+  "effects": [],
+  "_key": "!items!Rp91osOJyjHxzpNb"
+}

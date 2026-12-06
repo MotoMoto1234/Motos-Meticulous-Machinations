@@ -1,0 +1,30 @@
+{
+  "_id": "CinematicHeroP01",
+  "name": "Cinematic Hero Points",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-star-orange.webp",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "cinematic-hero-points",
+    "source": {
+      "rules": "2024"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": ""
+    },
+    "activities": {},
+    "uses": {
+      "max": "1",
+      "spent": 1,
+      "recovery": []
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "folder": "59077598723f1e06",
+  "_key": "!items!CinematicHeroP01"
+}

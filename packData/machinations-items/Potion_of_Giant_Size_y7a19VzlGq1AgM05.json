@@ -1,0 +1,176 @@
+{
+  "_id": "y7a19VzlGq1AgM05",
+  "name": "Potion of Giant Size",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "dnd5eactivity000": {
+        "_id": "dnd5eactivity000",
+        "type": "utility",
+        "name": "Drink Yourself",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": []
+      },
+      "89946a483091b7e8": {
+        "_id": "89946a483091b7e8",
+        "type": "utility",
+        "name": "Feed To Other",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "prompt": true,
+          "override": true
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "autoDestroy": true,
+      "spent": 0,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "potion-of-giant-size",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "number": null,
+        "denomination": null,
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    },
+    "magicalBonus": null
+  },
+  "flags": {
+    "midi-qol": {
+      "effectActivation": false,
+      "rollAttackPerTarget": "default",
+      "itemCondition": "",
+      "effectCondition": "",
+      "AoETargetType": "any",
+      "AoETargetTypeIncludeSelf": true,
+      "autoTarget": "default",
+      "removeAttackDamageButtons": "default",
+      "reactionCondition": "",
+      "otherCondition": ""
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "potionOfGiantSize",
+        "version": "1.1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "potionOfGiantSize"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-labeled-blue.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 9996094,
+  "_key": "!items!y7a19VzlGq1AgM05"
+}

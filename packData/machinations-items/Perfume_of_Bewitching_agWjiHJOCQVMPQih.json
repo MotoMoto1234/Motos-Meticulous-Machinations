@@ -1,0 +1,197 @@
+{
+  "_id": "agWjiHJOCQVMPQih",
+  "name": "Perfume of Bewitching",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilityPerOfBewI": {
+        "_id": "utilityPerOfBewI",
+        "name": "Apply Perfume",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "perfume-of-bewitching",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "perfumeOfBewitching",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonPerfumeOfBewitching"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Apply Perfume",
+        "seconds": 3600,
+        "granted": [
+          {
+            "activity": {
+              "_id": "47ba5c4d65c9ad8a",
+              "name": "Influence within 5 ft · Deception",
+              "type": "utility",
+              "activation": {
+                "type": "special",
+                "value": 1,
+                "override": true
+              },
+              "target": {
+                "override": true,
+                "prompt": false,
+                "affects": {
+                  "type": "self"
+                }
+              },
+              "range": {
+                "units": "self",
+                "override": true
+              },
+              "duration": {
+                "units": "inst",
+                "override": true
+              },
+              "consumption": {
+                "spellSlot": false,
+                "targets": []
+              },
+              "effects": []
+            },
+            "rule": {
+              "name": "Influence within 5 ft · Deception",
+              "skill": "dec"
+            }
+          },
+          {
+            "activity": {
+              "_id": "ce547bd097190930",
+              "name": "Influence within 5 ft · Persuasion",
+              "type": "utility",
+              "activation": {
+                "type": "special",
+                "value": 1,
+                "override": true
+              },
+              "target": {
+                "override": true,
+                "prompt": false,
+                "affects": {
+                  "type": "self"
+                }
+              },
+              "range": {
+                "units": "self",
+                "override": true
+              },
+              "duration": {
+                "units": "inst",
+                "override": true
+              },
+              "consumption": {
+                "spellSlot": false,
+                "targets": []
+              },
+              "effects": []
+            },
+            "rule": {
+              "name": "Influence within 5 ft · Persuasion",
+              "skill": "per"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/consumables/potions/potion-flask-corked-labeled-pink.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 100000,
+  "effects": [],
+  "_key": "!items!agWjiHJOCQVMPQih"
+}

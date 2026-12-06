@@ -1,0 +1,390 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "saveDaydreamIIII": {
+        "type": "save",
+        "_id": "saveDaydreamIIII",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "DaydreamDistract",
+            "onSave": false
+          }
+        ],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "count": "1 + @scaling.increase",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "damage": {
+          "parts": [],
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          }
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "formula": "",
+            "calculation": "spellcasting"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "!target.system.traits.ci.value.has(\"charmed\") && target.failedSave && workflow.saveDisplayData.some(row => row.id === targetId && row.saveClass === \"failure\")",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": true,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "friendlySave": "default",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "otherActivityAsParentType": true,
+        "name": "Daydream"
+      },
+      "daydreamRange001": {
+        "type": "save",
+        "_id": "daydreamRange001",
+        "sort": 1,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "DaydreamDistract",
+            "onSave": false
+          }
+        ],
+        "range": {
+          "override": true,
+          "units": "ft",
+          "value": "30 * (1 + @scaling.increase)"
+        },
+        "target": {
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "damage": {
+          "parts": [],
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          }
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "formula": "",
+            "calculation": "spellcasting"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "!target.system.traits.ci.value.has(\"charmed\") && target.failedSave && workflow.saveDisplayData.some(row => row.id === targetId && row.saveClass === \"failure\")",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": true,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "friendlySave": "default",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "otherActivityAsParentType": true,
+        "name": "Daydream (Extend Range)"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "daydream",
+    "source": {
+      "rules": "2014"
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "level": 1,
+    "materials": {
+      "value": "a tiny, four-panelled window",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "somatic",
+      "material",
+      "concentration"
+    ],
+    "range": {
+      "value": "30",
+      "units": "ft"
+    },
+    "school": "enc",
+    "target": {
+      "affects": {
+        "count": "1",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "prepared": 0
+  },
+  "effects": [
+    {
+      "_id": "DaydreamDistract",
+      "name": "Daydream",
+      "type": "base",
+      "img": "icons/magic/symbols/runes-star-pentagon-orange-purple.webp",
+      "description": "",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [
+        {
+          "key": "system.skills.prc.roll.mode",
+          "mode": 2,
+          "value": "-1",
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        }
+      },
+      "_key": "!items.effects!OnA11mGnKrxGHGnL.DaydreamDistract"
+    }
+  ],
+  "name": "Daydream",
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "daydream",
+        "rules": "legacy",
+        "version": "1.0"
+      },
+      "embeddedMacros": [
+        {
+          "type": "midi-item",
+          "pass": "preItemRoll",
+          "priority": 50,
+          "name": "Daydream Targets",
+          "macro": "if (!workflow.targets.size || [...workflow.targets].some(t => !t.actor || !MidiQOL.humanoid.includes(actorUtils.typeOrRace(t.actor)) || (workflow.token && t !== workflow.token && !tokenUtils.canSee(workflow.token,t)))) {\n    ui.notifications.warn(\"Choose visible humanoids for Daydream.\");\n    return true;\n}"
+        },
+        {
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "name": "Daydream Awareness",
+          "macro": "if (workflow.aborted) return;\nlet dc = activityUtils.getSaveDC(workflow.activity);\nfor (let row of workflow.saveDisplayData ?? []) {\n    let target = row.target;\n    if (row.saveClass !== \"success\" || !workflow.saves.has(target) || target.actor.system.traits.ci.value.has(\"charmed\") || !Number.isFinite(Number.parseFloat(row.rollTotal)) || Number(row.rollTotal) < dc + 5) continue;\n    let whisper = game.users.filter(u => u.isGM || target.actor.testUserPermission(u,\"OWNER\")).map(u => u.id);\n    if (whisper.length) await ChatMessage.create({whisper,content:foundry.utils.escapeHTML(target.name) + \" notices an attempt to influence them with magic.\"});\n}"
+        }
+      ]
+    },
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    }
+  },
+  "img": "icons/magic/symbols/runes-star-pentagon-orange-purple.webp",
+  "folder": "66d212b9e6a813e2",
+  "_id": "OnA11mGnKrxGHGnL",
+  "_key": "!items!OnA11mGnKrxGHGnL"
+}

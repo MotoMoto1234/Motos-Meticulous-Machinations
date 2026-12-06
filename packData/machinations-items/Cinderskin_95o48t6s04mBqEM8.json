@@ -1,0 +1,195 @@
+{
+  "_id": "95o48t6s04mBqEM8",
+  "name": "Cinderskin",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilityCinderski": {
+        "_id": "utilityCinderski",
+        "name": "Drink Yourself",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "ZhCixZ4NcBRixJMC"
+          }
+        ]
+      },
+      "bd6fa89535d3c002": {
+        "_id": "bd6fa89535d3c002",
+        "name": "Feed To Other",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "special": "A creature other than yourself"
+          }
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "ZhCixZ4NcBRixJMC"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "cinderskin",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "cinderskin",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonCinderskin"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmFeedToOther": "bd6fa89535d3c002"
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 1800000,
+  "effects": [
+    {
+      "_id": "ZhCixZ4NcBRixJMC",
+      "name": "Cinderskin",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {},
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "value": "fire",
+          "mode": 2,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "midi-qol": {
+          "forceCEOff": true
+        }
+      },
+      "_key": "!items.effects!95o48t6s04mBqEM8.ZhCixZ4NcBRixJMC"
+    }
+  ],
+  "_key": "!items!95o48t6s04mBqEM8"
+}

@@ -1,0 +1,17 @@
+{
+  "_id": "4877ae68f9556497",
+  "name": "Explosives",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 5000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!4877ae68f9556497"
+}

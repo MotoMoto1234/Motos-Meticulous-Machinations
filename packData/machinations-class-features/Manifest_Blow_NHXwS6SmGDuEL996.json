@@ -1,0 +1,75 @@
+{
+  "name": "Manifest Blow",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "manifest-blow",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 6,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "manifestBlowForgedHeart",
+        "version": "1.0"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Manifest Blow — Forged Heart",
+          "type": "midi-actor",
+          "pass": "damageRollComplete",
+          "priority": 500,
+          "macro": "let livingEscape = value => String(value ?? \"\").replace(/[&<>]/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\"})[character]);\nlet livingPanel = (title, body) => `<style>.application:has(.living-weapon-dialog){width:min(530px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh !important}.application:has(.living-weapon-dialog) .window-content{overflow-y:auto;min-width:0}.application:has(.living-weapon-dialog) .form-button{height:auto !important;min-height:44px;white-space:normal}.application:has(.living-weapon-dialog) .button-text,.application:has(.living-weapon-dialog) .label-text{min-width:0;white-space:normal;overflow-wrap:anywhere}</style><section class=\"living-weapon-dialog\" style=\"padding:20px;border:1px solid #c3a46d;border-radius:14px;background:linear-gradient(140deg,#132e32,#202537,#382924);color:#f0e8d8;line-height:1.6;overflow-wrap:anywhere\"><div style=\"font-size:10px;letter-spacing:3px;color:#8ed7c8\">BREATH &bull; FOCUS &bull; TRANSFORMATION</div><h2 style=\"border:0;color:#e7bd76\"><i class=\"fas fa-hand-fist\"></i> ${title}</h2>${body}</section>`;\n\nif (workflow.aborted || !workflow.hitTargets.size || !workflow.damageRolls?.length) return;\nif (workflow.activity.attack?.type?.classification !== \"unarmed\" && !constants.unarmedAttacks.includes(genericUtils.getIdentifier(workflow.item))) return;\nif (!workflowUtils.isAttackType(workflow, \"attack\")) return;\nlet targets = Array.from(workflow.hitTargets).filter(target => target.actor?.system.details?.type?.value !== \"object\");\nif (!targets.length) return;\nlet turn = game.combat?.started ? `${game.combat.uuid}:${game.combat.round}:${game.combat.turn}` : workflow.id;\nif (trigger.entity.flags[\"chris-premades\"]?.livingWeaponTurn === turn) return;\nlet die = workflow.actor.getRollData().scale?.monk?.[\"martial-arts\"];\nif (!die?.faces) return ui.notifications.warn(\"Manifest Blow: the Monk Martial Arts scale is missing.\");\nlet owner = socketUtils.firstOwner(workflow.actor);\nif (!owner?.active) return;\nlet damageType = workflow.damageRolls[0].options.type ?? workflow.defaultDamageType;\nlet use = await dialogUtils.confirm(\"Manifest Blow — Forged Heart\", livingPanel(\"The Heart of the Forge\", `<p>Add <strong>1d${die.faces} ${livingEscape(CONFIG.DND5E.damageTypes[damageType]?.label ?? damageType)}</strong> damage to this Unarmed Strike?</p><p>This uses your once-per-turn Manifest Blow. Its die is doubled on a Critical Hit.</p>`), {userId: owner.id});\nif (!use || workflow.aborted || trigger.entity.flags[\"chris-premades\"]?.livingWeaponTurn === turn) return;\nif (game.combat?.started && turn !== `${game.combat.uuid}:${game.combat.round}:${game.combat.turn}`) return;\nlet target = targets[0];\nif (targets.length > 1) {\n    let choice = await dialogUtils.selectDocumentDialog(\"Manifest Blow\", livingPanel(\"Choose the Impact\", \"<p>Apply the extra damage to one creature hit by this strike.</p>\"), targets.map(target => ({id: target.id, name: target.name, img: target.document.texture.src})), {userId: owner.id});\n    target = targets.find(target => target.id === choice?.id);\n    if (!target) return;\n}\nif (workflow.aborted || trigger.entity.flags[\"chris-premades\"]?.livingWeaponTurn === turn) return;\nif (game.combat?.started && turn !== `${game.combat.uuid}:${game.combat.round}:${game.combat.turn}`) return;\nif (workflow.hitTargets.size === 1) await workflowUtils.bonusDamage(workflow, `1d${die.faces}`, {damageType});\nelse workflow.livingWeaponManifest = {targetUuid: target.document.uuid, formula: workflow.isCritical ? await rollUtils.getCriticalFormula(`1d${die.faces}`, workflow.activity.getRollData()) : `1d${die.faces}`, damageType};\nawait genericUtils.update(trigger.entity, {\"flags.chris-premades.livingWeaponTurn\": turn});\n"
+        },
+        {
+          "name": "Resolve Manifest Blow Target",
+          "type": "midi-actor",
+          "pass": "rollFinished",
+          "priority": 500,
+          "macro": "if (workflow.aborted || !workflow.livingWeaponManifest) return;\nlet pending = workflow.livingWeaponManifest;\ndelete workflow.livingWeaponManifest;\nlet target = (await fromUuid(pending.targetUuid))?.object;\nif (!target) return;\nlet data = {name: \"Manifest Blow — Forged Heart\", type: \"feat\", img: trigger.entity.img, system: {activities: {\n    livingBonus00001: {_id: \"livingBonus00001\", type: \"damage\", activation: {type: \"special\", value: 0}, target: {affects: {type: \"creature\", count: \"1\"}, prompt: false}, range: {units: \"any\"}, damage: {critical: {allow: false}, parts: [{custom: {enabled: true, formula: pending.formula}, types: [pending.damageType]}]}}\n}}, flags: {\"midi-qol\": {autoTarget: \"none\"}}};\nawait workflowUtils.syntheticItemDataRoll(data, workflow.actor, [target]);\n"
+        }
+      ]
+    }
+  },
+  "folder": "f29a251174f58f41",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "_id": "NHXwS6SmGDuEL996",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!NHXwS6SmGDuEL996"
+}

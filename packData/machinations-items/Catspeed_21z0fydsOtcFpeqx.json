@@ -1,0 +1,202 @@
+{
+  "_id": "21z0fydsOtcFpeqx",
+  "name": "Catspeed",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilityCatspeedI": {
+        "_id": "utilityCatspeedI",
+        "name": "Drink Yourself",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "day",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      },
+      "5aa10d327db5e34c": {
+        "_id": "5aa10d327db5e34c",
+        "name": "Feed To Other",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "day",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "catspeed",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "catspeed",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonCatspeed"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Drink Yourself",
+        "drink": true,
+        "seconds": 86400,
+        "feedId": "5aa10d327db5e34c",
+        "granted": [
+          {
+            "activity": {
+              "_id": "f8106460f4f9b87e",
+              "name": "Take Two Extra Attacks",
+              "type": "utility",
+              "activation": {
+                "type": "special",
+                "value": 1,
+                "override": true
+              },
+              "target": {
+                "override": true,
+                "prompt": false,
+                "affects": {
+                  "type": "self"
+                }
+              },
+              "range": {
+                "units": "self",
+                "override": true
+              },
+              "duration": {
+                "units": "inst",
+                "override": true
+              },
+              "consumption": {
+                "spellSlot": false,
+                "targets": []
+              },
+              "effects": []
+            },
+            "rule": {
+              "name": "Take Two Extra Attacks",
+              "end": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 10150000,
+  "effects": [],
+  "_key": "!items!21z0fydsOtcFpeqx"
+}

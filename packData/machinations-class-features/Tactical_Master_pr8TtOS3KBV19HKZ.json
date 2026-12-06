@@ -1,0 +1,157 @@
+{
+  "_id": "pr8TtOS3KBV19HKZ",
+  "name": "Tactical Master",
+  "type": "feat",
+  "img": "icons/skills/trades/academics-book-study-runes.webp",
+  "folder": "58cc43c1ec0661f2",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "tactical-master",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 9,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "mmmTacticalMaster",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": false
+      }
+    }
+  },
+  "effects": [
+    {
+      "_id": "oP3mBxrnjUZPkz75",
+      "name": "Tactical Master",
+      "img": "icons/skills/trades/academics-book-study-runes.webp",
+      "type": "base",
+      "description": "",
+      "transfer": true,
+      "disabled": false,
+      "statuses": [],
+      "duration": {},
+      "origin": null,
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmTacticalMasterpush.label",
+          "mode": 5,
+          "value": "Tactical Master - Push",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmTacticalMasterpush.count",
+          "mode": 5,
+          "value": "every",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmTacticalMasterpush.damage.all",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsTacticalMaster.choose",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmTacticalMasterpush.activation",
+          "mode": 5,
+          "value": "CONFIG.MachinationsTacticalMaster?.eligible(\"push\", workflow) ?? false",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmTacticalMastersap.label",
+          "mode": 5,
+          "value": "Tactical Master - Sap",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmTacticalMastersap.count",
+          "mode": 5,
+          "value": "every",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmTacticalMastersap.damage.all",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsTacticalMaster.choose",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmTacticalMastersap.activation",
+          "mode": 5,
+          "value": "CONFIG.MachinationsTacticalMaster?.eligible(\"sap\", workflow) ?? false",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmTacticalMasterslow.label",
+          "mode": 5,
+          "value": "Tactical Master - Slow",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmTacticalMasterslow.count",
+          "mode": 5,
+          "value": "every",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmTacticalMasterslow.damage.all",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsTacticalMaster.choose",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmTacticalMasterslow.activation",
+          "mode": 5,
+          "value": "CONFIG.MachinationsTacticalMaster?.eligible(\"slow\", workflow) ?? false",
+          "priority": 20
+        }
+      ],
+      "_key": "!items.effects!pr8TtOS3KBV19HKZ.oP3mBxrnjUZPkz75"
+    }
+  ],
+  "_key": "!items!pr8TtOS3KBV19HKZ"
+}

@@ -1,0 +1,228 @@
+{
+  "_id": "syrfKKA6muXPjvNR",
+  "name": "Portable Cannonballs",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "savePortabCannon": {
+        "_id": "savePortabCannon",
+        "name": "Rolling Cannonball",
+        "type": "save",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": 60,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [],
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "13"
+          }
+        },
+        "damage": {
+          "includeBase": false,
+          "onSave": "none",
+          "parts": [
+            {
+              "custom": {
+                "enabled": true,
+                "formula": "2d10"
+              },
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "midiProperties": {
+          "otherActivityCompatible": false
+        }
+      },
+      "1ff0ff81fa2c9724": {
+        "_id": "1ff0ff81fa2c9724",
+        "name": "Expand on Confirmed Ammunition Hit",
+        "type": "damage",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": 60,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [],
+        "damage": {
+          "includeBase": false,
+          "onSave": "none",
+          "parts": [
+            {
+              "custom": {
+                "enabled": true,
+                "formula": "2d12"
+              },
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "midiProperties": {
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "max": "20",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "portable-cannonballs",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 5,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "portableCannonballs",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "embeddedMacros": [
+        {
+          "type": "midi-item",
+          "name": "prepare",
+          "pass": "preItemRoll",
+          "priority": 50,
+          "macro": "return await game.modules.get(\"motos-meticulous-machinations\").api.uncommon.prepare(workflow);"
+        },
+        {
+          "type": "midi-item",
+          "name": "resolve",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "return await game.modules.get(\"motos-meticulous-machinations\").api.uncommon.resolve(workflow);"
+        }
+      ],
+      "activityIdentifiers": {
+        "expandCannonball": "1ff0ff81fa2c9724"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommon": {
+        "special": "cannon"
+      }
+    },
+    "dae": {
+      "macro": {
+        "name": "Portable Cannonballs",
+        "type": "script",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.expandCannonball(workflow, macroItem);"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postAttackRoll]ItemMacro"
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "31e9da14a1a0a8be",
+  "sort": -100000,
+  "_key": "!items!syrfKKA6muXPjvNR"
+}

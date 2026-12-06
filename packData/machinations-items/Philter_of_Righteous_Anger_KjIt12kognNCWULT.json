@@ -1,0 +1,170 @@
+{
+  "_id": "KjIt12kognNCWULT",
+  "name": "Philter of Righteous Anger",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "3f3b8cf1727c2d82",
+      "type": "base",
+      "name": "Righteous Anger",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.OverTime",
+          "value": "turn=end,rollType=save,saveAbility=wis,saveDC=13,saveRemove=true,label=Repeat save",
+          "mode": 0,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.advantage.attack.mwak",
+          "value": "1",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.advantage.attack.msak",
+          "value": "1",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "system.bonuses.mwak.damage",
+          "value": "1d6",
+          "mode": 2,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_key": "!items.effects!KjIt12kognNCWULT.3f3b8cf1727c2d82"
+    }
+  ],
+  "system": {
+    "activities": {
+      "savePhiOfRigAngI": {
+        "_id": "savePhiOfRigAngI",
+        "name": "Drink Philter",
+        "type": "save",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "3f3b8cf1727c2d82",
+            "onSave": false
+          }
+        ],
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "13"
+          }
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "philter-of-righteous-anger",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "philterOfRighteousAnger",
+        "version": "1.0",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {}
+  },
+  "img": "icons/consumables/potions/potion-tube-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 7200000,
+  "_key": "!items!KjIt12kognNCWULT"
+}

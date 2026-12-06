@@ -1,0 +1,137 @@
+{
+  "_id": "3mGKC2Yv89i5NbaA",
+  "name": "Indomitable",
+  "type": "feat",
+  "img": "icons/magic/fire/flame-burning-fist-strike.webp",
+  "folder": "58cc43c1ec0661f2",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "min(1, max(0, @classes.fighter.levels - 8)) + min(1, max(0, @classes.fighter.levels - 12)) + min(1, max(0, @classes.fighter.levels - 16))",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "indomitable",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 9,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "mmmIndomitable2024",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": false
+      },
+      "embeddedMacros": [
+        {
+          "name": "Indomitable: Failed Save",
+          "type": "save",
+          "pass": "bonus",
+          "priority": 90,
+          "macro": "return await game.modules.get(\"motos-meticulous-machinations\")?.api?.indomitable?.afterSave(trigger);"
+        },
+        {
+          "name": "Indomitable: Replace GPS",
+          "type": "item",
+          "pass": "itemMedkit",
+          "priority": 50,
+          "macro": "await game.modules.get(\"motos-meticulous-machinations\")?.api?.indomitable?.cleanGps(trigger.entity);"
+        }
+      ]
+    }
+  },
+  "effects": [
+    {
+      "_id": "IndomitableAE001",
+      "name": "Indomitable",
+      "img": "icons/magic/fire/flame-burning-fist-strike.webp",
+      "type": "base",
+      "description": "",
+      "duration": {},
+      "transfer": true,
+      "disabled": false,
+      "statuses": [],
+      "origin": null,
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmIndomitable.label",
+          "value": "Indomitable",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmIndomitable.count",
+          "value": "every",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmIndomitable.save.fail.all",
+          "value": "function.CONFIG.MachinationsIndomitable.nativeReroll",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmIndomitable.activation",
+          "value": "items.some(item => item.flags?.[\"chris-premades\"]?.info?.identifier === \"mmmIndomitable2024\" && item.uses?.value > 0) && (CONFIG.MachinationsIndomitable?.nativeEligible(options?.messageData) ?? false)",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmIndomitable.force",
+          "value": "true",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!3mGKC2Yv89i5NbaA.IndomitableAE001"
+    }
+  ],
+  "_key": "!items!3mGKC2Yv89i5NbaA"
+}

@@ -1,0 +1,88 @@
+{
+  "_id": "9c4DoyjYzIIMJfAV",
+  "name": "Tactical Shift",
+  "type": "feat",
+  "img": "icons/skills/trades/academics-investigation-puzzles.webp",
+  "folder": "58cc43c1ec0661f2",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "tactical-shift",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 5,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "mmmTacticalShift",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Tactical Shift Animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "trailAnimation",
+          "label": "Particle Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.particles.outward.blue.01.03",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "trailAnimation": "jb2a.particles.outward.blue.01.03"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Tactical Shift after Second Wind",
+          "type": "midi-actor",
+          "pass": "rollFinished",
+          "priority": 70,
+          "macro": "await game.modules.get(\"motos-meticulous-machinations\")?.api?.tacticalShift?.offer(workflow, trigger.entity);"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "_key": "!items!9c4DoyjYzIIMJfAV"
+}

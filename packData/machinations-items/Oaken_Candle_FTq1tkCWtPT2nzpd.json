@@ -1,0 +1,137 @@
+{
+  "_id": "FTq1tkCWtPT2nzpd",
+  "name": "Oaken Candle",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "utilityOakenCand": {
+        "_id": "utilityOakenCand",
+        "name": "Light Candle",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "oaken-candle",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "oakenCandle",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonOakenCandle"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Light Candle",
+        "seconds": 0,
+        "durationRoll": "1d8+4",
+        "unit": 3600,
+        "changes": [
+          {
+            "key": "ATL.light.bright",
+            "value": "5",
+            "mode": 4,
+            "priority": 20
+          },
+          {
+            "key": "ATL.light.dim",
+            "value": "10",
+            "mode": 4,
+            "priority": 20
+          }
+        ],
+        "message": "At burnout, an oak grows in ten minutes if there is solid ground and enough room.",
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 9000000,
+  "effects": [],
+  "_key": "!items!FTq1tkCWtPT2nzpd"
+}

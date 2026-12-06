@@ -1,0 +1,189 @@
+{
+  "name": "Acidlight Crossbow Bolt",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "2506db58aa46035c",
+      "type": "base",
+      "name": "Lodged",
+      "img": "icons/magic/acid/projectile-bolts-salvo-green.webp",
+      "transfer": false,
+      "disabled": false,
+      "changes": [
+        {
+          "key": "system.traits.ci.value",
+          "mode": 2,
+          "value": "invisible",
+          "priority": 20
+        }
+      ],
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "acidlightTemplate": "lodged"
+        },
+        "chris-premades": {
+          "macros": {
+            "effect": [
+              "mmmAcidlightLodged"
+            ]
+          }
+        },
+        "dae": {
+          "stackable": "multi"
+        }
+      },
+      "_key": "!items.effects!xFFiCvt1EkYuPgsq.2506db58aa46035c"
+    },
+    {
+      "_id": "92a2de2c5f184583",
+      "type": "base",
+      "name": "Lit",
+      "img": "icons/magic/acid/projectile-bolts-salvo-green.webp",
+      "transfer": false,
+      "disabled": false,
+      "changes": [
+        {
+          "key": "flags.midi-qol.OverTime",
+          "mode": 0,
+          "value": "turn=start,allowIncapacitated=true,damageRoll=1d4,damageType=acid,label=Acidlight",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.disadvantage.skill.ste",
+          "mode": 0,
+          "value": "1",
+          "priority": 20
+        }
+      ],
+      "duration": {
+        "seconds": 60
+      },
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "acidlightTemplate": "burning"
+        },
+        "chris-premades": {
+          "macros": {
+            "effect": [
+              "mmmAcidlightBurning"
+            ],
+            "time": [
+              "mmmAcidlightBurning"
+            ],
+            "combat": [
+              "mmmAcidlightBurning"
+            ]
+          }
+        },
+        "dae": {
+          "stackable": "multi"
+        }
+      },
+      "_key": "!items.effects!xFFiCvt1EkYuPgsq.92a2de2c5f184583"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "acidlight-crossbow-bolt",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "replace": false,
+      "base": {
+        "number": null,
+        "denomination": null,
+        "bonus": "",
+        "types": [],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "crossbowBolt"
+    }
+  },
+  "flags": {
+    "infusions": {
+      "maps": [],
+      "applied": [],
+      "infused": false
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "tidy5e-sheet": {
+      "section": "Expendables",
+      "actionSection": "Expendables"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "acidlightCrossbowBolt",
+        "version": "1.2"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postActiveEffects]ItemMacro"
+    },
+    "dae": {
+      "macro": {
+        "name": "Acidlight Crossbow Bolt",
+        "type": "script",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.acidlight(workflow, macroItem);"
+      }
+    }
+  },
+  "img": "icons/magic/acid/projectile-bolts-salvo-green.webp",
+  "folder": "38b8d37c4bbf979f",
+  "_id": "xFFiCvt1EkYuPgsq",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!xFFiCvt1EkYuPgsq"
+}

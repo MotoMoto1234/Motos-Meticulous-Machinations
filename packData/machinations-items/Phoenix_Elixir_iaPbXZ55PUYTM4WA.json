@@ -1,0 +1,143 @@
+{
+  "_id": "iaPbXZ55PUYTM4WA",
+  "name": "Phoenix Elixir",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "7027a5a55fe7e914",
+      "type": "base",
+      "name": "Phoenix Elixir",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 86400
+      },
+      "changes": [
+        {
+          "key": "system.traits.di.value",
+          "value": "fire",
+          "mode": 2,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_key": "!items.effects!iaPbXZ55PUYTM4WA.7027a5a55fe7e914"
+    }
+  ],
+  "system": {
+    "activities": {
+      "utilityPhoenElix": {
+        "_id": "utilityPhoenElix",
+        "name": "Drink Elixir",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "7027a5a55fe7e914",
+            "onSave": false
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "phoenix-elixir",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "phoenixElixir",
+        "version": "1.0",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {}
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 7000000,
+  "_key": "!items!iaPbXZ55PUYTM4WA"
+}

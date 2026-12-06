@@ -1,0 +1,17 @@
+{
+  "_id": "f29a251174f58f41",
+  "name": "Warrior of the Living Weapon",
+  "type": "Item",
+  "folder": "3e0b289559d31bc9",
+  "sorting": "a",
+  "sort": 7000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!f29a251174f58f41"
+}

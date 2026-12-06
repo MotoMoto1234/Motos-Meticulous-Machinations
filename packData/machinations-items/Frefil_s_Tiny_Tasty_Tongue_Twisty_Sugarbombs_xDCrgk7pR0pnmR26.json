@@ -1,0 +1,121 @@
+{
+  "_id": "xDCrgk7pR0pnmR26",
+  "name": "Frefil's Tiny Tasty Tongue Twisty Sugarbombs",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "saveFrTiTaToTwSu": {
+        "_id": "saveFrTiTaToTwSu",
+        "name": "Eat Sugarbomb",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "12",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "frefils-tiny-tasty-tongue-twisty-sugarbombs",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "frefilsTinyTastyTongueTwistySugarbombs",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonFrefilsTinyTastyTongueTwistySugarbombs"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommon": {
+        "special": "sugar",
+        "seconds": 300,
+        "changes": []
+      }
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "c030bc1936f2a23b",
+  "sort": 15600000,
+  "effects": [],
+  "_key": "!items!xDCrgk7pR0pnmR26"
+}

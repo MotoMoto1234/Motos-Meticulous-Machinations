@@ -1,0 +1,189 @@
+{
+  "folder": "7ba4da05e5a073b9",
+  "name": "Slick Floor",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "activities": {
+      "SlickFloorCast01": {
+        "_id": "SlickFloorCast01",
+        "name": "Place Slick Floor",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "duration": {
+          "units": "spec",
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "effects": [],
+        "target": {
+          "affects": {
+            "type": "enemy",
+            "choice": false
+          },
+          "template": {
+            "type": "square",
+            "size": "10",
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false,
+          "autoConsume": true,
+          "autoTargetAction": "always"
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "SlickFloorSave01": {
+        "_id": "SlickFloorSave01",
+        "name": "Slick Floor Dexterity Save",
+        "type": "save",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "effects": [],
+        "target": {
+          "affects": {
+            "type": "creature",
+            "choice": false,
+            "count": "1"
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false,
+          "automationOnly": true,
+          "autoTargetAction": "none"
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "dex",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "recharge",
+          "type": "recoverAll",
+          "formula": "6"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "<p><span><em><strong>Slick Floor (Recharge 6).</strong></em> [[lookup @name]] coats a 10-foot square of floor it can see with a thin slick of water that lasts until the start of its next turn. Each enemy standing in the square when the slick appears must succeed on a [[/save dex dc=@abilities.dex.dc format=long]] or have the &amp;Reference[Prone] condition. An enemy that enters the square for the first time on a turn must also make the save. If [[lookup @name]] is hidden in puddle form, it can make a [[/check stealth format=long]] to remain hidden as part of this bonus action.</span></p>",
+      "chat": ""
+    },
+    "identifier": "slick-floor",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "waterElementalSlickFloor",
+        "rules": "modern",
+        "version": "1.0"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Resolve Slick Floor",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.slickCast(workflow, [{\"name\":\"Enter Slick Floor\",\"type\":\"template\",\"pass\":\"enter\",\"priority\":50,\"macro\":\"await game.modules.get(\\\"motos-meticulous-machinations\\\").api.waterMonsters.slickEntry(trigger);\"},{\"name\":\"Enter Slick Floor\",\"type\":\"template\",\"pass\":\"passedThrough\",\"priority\":50,\"macro\":\"await game.modules.get(\\\"motos-meticulous-machinations\\\").api.waterMonsters.slickEntry(trigger);\"},{\"name\":\"Land on Slick Floor\",\"type\":\"template\",\"pass\":\"stay\",\"priority\":50,\"macro\":\"await game.modules.get(\\\"motos-meticulous-machinations\\\").api.waterMonsters.slickEntry(trigger, true);\"}]);"
+        },
+        {
+          "name": "Recharge Slick Floor",
+          "type": "combat",
+          "pass": "turnStart",
+          "priority": 50,
+          "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.rechargeSlick(trigger);"
+        }
+      ],
+      "activityIdentifiers": {
+        "slickCast": "SlickFloorCast01",
+        "slickSave": "SlickFloorSave01"
+      }
+    }
+  },
+  "_id": "706514dd64a0d13b",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!706514dd64a0d13b"
+}

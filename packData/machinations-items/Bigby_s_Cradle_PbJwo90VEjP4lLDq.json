@@ -1,0 +1,161 @@
+{
+  "name": "Bigby's Cradle",
+  "type": "consumable",
+  "img": "icons/weapons/ammunition/shot-round-lead.webp",
+  "system": {
+    "activities": {
+      "WHA4L2iJxWSO9LuK": {
+        "_id": "WHA4L2iJxWSO9LuK",
+        "type": "utility",
+        "name": "Drink Yourself",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": []
+      },
+      "RHeaYkliNnqR8TcT": {
+        "_id": "RHeaYkliNnqR8TcT",
+        "type": "utility",
+        "name": "Feed To Other",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "prompt": true,
+          "override": true
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true,
+      "max": "1"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bigbys-cradle",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100000,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "folder": "84731b040ecbf018",
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "bigbysCradle",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmLegendaryBigbysCradle"
+          ]
+        }
+      }
+    }
+  },
+  "_id": "PbJwo90VEjP4lLDq",
+  "sort": 100000,
+  "effects": [],
+  "_key": "!items!PbJwo90VEjP4lLDq"
+}

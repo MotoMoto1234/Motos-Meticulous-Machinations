@@ -1,0 +1,222 @@
+{
+  "_id": "CqVjB97uitsJMV3P",
+  "name": "Enhanced Static Shock",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "damageEnhaStaSho": {
+        "_id": "damageEnhaStaSho",
+        "name": "Drink Yourself",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "day",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      },
+      "6ed93f5ebf88c25b": {
+        "_id": "6ed93f5ebf88c25b",
+        "name": "Feed To Other",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "day",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "enhanced-static-shock",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "enhancedStaticShock",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonEnhancedStaticShock"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Drink Yourself",
+        "drink": true,
+        "seconds": 86400,
+        "feedId": "6ed93f5ebf88c25b",
+        "granted": [
+          {
+            "activity": {
+              "_id": "848686e9e97be121",
+              "name": "Discharge on Contact",
+              "type": "damage",
+              "activation": {
+                "type": "reaction",
+                "value": 1,
+                "override": true
+              },
+              "target": {
+                "override": true,
+                "prompt": true,
+                "affects": {
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": true
+              },
+              "duration": {
+                "units": "inst",
+                "override": true
+              },
+              "consumption": {
+                "spellSlot": false,
+                "targets": []
+              },
+              "effects": [],
+              "damage": {
+                "parts": [
+                  {
+                    "custom": {
+                      "enabled": true,
+                      "formula": "3d10"
+                    },
+                    "types": [
+                      "lightning"
+                    ]
+                  }
+                ],
+                "includeBase": false,
+                "onSave": "none"
+              }
+            },
+            "rule": {
+              "name": "Discharge on Contact",
+              "formula": "3d10",
+              "type": "lightning",
+              "action": "reaction",
+              "end": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 1500000,
+  "effects": [],
+  "_key": "!items!CqVjB97uitsJMV3P"
+}

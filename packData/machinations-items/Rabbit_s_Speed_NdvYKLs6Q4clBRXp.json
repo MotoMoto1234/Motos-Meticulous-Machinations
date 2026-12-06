@@ -1,0 +1,195 @@
+{
+  "_id": "NdvYKLs6Q4clBRXp",
+  "name": "Rabbit's Speed",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilityRabbiSpee": {
+        "_id": "utilityRabbiSpee",
+        "name": "Drink Yourself",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "minute",
+          "value": "10",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "y4pQy2WrgzrPJ7h5"
+          }
+        ]
+      },
+      "3d6529c4c8cf7e85": {
+        "_id": "3d6529c4c8cf7e85",
+        "name": "Feed To Other",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "special": "A creature other than yourself"
+          }
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "duration": {
+          "units": "minute",
+          "value": "10",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "y4pQy2WrgzrPJ7h5"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "rabbits-speed",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "rabbitsSpeed",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonRabbitsSpeed"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmFeedToOther": "3d6529c4c8cf7e85"
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 11500000,
+  "effects": [
+    {
+      "_id": "y4pQy2WrgzrPJ7h5",
+      "name": "Rabbit's Speed",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {},
+      "changes": [
+        {
+          "key": "system.attributes.movement.walk",
+          "value": "5",
+          "mode": 2,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "midi-qol": {
+          "forceCEOff": true
+        }
+      },
+      "_key": "!items.effects!NdvYKLs6Q4clBRXp.y4pQy2WrgzrPJ7h5"
+    }
+  ],
+  "_key": "!items!NdvYKLs6Q4clBRXp"
+}

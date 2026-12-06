@@ -1,0 +1,135 @@
+{
+  "name": "Bend Luck",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {
+      "utilityBeLuclass": {
+        "_id": "utilityBeLuclass",
+        "name": "Bend Luck (Manual Roll)",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "override": true,
+          "value": 1
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "formula": "",
+          "prompt": false,
+          "visible": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "identifier": "bend",
+          "confirmTargets": "never"
+        },
+        "useConditionText": "false"
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bend-luck",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 6,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "motos-meticulous-machinations": {
+      "wildMagic": "bend"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "bendLuck",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "value": "automaticBend",
+          "label": "Offer Bend Luck Requests",
+          "type": "checkbox",
+          "default": true,
+          "category": "mechanics"
+        },
+        {
+          "value": "playAnimation",
+          "label": "Play Bend Luck Animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "bendAnimation",
+          "label": "Bend Luck Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.energy_strands.range.standard.purple.04",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "automaticBend": true,
+        "playAnimation": true,
+        "bendAnimation": "jb2a.energy_strands.range.standard.purple.04"
+      }
+    }
+  },
+  "img": "icons/magic/air/air-wave-gust-blue.webp",
+  "folder": "ffc18dcf4024c6ee",
+  "_id": "UaPwsBKEim1FT5H0",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!UaPwsBKEim1FT5H0"
+}

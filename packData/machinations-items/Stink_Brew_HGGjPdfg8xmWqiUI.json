@@ -1,0 +1,217 @@
+{
+  "_id": "HGGjPdfg8xmWqiUI",
+  "name": "Stink Brew",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "saveStinkBrewIII": {
+        "_id": "saveStinkBrewIII",
+        "name": "Drink Yourself",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      },
+      "4e03359d0d1c7325": {
+        "_id": "4e03359d0d1c7325",
+        "name": "Feed To Other",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "stink-brew",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "stinkBrew",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonStinkBrew"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Drink Yourself",
+        "seconds": 0,
+        "drink": true,
+        "durationRoll": "1d4",
+        "unit": 6,
+        "special": "stink",
+        "feedId": "4e03359d0d1c7325",
+        "granted": [
+          {
+            "activity": {
+              "_id": "11ae8665439d79da",
+              "name": "New Creature Enters 15 ft",
+              "type": "save",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "override": true
+              },
+              "target": {
+                "override": true,
+                "prompt": true,
+                "affects": {
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "range": {
+                "value": 15,
+                "units": "ft",
+                "override": true
+              },
+              "duration": {
+                "units": "inst",
+                "override": true
+              },
+              "consumption": {
+                "spellSlot": false,
+                "targets": []
+              },
+              "effects": [],
+              "save": {
+                "ability": [
+                  "con"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "13"
+                }
+              }
+            },
+            "rule": {
+              "name": "New Creature Enters 15 ft",
+              "save": "con",
+              "dc": 13,
+              "status": "repelled",
+              "range": 15
+            }
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 13900000,
+  "effects": [],
+  "_key": "!items!HGGjPdfg8xmWqiUI"
+}

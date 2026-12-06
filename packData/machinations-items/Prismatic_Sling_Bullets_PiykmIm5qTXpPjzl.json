@@ -1,0 +1,80 @@
+{
+  "_id": "PiykmIm5qTXpPjzl",
+  "name": "Prismatic Sling Bullets",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "prismatic-sling-bullets",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": []
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "slingBullet"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "prismaticSlingBullets",
+        "version": "1.2",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommonAmmo": "prismatic"
+    },
+    "dae": {
+      "macro": {
+        "name": "Prismatic Sling Bullets",
+        "type": "script",
+        "scope": "global",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.selected(workflow, macroItem, midiData.macroPass);"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postRollFinished]ItemMacro"
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "c131382d7c043c88",
+  "sort": 100000,
+  "_key": "!items!PiykmIm5qTXpPjzl"
+}

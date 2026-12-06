@@ -1,0 +1,159 @@
+{
+  "_id": "Fr7wMepvyTJDYQ5R",
+  "name": "Bridge Seed",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilityBridgSeed": {
+        "_id": "utilityBridgSeed",
+        "name": "Throw Bridge Seed",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      },
+      "5aaf2693c830f9a7": {
+        "_id": "5aaf2693c830f9a7",
+        "name": "Expend Seed",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": ""
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [],
+        "midiProperties": {
+          "automationOnly": true
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bridge-seed",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "bridgeSeed",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonBridgeSeed"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmThrowBridgeSeed": "utilityBridgSeed"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "bridgeSeed": {
+        "place": "utilityBridgSeed",
+        "spend": "5aaf2693c830f9a7"
+      }
+    }
+  },
+  "img": "icons/magic/nature/seed-acorn-glowing-green.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 2300000,
+  "effects": [],
+  "_key": "!items!Fr7wMepvyTJDYQ5R"
+}

@@ -1,0 +1,89 @@
+{
+  "_id": "CiOzRuwCqpWD2X3z",
+  "name": "Fanfare Sling Bullet",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "fanfare-sling-bullet",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "slingBullet"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "fanfareSlingBullet",
+        "version": "1.1",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Use with Ranged Weapon",
+        "ammo": "fanfare",
+        "granted": []
+      }
+    },
+    "dae": {
+      "macro": {
+        "name": "Fanfare Sling Bullet",
+        "type": "script",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.fanfare(workflow, macroItem);"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postRollFinished]ItemMacro"
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "7630565727066f73",
+  "sort": 500000,
+  "_key": "!items!CiOzRuwCqpWD2X3z"
+}

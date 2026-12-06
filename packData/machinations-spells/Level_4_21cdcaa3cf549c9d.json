@@ -1,0 +1,17 @@
+{
+  "_id": "21cdcaa3cf549c9d",
+  "name": "Level 4",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 5000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!21cdcaa3cf549c9d"
+}

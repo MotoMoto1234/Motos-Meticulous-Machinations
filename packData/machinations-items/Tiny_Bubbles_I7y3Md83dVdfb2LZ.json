@@ -1,0 +1,217 @@
+{
+  "_id": "I7y3Md83dVdfb2LZ",
+  "name": "Tiny Bubbles",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "saveTinyBubbleII": {
+        "_id": "saveTinyBubbleII",
+        "name": "Drink Yourself",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      },
+      "c63df3a8093a1414": {
+        "_id": "c63df3a8093a1414",
+        "name": "Feed To Other",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "tiny-bubbles",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "tinyBubbles",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonTinyBubbles"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Drink Yourself",
+        "seconds": 3600,
+        "drink": true,
+        "special": "bubbles",
+        "feedId": "c63df3a8093a1414",
+        "granted": [
+          {
+            "activity": {
+              "_id": "135198f565cc458f",
+              "name": "First Entry This Turn",
+              "type": "save",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "override": true
+              },
+              "target": {
+                "override": true,
+                "prompt": true,
+                "affects": {
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "range": {
+                "value": 30,
+                "units": "ft",
+                "override": true
+              },
+              "duration": {
+                "units": "inst",
+                "override": true
+              },
+              "consumption": {
+                "spellSlot": false,
+                "targets": []
+              },
+              "effects": [],
+              "save": {
+                "ability": [
+                  "dex"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "13"
+                }
+              }
+            },
+            "rule": {
+              "name": "First Entry This Turn",
+              "save": "dex",
+              "dc": 13,
+              "status": "burst",
+              "range": 30
+            }
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 14300000,
+  "effects": [],
+  "_key": "!items!I7y3Md83dVdfb2LZ"
+}

@@ -1,0 +1,1620 @@
+{
+  "name": "Otherworldly Steed",
+  "type": "npc",
+  "img": "icons/environment/creatures/horse-tan.webp",
+  "system": {
+    "currency": {
+      "pp": 0,
+      "gp": 0,
+      "ep": 0,
+      "sp": 0,
+      "cp": 0
+    },
+    "abilities": {
+      "str": {
+        "value": 18,
+        "proficient": 0,
+        "max": null,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "dex": {
+        "value": 12,
+        "proficient": 0,
+        "max": null,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "con": {
+        "value": 14,
+        "proficient": 0,
+        "max": null,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "int": {
+        "value": 6,
+        "proficient": 0,
+        "max": null,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "wis": {
+        "value": 12,
+        "proficient": 0,
+        "max": null,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "cha": {
+        "value": 8,
+        "proficient": 0,
+        "max": null,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "hon": {
+        "value": 10,
+        "proficient": 0,
+        "max": null,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "san": {
+        "value": 10,
+        "proficient": 0,
+        "max": null,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      }
+    },
+    "bonuses": {
+      "mwak": {
+        "attack": "",
+        "damage": ""
+      },
+      "rwak": {
+        "attack": "",
+        "damage": ""
+      },
+      "msak": {
+        "attack": "",
+        "damage": ""
+      },
+      "rsak": {
+        "attack": "",
+        "damage": ""
+      },
+      "abilities": {
+        "check": "",
+        "save": "",
+        "skill": ""
+      },
+      "spell": {
+        "dc": ""
+      }
+    },
+    "skills": {
+      "acr": {
+        "ability": "dex",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "ani": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "arc": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "ath": {
+        "ability": "str",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "dec": {
+        "ability": "cha",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "his": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "ins": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "itm": {
+        "ability": "cha",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "inv": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "med": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "nat": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "prc": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "prf": {
+        "ability": "cha",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "per": {
+        "ability": "cha",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "rel": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "slt": {
+        "ability": "dex",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "ste": {
+        "ability": "dex",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "sur": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      }
+    },
+    "tools": {},
+    "spells": {
+      "spell1": {
+        "value": 0
+      },
+      "spell2": {
+        "value": 0
+      },
+      "spell3": {
+        "value": 0
+      },
+      "spell4": {
+        "value": 0
+      },
+      "spell5": {
+        "value": 0
+      },
+      "spell6": {
+        "value": 0
+      },
+      "spell7": {
+        "value": 0
+      },
+      "spell8": {
+        "value": 0
+      },
+      "spell9": {
+        "value": 0
+      },
+      "pact": {
+        "value": 0
+      }
+    },
+    "attributes": {
+      "ac": {
+        "flat": 12,
+        "calc": "natural",
+        "formula": ""
+      },
+      "init": {
+        "ability": "",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "bonus": ""
+      },
+      "movement": {
+        "fly": "0",
+        "walk": "60",
+        "units": null,
+        "hover": false,
+        "ignoredDifficultTerrain": []
+      },
+      "attunement": {
+        "max": 3
+      },
+      "senses": {
+        "darkvision": null,
+        "blindsight": null,
+        "tremorsense": null,
+        "truesight": null,
+        "units": null,
+        "special": ""
+      },
+      "spellcasting": "",
+      "exhaustion": 0,
+      "concentration": {
+        "ability": "",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "bonuses": {
+          "save": ""
+        },
+        "limit": 1
+      },
+      "loyalty": {},
+      "hd": {
+        "spent": 0
+      },
+      "hp": {
+        "value": 25,
+        "max": 25,
+        "temp": 0,
+        "tempmax": null,
+        "formula": "2d10 + 9",
+        "dt": null
+      },
+      "death": {
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "success": 0,
+        "failure": 0,
+        "bonuses": {
+          "save": ""
+        }
+      },
+      "spell": {
+        "level": 0
+      },
+      "price": {
+        "value": null,
+        "denomination": "gp"
+      }
+    },
+    "details": {
+      "biography": {
+        "value": "",
+        "public": ""
+      },
+      "alignment": "Neutral",
+      "ideal": "",
+      "bond": "",
+      "flaw": "",
+      "race": null,
+      "type": {
+        "value": "fey"
+      },
+      "habitat": {
+        "value": [],
+        "custom": ""
+      },
+      "cr": 1,
+      "treasure": {
+        "value": []
+      }
+    },
+    "resources": {
+      "legact": {
+        "max": 0,
+        "spent": 0
+      },
+      "legres": {
+        "max": 0,
+        "spent": 0
+      },
+      "lair": {
+        "value": false,
+        "initiative": null,
+        "inside": false
+      }
+    },
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "traits": {
+      "size": "lg",
+      "di": {
+        "value": [],
+        "custom": "",
+        "bypasses": []
+      },
+      "dr": {
+        "value": [],
+        "custom": "",
+        "bypasses": []
+      },
+      "dv": {
+        "value": [],
+        "custom": "",
+        "bypasses": []
+      },
+      "dm": {
+        "amount": {},
+        "bypasses": []
+      },
+      "ci": {
+        "value": [],
+        "custom": ""
+      },
+      "languages": {
+        "value": [],
+        "custom": "Telepathy 1 mile (works only with you)",
+        "communication": {}
+      },
+      "important": false
+    }
+  },
+  "prototypeToken": {
+    "name": "Otherworldly Steed",
+    "displayName": 50,
+    "actorLink": true,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "icons/environment/creatures/horse-tan.webp",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    "lockRotation": true,
+    "rotation": 0,
+    "alpha": 1,
+    "disposition": 1,
+    "displayBars": 50,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": [],
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "subject": {
+        "texture": null,
+        "scale": 1
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": "spin",
+      "src": null,
+      "disposition": true
+    },
+    "movementAction": null,
+    "flags": {
+      "Rideable": {
+        "issetRideableFlag": true,
+        "MaxRiderFlag": 1
+      }
+    },
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false
+  },
+  "items": [
+    {
+      "_id": "qc8EswZkfMj3BK6w",
+      "name": "Life Bond",
+      "type": "feat",
+      "system": {
+        "activities": {},
+        "uses": {
+          "spent": null,
+          "recovery": []
+        },
+        "advancement": [],
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "identifier": "life-bond",
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": "",
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        }
+      },
+      "effects": [],
+      "flags": {
+        "monsterMunch": {
+          "titleHTML": "<em>Life Bond.</em>",
+          "fullName": "Life Bond.",
+          "actionCopy": false,
+          "type": "special",
+          "actionData": {
+            "damage": {
+              "base": null,
+              "onSave": null
+            },
+            "damageParts": [],
+            "baseAbility": null,
+            "toHit": 0,
+            "proficient": false,
+            "extraAttackBonus": 0
+          }
+        },
+        "midiProperties": {
+          "saveDamage": "halfdam"
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        },
+        "chris-premades": {
+          "info": {
+            "identifier": "faithfulSteedLifeBond",
+            "version": "1.0",
+            "rules": "modern",
+            "hasAnimation": true
+          },
+          "embeddedMacros": [
+            {
+              "name": "Synchronize the Steed",
+              "type": "combat",
+              "pass": "turnStart",
+              "priority": 50,
+              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Synchronize the Steed\", {trigger});"
+            }
+          ],
+          "customConfig": [
+            {
+              "value": "playAnimation",
+              "label": "Play animation",
+              "type": "checkbox",
+              "default": true,
+              "category": "animation"
+            },
+            {
+              "value": "effectAnimation",
+              "label": "Life Bond animation key or image path",
+              "type": "text",
+              "default": "jb2a.healing_generic.03.burst.bluepurple",
+              "category": "animation"
+            }
+          ],
+          "config": {
+            "playAnimation": true,
+            "effectAnimation": "jb2a.healing_generic.03.burst.bluepurple"
+          }
+        }
+      },
+      "sort": 0,
+      "img": "icons/magic/life/cross-beam-green.webp",
+      "folder": null,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!actors.items!d996b16770b15e17.qc8EswZkfMj3BK6w"
+    },
+    {
+      "_id": "uUI4msARtphP0k6B",
+      "name": "Otherworldly Slam",
+      "type": "feat",
+      "system": {
+        "activities": {
+          "attackOtSlaction": {
+            "type": "attack",
+            "_id": "attackOtSlaction",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": false
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "value": "",
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "value": "5",
+              "units": "ft",
+              "override": false,
+              "special": ""
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": "ft"
+              },
+              "affects": {
+                "count": "1",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": [],
+              "max": ""
+            },
+            "visibility": {
+              "level": {
+                "min": null,
+                "max": null
+              },
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false,
+              "identifier": ""
+            },
+            "attack": {
+              "bonus": "2",
+              "critical": {
+                "threshold": null
+              },
+              "flat": true,
+              "type": {
+                "value": "melee",
+                "classification": "weapon"
+              },
+              "ability": ""
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": false,
+              "parts": [
+                {
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "number": 1,
+                  "denomination": 8,
+                  "bonus": "2",
+                  "types": [
+                    "psychic"
+                  ],
+                  "scaling": {
+                    "number": 1
+                  }
+                }
+              ]
+            },
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "confirmTargets": "default",
+              "automationOnly": false,
+              "identifier": "",
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "otherActivityCompatible": false,
+              "otherActivityAsParentType": true,
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": "",
+              "rollAs": "target"
+            },
+            "otherActivityId": "none",
+            "otherActivityAsParentType": true,
+            "attackMode": "",
+            "ammunition": "",
+            "otherActivityUuid": "",
+            "attackRollPerTarget": "default",
+            "fumbleThreshold": 1,
+            "name": "Otherworldly Slam"
+          }
+        },
+        "uses": {
+          "spent": null,
+          "recovery": []
+        },
+        "advancement": [],
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "identifier": "otherworldly-slam",
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": "",
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        }
+      },
+      "effects": [],
+      "flags": {
+        "monsterMunch": {
+          "titleHTML": "<em>Otherworldly Slam.</em>",
+          "fullName": "Otherworldly Slam.",
+          "actionCopy": false,
+          "type": "action",
+          "actionData": {
+            "damage": {
+              "base": null,
+              "onSave": null
+            },
+            "damageParts": [],
+            "baseAbility": null,
+            "toHit": 0,
+            "proficient": true,
+            "extraAttackBonus": 0
+          }
+        },
+        "midiProperties": {
+          "otherSaveDamage": "halfdam"
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        },
+        "chris-premades": {
+          "info": {
+            "identifier": "faithfulSteedSlam",
+            "version": "1.0",
+            "rules": "modern",
+            "hasAnimation": true
+          },
+          "embeddedMacros": [
+            {
+              "name": "Check Otherworldly Slam",
+              "type": "midi-item",
+              "pass": "preItemRoll",
+              "priority": 50,
+              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Check Otherworldly Slam\", {workflow});"
+            },
+            {
+              "name": "Animate Otherworldly Slam",
+              "type": "midi-item",
+              "pass": "rollFinished",
+              "priority": 50,
+              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Animate Otherworldly Slam\", {workflow});"
+            }
+          ],
+          "customConfig": [
+            {
+              "value": "playAnimation",
+              "label": "Play animation",
+              "type": "checkbox",
+              "default": true,
+              "category": "animation"
+            },
+            {
+              "value": "effectAnimation",
+              "label": "Slam animation key or image path",
+              "type": "text",
+              "default": "jb2a.impact.004.blue",
+              "category": "animation"
+            }
+          ],
+          "config": {
+            "playAnimation": true,
+            "effectAnimation": "jb2a.impact.004.blue"
+          }
+        }
+      },
+      "sort": 0,
+      "img": "icons/magic/sonic/explosion-shock-wave-teal.webp",
+      "folder": null,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!actors.items!d996b16770b15e17.uUI4msARtphP0k6B"
+    },
+    {
+      "_id": "oFaTAn6ZWahu5bkH",
+      "name": "Fey Step",
+      "type": "feat",
+      "system": {
+        "activities": {
+          "utilityFSFObonus": {
+            "_id": "utilityFSFObonus",
+            "name": "Fey Step",
+            "type": "utility",
+            "activation": {
+              "type": "bonus",
+              "value": 1,
+              "override": true
+            },
+            "consumption": {
+              "targets": [
+                {
+                  "type": "itemUses",
+                  "target": "",
+                  "value": "1",
+                  "scaling": {
+                    "mode": ""
+                  }
+                }
+              ],
+              "spellSlot": false,
+              "scaling": {
+                "allowed": false
+              }
+            },
+            "range": {
+              "units": "self",
+              "override": true
+            },
+            "target": {
+              "template": {},
+              "affects": {
+                "type": "self",
+                "count": "1",
+                "choice": false
+              },
+              "prompt": false,
+              "override": true
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": true
+            },
+            "effects": [],
+            "midiProperties": {
+              "confirmTargets": "never",
+              "otherActivityCompatible": false
+            },
+            "roll": {
+              "formula": "",
+              "prompt": false,
+              "visible": false
+            }
+          }
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": [
+            {
+              "period": "lr",
+              "type": "recoverAll"
+            }
+          ]
+        },
+        "advancement": [],
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "identifier": "fey-step-fey-only",
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": "",
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        }
+      },
+      "effects": [],
+      "flags": {
+        "monsterMunch": {
+          "titleHTML": "<em>Fey Step (Fey Only; Recharges after a Long Rest).</em>",
+          "fullName": "Fey Step (Fey Only; Recharges after a Long Rest).",
+          "actionCopy": false,
+          "type": "bonus",
+          "actionData": {
+            "damage": {
+              "base": null,
+              "onSave": null
+            },
+            "damageParts": [],
+            "baseAbility": null,
+            "toHit": 0,
+            "proficient": false,
+            "extraAttackBonus": 0
+          }
+        },
+        "midiProperties": {
+          "saveDamage": "halfdam"
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        },
+        "chris-premades": {
+          "info": {
+            "identifier": "faithfulSteedFeyStep",
+            "version": "1.0",
+            "rules": "modern",
+            "hasAnimation": true
+          },
+          "embeddedMacros": [
+            {
+              "name": "Check Fey Step",
+              "type": "midi-item",
+              "pass": "preItemRoll",
+              "priority": 50,
+              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Check Fey Step\", {workflow});"
+            },
+            {
+              "name": "Resolve Fey Step",
+              "type": "midi-item",
+              "pass": "rollFinished",
+              "priority": 50,
+              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Resolve Fey Step\", {workflow});"
+            }
+          ],
+          "customConfig": [
+            {
+              "value": "playAnimation",
+              "label": "Play animation",
+              "type": "checkbox",
+              "default": true,
+              "category": "animation"
+            },
+            {
+              "value": "effectAnimation",
+              "label": "Fey Step animation key or image path",
+              "type": "text",
+              "default": "jb2a.misty_step.01.blue",
+              "category": "animation"
+            }
+          ],
+          "config": {
+            "playAnimation": true,
+            "effectAnimation": "jb2a.misty_step.01.blue"
+          }
+        }
+      },
+      "sort": 0,
+      "img": "icons/creatures/mammals/elk-moose-marked-green.webp",
+      "folder": null,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!actors.items!d996b16770b15e17.oFaTAn6ZWahu5bkH"
+    },
+    {
+      "_id": "steedCelestTouch",
+      "name": "Healing Touch",
+      "type": "feat",
+      "img": "icons/magic/life/heart-hand-gold-green.webp",
+      "effects": [],
+      "system": {
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "source": {
+          "rules": "2024"
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": [
+            {
+              "period": "lr",
+              "type": "recoverAll"
+            }
+          ]
+        },
+        "activities": {
+          "steedHealTouch01": {
+            "_id": "steedHealTouch01",
+            "name": "Healing Touch",
+            "type": "heal",
+            "activation": {
+              "type": "bonus",
+              "value": 1,
+              "override": true
+            },
+            "consumption": {
+              "targets": [
+                {
+                  "type": "itemUses",
+                  "target": "",
+                  "value": "1",
+                  "scaling": {
+                    "mode": ""
+                  }
+                }
+              ],
+              "spellSlot": false,
+              "scaling": {
+                "allowed": false
+              }
+            },
+            "range": {
+              "units": "ft",
+              "value": "5",
+              "override": true
+            },
+            "target": {
+              "template": {},
+              "affects": {
+                "type": "creature",
+                "count": "1",
+                "choice": false
+              },
+              "prompt": true,
+              "override": true
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": true
+            },
+            "effects": [],
+            "midiProperties": {
+              "confirmTargets": "default",
+              "otherActivityCompatible": false
+            },
+            "healing": {
+              "number": 2,
+              "denomination": 8,
+              "bonus": "2",
+              "types": [
+                "healing"
+              ],
+              "scaling": {
+                "mode": "",
+                "number": 1
+              }
+            }
+          }
+        }
+      },
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "faithfulSteedHealingTouch",
+            "version": "1.0",
+            "rules": "modern",
+            "hasAnimation": true
+          },
+          "embeddedMacros": [
+            {
+              "name": "Check Healing Touch",
+              "type": "midi-item",
+              "pass": "preItemRoll",
+              "priority": 50,
+              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Check Healing Touch\", {workflow});"
+            },
+            {
+              "name": "Resolve Healing Touch",
+              "type": "midi-item",
+              "pass": "rollFinished",
+              "priority": 50,
+              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Resolve Healing Touch\", {workflow});"
+            }
+          ],
+          "customConfig": [
+            {
+              "value": "playAnimation",
+              "label": "Play animation",
+              "type": "checkbox",
+              "default": true,
+              "category": "animation"
+            },
+            {
+              "value": "effectAnimation",
+              "label": "Healing Touch animation key or image path",
+              "type": "text",
+              "default": "jb2a.healing_generic.03.burst.bluepurple",
+              "category": "animation"
+            }
+          ],
+          "config": {
+            "playAnimation": true,
+            "effectAnimation": "jb2a.healing_generic.03.burst.bluepurple"
+          }
+        }
+      },
+      "folder": null,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!actors.items!d996b16770b15e17.steedCelestTouch"
+    },
+    {
+      "_id": "steedFiendGlare0",
+      "name": "Fell Glare",
+      "type": "feat",
+      "img": "icons/magic/control/fear-fright-shadow-monster-purple.webp",
+      "effects": [],
+      "system": {
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "source": {
+          "rules": "2024"
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": [
+            {
+              "period": "lr",
+              "type": "recoverAll"
+            }
+          ]
+        },
+        "activities": {
+          "steedFellGlare01": {
+            "_id": "steedFellGlare01",
+            "name": "Fell Glare",
+            "type": "save",
+            "activation": {
+              "type": "bonus",
+              "value": 1,
+              "override": true
+            },
+            "consumption": {
+              "targets": [
+                {
+                  "type": "itemUses",
+                  "target": "",
+                  "value": "1",
+                  "scaling": {
+                    "mode": ""
+                  }
+                }
+              ],
+              "spellSlot": false,
+              "scaling": {
+                "allowed": false
+              }
+            },
+            "range": {
+              "units": "ft",
+              "value": "60",
+              "override": true
+            },
+            "target": {
+              "template": {},
+              "affects": {
+                "type": "creature",
+                "count": "1",
+                "choice": false
+              },
+              "prompt": true,
+              "override": true
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": true
+            },
+            "effects": [],
+            "midiProperties": {
+              "confirmTargets": "default",
+              "otherActivityCompatible": false
+            },
+            "save": {
+              "ability": [
+                "wis"
+              ],
+              "dc": {
+                "calculation": "",
+                "formula": "10"
+              }
+            },
+            "damage": {
+              "onSave": "none",
+              "parts": []
+            }
+          }
+        }
+      },
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "faithfulSteedFellGlare",
+            "version": "1.0",
+            "rules": "modern",
+            "hasAnimation": true
+          },
+          "embeddedMacros": [
+            {
+              "name": "Check Fell Glare",
+              "type": "midi-item",
+              "pass": "preItemRoll",
+              "priority": 50,
+              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Check Fell Glare\", {workflow});"
+            },
+            {
+              "name": "Resolve Fell Glare",
+              "type": "midi-item",
+              "pass": "rollFinished",
+              "priority": 50,
+              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Resolve Fell Glare\", {workflow});"
+            }
+          ],
+          "customConfig": [
+            {
+              "value": "playAnimation",
+              "label": "Play animation",
+              "type": "checkbox",
+              "default": true,
+              "category": "animation"
+            },
+            {
+              "value": "effectAnimation",
+              "label": "Fell Glare animation key or image path",
+              "type": "text",
+              "default": "jb2a.impact.009.purple",
+              "category": "animation"
+            }
+          ],
+          "config": {
+            "playAnimation": true,
+            "effectAnimation": "jb2a.impact.009.purple"
+          }
+        }
+      },
+      "folder": null,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!actors.items!d996b16770b15e17.steedFiendGlare0"
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "chris-premades": {
+      "version": "1.0"
+    },
+    "world": {
+      "faithfulSteedBond": {
+        "role": "steed",
+        "form": "fey",
+        "level": 2,
+        "manifested": false
+      }
+    }
+  },
+  "folder": null,
+  "_id": "d996b16770b15e17",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!actors!d996b16770b15e17"
+}

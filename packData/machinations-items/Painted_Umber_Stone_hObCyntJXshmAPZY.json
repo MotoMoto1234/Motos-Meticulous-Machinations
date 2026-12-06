@@ -1,0 +1,189 @@
+{
+  "_id": "hObCyntJXshmAPZY",
+  "name": "Painted Umber Stone",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "utilityPaiUmbSto": {
+        "_id": "utilityPaiUmbSto",
+        "name": "Activate Umber Stone",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "5977c0eec2edd334"
+          }
+        ]
+      },
+      "mmmUmberSpike001": {
+        "_id": "mmmUmberSpike001",
+        "name": "Fling Force Spike",
+        "type": "damage",
+        "activation": {
+          "type": "",
+          "override": true
+        },
+        "midiProperties": {
+          "automationOnly": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "range": {
+          "value": 60,
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "prompt": true,
+          "override": true
+        },
+        "damage": {
+          "includeBase": false,
+          "parts": [
+            {
+              "custom": {
+                "enabled": true,
+                "formula": "@prof"
+              },
+              "types": [
+                "force"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "painted-umber-stone",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "paintedUmberStone",
+        "version": "1.2",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonPaintedUmberStone"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "paintedStone": "umber"
+    }
+  },
+  "img": "icons/commodities/gems/gem-rough-rectangle-red.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 130600000,
+  "effects": [
+    {
+      "_id": "5977c0eec2edd334",
+      "name": "Painted Umber Stone",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "uncommonKind": "paintedStone",
+          "stone": "umber"
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_key": "!items.effects!hObCyntJXshmAPZY.5977c0eec2edd334"
+    }
+  ],
+  "_key": "!items!hObCyntJXshmAPZY"
+}

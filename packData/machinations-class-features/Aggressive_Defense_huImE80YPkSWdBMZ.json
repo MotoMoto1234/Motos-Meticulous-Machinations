@@ -1,0 +1,76 @@
+{
+  "name": "Aggressive Defense",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "aggressive-defense",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 10,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "aggressiveDefense",
+        "version": "1.0"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Spend Temporary HP for Damage",
+          "type": "midi-actor",
+          "pass": "damageRollComplete",
+          "priority": 300,
+          "macro": "let bulwarkEscape = value => String(value).replace(/[&<>]/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\"})[character]);\nlet bulwarkPanel = (title, body) => `<style>.application:has(.bulwark-dialog){width:min(540px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh !important}.application:has(.bulwark-dialog) .window-content{min-width:0;overflow-y:auto}.application:has(.bulwark-dialog) .form-button{height:auto !important;min-height:44px;white-space:normal}.application:has(.bulwark-dialog) .button-text,.application:has(.bulwark-dialog) .label-text{min-width:0;white-space:normal;overflow-wrap:anywhere}.application:has(.bulwark-dialog) label{min-width:0}</style><section class=\"bulwark-dialog\" style=\"box-sizing:border-box;padding:20px;border:1px solid #99b5c7;border-radius:12px;background:linear-gradient(140deg,#152335,#344653,#171e29);color:#edf3f8;line-height:1.6;overflow-wrap:anywhere\"><div style=\"font-size:10px;letter-spacing:3px;color:#bdd9e8\">STEEL &bull; RESOLVE &bull; THE UNBROKEN LINE</div><h2 style=\"border:0;color:#e2cb91\"><i class=\"fas fa-shield-alt\"></i> ${title}</h2>${body}</section>`;\n\nif (workflow.aborted || !workflow.hitTargets.size || !workflowUtils.isAttackType(workflow, \"attack\") || workflow.bulwarkAggressive) return;\nlet unarmed = workflow.activity.attack.type.classification === \"unarmed\";\nif (!unarmed && !(workflow.item.type === \"weapon\" && [\"simpleM\", \"martialM\"].includes(workflow.item.system.type.value))) return;\nif (!combatUtils.isOwnTurn(workflow.token)) return;\nlet turn = game.combat?.started ? game.combat.uuid + \":\" + game.combat.round + \":\" + game.combat.turn : workflow.id;\nif (trigger.entity.flags[\"chris-premades\"]?.bulwarkTurn === turn) return;\nlet maximum = Math.min(Math.floor((workflow.actor.classes.fighter?.system.levels ?? 0) / 2), workflow.actor.system.attributes.hp.temp ?? 0);\nif (maximum < 1) return;\nlet owner = socketUtils.firstOwner(workflow.actor);\nif (!owner?.active) return;\nlet choice = await dialogUtils.selectDialog(\"Aggressive Defense\", bulwarkPanel(\"Turn Resolve Into Force\", \"<p>Lose up to <strong>\" + maximum + \" Temporary Hit Points</strong> to deal that much extra damage to one creature you hit. This is a flat bonus; Critical Hits do not double it.</p>\"),\n    {label: \"Temporary Hit Points to lose\", name: \"amount\", options: {options: [{value: \"0\", label: \"Keep my defenses\"}, ...Array.from({length: maximum}, (_, index) => ({value: String(index + 1), label: String(index + 1)}))]}}, {userId: owner.id});\nlet amount = Number(choice);\nif (!Number.isInteger(amount) || amount < 1 || amount > maximum) return;\nlet target = workflow.hitTargets.first();\nif (workflow.hitTargets.size > 1) {\n    let selected = await dialogUtils.selectDocumentDialog(\"Aggressive Defense - Target\", bulwarkPanel(\"Focus the Blow\", \"<p>Choose one creature hit by this attack.</p>\"), Array.from(workflow.hitTargets).map(token => ({id: token.id, name: token.name, img: token.document.texture.src})), {userId: owner.id});\n    target = Array.from(workflow.hitTargets).find(token => token.id === selected?.id);\n    if (!target) return;\n}\nif (workflow.aborted || !combatUtils.isOwnTurn(workflow.token) || (game.combat?.started && turn !== game.combat.uuid + \":\" + game.combat.round + \":\" + game.combat.turn)\n    || trigger.entity.flags[\"chris-premades\"]?.bulwarkTurn === turn || workflow.actor.system.attributes.hp.temp < amount) return;\nawait genericUtils.update(workflow.actor, {\"system.attributes.hp.temp\": workflow.actor.system.attributes.hp.temp - amount});\nawait genericUtils.update(trigger.entity, {\"flags.chris-premades.bulwarkTurn\": turn});\nworkflow.bulwarkAggressive = {amount, targetUuid: target.document.uuid, separate: workflow.hitTargets.size > 1};\nif (!workflow.bulwarkAggressive.separate) await workflowUtils.bonusDamage(workflow, String(amount), {ignoreCrit: true, damageType: workflow.defaultDamageType});\n"
+        },
+        {
+          "name": "Resolve Multi-target Aggressive Defense",
+          "type": "midi-actor",
+          "pass": "rollFinished",
+          "priority": 300,
+          "macro": "let state = workflow.bulwarkAggressive;\nif (workflow.aborted || !state?.separate || state.resolved) return;\nstate.resolved = true;\nlet target = Array.from(workflow.hitTargets).find(token => token.document.uuid === state.targetUuid);\nif (!target) return;\nlet data = {name: \"Aggressive Defense\", type: \"feat\", img: trigger.entity.img, system: {description: {value: \"\"}, activities: {\n    bulwarkDamage001: {_id: \"bulwarkDamage001\", type: \"damage\", activation: {type: \"special\", value: 0, override: true}, consumption: {targets: [], spellSlot: false},\n        target: {affects: {type: \"creature\", count: \"1\"}, template: {}, override: true}, range: {units: \"spec\", override: true},\n        damage: {critical: {allow: false}, parts: [{types: [workflow.defaultDamageType], custom: {enabled: true, formula: String(state.amount)}, scaling: {mode: \"\"}}]}, midiProperties: {confirmTargets: \"never\"}}\n}}};\nawait workflowUtils.syntheticItemDataRoll(data, workflow.actor, [target], {options: {workflowOptions: {noProvokeReaction: true, allowIncapacitated: true}}});\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/equipment/finger/ring-bone-teeth.webp",
+  "folder": "5dfe171b307a1e06",
+  "_id": "huImE80YPkSWdBMZ",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!huImE80YPkSWdBMZ"
+}

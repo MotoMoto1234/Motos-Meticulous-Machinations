@@ -1,0 +1,17 @@
+{
+  "_id": "2e0abee0c8ba9f3f",
+  "name": "Other Consumables",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 7000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!2e0abee0c8ba9f3f"
+}

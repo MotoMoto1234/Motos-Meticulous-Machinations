@@ -1,0 +1,92 @@
+{
+  "name": "Guardian Coil",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "guardian-coil",
+    "source": {
+      "page": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 6,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "guardianCoil",
+        "version": "1.0",
+        "rules": "legacy",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Guardian Coil animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "coilAnimation",
+          "label": "Tentacle to target animation key or filepath",
+          "type": "text",
+          "default": "jb2a.energy_strands.range.standard.blue.04",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "coilAnimation": "jb2a.energy_strands.range.standard.blue.04"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Guardian Coil: Offer for an ally",
+          "type": "midi-actor",
+          "pass": "sceneApplyDamage",
+          "priority": 230,
+          "macro": "const coil = game.modules.get(\"motos-meticulous-machinations\")?.api?.guardianCoil;\nawait coil?.offer({trigger, workflow, ditem});"
+        },
+        {
+          "name": "Guardian Coil: Offer for self",
+          "type": "midi-actor",
+          "pass": "targetApplyDamage",
+          "priority": 230,
+          "macro": "const coil = game.modules.get(\"motos-meticulous-machinations\")?.api?.guardianCoil;\nawait coil?.offer({trigger, workflow, ditem});"
+        }
+      ]
+    }
+  },
+  "img": "icons/commodities/biological/tentacle-yellow.webp",
+  "folder": "ab6a0aec25ca4727",
+  "_id": "4ab5437cf028d3f2",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!4ab5437cf028d3f2"
+}

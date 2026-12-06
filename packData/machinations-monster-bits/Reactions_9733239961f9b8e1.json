@@ -1,0 +1,17 @@
+{
+  "_id": "9733239961f9b8e1",
+  "name": "Reactions",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 1000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!9733239961f9b8e1"
+}

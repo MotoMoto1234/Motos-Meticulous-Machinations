@@ -1,0 +1,201 @@
+{
+  "name": "Eldritch Invocations: Repelling Blast",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {
+      "repelChoose00001": {
+        "name": "Choose Cantrip",
+        "type": "utility",
+        "_id": "repelChoose00001",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Choose the cantrip empowered by this invocation"
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self",
+            "count": "",
+            "choice": false
+          },
+          "template": {
+            "type": "",
+            "units": "ft",
+            "contiguous": false
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "repelling-blast",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 2,
+      "repeatable": true
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": "eldritchInvocation"
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "forceCEOff": true
+    },
+    "midiProperties": {
+      "confirmTargets": "default"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "repellingBlast",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Choose Repelling Cantrip",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let feature = trigger.entity;\nlet cantrips = workflow.actor.items.filter(spell => spell.type === \"spell\" && spell.system.level === 0 && (\n    spell.system.activities.some(activity => activity.type === \"attack\") ||\n    [\"boomingBlade\", \"greenFlameBlade\", \"eldritchBlast\"].includes(genericUtils.getIdentifier(spell))\n));\nlet escape = value => String(value).replace(/[&<>\"']/g, char => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", \"\\\"\": \"&quot;\", \"'\": \"&#39;\"}[char]));\nif (!cantrips.length) return ui.notifications.warn(\"No attack cantrips were found on this actor.\");\nlet selected = await dialogUtils.buttonDialog(feature.name,\n    `<div style=\"padding:16px;border:1px solid #9478df;border-radius:12px;background:linear-gradient(135deg,#171127,#153739);color:#eee7ff;overflow-wrap:anywhere\"><h2 style=\"color:#d4baff\">Shape the Unseen Force</h2><p>Choose the known <strong>Warlock attack cantrip</strong> empowered by this invocation. Confirm that the cantrip qualifies for your character.</p><p>Each eligible hit can push a Large or smaller creature 5 or 10 feet.</p></div>`,\n    cantrips.sort((a, b) => a.name.localeCompare(b.name)).map(spell => [escape(spell.name), spell.id, {image: spell.img}]),\n    {userId: socketUtils.firstOwner(workflow.actor, true)});\nlet spell = cantrips.find(spell => spell.id === selected);\nif (!spell) return;\nawait genericUtils.setFlag(feature, \"chris-premades\", \"repellingBlastSelection\", {id: spell.id, name: spell.name});\nui.notifications.info(`Repelling Blast now empowers ${spell.name}.`);\n"
+        },
+        {
+          "name": "Repelling Blast Push",
+          "type": "midi-actor",
+          "pass": "rollFinished",
+          "priority": 60,
+          "macro": "let feature = trigger.entity;\nlet selection = feature.flags[\"chris-premades\"]?.repellingBlastSelection;\nif (!selection || !workflow.attackRoll || !workflow.token || !workflow.hitTargets?.size) return;\nlet bladeCantrip = workflow.item.flags[\"chris-premades\"]?.bladeCantrip;\nlet selectedSpell = workflow.actor.items.get(selection.id);\nif (!selectedSpell) return;\nlet matches = bladeCantrip ? bladeCantrip === selectedSpell.name :\n    workflow.item.type === \"spell\" && workflow.item.system.level === 0 &&\n    (workflow.item.id === selectedSpell.id || workflow.item.name === selectedSpell.name);\nif (!matches) return;\nworkflow.repellingBlastHandled ??= new Set();\nlet escape = value => String(value).replace(/[&<>\"']/g, char => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", \"\\\"\": \"&quot;\", \"'\": \"&#39;\"}[char]));\nfor (let target of workflow.hitTargets) {\n    let key = `${selectedSpell.id}:${target.document.uuid}`;\n    if (!target.actor || actorUtils.getSize(target.actor) > 3 || workflow.repellingBlastHandled.has(key)) continue;\n    workflow.repellingBlastHandled.add(key);\n    let distance = await dialogUtils.buttonDialog(feature.name,\n        `<div style=\"padding:16px;border:1px solid #9478df;border-radius:12px;background:linear-gradient(135deg,#171127,#153739);color:#eee7ff;overflow-wrap:anywhere\"><h2 style=\"color:#d4baff\">Cast Them Back</h2><p><strong>${escape(selectedSpell.name)}</strong> struck <strong>${escape(target.name)}</strong>. Unleash a wave of force straight away from ${escape(workflow.token.name)}.</p><p>A wall or another token at the same elevation stops the push and deals <strong>1d6 Bludgeoning</strong> to the pushed creature.</p></div>`,\n        [[\"Push 5 feet\", 5], [\"Push 10 feet\", 10], [\"Leave them there\", \"skip\"]],\n        {userId: socketUtils.firstOwner(workflow.actor, true)});\n    if (![5, 10].includes(Number(distance))) continue;\n    if (!canvas.tokens.get(target.id) || !canvas.tokens.get(workflow.token.id)) continue;\n    let bulwark = itemUtils.getItemByIdentifier(target.actor, \"bulwark\");\n    if (bulwark && !actorUtils.hasUsedReaction(target.actor)) {\n        let resist = await dialogUtils.confirm(bulwark.name, \"CHRISPREMADES.Macros.Bulwark.Use\", {userId: socketUtils.firstOwner(target.actor, true)});\n        if (resist) {\n            await workflowUtils.completeItemUse(bulwark);\n            continue;\n        }\n    }\n    let start = {x: target.center.x, y: target.center.y};\n    let dx = start.x - workflow.token.center.x;\n    let dy = start.y - workflow.token.center.y;\n    let length = Math.hypot(dx, dy);\n    if (!length) {\n        ui.notifications.warn(\"Repelling Blast cannot determine a push direction for overlapping centers.\");\n        continue;\n    }\n    let pixels = Number(distance) / canvas.dimensions.distance * canvas.dimensions.size;\n    let blockers = canvas.tokens.placeables.filter(other => other.id !== target.id &&\n        Math.abs(Number(other.document.elevation ?? 0) - Number(target.document.elevation ?? 0)) < 0.01);\n    let overlaps = (point, other) => point.x - target.w / 2 < other.x + other.w - 0.01 &&\n        point.x + target.w / 2 > other.x + 0.01 &&\n        point.y - target.h / 2 < other.y + other.h - 0.01 &&\n        point.y + target.h / 2 > other.y + 0.01;\n    blockers = blockers.filter(other => !overlaps(start, other));\n    let blocked = point => target.checkCollision(point, {origin: start, type: \"move\", mode: \"any\"}) ||\n        blockers.some(other => overlaps(point, other));\n    let at = fraction => ({x: start.x + dx / length * pixels * fraction, y: start.y + dy / length * pixels * fraction});\n    let steps = Math.max(1, Math.ceil(pixels));\n    let safe = 0;\n    let collision = false;\n    for (let step = 1; step <= steps; step++) {\n        let next = step / steps;\n        if (blocked(at(next))) {\n            let upper = next;\n            for (let iteration = 0; iteration < 12; iteration++) {\n                let middle = (safe + upper) / 2;\n                if (blocked(at(middle))) upper = middle;\n                else safe = middle;\n            }\n            collision = true;\n            break;\n        }\n        safe = next;\n    }\n    let end = at(safe);\n    if (safe > 0) {\n        let grapples = effectUtils.getAllEffectsByIdentifier(target.actor, \"grappled\")\n            .concat(effectUtils.getAllEffectsByIdentifier(target.actor, \"grappling\"));\n        for (let effect of grapples) await genericUtils.remove(effect);\n        if (grapples.length) await genericUtils.sleep(250);\n        let waypoint = {x: end.x - target.w / 2, y: end.y - target.h / 2,\n            elevation: target.document.elevation, action: \"displace\"};\n        await genericUtils.updateEmbeddedDocuments(target.document.parent, \"Token\", [{_id: target.id}], {\n            movement: {[target.id]: {waypoints: [waypoint], autoRotate: false, showRuler: false}}\n        });\n    }\n    if (collision) {\n        let roll = await new CONFIG.Dice.DamageRoll(\"1d6\", {}, {type: \"bludgeoning\", isCritical: false}).evaluate();\n        await roll.toMessage({speaker: ChatMessage.implementation.getSpeaker({actor: workflow.actor, token: workflow.token}),\n            flavor: `Repelling Blast — ${escape(target.name)}: collision damage`});\n        await workflowUtils.applyDamage([target], roll.total, \"bludgeoning\");\n    }\n}\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/fire/explosion-embers-evade-silhouette.webp",
+  "folder": "e1fc373e974d6a5c",
+  "_id": "BXrGsNBEFtQ0lkJJ",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!BXrGsNBEFtQ0lkJJ"
+}

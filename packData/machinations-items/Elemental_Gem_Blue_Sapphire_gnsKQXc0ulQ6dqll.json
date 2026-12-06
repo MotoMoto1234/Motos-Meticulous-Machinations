@@ -1,0 +1,202 @@
+{
+  "_id": "gnsKQXc0ulQ6dqll",
+  "name": "Elemental Gem (Blue Sapphire)",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilityEleGeBlSa": {
+        "_id": "utilityEleGeBlSa",
+        "name": "Break Gem",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [],
+        "profiles": [
+          {
+            "_id": "855161845b0195e5",
+            "name": "Break Gem",
+            "count": "1",
+            "uuid": "Compendium.dnd5e.actors24.Actor.mmAirElemental00"
+          }
+        ],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        }
+      },
+      "a3d79516649e474f": {
+        "_id": "a3d79516649e474f",
+        "name": "Open Summon",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      },
+      "7c4ab107b1b87694": {
+        "_id": "7c4ab107b1b87694",
+        "name": "Dismiss Summon",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "elemental-gem-blue-sapphire",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "elementalGemBlueSapphire",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonElementalGemBlueSapphire"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Break Gem",
+        "summon": "actors24.mmAirElemental00",
+        "seconds": 3600,
+        "dismiss": true,
+        "range": 5,
+        "retainSummon": true,
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/commodities/gems/gem-rough-square-blue.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 4100000,
+  "effects": [],
+  "_key": "!items!gnsKQXc0ulQ6dqll"
+}

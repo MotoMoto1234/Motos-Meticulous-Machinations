@@ -1,0 +1,306 @@
+{
+  "name": "Faithful Steed",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {
+      "steedBindBond001": {
+        "_id": "steedBindBond001",
+        "name": "Bind Permanent Steed",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "template": {},
+          "affects": {
+            "type": "self",
+            "count": "1",
+            "choice": false
+          },
+          "prompt": false,
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        },
+        "roll": {
+          "formula": "",
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "steedFreeCast001": {
+        "_id": "steedFreeCast001",
+        "name": "Cast Find Steed (Free)",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "template": {},
+          "affects": {
+            "type": "self",
+            "count": "1",
+            "choice": false
+          },
+          "prompt": false,
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        },
+        "roll": {
+          "formula": "",
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "steedRefresh0001": {
+        "_id": "steedRefresh0001",
+        "name": "Refresh Bond",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "template": {},
+          "affects": {
+            "type": "self",
+            "count": "1",
+            "choice": false
+          },
+          "prompt": false,
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        },
+        "roll": {
+          "formula": "",
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "steedMount000001": {
+        "_id": "steedMount000001",
+        "name": "Mount / Dismount",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "template": {},
+          "affects": {
+            "type": "self",
+            "count": "1",
+            "choice": false
+          },
+          "prompt": false,
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        },
+        "roll": {
+          "formula": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "faithful-steed",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 5,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": [],
+        "item": []
+      }
+    },
+    "midi-qol": {},
+    "chris-premades": {
+      "info": {
+        "identifier": "faithfulSteed",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": false
+      },
+      "embeddedMacros": [
+        {
+          "name": "Faithful Steed Controls",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Faithful Steed Controls\", {workflow});"
+        },
+        {
+          "name": "Catch Spell Healing",
+          "type": "midi-actor",
+          "pass": "targetApplyDamage",
+          "priority": 100,
+          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Catch Spell Healing\", {workflow, trigger, ditem});"
+        },
+        {
+          "name": "Share Spell Healing",
+          "type": "midi-actor",
+          "pass": "targetRollFinished",
+          "priority": 50,
+          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Share Spell Healing\", {workflow, trigger});"
+        },
+        {
+          "name": "Synchronize the Steed",
+          "type": "combat",
+          "pass": "turnStart",
+          "priority": 50,
+          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Synchronize the Steed\", {trigger});"
+        },
+        {
+          "name": "End Fell Glare",
+          "type": "combat",
+          "pass": "turnEnd",
+          "priority": 50,
+          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"End Fell Glare\", {trigger});"
+        },
+        {
+          "name": "Clear Fell Glare at Combat End",
+          "type": "combat",
+          "pass": "combatEnd",
+          "priority": 50,
+          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Clear Fell Glare at Combat End\", {trigger});"
+        },
+        {
+          "name": "Recover Form Power",
+          "type": "rest",
+          "pass": "long",
+          "priority": 50,
+          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Recover Form Power\", {actor});"
+        }
+      ]
+    }
+  },
+  "img": "icons/environment/creatures/horse-tan.webp",
+  "folder": "2c8489994e4dd117",
+  "_id": "PBR02ik9wydXSXup",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!PBR02ik9wydXSXup"
+}

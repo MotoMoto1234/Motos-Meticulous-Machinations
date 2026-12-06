@@ -1,0 +1,195 @@
+{
+  "_id": "Knl4mZVyxklhHr8q",
+  "name": "Language Lore",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilityLanguLore": {
+        "_id": "utilityLanguLore",
+        "name": "Drink Yourself",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "ClG8jR6F2sjYzLms"
+          }
+        ]
+      },
+      "a8e6b6b9002d3ee7": {
+        "_id": "a8e6b6b9002d3ee7",
+        "name": "Feed To Other",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "special": "A creature other than yourself"
+          }
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "ClG8jR6F2sjYzLms"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "language-lore",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "languageLore",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonLanguageLore"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmFeedToOther": "a8e6b6b9002d3ee7"
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 6700000,
+  "effects": [
+    {
+      "_id": "ClG8jR6F2sjYzLms",
+      "name": "Language Lore · Understand literal spoken language",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {},
+      "changes": [
+        {
+          "key": "system.traits.languages.custom",
+          "mode": 0,
+          "value": "Understands the literal meaning of any spoken language heard",
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "midi-qol": {
+          "forceCEOff": true
+        }
+      },
+      "_key": "!items.effects!Knl4mZVyxklhHr8q.ClG8jR6F2sjYzLms"
+    }
+  ],
+  "_key": "!items!Knl4mZVyxklhHr8q"
+}

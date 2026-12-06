@@ -1,0 +1,121 @@
+{
+  "_id": "bcb01c91ec1b85a8",
+  "name": "Unbreakable Firearm Bullet",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "fef0f350c4e74292": {
+        "_id": "fef0f350c4e74292",
+        "name": "Retrieve Ammunition",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [],
+        "midiProperties": {
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "unbreakable-firearm-bullet",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "firearmBullet"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "unbreakableFirearmBullet",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "embeddedActivityMacros": {
+        "fef0f350c4e74292": [
+          {
+            "type": "midi-item",
+            "name": "Retrieve Ammunition",
+            "pass": "rollFinished",
+            "priority": 50,
+            "macro": "return await game.modules.get(\"motos-meticulous-machinations\").api.unbreakableAmmunition.retrieve(workflow);"
+          }
+        ]
+      }
+    },
+    "motos-meticulous-machinations": {
+      "unbreakableRecovery": {
+        "activity": "fef0f350c4e74292"
+      }
+    }
+  },
+  "img": "icons/weapons/ammunition/bullets-cartridge-shell-gray.webp",
+  "folder": "b4222426f6a9f0bf",
+  "sort": 14800000,
+  "_key": "!items!bcb01c91ec1b85a8"
+}

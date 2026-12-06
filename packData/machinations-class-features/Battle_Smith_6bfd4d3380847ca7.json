@@ -1,0 +1,17 @@
+{
+  "_id": "6bfd4d3380847ca7",
+  "name": "Battle Smith",
+  "type": "Item",
+  "folder": "6152751086d68ea9",
+  "sorting": "a",
+  "sort": 2000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!6bfd4d3380847ca7"
+}

@@ -1,0 +1,80 @@
+{
+  "_id": "8YSXSaD05E9mDCfW",
+  "name": "Dispelling Sling Bullets",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "dispelling-sling-bullets",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": []
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "slingBullet"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "dispellingSlingBullets",
+        "version": "1.2",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommonAmmo": "dispel"
+    },
+    "dae": {
+      "macro": {
+        "name": "Dispelling Sling Bullets",
+        "type": "script",
+        "scope": "global",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.selected(workflow, macroItem, midiData.macroPass);"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[preDamageApplication]ItemMacro,[postRollFinished]ItemMacro"
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "ff461972e40972ad",
+  "sort": 0,
+  "_key": "!items!8YSXSaD05E9mDCfW"
+}

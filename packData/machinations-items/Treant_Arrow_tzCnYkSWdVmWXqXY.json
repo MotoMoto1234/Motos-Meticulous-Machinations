@@ -1,0 +1,144 @@
+{
+  "_id": "tzCnYkSWdVmWXqXY",
+  "name": "Treant Arrow",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "c0e17b7217ec8536",
+      "type": "base",
+      "name": "Treant Vines",
+      "img": "icons/weapons/ammunition/arrow-broadhead-green.webp",
+      "transfer": false,
+      "disabled": false,
+      "duration": {},
+      "statuses": [
+        "restrained"
+      ],
+      "changes": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_key": "!items.effects!tzCnYkSWdVmWXqXY.c0e17b7217ec8536"
+    }
+  ],
+  "system": {
+    "activities": {
+      "c0e17b7217ec8536": {
+        "_id": "c0e17b7217ec8536",
+        "name": "Treant Vines",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [
+          {
+            "_id": "c0e17b7217ec8536",
+            "onSave": false
+          }
+        ],
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "magicEffect": true
+        }
+      }
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "treant-arrow",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": []
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "arrow"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "treantArrow",
+        "version": "1.2",
+        "rules": "legacy"
+      },
+      "activityIdentifiers": {
+        "ammunitionRider": "c0e17b7217ec8536"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommonAmmo": "treant"
+    },
+    "dae": {
+      "macro": {
+        "name": "Treant Arrow",
+        "type": "script",
+        "scope": "global",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.selected(workflow, macroItem, midiData.macroPass);"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[preDamageApplication]ItemMacro,[postRollFinished]ItemMacro"
+    }
+  },
+  "img": "icons/weapons/ammunition/arrow-broadhead-green.webp",
+  "folder": "31e9da14a1a0a8be",
+  "sort": -75000,
+  "_key": "!items!tzCnYkSWdVmWXqXY"
+}

@@ -1,0 +1,73 @@
+{
+  "_id": "mmmSeveredBoon01",
+  "name": "Boon: Severed Reaction",
+  "img": "icons/consumables/potions/vial-ornet-silver-black.webp",
+  "type": "feat",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "severed-reaction-boon",
+    "activities": {},
+    "source": {
+      "rules": "2024"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "mmmSeveredMore01",
+      "name": "Boon: Severed Reaction",
+      "img": "icons/consumables/potions/vial-ornet-silver-black.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "description": "",
+      "statuses": [],
+      "changes": [
+        {
+          "key": "flags.midi-qol.actions.reactionsMax",
+          "value": "2",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "severedReactionBoon": true
+        }
+      },
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!mmmSeveredBoon01.mmmSeveredMore01"
+    }
+  ],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "severedReactionBoon",
+        "version": "1.0",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "severedReactionBoon": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "folder": "59077598723f1e06",
+  "sort": 0,
+  "_key": "!items!mmmSeveredBoon01"
+}

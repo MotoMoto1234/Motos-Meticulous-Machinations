@@ -1,0 +1,17 @@
+{
+  "_id": "ffc18dcf4024c6ee",
+  "name": "Wild Magic",
+  "type": "Item",
+  "folder": "d3b4d9f63ee6e657",
+  "sorting": "a",
+  "sort": 2000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!ffc18dcf4024c6ee"
+}

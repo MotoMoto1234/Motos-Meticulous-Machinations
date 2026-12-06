@@ -1,0 +1,162 @@
+{
+  "_id": "sMhnHRYA8fY6Zlin",
+  "name": "Flammable Tincture",
+  "type": "equipment",
+  "effects": [
+    {
+      "_id": "e003a4f3e0b2093c",
+      "type": "base",
+      "name": "Flammable Tincture",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "value": "-fire",
+          "mode": 2,
+          "priority": 20
+        },
+        {
+          "key": "system.traits.di.value",
+          "value": "-fire",
+          "mode": 2,
+          "priority": 20
+        },
+        {
+          "key": "system.traits.dv.value",
+          "value": "fire",
+          "mode": 2,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_key": "!items.effects!sMhnHRYA8fY6Zlin.e003a4f3e0b2093c"
+    }
+  ],
+  "system": {
+    "activities": {
+      "saveFlammaTinctu": {
+        "_id": "saveFlammaTinctu",
+        "name": "Throw Tincture",
+        "type": "save",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": 30,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "e003a4f3e0b2093c",
+            "onSave": false
+          }
+        ],
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "10"
+          }
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "flammable-tincture",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "flammableTincture",
+        "version": "1.0",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {}
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 15400000,
+  "_key": "!items!sMhnHRYA8fY6Zlin"
+}

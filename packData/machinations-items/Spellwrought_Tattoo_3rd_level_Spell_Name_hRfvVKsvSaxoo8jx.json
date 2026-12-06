@@ -1,0 +1,122 @@
+{
+  "_id": "hRfvVKsvSaxoo8jx",
+  "name": "Spellwrought Tattoo, 3rd level(Spell Name)",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "dcac51b65573c69e": {
+        "_id": "dcac51b65573c69e",
+        "name": "Choose Inscribed Spell",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "spellwrought-tattoo-3rd-level",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "spellwroughtTattoo3rdLevelSpellName",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonSpellwroughtTattoo3rdLevelSpellName"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Choose Inscribed Spell",
+        "noSpend": true,
+        "special": "inscribe",
+        "level": 3,
+        "attack": 7,
+        "dc": 15,
+        "seconds": 0,
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/magic/light/explosion-star-small-orange.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 4200000,
+  "effects": [],
+  "_key": "!items!hRfvVKsvSaxoo8jx"
+}

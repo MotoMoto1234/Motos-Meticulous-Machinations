@@ -1,0 +1,136 @@
+{
+  "_id": "xVBmfsE1LVLz8BAO",
+  "name": "Scroll of Tarrasque Summoning",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "aa47e00847d59411": {
+        "_id": "aa47e00847d59411",
+        "type": "summon",
+        "name": "Summon Tarrasque",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "space"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "value": 1,
+          "units": "mi",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": [],
+        "profiles": [
+          {
+            "_id": "5b90118b342304e9",
+            "name": "Tarrasque",
+            "count": "1",
+            "uuid": "Compendium.dnd5e.monsters.Actor.KCvt4FdOVJbuZ3T0"
+          }
+        ],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "scroll-of-tarrasque-summoning",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "scroll",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "scrollOfTarrasqueSummoning",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmLegendaryScrollOfTarrasqueSummoning"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/sundries/scrolls/scroll-bound-skull-blue.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 9651563,
+  "effects": [],
+  "_key": "!items!xVBmfsE1LVLz8BAO"
+}

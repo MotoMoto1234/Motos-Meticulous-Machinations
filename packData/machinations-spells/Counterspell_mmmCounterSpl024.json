@@ -1,0 +1,171 @@
+{
+  "_id": "mmmCounterSpl024",
+  "name": "Counterspell",
+  "type": "spell",
+  "img": "icons/magic/unholy/hands-circle-light-green.webp",
+  "effects": [],
+  "system": {
+    "identifier": "counterspell",
+    "source": {
+      "rules": "2024"
+    },
+    "level": 3,
+    "school": "abj",
+    "method": "spell",
+    "prepared": 0,
+    "activation": {
+      "type": "reaction",
+      "value": 1
+    },
+    "range": {
+      "value": "60",
+      "units": "ft"
+    },
+    "properties": [
+      "somatic"
+    ],
+    "duration": {
+      "units": "inst"
+    },
+    "target": {
+      "affects": {
+        "type": "creature",
+        "count": "1"
+      },
+      "template": {}
+    },
+    "uses": {
+      "max": "",
+      "recovery": [],
+      "spent": 0
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "activities": {
+      "mmmCounterCast01": {
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1"
+            }
+          ],
+          "spellSlot": true,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "otherActivityId": "none",
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false,
+          "autoConsume": false,
+          "automationOnly": true
+        },
+        "_id": "mmmCounterCast01",
+        "type": "utility",
+        "name": "Cast Counterspell",
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "useConditionText": "false"
+      },
+      "mmmCounterSave01": {
+        "consumption": {
+          "targets": [],
+          "spellSlot": true,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "otherActivityId": "none",
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false,
+          "autoConsume": false
+        },
+        "_id": "mmmCounterSave01",
+        "type": "save",
+        "name": "Counterspell (Manual Save)",
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "value": "60",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "parts": [],
+          "onSave": "none"
+        },
+        "useConditionText": "false"
+      }
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "counterspell2024",
+        "rules": "modern",
+        "version": "1.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "folder": "7699ff42ee76ebf4",
+  "sort": 0,
+  "_key": "!items!mmmCounterSpl024"
+}

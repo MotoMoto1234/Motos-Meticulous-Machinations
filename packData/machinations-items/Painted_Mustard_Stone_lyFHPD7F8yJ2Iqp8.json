@@ -1,0 +1,146 @@
+{
+  "_id": "lyFHPD7F8yJ2Iqp8",
+  "name": "Painted Mustard Stone",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "utilityPaiMusSto": {
+        "_id": "utilityPaiMusSto",
+        "name": "Activate Mustard Stone",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "value": "1",
+          "units": "hour",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "c658889abf239741"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "painted-mustard-stone",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "paintedMustardStone",
+        "version": "1.2",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonPaintedMustardStone"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "paintedStone": "mustard"
+    }
+  },
+  "img": "icons/commodities/gems/gem-rough-square-yellow.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 145300000,
+  "effects": [
+    {
+      "_id": "c658889abf239741",
+      "name": "Painted Mustard Stone",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "uncommonKind": "paintedStone",
+          "stone": "mustard"
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_key": "!items.effects!lyFHPD7F8yJ2Iqp8.c658889abf239741"
+    }
+  ],
+  "_key": "!items!lyFHPD7F8yJ2Iqp8"
+}

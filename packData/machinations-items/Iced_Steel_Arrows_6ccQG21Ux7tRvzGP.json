@@ -1,0 +1,89 @@
+{
+  "_id": "6ccQG21Ux7tRvzGP",
+  "name": "Iced Steel Arrows",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "iced-steel-arrows",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "arrow"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "icedSteelArrows",
+        "version": "1.1",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Use with Ranged Weapon",
+        "ammo": "iced",
+        "granted": []
+      }
+    },
+    "dae": {
+      "macro": {
+        "name": "Iced Steel Arrows",
+        "type": "script",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.icedSteel(workflow, macroItem);"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postDamageRoll]ItemMacro"
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "d9ff6bf4c54f584e",
+  "sort": 0,
+  "_key": "!items!6ccQG21Ux7tRvzGP"
+}

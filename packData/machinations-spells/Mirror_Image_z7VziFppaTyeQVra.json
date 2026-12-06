@@ -1,0 +1,383 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "mirrorCast000001": {
+        "_id": "mirrorCast000001",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "sort": 0,
+        "useConditionText": "",
+        "effectConditionText": "",
+        "useConditionReason": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": false,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "forceDamageDialog": "false",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "otherActivityAsParentType": true,
+        "name": "Cast Mirror Image"
+      },
+      "mirrorAdjust0001": {
+        "_id": "mirrorAdjust0001",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "uses": {
+          "max": "3",
+          "spent": 3,
+          "recovery": []
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "sort": 100000,
+        "useConditionText": "",
+        "effectConditionText": "",
+        "useConditionReason": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": false,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "forceDamageDialog": "false",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "otherActivityAsParentType": true,
+        "name": "Adjust Images"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "mirror-image",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "ability": "",
+    "activation": {
+      "type": "action",
+      "condition": "",
+      "value": 1
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "level": 2,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "somatic"
+    ],
+    "range": {
+      "units": "self",
+      "special": ""
+    },
+    "school": "ill",
+    "target": {
+      "affects": {
+        "type": "self",
+        "count": "",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "units": "ft",
+        "contiguous": false,
+        "type": ""
+      }
+    },
+    "method": "spell",
+    "prepared": 0,
+    "sourceClass": ""
+  },
+  "effects": [],
+  "name": "Mirror Image",
+  "flags": {
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "midi-qol": {
+      "effectActivation": false,
+      "forceCEOff": false,
+      "forceCEOn": false,
+      "rollAttackPerTarget": "default",
+      "itemCondition": "",
+      "effectCondition": "",
+      "AoETargetType": "any",
+      "AoETargetTypeIncludeSelf": true,
+      "autoTarget": "default",
+      "removeAttackDamageButtons": "default",
+      "reactionCondition": "",
+      "otherCondition": ""
+    },
+    "midiProperties": {
+      "nodam": false,
+      "fulldam": false,
+      "halfdam": false,
+      "rollOther": false,
+      "critOther": false,
+      "magicdam": false,
+      "magiceffect": false,
+      "concentration": false,
+      "toggleEffect": false,
+      "ignoreTotalCover": false,
+      "autoFailFriendly": false,
+      "offHandWeapon": false,
+      "autoSaveFriendly": false,
+      "confirmTargets": "default",
+      "noConcentrationCheck": false,
+      "idr": false,
+      "idi": false,
+      "idv": false,
+      "ida": false
+    },
+    "core": {},
+    "chris-premades": {
+      "info": {
+        "identifier": "mirrorImageEditable",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "mirrorImageCast": "mirrorCast000001",
+        "mirrorImageAdjust": "mirrorAdjust0001"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Use TokenMagic Duplicate Visuals",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true
+      },
+      "embeddedMacros": [
+        {
+          "name": "Cast or Correct Mirror Image",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let mirrorCounterId = \"mirrorAdjust0001\";\nlet mirrorIdentifier = \"mirrorImageEditable\";\nlet mirrorCount = spell => Math.max(0, Math.min(3, 3 - Number(spell.system.activities.get(mirrorCounterId)?.uses.spent ?? 3)));\nlet mirrorState = spell => spell.flags[\"chris-premades\"]?.mirrorImageState;\nlet mirrorEffects = actor => actorUtils.getEffects(actor).filter(effect => effect.flags[\"chris-premades\"]?.info?.identifier === mirrorIdentifier);\nlet mirrorEscape = value => foundry.utils.escapeHTML(String(value ?? \"\"));\nfunction mirrorPanel(title, body) {\n    return `<style>\n    .application:has(.mirror-image-dialog){width:min(490px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.mirror-image-dialog) .window-content{overflow:auto;min-width:0}\n    .application:has(.mirror-image-dialog) :is(p,label,button,.form-group){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n    .application:has(.mirror-image-dialog) button.form-button{height:auto;min-height:40px;padding:8px}\n    </style><section class=\"mirror-image-dialog\" style=\"padding:20px;border:1px solid #bcb4dd;border-radius:14px;background:linear-gradient(135deg,#252c40,#352642 50%,#182b38);color:#f0edfa;line-height:1.55\"><small style=\"letter-spacing:3px;color:#c9b9ef\">MIRROR IMAGE</small><h2 style=\"color:#eee8ff;border:0;margin:12px 0\">${title}</h2>${body}</section>`;\n}\nasync function mirrorVisual(spell, count) {\n    if (!itemUtils.getConfig(spell, \"playAnimation\") || !globalThis.TokenMagic) return;\n    try {\n        for (let token of spell.actor.getActiveTokens()) {\n            if (globalThis.TokenMagic.hasFilterId(token, \"images\")) {\n                await globalThis.TokenMagic.updateFiltersByPlaceable(token, [{filterId: \"images\", filterType: \"images\", nbImage: count + 1}]);\n            }\n        }\n    } catch (error) {\n        console.warn(\"Mirror Image visual update failed\", error);\n    }\n}\nasync function mirrorWriteCount(spell, count) {\n    await genericUtils.update(spell, {[`system.activities.${mirrorCounterId}.uses.spent`]: 3 - count});\n}\n\nlet mirrorEffectData = {\"_id\":\"mirrorEffect0001\",\"name\":\"Mirror Image\",\"img\":\"icons/magic/defensive/illusion-evasion-echo-purple.webp\",\"type\":\"base\",\"transfer\":false,\"disabled\":false,\"description\":\"\",\"statuses\":[],\"duration\":{\"seconds\":60},\"changes\":[{\"key\":\"macro.tokenMagic\",\"mode\":0,\"value\":\"images\",\"priority\":20}],\"flags\":{\"dae\":{\"showIcon\":true,\"stackable\":\"noneName\",\"specialDuration\":[]},\"chris-premades\":{\"info\":{\"identifier\":\"mirrorImageEditable\"},\"embeddedMacros\":[{\"name\":\"Check Images Before Hit Reactions\",\"type\":\"midi-actor\",\"pass\":\"targetPreAttackRollConfig\",\"priority\":50,\"macro\":\"let mirrorCounterId = \\\"mirrorAdjust0001\\\";\\nlet mirrorIdentifier = \\\"mirrorImageEditable\\\";\\nlet mirrorCount = spell => Math.max(0, Math.min(3, 3 - Number(spell.system.activities.get(mirrorCounterId)?.uses.spent ?? 3)));\\nlet mirrorState = spell => spell.flags[\\\"chris-premades\\\"]?.mirrorImageState;\\nlet mirrorEffects = actor => actorUtils.getEffects(actor).filter(effect => effect.flags[\\\"chris-premades\\\"]?.info?.identifier === mirrorIdentifier);\\nlet mirrorEscape = value => foundry.utils.escapeHTML(String(value ?? \\\"\\\"));\\nfunction mirrorPanel(title, body) {\\n    return `<style>\\n    .application:has(.mirror-image-dialog){width:min(490px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.mirror-image-dialog) .window-content{overflow:auto;min-width:0}\\n    .application:has(.mirror-image-dialog) :is(p,label,button,.form-group){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\\n    .application:has(.mirror-image-dialog) button.form-button{height:auto;min-height:40px;padding:8px}\\n    </style><section class=\\\"mirror-image-dialog\\\" style=\\\"padding:20px;border:1px solid #bcb4dd;border-radius:14px;background:linear-gradient(135deg,#252c40,#352642 50%,#182b38);color:#f0edfa;line-height:1.55\\\"><small style=\\\"letter-spacing:3px;color:#c9b9ef\\\">MIRROR IMAGE</small><h2 style=\\\"color:#eee8ff;border:0;margin:12px 0\\\">${title}</h2>${body}</section>`;\\n}\\nasync function mirrorVisual(spell, count) {\\n    if (!itemUtils.getConfig(spell, \\\"playAnimation\\\") || !globalThis.TokenMagic) return;\\n    try {\\n        for (let token of spell.actor.getActiveTokens()) {\\n            if (globalThis.TokenMagic.hasFilterId(token, \\\"images\\\")) {\\n                await globalThis.TokenMagic.updateFiltersByPlaceable(token, [{filterId: \\\"images\\\", filterType: \\\"images\\\", nbImage: count + 1}]);\\n            }\\n        }\\n    } catch (error) {\\n        console.warn(\\\"Mirror Image visual update failed\\\", error);\\n    }\\n}\\nasync function mirrorWriteCount(spell, count) {\\n    await genericUtils.update(spell, {[`system.activities.${mirrorCounterId}.uses.spent`]: 3 - count});\\n}\\n\\nasync function mirrorIntercept(mirrored, workflow, defended, provisional = false) {\\nif (mirrored.disabled || mirrored.isSuppressed || workflow.isFumble || !workflow.activity?.hasAttack) return;\\nif (!defended?.actor || defended.actor.uuid !== mirrored.parent.uuid || (!provisional && !workflow.hitTargets.has(defended))) return;\\nlet spell = await fromUuid(mirrored.origin);\\nlet state = spell && mirrorState(spell);\\nif (!state || state.castId !== mirrored.flags[\\\"chris-premades\\\"].mirrorCastId || state.expiresAt <= game.time.worldTime) return;\\nlet count = mirrorCount(spell);\\nif (!count || !workflow.token) return;\\nif (workflow.actor.statuses.has(\\\"blinded\\\") || !tokenUtils.canSee(workflow.token, defended) || tokenUtils.canSense(workflow.token, defended, [\\\"blindsight\\\", \\\"seeAll\\\"])) return;\\nworkflow.mirrorImageResolved ??= new Set();\\nlet resolutionKey = mirrored.uuid;\\nif (workflow.mirrorImageResolved.has(resolutionKey)) return;\\nworkflow.mirrorImageResolved.add(resolutionKey);\\nlet roll = await new Roll(`${count}d6cs>=3`).evaluate();\\nawait roll.toMessage({speaker: ChatMessage.implementation.getSpeaker({token: defended}), flavor: `Mirror Image - ${count} Duplicate${count === 1 ? \\\"\\\" : \\\"s\\\"} (Any 3+ Intercepts)`, rollMode: game.settings.get(\\\"core\\\", \\\"rollMode\\\")});\\nif (!roll.total) return;\\nif (!mirrored.parent.effects.has(mirrored.id) || mirrorState(spell)?.castId !== state.castId) return;\\nworkflow.mirrorImageIntercepted ??= new Set();\\nworkflow.mirrorImageIntercepted.add(defended);\\nworkflow.hitTargets.delete(defended);\\nworkflow.hitTargetsEC?.delete(defended);\\nlet remaining = Math.max(0, mirrorCount(spell) - 1);\\nawait mirrorWriteCount(spell, remaining);\\nif (!remaining) await genericUtils.remove(mirrored);\\nelse await mirrorVisual(spell, remaining);\\nawait ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({token: defended}), content: `<p><strong>Mirror Image:</strong> the attack strikes and destroys a duplicate instead of ${mirrorEscape(defended.name)}. <strong>${remaining} of 3 images remain.</strong></p><p>If this loss was accidental, use <strong>Adjust Images</strong> on the spell to correct it. This does not undo damage or other changes already resolved.</p>`});\\n\\nreturn true;\\n}\\n\\nlet mirrored = trigger.entity;\\nlet defended = trigger.token;\\nif (!defended?.actor || mirrored.disabled || mirrored.isSuppressed) return;\\nworkflow.mirrorImagePrepared ??= new Set();\\nif (workflow.mirrorImagePrepared.has(mirrored.uuid)) return;\\nworkflow.mirrorImagePrepared.add(mirrored.uuid);\\nlet registrations = [];\\nlet timeout;\\nfunction mirrorCleanup() {\\n    for (let [event, id] of registrations) Hooks.off(event, id);\\n    registrations.length = 0;\\n    clearTimeout(timeout);\\n}\\nregistrations.push([\\\"midi-qol.ReactionFilter\\\", Hooks.on(\\\"midi-qol.ReactionFilter\\\", async (reactions, options, reactionType) => {\\n    if (options.workflow !== workflow || reactionType !== \\\"reaction\\\") return;\\n    if (!reactions.some(activity => activity.actor?.uuid === defended.actor.uuid)) return;\\n    if (workflow.mirrorImageIntercepted?.has(defended)) return false;\\n    if (!mirrored.parent.effects.has(mirrored.id)) return;\\n    if (await mirrorIntercept(mirrored, workflow, defended, true)) return false;\\n})]);\\nregistrations.push([\\\"midi-qol.AttackRollComplete\\\", Hooks.on(\\\"midi-qol.AttackRollComplete\\\", completed => {\\n    if (completed !== workflow) return;\\n    for (let target of workflow.mirrorImageIntercepted ?? []) {\\n        workflow.hitTargets.delete(target);\\n        workflow.hitTargetsEC?.delete(target);\\n    }\\n    mirrorCleanup();\\n})]);\\nfor (let event of [\\\"midi-qol.RollComplete\\\", \\\"midi-qol.preAbort\\\"]) {\\n    registrations.push([event, Hooks.on(event, completed => {\\n        if (completed === workflow) mirrorCleanup();\\n    })]);\\n}\\ntimeout = setTimeout(mirrorCleanup, 300000);\\n\"},{\"name\":\"Intercept an Attack\",\"type\":\"midi-actor\",\"pass\":\"targetAttackRollComplete\",\"priority\":50,\"macro\":\"let mirrorCounterId = \\\"mirrorAdjust0001\\\";\\nlet mirrorIdentifier = \\\"mirrorImageEditable\\\";\\nlet mirrorCount = spell => Math.max(0, Math.min(3, 3 - Number(spell.system.activities.get(mirrorCounterId)?.uses.spent ?? 3)));\\nlet mirrorState = spell => spell.flags[\\\"chris-premades\\\"]?.mirrorImageState;\\nlet mirrorEffects = actor => actorUtils.getEffects(actor).filter(effect => effect.flags[\\\"chris-premades\\\"]?.info?.identifier === mirrorIdentifier);\\nlet mirrorEscape = value => foundry.utils.escapeHTML(String(value ?? \\\"\\\"));\\nfunction mirrorPanel(title, body) {\\n    return `<style>\\n    .application:has(.mirror-image-dialog){width:min(490px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.mirror-image-dialog) .window-content{overflow:auto;min-width:0}\\n    .application:has(.mirror-image-dialog) :is(p,label,button,.form-group){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\\n    .application:has(.mirror-image-dialog) button.form-button{height:auto;min-height:40px;padding:8px}\\n    </style><section class=\\\"mirror-image-dialog\\\" style=\\\"padding:20px;border:1px solid #bcb4dd;border-radius:14px;background:linear-gradient(135deg,#252c40,#352642 50%,#182b38);color:#f0edfa;line-height:1.55\\\"><small style=\\\"letter-spacing:3px;color:#c9b9ef\\\">MIRROR IMAGE</small><h2 style=\\\"color:#eee8ff;border:0;margin:12px 0\\\">${title}</h2>${body}</section>`;\\n}\\nasync function mirrorVisual(spell, count) {\\n    if (!itemUtils.getConfig(spell, \\\"playAnimation\\\") || !globalThis.TokenMagic) return;\\n    try {\\n        for (let token of spell.actor.getActiveTokens()) {\\n            if (globalThis.TokenMagic.hasFilterId(token, \\\"images\\\")) {\\n                await globalThis.TokenMagic.updateFiltersByPlaceable(token, [{filterId: \\\"images\\\", filterType: \\\"images\\\", nbImage: count + 1}]);\\n            }\\n        }\\n    } catch (error) {\\n        console.warn(\\\"Mirror Image visual update failed\\\", error);\\n    }\\n}\\nasync function mirrorWriteCount(spell, count) {\\n    await genericUtils.update(spell, {[`system.activities.${mirrorCounterId}.uses.spent`]: 3 - count});\\n}\\n\\nasync function mirrorIntercept(mirrored, workflow, defended, provisional = false) {\\nif (mirrored.disabled || mirrored.isSuppressed || workflow.isFumble || !workflow.activity?.hasAttack) return;\\nif (!defended?.actor || defended.actor.uuid !== mirrored.parent.uuid || (!provisional && !workflow.hitTargets.has(defended))) return;\\nlet spell = await fromUuid(mirrored.origin);\\nlet state = spell && mirrorState(spell);\\nif (!state || state.castId !== mirrored.flags[\\\"chris-premades\\\"].mirrorCastId || state.expiresAt <= game.time.worldTime) return;\\nlet count = mirrorCount(spell);\\nif (!count || !workflow.token) return;\\nif (workflow.actor.statuses.has(\\\"blinded\\\") || !tokenUtils.canSee(workflow.token, defended) || tokenUtils.canSense(workflow.token, defended, [\\\"blindsight\\\", \\\"seeAll\\\"])) return;\\nworkflow.mirrorImageResolved ??= new Set();\\nlet resolutionKey = mirrored.uuid;\\nif (workflow.mirrorImageResolved.has(resolutionKey)) return;\\nworkflow.mirrorImageResolved.add(resolutionKey);\\nlet roll = await new Roll(`${count}d6cs>=3`).evaluate();\\nawait roll.toMessage({speaker: ChatMessage.implementation.getSpeaker({token: defended}), flavor: `Mirror Image - ${count} Duplicate${count === 1 ? \\\"\\\" : \\\"s\\\"} (Any 3+ Intercepts)`, rollMode: game.settings.get(\\\"core\\\", \\\"rollMode\\\")});\\nif (!roll.total) return;\\nif (!mirrored.parent.effects.has(mirrored.id) || mirrorState(spell)?.castId !== state.castId) return;\\nworkflow.mirrorImageIntercepted ??= new Set();\\nworkflow.mirrorImageIntercepted.add(defended);\\nworkflow.hitTargets.delete(defended);\\nworkflow.hitTargetsEC?.delete(defended);\\nlet remaining = Math.max(0, mirrorCount(spell) - 1);\\nawait mirrorWriteCount(spell, remaining);\\nif (!remaining) await genericUtils.remove(mirrored);\\nelse await mirrorVisual(spell, remaining);\\nawait ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({token: defended}), content: `<p><strong>Mirror Image:</strong> the attack strikes and destroys a duplicate instead of ${mirrorEscape(defended.name)}. <strong>${remaining} of 3 images remain.</strong></p><p>If this loss was accidental, use <strong>Adjust Images</strong> on the spell to correct it. This does not undo damage or other changes already resolved.</p>`});\\n\\nreturn true;\\n}\\n\\nawait mirrorIntercept(trigger.entity, workflow, trigger.token);\\n\"},{\"name\":\"Clear the Image Counter\",\"type\":\"effect\",\"pass\":\"deleted\",\"priority\":50,\"macro\":\"let mirrorCounterId = \\\"mirrorAdjust0001\\\";\\nlet mirrorIdentifier = \\\"mirrorImageEditable\\\";\\nlet mirrorCount = spell => Math.max(0, Math.min(3, 3 - Number(spell.system.activities.get(mirrorCounterId)?.uses.spent ?? 3)));\\nlet mirrorState = spell => spell.flags[\\\"chris-premades\\\"]?.mirrorImageState;\\nlet mirrorEffects = actor => actorUtils.getEffects(actor).filter(effect => effect.flags[\\\"chris-premades\\\"]?.info?.identifier === mirrorIdentifier);\\nlet mirrorEscape = value => foundry.utils.escapeHTML(String(value ?? \\\"\\\"));\\nfunction mirrorPanel(title, body) {\\n    return `<style>\\n    .application:has(.mirror-image-dialog){width:min(490px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.mirror-image-dialog) .window-content{overflow:auto;min-width:0}\\n    .application:has(.mirror-image-dialog) :is(p,label,button,.form-group){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\\n    .application:has(.mirror-image-dialog) button.form-button{height:auto;min-height:40px;padding:8px}\\n    </style><section class=\\\"mirror-image-dialog\\\" style=\\\"padding:20px;border:1px solid #bcb4dd;border-radius:14px;background:linear-gradient(135deg,#252c40,#352642 50%,#182b38);color:#f0edfa;line-height:1.55\\\"><small style=\\\"letter-spacing:3px;color:#c9b9ef\\\">MIRROR IMAGE</small><h2 style=\\\"color:#eee8ff;border:0;margin:12px 0\\\">${title}</h2>${body}</section>`;\\n}\\nasync function mirrorVisual(spell, count) {\\n    if (!itemUtils.getConfig(spell, \\\"playAnimation\\\") || !globalThis.TokenMagic) return;\\n    try {\\n        for (let token of spell.actor.getActiveTokens()) {\\n            if (globalThis.TokenMagic.hasFilterId(token, \\\"images\\\")) {\\n                await globalThis.TokenMagic.updateFiltersByPlaceable(token, [{filterId: \\\"images\\\", filterType: \\\"images\\\", nbImage: count + 1}]);\\n            }\\n        }\\n    } catch (error) {\\n        console.warn(\\\"Mirror Image visual update failed\\\", error);\\n    }\\n}\\nasync function mirrorWriteCount(spell, count) {\\n    await genericUtils.update(spell, {[`system.activities.${mirrorCounterId}.uses.spent`]: 3 - count});\\n}\\n\\nlet ended = trigger.entity;\\nlet spell = await fromUuid(ended.origin);\\nif (!spell || mirrorState(spell)?.castId !== ended.flags[\\\"chris-premades\\\"].mirrorCastId) return;\\nif (mirrorEffects(spell.actor).some(effect => effect.id !== ended.id && effect.flags[\\\"chris-premades\\\"].mirrorCastId === mirrorState(spell).castId)) return;\\nawait mirrorWriteCount(spell, 0);\\n\"}]}}};\nlet spell = workflow.item;\nif (workflow.aborted) return;\nif (workflow.activity.id === \"mirrorCast000001\") {\n    for (let effect of actorUtils.getEffects(workflow.actor)) {\n        if ([mirrorIdentifier, \"mirrorImage\"].includes(effect.flags[\"chris-premades\"]?.info?.identifier)) await genericUtils.remove(effect);\n    }\n    let state = {castId: foundry.utils.randomID(), expiresAt: game.time.worldTime + 60};\n    await genericUtils.update(spell, {\"flags.chris-premades.mirrorImageState\": state, [`system.activities.${mirrorCounterId}.uses.spent`]: 0});\n    let data = foundry.utils.deepClone(mirrorEffectData);\n    data.origin = spell.uuid;\n    data.flags[\"chris-premades\"].mirrorCastId = state.castId;\n    data.duration = {seconds: 60, startTime: game.time.worldTime};\n    if (!itemUtils.getConfig(spell, \"playAnimation\")) data.changes = [];\n    await effectUtils.createEffect(workflow.actor, data, {animate: false});\n    await ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor: workflow.actor}), content: \"<p><strong>Mirror Image:</strong> three duplicates appear for up to one minute. The <strong>Adjust Images</strong> activity displays their remaining uses and can correct accidental losses without spending a spell slot or resetting the duration.</p>\"});\n    return;\n}\nif (workflow.activity.id !== mirrorCounterId) return;\nlet state = mirrorState(spell);\nlet remainingTime = Math.ceil((state?.expiresAt ?? 0) - game.time.worldTime);\nlet owner = socketUtils.firstOwner(workflow.actor, true);\nif (mirrorEffects(workflow.actor).some(effect => effect.origin !== spell.uuid)) {\n    await dialogUtils.buttonDialog(\"Mirror Image - Another Casting Is Active\", mirrorPanel(\"Use the Active Casting\", \"<p>Your active Mirror Image belongs to a different spell item. Use <strong>Adjust Images</strong> on that item so the two castings cannot overlap.</p>\"), [[\"Understood\", \"ok\"]], {userId: owner});\n    return;\n}\nif (!state || remainingTime <= 0) {\n    await mirrorWriteCount(spell, 0);\n    await dialogUtils.buttonDialog(\"Mirror Image - No Current Casting\", mirrorPanel(\"The Reflections Have Faded\", \"<p>There is no recent casting to correct, or its original one-minute duration has elapsed. Cast <strong>Mirror Image</strong> again to create three new duplicates.</p><p>This control cannot extend the spell's duration.</p>\"), [[\"Understood\", \"ok\"]], {userId: owner});\n    return;\n}\nlet selected = await dialogUtils.buttonDialog(\"Mirror Image - Adjust Images\", mirrorPanel(\"Restore the Right Reflection\", `<p><strong>${mirrorCount(spell)} of 3 images remain.</strong> The original casting has approximately <strong>${remainingTime} seconds</strong> left.</p><p>Choose the correct number of remaining duplicates. This is a correction tool: <strong>no Action or spell slot is spent</strong>, and the timer does not restart.</p><p>You can restore an accidentally destroyed last image. Choosing zero ends the protection. This only corrects the images; it does not reverse damage or other consequences from an earlier attack.</p>`), [[\"3 Images\", \"3\"], [\"2 Images\", \"2\"], [\"1 Image\", \"1\"], [\"0 Images - End Protection\", \"0\"], [\"Cancel - Keep Current Count\", \"cancel\"]], {userId: owner});\nif (![\"0\", \"1\", \"2\", \"3\"].includes(selected)) return;\nif (mirrorState(spell)?.castId !== state.castId || state.expiresAt <= game.time.worldTime) return;\nlet count = Number(selected);\nawait mirrorWriteCount(spell, count);\nlet effects = mirrorEffects(workflow.actor).filter(effect => effect.origin === spell.uuid && effect.flags[\"chris-premades\"].mirrorCastId === state.castId);\nif (!count) {\n    for (let effect of effects) await genericUtils.remove(effect);\n} else {\n    if (!effects.length) {\n        let data = foundry.utils.deepClone(mirrorEffectData);\n        data.origin = spell.uuid;\n        data.flags[\"chris-premades\"].mirrorCastId = state.castId;\n        data.duration = {seconds: state.expiresAt - game.time.worldTime, startTime: game.time.worldTime};\n        if (!itemUtils.getConfig(spell, \"playAnimation\")) data.changes = [];\n        await effectUtils.createEffect(workflow.actor, data, {animate: false});\n    }\n    await mirrorVisual(spell, count);\n}\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
+  "folder": "a8ac1467bc3c1f42",
+  "_id": "z7VziFppaTyeQVra",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!z7VziFppaTyeQVra"
+}

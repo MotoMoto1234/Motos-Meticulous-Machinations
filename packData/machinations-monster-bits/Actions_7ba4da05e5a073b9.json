@@ -1,0 +1,17 @@
+{
+  "_id": "7ba4da05e5a073b9",
+  "name": "Actions",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 1000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!7ba4da05e5a073b9"
+}

@@ -1,0 +1,433 @@
+.application[data-mmm-midi-dialog] {
+    --mmm-dialog-accent: #d8b47a;
+    --mmm-dialog-tint: #362a22;
+    --mmm-dialog-ink: #f5efe5;
+    --mmm-dialog-muted: #c6becb;
+    --color-text-primary: var(--mmm-dialog-ink);
+    --color-text-secondary: var(--mmm-dialog-muted);
+    --color-text-emphatic: #fff9f2;
+    --color-text-light-highlight: #fff9f2;
+    color-scheme: dark;
+    max-height: min(720px, calc(100dvh - 60px));
+    color: var(--mmm-dialog-ink);
+    background: #15131b;
+    border: 1px solid color-mix(in srgb, var(--mmm-dialog-accent), #211d28 65%);
+    border-radius: 12px;
+    box-shadow: 0 14px 38px #08060cb8;
+}
+
+.application[data-mmm-midi-dialog="optional"] {
+    --mmm-dialog-accent: #cbb5ff;
+    --mmm-dialog-tint: #302544;
+}
+
+.application[data-mmm-midi-dialog="activity"] {
+    --mmm-dialog-accent: #83d9c8;
+    --mmm-dialog-tint: #203739;
+}
+
+.application[data-mmm-midi-dialog="attack"] {
+    --mmm-dialog-accent: #ffb09a;
+    --mmm-dialog-tint: #3f252b;
+}
+
+.application[data-mmm-midi-dialog="damage"] {
+    --mmm-dialog-accent: #ffcc81;
+    --mmm-dialog-tint: #3e2b23;
+}
+
+.application[data-mmm-midi-dialog="ammunition"] .form-footer > .dialog-button {
+    justify-content: center;
+}
+
+.application[data-mmm-midi-dialog="d20"] {
+    --mmm-dialog-accent: #a7caff;
+    --mmm-dialog-tint: #252f49;
+}
+
+.application[data-mmm-midi-dialog] .window-header {
+    flex: 0 0 auto;
+    min-height: var(--header-height, 36px);
+    height: auto;
+    padding: 7px 11px 7px 14px;
+    color: var(--mmm-dialog-ink);
+    background: linear-gradient(110deg, var(--mmm-dialog-tint), #1c1923 85%);
+    border-bottom: 1px solid color-mix(in srgb, var(--mmm-dialog-accent), #211d28 72%);
+    border-top: 2px solid var(--mmm-dialog-accent);
+    border-radius: 11px 11px 0 0;
+}
+
+.application[data-mmm-midi-dialog] .window-header .window-title {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+    font-weight: 650;
+}
+
+/* The 5e window frame floats its headings below the header, which overlaps the themed border. */
+.application.dnd5e2[data-mmm-midi-dialog]:not(.minimized) > .window-header,
+.application.dnd5e2[data-mmm-midi-dialog]:not(.minimized) > .window-header:has(> .window-subtitle:not(:empty)) {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-block-end: 0;
+}
+
+.application.dnd5e2[data-mmm-midi-dialog]:not(.minimized) > .window-header > :is(.window-title, .window-subtitle) {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 1;
+    text-align: start;
+    text-shadow: none;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.application.dnd5e2[data-mmm-midi-dialog]:not(.minimized) > .window-header > .window-title {
+    visibility: visible;
+    flex: 1 1 0;
+    min-width: 0;
+    color: var(--mmm-dialog-ink);
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.application.dnd5e2[data-mmm-midi-dialog]:not(.minimized) > .window-header > .window-subtitle {
+    order: 1;
+    flex: 0 0 100%;
+    color: var(--mmm-dialog-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.application.dnd5e2[data-mmm-midi-dialog]:not(.minimized) > .window-header > .window-subtitle:empty {
+    display: none;
+}
+
+.application.dnd5e2[data-mmm-midi-dialog]:not(.minimized) > .window-header > :is(.window-icon, .header-control) {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.application[data-mmm-midi-dialog] .window-content {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 13px;
+    color: var(--mmm-dialog-ink);
+    background: radial-gradient(ellipse at top left, var(--mmm-dialog-tint), transparent 72%), #15131b;
+    border-radius: 0 0 11px 11px;
+}
+
+.application.dnd5e2[data-mmm-midi-dialog]:not(.minimized) > .window-content {
+    margin-block-start: 0;
+}
+
+.application[data-mmm-midi-dialog] .window-content :is(.dice-formula, .dice-total) {
+    background: #120f19b8;
+    border-color: color-mix(in srgb, var(--mmm-dialog-accent), #211d28 70%);
+    box-shadow: none;
+    overflow-wrap: anywhere;
+}
+
+.application[data-mmm-midi-dialog] .midi-qol.dialog .dialog-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 9px 0 0;
+}
+
+.application[data-mmm-midi-dialog] .dialog-buttons > :is(.dialog-button, .mmm-midi-decline),
+.application[data-mmm-midi-dialog="activity"] menu button[data-action="choose"][data-activity-id] {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    height: auto;
+    margin: 0;
+    padding: 7px 10px;
+    color: var(--mmm-dialog-ink);
+    background: #26212d;
+    border: 1px solid #50465b;
+    border-radius: 7px;
+    box-shadow: none;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.application[data-mmm-midi-dialog] .dialog-buttons > button > i {
+    flex: 0 0 1.15em;
+    color: var(--mmm-dialog-accent);
+}
+
+.application[data-mmm-midi-dialog="reaction"] .dialog-button img {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    margin-inline-end: 5px;
+    border: 1px solid #756653;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.application[data-mmm-midi-dialog="activity"] menu {
+    margin: 0;
+    padding: 0;
+}
+
+.application[data-mmm-midi-dialog="activity"] menu button[data-action="choose"][data-activity-id] {
+    --icon-fill: var(--mmm-dialog-accent);
+    min-height: 44px;
+}
+
+.application[data-mmm-midi-dialog="activity"] menu button > .icon {
+    display: grid;
+    flex: 0 0 30px;
+    height: 30px;
+    place-items: center;
+    background: #18151f;
+    border: 1px solid color-mix(in srgb, var(--mmm-dialog-accent), #211d28 68%);
+    border-radius: 6px;
+}
+
+.application[data-mmm-midi-dialog="activity"] .icon:has(> .mmm-activity-icon) > :not(.mmm-activity-icon) {
+    display: none;
+}
+
+.application[data-mmm-midi-dialog="activity"] .icon > .mmm-activity-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    border: 0;
+    object-fit: contain;
+}
+
+.application[data-mmm-midi-dialog="activity"] menu button > .name {
+    min-width: 0;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.application[data-mmm-midi-dialog="activity"] .control-hint {
+    margin-top: 10px;
+    color: var(--color-text-secondary);
+}
+
+.application[data-mmm-midi-dialog] .dialog-buttons >
+    :is([data-button="no"], [data-button="none"], [data-button="cancel"], [data-button="decline"], .mmm-midi-decline) {
+    justify-content: center;
+    margin-block-start: 3px;
+    color: var(--mmm-dialog-ink);
+    background: #191620;
+    border-style: dashed;
+}
+
+.application[data-mmm-midi-dialog] .dialog-buttons > button:not(:disabled):is(:hover, :focus-visible),
+.application[data-mmm-midi-dialog="activity"] menu button[data-action="choose"]:not(:disabled):is(:hover, :focus-visible) {
+    background: var(--mmm-dialog-tint);
+    border-color: var(--mmm-dialog-accent);
+}
+
+.application[data-mmm-midi-dialog] :is(.dialog-buttons > button, .window-header button):focus-visible,
+.application[data-mmm-midi-dialog="activity"] menu button[data-action="choose"]:focus-visible {
+    outline: 2px solid var(--mmm-dialog-accent);
+    outline-offset: 2px;
+}
+
+.application[data-mmm-midi-dialog="optional"] .mmm-reaction-options {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-block-start: 8px;
+}
+
+.application[data-mmm-midi-dialog="optional"] .cpr-dialog .form-group .mmm-reaction-options button.form-button {
+    height: auto;
+    margin: 0;
+    padding: 7px 10px;
+}
+
+.application[data-mmm-midi-dialog="optional"] .mmm-reaction-options button:not([data-button="decline"]) {
+    border-inline-start: 3px solid #82dace;
+}
+
+.application[data-mmm-midi-dialog="optional"] .mmm-reaction-options .button-text {
+    margin: 0;
+    padding: 0;
+    text-align: inherit;
+}
+
+.application[data-mmm-midi-dialog="optional"] .mmm-reaction-heading {
+    display: block;
+    margin-block: 10px 3px;
+    color: #a0e7df;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] .window-content {
+    gap: 10px;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] .rolls .dice {
+    margin: 2px 0 10px;
+    flex-wrap: wrap;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] .rolls .dice img {
+    width: 48px;
+    height: 48px;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] .rolls .dice .label {
+    width: auto;
+    min-width: 25px;
+    padding: 2px 5px;
+    color: var(--mmm-dialog-accent);
+    background: #17131d;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] .rolls .formulas {
+    display: grid;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] .rolls .formulas > li {
+    padding: 8px 10px;
+    background: #191620;
+    border: 1px solid #4a4157;
+    border-radius: 7px;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] .rolls .formula-line {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin-bottom: 6px;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] .rolls .formulas .formula {
+    min-width: 0;
+    color: var(--mmm-dialog-ink);
+    overflow-wrap: anywhere;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] .rolls .formulas .label {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--mmm-dialog-accent);
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] .window-content > fieldset {
+    margin: 0;
+    padding: 6px 10px 10px;
+    background: #191620;
+    border: 1px solid #4a4157;
+    border-radius: 7px;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] fieldset > legend {
+    padding-inline: 5px;
+    color: var(--mmm-dialog-accent);
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] :is(input[type="text"], input[type="number"], select) {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--mmm-dialog-ink);
+    background-color: #211c29;
+    border-color: #5a4e69;
+    border-radius: 5px;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] :is(input[type="text"], input[type="number"], select):focus-visible {
+    outline: 2px solid var(--mmm-dialog-accent);
+    outline-offset: 1px;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] .dialog-buttons {
+    flex-wrap: wrap;
+    margin: 0;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog] .dialog-buttons > button[type="submit"] {
+    flex: 1 1 7ch;
+    min-height: 36px;
+    height: auto;
+    padding: 6px 8px;
+    color: var(--mmm-dialog-ink);
+    background: #26212d;
+    border: 1px solid #50465b;
+    border-radius: 7px;
+    box-shadow: none;
+    font-weight: 600;
+    text-transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.application.dnd5e2.roll-configuration[data-mmm-midi-dialog] .dialog-buttons > button[type="submit"]:is([autofocus], :not(:disabled):is(:hover, :focus)) {
+    background: var(--mmm-dialog-tint);
+    border-color: var(--mmm-dialog-accent);
+    color: var(--mmm-dialog-ink);
+    box-shadow: none;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog="attack"]:has(.mmm-midi-thrown-callout) .window-header {
+    border-top-color: #ffd36e;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog="attack"] .form-group:has(> .mmm-midi-thrown-callout) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    margin-block: 4px 12px;
+    padding: 11px;
+    color: #fff4d9;
+    background: linear-gradient(135deg, #573310, #2b1c10);
+    border: 2px solid #ffd36e;
+    border-radius: 8px;
+    box-shadow: 0 0 14px #ffd36e42;
+}
+
+.application[data-mmm-midi-dialog="attack"] .mmm-midi-thrown-callout {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    line-height: 1.35;
+}
+
+.application[data-mmm-midi-dialog="attack"] .mmm-midi-thrown-callout > strong {
+    color: #ffd36e;
+    font-size: 1.12rem;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog="attack"] .form-group:has(> .mmm-midi-thrown-callout) > label {
+    color: #fff4d9;
+    font-weight: 700;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog="attack"] .form-group:has(> .mmm-midi-thrown-callout) select {
+    width: 100%;
+    min-height: 36px;
+    color: #fff4d9;
+    background-color: #21170f;
+    border: 2px solid #ffd36e;
+    font-weight: 700;
+}
+
+.application.roll-configuration[data-mmm-midi-dialog="attack"] .form-group:has(> .mmm-midi-thrown-callout) select:focus-visible {
+    outline-color: #ffd36e;
+}

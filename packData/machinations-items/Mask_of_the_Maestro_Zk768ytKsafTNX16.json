@@ -1,0 +1,118 @@
+{
+  "_id": "Zk768ytKsafTNX16",
+  "name": "Mask of the Maestro",
+  "type": "equipment",
+  "effects": [],
+  "system": {
+    "activities": {
+      "castPolyMaOfThMa": {
+        "_id": "castPolyMaOfThMa",
+        "name": "Polymorph Yourself",
+        "type": "cast",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "override": true,
+          "value": "1",
+          "units": "minute"
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [],
+        "spell": {
+          "uuid": "Compendium.dnd5e.spells24.Item.phbsplPolymorph0",
+          "spellbook": false,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ]
+        }
+      }
+    },
+    "uses": {
+      "max": "3",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "mask-of-the-maestro",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "maskOfTheMaestro",
+        "version": "1.0",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {}
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "c030bc1936f2a23b",
+  "sort": 16300000,
+  "_key": "!items!Zk768ytKsafTNX16"
+}

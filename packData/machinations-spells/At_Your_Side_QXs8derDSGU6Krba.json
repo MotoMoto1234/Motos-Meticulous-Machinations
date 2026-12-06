@@ -1,0 +1,321 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "utilityAtYouSidI": {
+        "type": "utility",
+        "_id": "utilityAtYouSidI",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "type": "willing",
+            "count": "",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "otherActivityAsParentType": true,
+        "name": "Form the Bond"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "at-your-side",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "1",
+      "units": "hour"
+    },
+    "level": 2,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "somatic"
+    ],
+    "range": {
+      "value": "30",
+      "units": "ft"
+    },
+    "school": "trs",
+    "target": {
+      "affects": {
+        "count": "",
+        "type": "willing",
+        "choice": false,
+        "special": "Self and up to three willing creatures, plus one per slot level above 2nd."
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "prepared": 0
+  },
+  "effects": [
+    {
+      "_id": "atYourSideBond01",
+      "name": "At Your Side",
+      "img": "icons/magic/control/energy-stream-link-large-blue.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "duration": {
+        "seconds": 3600,
+        "startTime": null,
+        "combat": null
+      },
+      "statuses": [],
+      "changes": [
+        {
+          "key": "system.attributes.movement.all",
+          "value": "+5",
+          "mode": 0,
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "showIcon": true,
+          "stackable": "multi"
+        },
+        "chris-premades": {
+          "info": {
+            "identifier": "atYourSideBond"
+          },
+          "embeddedMacros": [
+            {
+              "name": "Offer Movement When a Bonded Creature Ends Its Turn",
+              "type": "combat",
+              "pass": "turnEnd",
+              "priority": 50,
+              "macro": "let bondStepId = \"atYourSideMove01\";\nlet bondState = effect => effect?.flags[\"chris-premades\"]?.atYourSide;\n\nfunction bondEffect(actor, id) {\n    return actor?.effects.find(effect => {\n        let bond = bondState(effect);\n        return effect.active && bond && (!id || bond.id === id) && game.time.worldTime < bond.expiresAt;\n    });\n}\n\nfunction bondMoveMode(token) {\n    let speeds = token.actor.system.attributes.movement;\n    let action = token.document.movementAction;\n    if (token.actor.statuses.has(\"prone\")) action = \"crawl\";\n    else if (!CONFIG.DND5E.movementTypes[action] || !CONFIG.Token.movement.actions[action]) action = \"walk\";\n    let mode = CONFIG.DND5E.movementTypes[action];\n    let speed = action === \"crawl\" || mode?.walkFallback && !speeds[action] ? speeds.walk : speeds[action];\n    return {action, limit: (Number(speed) || 0) / 2};\n}\n\nfunction bondCanReact(token) {\n    return token?.actor?.system.attributes.movement && bondMoveMode(token).limit > 0\n        && !MidiQOL.checkIncapacitated(token.actor, false, false) && !actorUtils.hasUsedReaction(token.actor);\n}\n\nfunction bondCombat(request) {\n    let combat = game.combats.get(request.combatId);\n    if (combat?.started && combat.round === request.round && combat.turn === request.turn\n        && combat.previous?.tokenId === request.endingUuid.split(\".\").at(-1)) return combat;\n}\n\nfunction bondOwner(token) {\n    let sceneId = token.document.parent.id;\n    let user = socketUtils.firstOwner(token.actor);\n    if (user?.active && user.viewedScene === sceneId) return user;\n    let gm = game.users.get(socketUtils.gmID());\n    if (gm?.active && gm.viewedScene === sceneId) return gm;\n}\n\nlet ending = trigger.token;\nlet bond = bondState(trigger.entity);\nlet combat = game.combat;\nif (!ending || !bond || !combat?.started || !bondEffect(ending.actor, bond.id)) return;\nlet request = {id: bond.id, combatId: combat.id, round: trigger.currentRound, turn: trigger.currentTurn, endingUuid: ending.document.uuid};\nif (!bondCombat(request)) return;\n\nlet byOwner = new Map();\nlet actors = new Set([ending.actor.uuid]);\nfor (let doc of ending.document.parent.tokens) {\n    let mover = doc.object;\n    if (!mover?.actor || actors.has(mover.actor.uuid) || !bondCanReact(mover)) continue;\n    let effect = bondEffect(mover.actor, bond.id);\n    let owner = effect && bondOwner(mover);\n    if (!owner) continue;\n    let relay = mover.actor.items.get(bondState(effect).featureId)?.system.activities.get(bondStepId);\n    if (!relay) continue;\n    actors.add(mover.actor.uuid);\n    let list = byOwner.get(owner.id) ?? [];\n    list.push({mover, relay});\n    byOwner.set(owner.id, list);\n}\nasync function dispatchBondSteps(ownerId, entries) {\n    for (let {mover, relay} of entries) {\n        if (!bondCombat(request) || !bondEffect(ending.actor, request.id)) return;\n        if (!bondCanReact(mover) || !bondEffect(mover.actor, request.id)) continue;\n        try {\n            await MidiQOL.completeActivityUse(relay.uuid, {midiOptions: {\n                asUser: ownerId, targetUuids: [mover.document.uuid], configureDialog: false,\n                workflowOptions: {targetConfirmation: \"none\", atYourSideStep: {...request, moverUuid: mover.document.uuid}}\n            }}, {configure: false});\n        } catch (error) { console.error(\"At Your Side could not open a movement offer\", error); }\n    }\n}\nfor (let [ownerId, entries] of byOwner) dispatchBondSteps(ownerId, entries).catch(error => console.error(\"At Your Side turn-end offer\", error));\n\n"
+            },
+            {
+              "name": "Remove the Granted Bond Step",
+              "type": "effect",
+              "pass": "deleted",
+              "priority": 50,
+              "macro": "let effect = trigger.target;\nlet bond = effect.flags[\"chris-premades\"]?.atYourSide;\nlet relay = effect.parent.items.get(bond?.featureId);\nif (relay?.flags[\"chris-premades\"]?.atYourSideRelay?.id === bond?.id) await genericUtils.remove(relay);\n\n"
+            }
+          ]
+        }
+      },
+      "system": {},
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!QXs8derDSGU6Krba.atYourSideBond01"
+    }
+  ],
+  "name": "At Your Side",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "atYourSide",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "atYourSideCast": "utilityAtYouSidI"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Bond Animations",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "bondAnimation",
+          "label": "Bond Strand Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.energy_strands.range.standard.blue.04",
+          "category": "animation"
+        },
+        {
+          "value": "stepAnimation",
+          "label": "Bond Step Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.impact.011.blue",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "bondAnimation": "jb2a.energy_strands.range.standard.blue.04",
+        "stepAnimation": "jb2a.impact.011.blue"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Choose the Slot and Willing Companions",
+          "type": "midi-item",
+          "pass": "preTargeting",
+          "priority": 50,
+          "macro": "let bondEscape = text => foundry.utils.escapeHTML(String(text ?? \"\"));\nfunction bondPanel(title, content) {\n    return `<style>\n        .application:has(.at-your-side-panel){width:min(485px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n        .application:has(.at-your-side-panel) .window-content{overflow:auto;min-width:0}\n        .application:has(.at-your-side-panel) :is(button,label,p,select,.form-group){max-width:100%;min-width:0;overflow-wrap:anywhere}\n        .application:has(.at-your-side-panel) button{height:auto;min-height:39px;white-space:normal}\n        .at-your-side-panel select{width:100%;margin:5px 0 0}\n    </style><section class=\"at-your-side-panel\" style=\"padding:19px;border-radius:13px;border:1px solid #95cbda;background:radial-gradient(ellipse at top right,#315e70,#23394e 55%,#172130);color:#edf6fa;line-height:1.5\">\n        <h2 style=\"color:#b8e9ee;border:0;margin:0 0 10px\">${title}</h2>${content}</section>`;\n}\n\nif (!token || !canvas.ready) {\n    ui.notifications.warn(\"At Your Side needs the caster's token on the scene.\");\n    return true;\n}\nlet slotOptions = [];\nlet spell = activity.item;\nlet base = spell.system.level;\nif (activity.requiresSpellSlot && activity.consumption.spellSlot && config.consume !== false && config.consume?.spellSlot !== false) {\n    let method = spell.system.method;\n    let casting = CONFIG.DND5E.spellcasting[method];\n    let fixedSlot = config.midiOptions?.spellLevel ? `spell${config.midiOptions.spellLevel}` : config.spell?.slot;\n    slotOptions = Object.entries(actor.system.spells ?? {}).flatMap(([key, slot]) => {\n        if (!slot.type || slot.level < base || !(slot.value > 0) || (fixedSlot && key !== fixedSlot)) return [];\n        if (method !== slot.type && (casting?.exclusive?.spells || CONFIG.DND5E.spellcasting[slot.type]?.exclusive?.slots)) return [];\n        return [{key, level: slot.level}];\n    }).sort((a, b) => a.level - b.level);\n} else slotOptions = [{key: null, level: base}];\nif (!slotOptions.length) {\n    ui.notifications.warn(\"No spell slot is available for At Your Side.\");\n    return true;\n}\nlet slot = slotOptions[0];\nif (slotOptions.length > 1) {\n    let key = await dialogUtils.selectDialog(\"At Your Side - Spell Slot\", bondPanel(\"Weave the Bond\",\n        \"<p>Choose a slot to set how many willing companions you can include. You are always part of the bond.</p>\"),\n        {label: \"Spell slot\", name: \"bondSlot\", options: {options: slotOptions.map(choice => ({\n            value: choice.key, label: `Level ${choice.level}${choice.key === \"pact\" ? \" (Pact)\" : \"\"} | Up to ${choice.level + 1} companions`\n        }))}});\n    slot = slotOptions.find(choice => choice.key === key);\n    if (!slot) return true;\n}\nlet eligible = target => {\n    if (target.document.parent !== canvas.scene) return false;\n    if (!target.actor?.system.isCreature || target.actor.uuid === actor.uuid || target.actor.statuses.has(\"dead\")) return false;\n    if (target.document.hidden && !target.isVisible && !game.user.isGM) return false;\n    let distance = tokenUtils.getDistance(token, target, {wallsBlock: true, checkCover: true});\n    return distance >= 0 && distance <= 30;\n};\nlet candidates = canvas.tokens.placeables.filter(eligible);\nlet limit = slot.level + 1;\nlet chosen = [];\nif (candidates.length) {\n    let defaults = Object.fromEntries(candidates.map(candidate => [candidate.id, game.user.targets.has(candidate)]));\n    let nextDefaults = defaults;\n    while (true) {\n        let answer = await dialogUtils.selectTargetDialog(\"At Your Side - Choose Companions\", bondPanel(\"Who Will You Bind?\",\n            `<p>Choose up to <strong>${limit} willing creatures</strong> within 30 feet. You are included automatically.</p><p>Bonded creatures gain <strong>+5 feet of speed</strong> and can spend their Reaction to move when another member ends a turn.</p>`),\n            candidates, {type: \"multiple\", maxAmount: limit, skipDeadAndUnconscious: false, preselected: nextDefaults});\n        if (!answer) return true;\n        chosen = answer[0] ?? [];\n        if (new Set(chosen.map(target => target.actor.uuid)).size === chosen.length && chosen.length <= limit) break;\n        ui.notifications.warn(`Choose up to ${limit} distinct creatures for At Your Side.`);\n        nextDefaults = Object.fromEntries(candidates.map(candidate => [candidate.id, chosen.includes(candidate)]));\n    }\n}\nif (!chosen.every(eligible)) {\n    ui.notifications.warn(\"A selected companion is no longer in range of At Your Side.\");\n    return true;\n}\nif (slot.key) {\n    if (!(actor.system.spells[slot.key]?.value > 0)) return true;\n    config.spell = {...config.spell, slot: slot.key};\n    config.consume = {...config.consume, spellSlot: true};\n}\ndialog.configure = false;\nconfig.midiOptions.configureDialog = false;\nconfig.midiOptions.targetsToUse = new Set([token, ...chosen]);\nconfig.workflow.atYourSideTargets = [token, ...chosen].map(target => target.document.uuid);\n\n"
+        },
+        {
+          "name": "Apply the Bond to the Caster and Companions",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let bondRelayData = {\"name\":\"At Your Side - Bond Step\",\"type\":\"feat\",\"img\":\"icons/magic/control/energy-stream-link-large-blue.webp\",\"system\":{\"description\":{\"value\":\"<p>When another member of this bond ends their turn, you will be offered a Reaction to move up to half your speed toward a bonded creature.</p>\"},\"activities\":{\"atYourSideMove01\":{\"_id\":\"atYourSideMove01\",\"name\":\"Bond Step\",\"type\":\"utility\",\"activation\":{\"type\":\"special\",\"value\":0,\"override\":true},\"duration\":{\"units\":\"inst\",\"override\":true},\"target\":{\"affects\":{\"type\":\"self\"},\"template\":{},\"prompt\":false,\"override\":true},\"range\":{\"units\":\"self\",\"override\":true},\"consumption\":{\"spellSlot\":false,\"targets\":[]},\"roll\":{\"prompt\":false,\"visible\":false},\"midiProperties\":{\"automationOnly\":true,\"confirmTargets\":\"never\",\"otherActivityCompatible\":false}}}},\"flags\":{\"chris-premades\":{\"atYourSideRelay\":{},\"activityIdentifiers\":{\"atYourSideBondStep\":\"atYourSideMove01\"},\"embeddedMacros\":[{\"name\":\"Resolve the Bond Step on the Owner's Client\",\"type\":\"midi-item\",\"pass\":\"preTargeting\",\"priority\":50,\"macro\":\"let bondStepId = \\\"atYourSideMove01\\\";\\nlet bondState = effect => effect?.flags[\\\"chris-premades\\\"]?.atYourSide;\\n\\nfunction bondEffect(actor, id) {\\n    return actor?.effects.find(effect => {\\n        let bond = bondState(effect);\\n        return effect.active && bond && (!id || bond.id === id) && game.time.worldTime < bond.expiresAt;\\n    });\\n}\\n\\nfunction bondMoveMode(token) {\\n    let speeds = token.actor.system.attributes.movement;\\n    let action = token.document.movementAction;\\n    if (token.actor.statuses.has(\\\"prone\\\")) action = \\\"crawl\\\";\\n    else if (!CONFIG.DND5E.movementTypes[action] || !CONFIG.Token.movement.actions[action]) action = \\\"walk\\\";\\n    let mode = CONFIG.DND5E.movementTypes[action];\\n    let speed = action === \\\"crawl\\\" || mode?.walkFallback && !speeds[action] ? speeds.walk : speeds[action];\\n    return {action, limit: (Number(speed) || 0) / 2};\\n}\\n\\nfunction bondCanReact(token) {\\n    return token?.actor?.system.attributes.movement && bondMoveMode(token).limit > 0\\n        && !MidiQOL.checkIncapacitated(token.actor, false, false) && !actorUtils.hasUsedReaction(token.actor);\\n}\\n\\nfunction bondCombat(request) {\\n    let combat = game.combats.get(request.combatId);\\n    if (combat?.started && combat.round === request.round && combat.turn === request.turn\\n        && combat.previous?.tokenId === request.endingUuid.split(\\\".\\\").at(-1)) return combat;\\n}\\n\\nfunction bondOwner(token) {\\n    let sceneId = token.document.parent.id;\\n    let user = socketUtils.firstOwner(token.actor);\\n    if (user?.active && user.viewedScene === sceneId) return user;\\n    let gm = game.users.get(socketUtils.gmID());\\n    if (gm?.active && gm.viewedScene === sceneId) return gm;\\n}\\n\\nlet bondEscape = text => foundry.utils.escapeHTML(String(text ?? \\\"\\\"));\\nfunction bondPanel(title, content) {\\n    return `<style>\\n        .application:has(.at-your-side-panel){width:min(485px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n        .application:has(.at-your-side-panel) .window-content{overflow:auto;min-width:0}\\n        .application:has(.at-your-side-panel) :is(button,label,p,select,.form-group){max-width:100%;min-width:0;overflow-wrap:anywhere}\\n        .application:has(.at-your-side-panel) button{height:auto;min-height:39px;white-space:normal}\\n        .at-your-side-panel select{width:100%;margin:5px 0 0}\\n    </style><section class=\\\"at-your-side-panel\\\" style=\\\"padding:19px;border-radius:13px;border:1px solid #95cbda;background:radial-gradient(ellipse at top right,#315e70,#23394e 55%,#172130);color:#edf6fa;line-height:1.5\\\">\\n        <h2 style=\\\"color:#b8e9ee;border:0;margin:0 0 10px\\\">${title}</h2>${content}</section>`;\\n}\\n\\nfunction bondAnimation(spell, key, token, destination) {\\n    if (!spell || !itemUtils.getConfig(spell, \\\"playAnimation\\\")) return;\\n    let file = String(itemUtils.getConfig(spell, key) ?? \\\"\\\").trim();\\n    if (!file) return;\\n    try {\\n        if (file.startsWith(\\\"jb2a.\\\") && !Sequencer.Database.entryExists(file)) return;\\n        let sequence = new Sequence();\\n        let effect = sequence.effect().file(file).atLocation(token);\\n        if (destination) effect.stretchTo(destination);\\n        else effect.scaleToObject(1.4);\\n        sequence.play().catch(error => console.warn(\\\"At Your Side animation\\\", error));\\n    } catch (error) { console.warn(\\\"At Your Side animation\\\", error); }\\n}\\n\\nfunction bondDestination(mover, partner, point, mode) {\\n    let doc = mover.document;\\n    let offset = doc.getCenterPoint({x: 0, y: 0});\\n    let raw = {x: point.x - offset.x, y: point.y - offset.y, elevation: doc.elevation};\\n    let snapped = doc.getSnappedPosition(raw);\\n    let to = {x: Math.round(snapped.x), y: Math.round(snapped.y), elevation: doc.elevation, action: mode.action};\\n    let from = {x: doc.x, y: doc.y, elevation: doc.elevation, action: mode.action};\\n    if (to.x === from.x && to.y === from.y) return;\\n    let center = doc.getCenterPoint(to);\\n    let origin = doc.getCenterPoint(from);\\n    let goal = partner.document.getCenterPoint();\\n    if (Math.hypot(center.x - goal.x, center.y - goal.y) >= Math.hypot(origin.x - goal.x, origin.y - goal.y)) return;\\n    let rect = canvas.dimensions.sceneRect;\\n    if (!rect.contains(to.x, to.y) || !rect.contains(to.x + mover.w - 0.01, to.y + mover.h - 0.01)) return;\\n    let blocked = canvas.tokens.placeables.some(other => other !== mover && Math.abs(other.document.elevation - doc.elevation) < 0.01\\n        && to.x < other.document.x + other.w - 0.01 && to.x + mover.w > other.document.x + 0.01\\n        && to.y < other.document.y + other.h - 0.01 && to.y + mover.h > other.document.y + 0.01);\\n    if (blocked) return;\\n    let path = mover.createTerrainMovementPath([from, to]);\\n    let [constrained, changed] = mover.constrainMovementPath(path, {ignoreCost: true});\\n    if (changed || constrained.at(-1)?.x !== to.x || constrained.at(-1)?.y !== to.y) return;\\n    let cost = mover.measureMovementPath(path).cost;\\n    if (!(cost > 0) || cost > mode.limit + 0.001) return;\\n    return to;\\n}\\n\\nlet request = config.workflow?.workflowOptions?.atYourSideStep;\\nif (!request || activity.item.flags[\\\"chris-premades\\\"]?.atYourSideRelay?.id !== request.id) return true;\\nlet mover = fromUuidSync(request.moverUuid)?.object;\\nlet ending = fromUuidSync(request.endingUuid)?.object;\\nif (!mover || mover.actor.uuid !== actor.uuid || !ending?.actor || ending.actor.uuid === actor.uuid\\n    || mover.document.parent !== ending.document.parent || canvas.scene?.id !== mover.document.parent.id) return true;\\nlet valid = () => bondCombat(request) && bondEffect(ending.actor, request.id) && bondEffect(actor, request.id) && bondCanReact(mover);\\nif (!valid() || !mover.document.isOwner) return true;\\nlet partners = [ending, ...canvas.tokens.placeables.filter(candidate => candidate !== ending)].filter(candidate =>\\n    candidate.actor && candidate.actor.uuid !== actor.uuid && bondEffect(candidate.actor, request.id)\\n    && (candidate.center.x !== mover.center.x || candidate.center.y !== mover.center.y));\\nif (!partners.length) return true;\\n\\nlet openDialog;\\nlet crosshair;\\nlet closed = false;\\nfunction closeStep() {\\n    closed = true;\\n    if (openDialog?.rendered) openDialog.close();\\n    if (crosshair?.inFlight) {\\n        crosshair.cancelled = true;\\n        crosshair.inFlight = false;\\n    }\\n}\\nlet hooks = [\\n    [\\\"updateCombat\\\", Hooks.on(\\\"updateCombat\\\", combat => { if (combat.id === request.combatId && !bondCombat(request)) closeStep(); })],\\n    [\\\"deleteCombat\\\", Hooks.on(\\\"deleteCombat\\\", combat => { if (combat.id === request.combatId) closeStep(); })],\\n    [\\\"canvasTearDown\\\", Hooks.on(\\\"canvasTearDown\\\", closeStep)]\\n];\\nlet timeout = setTimeout(closeStep, 60000);\\ntry {\\n    let partnerOptions = partners.map(partner => `<option value=\\\"${bondEscape(partner.id)}\\\">${bondEscape(partner.name)}</option>`).join(\\\"\\\");\\n    let choice = await foundry.applications.api.DialogV2.wait({\\n        window: {title: \\\"At Your Side - Bond Step\\\"}, position: {width: 465},\\n        content: bondPanel(\\\"Follow the Bond\\\", `<p><strong>${bondEscape(ending.name)}</strong> ended their turn. <strong>${bondEscape(mover.name)}</strong> can use a Reaction to move up to <strong>${bondMoveMode(mover).limit} feet</strong> toward a bonded creature.</p>\\n            <label>Move toward <select name=\\\"bondPartner\\\">${partnerOptions}</select></label><p>Choose a clear destination on the map. This is ordinary movement and can provoke Opportunity Attacks.</p>`),\\n        buttons: [\\n            {action: \\\"pick\\\", label: \\\"Pick Destination\\\", callback: (event, button) => button.form.elements.bondPartner.value},\\n            {action: \\\"skip\\\", label: \\\"Stay Here\\\"}\\n        ],\\n        render: (event, dialog) => { openDialog = dialog; if (closed || !valid()) closeStep(); }\\n    });\\n    let partner = partners.find(candidate => candidate.id === choice);\\n    if (!partner || closed || !valid()) return true;\\n    while (!closed && valid() && bondEffect(partner.actor, request.id)) {\\n        let mode = bondMoveMode(mover);\\n        let position = await Crosshairs.showCrosshairs({size: canvas.scene.grid.distance * mover.document.width / 2,\\n            label: `At Your Side - Up to ${mode.limit} ft toward ${partner.name}`, icon: mover.document.texture.src,\\n            rememberControlled: true, x: mover.center.x, y: mover.center.y}, {show: preview => {\\n                crosshair = preview;\\n                if (closed || !valid()) closeStep();\\n            }});\\n        if (position.cancelled || closed || !valid() || !bondEffect(partner.actor, request.id)) break;\\n        let destination = bondDestination(mover, partner, position, bondMoveMode(mover));\\n        if (!destination) {\\n            ui.notifications.warn(\\\"Pick a clear space closer to the bonded creature within half your speed.\\\");\\n            continue;\\n        }\\n        let ward = bondEffect(actor, request.id);\\n        let moved = await mover.document.move(destination, {constrainOptions: {ignoreCost: true}});\\n        if (!moved) break;\\n        await actorUtils.setReactionUsed(actor);\\n        await mover.movementAnimationPromise;\\n        bondAnimation(fromUuidSync(ward.origin), \\\"stepAnimation\\\", mover);\\n        break;\\n    }\\n} finally {\\n    clearTimeout(timeout);\\n    for (let [event, id] of hooks) Hooks.off(event, id);\\n}\\nreturn true;\\n\\n\"}]}}};\nlet bondStepId = \"atYourSideMove01\";\nlet bondState = effect => effect?.flags[\"chris-premades\"]?.atYourSide;\n\nfunction bondEffect(actor, id) {\n    return actor?.effects.find(effect => {\n        let bond = bondState(effect);\n        return effect.active && bond && (!id || bond.id === id) && game.time.worldTime < bond.expiresAt;\n    });\n}\n\nfunction bondMoveMode(token) {\n    let speeds = token.actor.system.attributes.movement;\n    let action = token.document.movementAction;\n    if (token.actor.statuses.has(\"prone\")) action = \"crawl\";\n    else if (!CONFIG.DND5E.movementTypes[action] || !CONFIG.Token.movement.actions[action]) action = \"walk\";\n    let mode = CONFIG.DND5E.movementTypes[action];\n    let speed = action === \"crawl\" || mode?.walkFallback && !speeds[action] ? speeds.walk : speeds[action];\n    return {action, limit: (Number(speed) || 0) / 2};\n}\n\nfunction bondCanReact(token) {\n    return token?.actor?.system.attributes.movement && bondMoveMode(token).limit > 0\n        && !MidiQOL.checkIncapacitated(token.actor, false, false) && !actorUtils.hasUsedReaction(token.actor);\n}\n\nfunction bondCombat(request) {\n    let combat = game.combats.get(request.combatId);\n    if (combat?.started && combat.round === request.round && combat.turn === request.turn\n        && combat.previous?.tokenId === request.endingUuid.split(\".\").at(-1)) return combat;\n}\n\nfunction bondOwner(token) {\n    let sceneId = token.document.parent.id;\n    let user = socketUtils.firstOwner(token.actor);\n    if (user?.active && user.viewedScene === sceneId) return user;\n    let gm = game.users.get(socketUtils.gmID());\n    if (gm?.active && gm.viewedScene === sceneId) return gm;\n}\n\nfunction bondAnimation(spell, key, token, destination) {\n    if (!spell || !itemUtils.getConfig(spell, \"playAnimation\")) return;\n    let file = String(itemUtils.getConfig(spell, key) ?? \"\").trim();\n    if (!file) return;\n    try {\n        if (file.startsWith(\"jb2a.\") && !Sequencer.Database.entryExists(file)) return;\n        let sequence = new Sequence();\n        let effect = sequence.effect().file(file).atLocation(token);\n        if (destination) effect.stretchTo(destination);\n        else effect.scaleToObject(1.4);\n        sequence.play().catch(error => console.warn(\"At Your Side animation\", error));\n    } catch (error) { console.warn(\"At Your Side animation\", error); }\n}\n\nif (workflow.aborted || workflow.atYourSideApplied || !workflow.atYourSideTargets?.length) return;\nworkflow.atYourSideApplied = true;\nlet spell = workflow.item;\nlet caster = workflow.token;\nlet template = spell.effects.find(effect => effect.id === \"atYourSideBond01\");\nif (!template || !caster) return;\nlet castLevel = workflowUtils.getCastLevel(workflow);\nlet members = workflow.atYourSideTargets.slice(0, castLevel + 2).map(uuid => fromUuidSync(uuid)?.object).filter(token => token?.actor);\nlet bondId = foundry.utils.randomID();\nlet startTime = game.time.worldTime;\nlet joined = [];\nfor (let member of members) {\n    let actor = member.actor;\n    let old = actor.effects.filter(effect => bondState(effect));\n    let feature;\n    let effect;\n    try {\n        let data = foundry.utils.deepClone(bondRelayData);\n        data.img = spell.img;\n        data.flags[\"chris-premades\"].atYourSideRelay = {id: bondId};\n        [feature] = await genericUtils.createEmbeddedDocuments(actor, \"Item\", [data]);\n        if (!feature) throw new Error(\"Could not create the movement activity.\");\n        let effectData = template.toObject();\n        delete effectData._id;\n        effectData.origin = spell.uuid;\n        effectData.duration = {seconds: 3600, startTime};\n        effectData.flags[\"chris-premades\"].atYourSide = {id: bondId, featureId: feature.id, expiresAt: startTime + 3600};\n        [effect] = await genericUtils.createEmbeddedDocuments(actor, \"ActiveEffect\", [effectData]);\n        if (!effect) throw new Error(\"Could not create the bond effect.\");\n        if (old.length) await genericUtils.deleteEmbeddedDocuments(actor, \"ActiveEffect\", old.map(doc => doc.id));\n        joined.push(member);\n    } catch (error) {\n        console.error(`At Your Side could not bind ${member.name}`, error);\n        ui.notifications.warn(`At Your Side could not bind ${member.name}.`);\n        if (effect && actor.effects.has(effect.id)) await genericUtils.remove(effect);\n        if (feature && actor.items.has(feature.id)) await genericUtils.remove(feature);\n    }\n}\nif (joined.length) {\n    bondAnimation(spell, \"stepAnimation\", caster);\n    for (let member of joined) if (member !== caster) bondAnimation(spell, \"bondAnimation\", caster, member);\n}\n\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/control/energy-stream-link-large-blue.webp",
+  "folder": "a8ac1467bc3c1f42",
+  "_id": "QXs8derDSGU6Krba",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!QXs8derDSGU6Krba"
+}

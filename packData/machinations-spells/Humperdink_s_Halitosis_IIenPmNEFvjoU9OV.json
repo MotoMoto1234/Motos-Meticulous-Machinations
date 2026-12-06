@@ -1,0 +1,284 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "saveHumperHalito": {
+        "type": "save",
+        "_id": "saveHumperHalito",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "number": 3,
+              "denomination": 4,
+              "bonus": "",
+              "types": [
+                "acid"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ],
+          "onSave": "half"
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "formula": "",
+            "calculation": "spellcasting"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "always",
+          "automationOnly": false,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "always",
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": true,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "Belch Acid Fumes"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "humperdinks-halitosis",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "units": "spec",
+      "special": "Until the end of your next turn, or until dispersed by moderate or stronger wind"
+    },
+    "level": 1,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "method": "spell",
+    "prepared": 0,
+    "properties": [
+      "vocal",
+      "somatic",
+      "concentration"
+    ],
+    "range": {
+      "units": "self"
+    },
+    "school": "trs",
+    "target": {
+      "affects": {
+        "count": "",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "cone",
+        "size": "15",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    }
+  },
+  "effects": [],
+  "name": "Humperdink's Halitosis",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "humperdinksHalitosis",
+        "version": "1.2",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "belchAcidFumes": "saveHumperHalito"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Show Lingering Acid Fumes",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "fumesAnimation",
+          "label": "Fumes Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.fog_cloud.02.green",
+          "category": "animation"
+        },
+        {
+          "value": "fumesOpacity",
+          "label": "Fumes Opacity (%)",
+          "type": "number",
+          "default": 55,
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "fumesAnimation": "jb2a.fog_cloud.02.green",
+        "fumesOpacity": 55
+      },
+      "embeddedMacros": [
+        {
+          "name": "Set Up Lingering Acid Fumes",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let fumesFeature = {\"name\":\"Humperdink's Halitosis - Lingering Fumes\",\"type\":\"feat\",\"img\":\"icons/magic/acid/dissolve-vomit-green-brown.webp\",\"effects\":[],\"system\":{\"type\":{\"value\":\"feat\"},\"description\":{\"value\":\"<p>End-of-turn saves normally roll automatically. Target one creature and use Lingering Fumes Save to resolve a missed save, including a creature reached around a corner. Disperse Fumes ends this casting when wind clears the cloud.</p>\",\"chat\":\"\"},\"activities\":{\"halitoLingering1\":{\"_id\":\"halitoLingering1\",\"name\":\"Lingering Fumes Save\",\"type\":\"save\",\"activation\":{\"type\":\"special\",\"override\":true},\"effects\":[],\"consumption\":{\"spellSlot\":false,\"targets\":[]},\"duration\":{\"units\":\"inst\",\"concentration\":false,\"override\":true},\"range\":{\"units\":\"any\",\"override\":true},\"target\":{\"affects\":{\"type\":\"creature\",\"count\":\"1\"},\"template\":{},\"override\":true,\"prompt\":false},\"midiProperties\":{\"confirmTargets\":\"never\",\"otherActivityCompatible\":false,\"magicEffect\":true,\"magicDamage\":true,\"ignoreFullCover\":true},\"save\":{\"ability\":[\"con\"],\"dc\":{\"calculation\":\"\",\"formula\":\"10\"}},\"damage\":{\"onSave\":\"half\",\"critical\":{\"allow\":false},\"parts\":[{\"number\":3,\"denomination\":4,\"types\":[\"acid\"],\"scaling\":{\"mode\":\"\",\"number\":null}}]}},\"halitoDisperse01\":{\"_id\":\"halitoDisperse01\",\"name\":\"Disperse Fumes\",\"type\":\"utility\",\"activation\":{\"type\":\"special\",\"override\":true},\"effects\":[],\"consumption\":{\"spellSlot\":false,\"targets\":[]},\"duration\":{\"units\":\"inst\",\"concentration\":false,\"override\":true},\"range\":{\"units\":\"self\",\"override\":true},\"target\":{\"affects\":{\"type\":\"self\",\"count\":\"1\"},\"template\":{},\"override\":true,\"prompt\":false},\"midiProperties\":{\"confirmTargets\":\"never\",\"otherActivityCompatible\":false},\"roll\":{\"prompt\":false,\"visible\":false}}}},\"flags\":{\"dnd5e\":{},\"chris-premades\":{\"info\":{\"identifier\":\"halitosisFumesControls\"},\"embeddedMacros\":[{\"name\":\"Check Fumes Still Active\",\"type\":\"midi-item\",\"pass\":\"preTargeting\",\"priority\":50,\"macro\":\"let fumesFlag = document => document?.flags?.[\\\"chris-premades\\\"]?.halitosis;\\nlet fumesEscape = value => foundry.utils.escapeHTML(String(value ?? \\\"\\\"));\\nfunction fumesPanel(title, content) {\\n    return `<style>\\n    .application:has(.halitosis-dialog){width:min(480px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.halitosis-dialog) .window-content{overflow:auto;min-width:0}\\n    .application:has(.halitosis-dialog) button{white-space:normal;min-width:0;height:auto;min-height:38px}\\n    </style><section class=\\\"halitosis-dialog\\\" style=\\\"padding:18px;border:1px solid #9aad58;border-radius:12px;background:radial-gradient(ellipse at top right,#3e4b29,#22291b 60%,#151913);color:#e9efda;line-height:1.5;overflow-wrap:anywhere\\\">\\n    <h2 style=\\\"border:0;color:#d3e882;margin-top:0\\\">${title}</h2>${content}</section>`;\\n}\\nasync function fumesActive(template) {\\n    let state = fumesFlag(template);\\n    if (!state || !template.parent.templates.has(template.id)) return false;\\n    if (state.expiresAt != null && game.time.worldTime >= state.expiresAt) return false;\\n    let concentration = await fromUuid(state.concentrationUuid);\\n    return Boolean(concentration && !concentration.disabled && !concentration.isSuppressed);\\n}\\n\\nlet uuid = fumesFlag(activity.item)?.templateUuid;\\nlet template = uuid && await fromUuid(uuid);\\nif (!template || !await fumesActive(template)) {\\n    ui.notifications.warn(\\\"The Halitosis cloud has already dispersed.\\\");\\n    return true;\\n}\\nconfig.workflow.workflowOptions.allowIncapacitated = true;\\n\"},{\"name\":\"Manually Disperse Fumes\",\"type\":\"midi-item\",\"pass\":\"rollFinished\",\"priority\":50,\"macro\":\"let fumesFlag = document => document?.flags?.[\\\"chris-premades\\\"]?.halitosis;\\nlet fumesEscape = value => foundry.utils.escapeHTML(String(value ?? \\\"\\\"));\\nfunction fumesPanel(title, content) {\\n    return `<style>\\n    .application:has(.halitosis-dialog){width:min(480px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.halitosis-dialog) .window-content{overflow:auto;min-width:0}\\n    .application:has(.halitosis-dialog) button{white-space:normal;min-width:0;height:auto;min-height:38px}\\n    </style><section class=\\\"halitosis-dialog\\\" style=\\\"padding:18px;border:1px solid #9aad58;border-radius:12px;background:radial-gradient(ellipse at top right,#3e4b29,#22291b 60%,#151913);color:#e9efda;line-height:1.5;overflow-wrap:anywhere\\\">\\n    <h2 style=\\\"border:0;color:#d3e882;margin-top:0\\\">${title}</h2>${content}</section>`;\\n}\\nasync function fumesActive(template) {\\n    let state = fumesFlag(template);\\n    if (!state || !template.parent.templates.has(template.id)) return false;\\n    if (state.expiresAt != null && game.time.worldTime >= state.expiresAt) return false;\\n    let concentration = await fromUuid(state.concentrationUuid);\\n    return Boolean(concentration && !concentration.disabled && !concentration.isSuppressed);\\n}\\n\\nif (workflow.aborted || workflow.activity.id !== \\\"halitoDisperse01\\\") return;\\nlet uuid = fumesFlag(workflow.item)?.templateUuid;\\nlet template = uuid && await fromUuid(uuid);\\nif (!template || !await fumesActive(template)) return;\\nlet answer = await dialogUtils.buttonDialog(\\\"Humperdink's Halitosis - Disperse\\\",\\n    fumesPanel(\\\"Clear the Air\\\", \\\"<p>Use this control when a moderate or stronger wind disperses the cone. It removes the lingering fumes and ends Concentration on this casting.</p>\\\"),\\n    [[\\\"Disperse the Fumes\\\", \\\"disperse\\\"], [\\\"Keep the Fumes\\\", \\\"keep\\\"]]);\\nif (answer === \\\"disperse\\\" && await fumesActive(template)) await genericUtils.remove(template);\\n\"}]}}};\nlet fumesTemplateMacros = [{\"name\":\"Roll a Save at Turn End\",\"type\":\"template\",\"pass\":\"turnEnd\",\"priority\":30,\"macro\":\"let fumesFlag = document => document?.flags?.[\\\"chris-premades\\\"]?.halitosis;\\nlet fumesEscape = value => foundry.utils.escapeHTML(String(value ?? \\\"\\\"));\\nfunction fumesPanel(title, content) {\\n    return `<style>\\n    .application:has(.halitosis-dialog){width:min(480px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.halitosis-dialog) .window-content{overflow:auto;min-width:0}\\n    .application:has(.halitosis-dialog) button{white-space:normal;min-width:0;height:auto;min-height:38px}\\n    </style><section class=\\\"halitosis-dialog\\\" style=\\\"padding:18px;border:1px solid #9aad58;border-radius:12px;background:radial-gradient(ellipse at top right,#3e4b29,#22291b 60%,#151913);color:#e9efda;line-height:1.5;overflow-wrap:anywhere\\\">\\n    <h2 style=\\\"border:0;color:#d3e882;margin-top:0\\\">${title}</h2>${content}</section>`;\\n}\\nasync function fumesActive(template) {\\n    let state = fumesFlag(template);\\n    if (!state || !template.parent.templates.has(template.id)) return false;\\n    if (state.expiresAt != null && game.time.worldTime >= state.expiresAt) return false;\\n    let concentration = await fromUuid(state.concentrationUuid);\\n    return Boolean(concentration && !concentration.disabled && !concentration.isSuppressed);\\n}\\n\\nfunction fumesPolygon(template) {\\n    let shape = template.object?.shape;\\n    if (!shape) return [];\\n    let coords = shape.points;\\n    if (!coords?.length && Number.isFinite(shape.width) && Number.isFinite(shape.height)) {\\n        coords = [shape.x, shape.y, shape.x + shape.width, shape.y,\\n            shape.x + shape.width, shape.y + shape.height, shape.x, shape.y + shape.height];\\n    }\\n    if (!coords?.length) return [];\\n    let points = [];\\n    for (let j = 0; j + 1 < coords.length; j += 2) points.push([template.x + coords[j], template.y + coords[j + 1]]);\\n    return points;\\n}\\nfunction fumesOverlap(a, b) {\\n    if (a.length < 3 || b.length < 3) return false;\\n    for (let polygon of [a, b]) {\\n        for (let i = 0; i < polygon.length; i++) {\\n            let p = polygon[i], q = polygon[(i + 1) % polygon.length];\\n            let x = p[1] - q[1], y = q[0] - p[0];\\n            if (!x && !y) continue;\\n            let aa = a.map(point => point[0] * x + point[1] * y);\\n            let bb = b.map(point => point[0] * x + point[1] * y);\\n            if (Math.max(...aa) <= Math.min(...bb) || Math.max(...bb) <= Math.min(...aa)) return false;\\n        }\\n    }\\n    return true;\\n}\\nasync function fumesWindName(template) {\\n    let cpr = template.flags[\\\"chris-premades\\\"];\\n    if (cpr?.macros?.template?.includes(\\\"gustOfWindGust\\\")) return cpr.template?.name ?? \\\"Gust of Wind\\\";\\n    let uuid = template.flags.dnd5e?.item;\\n    if (!uuid) return;\\n    let item = await fromUuid(uuid);\\n    if (item?.system?.identifier === \\\"gust-of-wind\\\" || item?.flags[\\\"chris-premades\\\"]?.info?.identifier === \\\"gustOfWind\\\") return item.name;\\n}\\nfunction fumesWindPosition(template) {\\n    return [template.x, template.y, template.direction, template.distance, template.width, template.elevation];\\n}\\nasync function fumesReviewCandidate(template, {key, signature, title, detail, reaches}) {\\n    if (!await fumesActive(template)) return false;\\n    if (fumesFlag(template).windReviewed?.[key] === signature || !reaches()) return true;\\n    let gm = game.users.get(socketUtils.gmID());\\n    if (!gm?.active || !gm.isGM) gm = game.users.activeGM;\\n    if (!gm?.active) return true;\\n    await genericUtils.update(template, {[\\\"flags.chris-premades.halitosis.windReviewed.\\\" + key]: signature});\\n    let answer = await dialogUtils.buttonDialog(\\\"Humperdink's Halitosis - Wind\\\",\\n        fumesPanel(title, detail + \\\"<p>Confirm whether a moderate or stronger wind reaches the fumes at their elevation. Dispersal clears the whole cloud and stops future saves. Damage already resolved still stands.</p>\\\"),\\n        [[\\\"Disperse the Fumes\\\", \\\"disperse\\\"], [\\\"Keep the Fumes\\\", \\\"keep\\\"]], {userId: gm.id});\\n    if (!await fumesActive(template)) return false;\\n    if (answer === \\\"disperse\\\" && reaches()) {\\n        await genericUtils.remove(template);\\n        return false;\\n    }\\n    return true;\\n}\\nasync function reviewFumesWind(template) {\\n    if (!await fumesActive(template)) return false;\\n    let footprint = fumesPolygon(template);\\n    if (!footprint.length) return true;\\n    for (let wind of template.parent.templates) {\\n        if (wind.id === template.id || !fumesOverlap(footprint, fumesPolygon(wind))) continue;\\n        let name = await fumesWindName(wind);\\n        if (!name) continue;\\n        let keep = await fumesReviewCandidate(template, {\\n            key: wind.id, signature: JSON.stringify([...fumesWindPosition(wind), ...fumesWindPosition(template)]),\\n            title: \\\"A Gust Meets the Fumes\\\",\\n            detail: `<p><strong>${fumesEscape(name)}</strong> overlaps the lingering acid cone on the map.</p>`,\\n            reaches: () => wind.parent.templates.has(wind.id) && fumesOverlap(fumesPolygon(template), fumesPolygon(wind))\\n        });\\n        if (!keep) return false;\\n    }\\n    return fumesActive(template);\\n}\\nasync function fumesQueueWind(template, operation) {\\n    let key = Symbol.for(\\\"world.halitosis.windReviews\\\");\\n    let pending = globalThis[key] ??= new Map();\\n    let previous = pending.get(template.uuid) ?? Promise.resolve();\\n    let review = previous.catch(() => {}).then(operation);\\n    pending.set(template.uuid, review);\\n    try {\\n        return await review;\\n    } finally {\\n        if (pending.get(template.uuid) === review) pending.delete(template.uuid);\\n    }\\n}\\nlet fumesCheckWind = template => fumesQueueWind(template, () => reviewFumesWind(template));\\n\\nfunction fumesAtElevation(template, creature) {\\n    let height = Number(template.elevation ?? 0);\\n    let lowest = Number(creature.document.elevation ?? 0);\\n    let highest = Number(creature.losHeight ?? lowest);\\n    if (!game.modules.get(\\\"levelsvolumetrictemplates\\\")?.active || typeof VolumetricTemplates === \\\"undefined\\\") return height >= lowest && height <= highest + 1;\\n    let scale = canvas.dimensions.size / canvas.dimensions.distance;\\n    if (!Number.isFinite(scale) || scale <= 0) return false;\\n    let origin = {x: template.x, y: template.y, z: height * scale + 10};\\n    let direction = template.direction * Math.PI / 180;\\n    let distance = template.distance * scale;\\n    let step = 5;\\n    let percent = game.settings.get(\\\"levelsvolumetrictemplates\\\", \\\"volPercent\\\");\\n    let inside = 0, total = 0;\\n    for (let x = 0; x <= step; x++) {\\n        for (let y = 0; y <= step; y++) {\\n            for (let z = 0; z <= step; z++) {\\n                let point = {x: creature.x + creature.w * x / step, y: creature.y + creature.h * y / step,\\n                    z: (lowest + (highest - lowest) * z / step) * scale};\\n                if (VolumetricTemplates.computeCone(origin, direction, distance, point, template.angle)) inside++;\\n                total++;\\n            }\\n        }\\n    }\\n    return inside > 0 && inside * 100 / total >= percent;\\n}\\n\\nlet template = trigger.entity;\\nlet creature = trigger.token;\\nif (!creature?.actor || !await fumesActive(template)) return;\\nif (!fumesAtElevation(template, creature)) return;\\nif (!await fumesCheckWind(template)) return;\\nlet helper = await fromUuid(fumesFlag(template).helperUuid);\\nlet save = helper?.system.activities.get(\\\"halitoLingering1\\\");\\nif (!save) return;\\nawait workflowUtils.syntheticActivityRoll(save, [creature], {options: {workflowOptions: {\\n    allowIncapacitated: true, targetConfirmation: \\\"none\\\", autoRollDamage: \\\"always\\\", autoFastDamage: true\\n}}});\\n\"},{\"name\":\"End the Cloud Controller\",\"type\":\"template\",\"pass\":\"deleted\",\"priority\":50,\"macro\":\"let fumesFlag = document => document?.flags?.[\\\"chris-premades\\\"]?.halitosis;\\nlet fumesEscape = value => foundry.utils.escapeHTML(String(value ?? \\\"\\\"));\\nfunction fumesPanel(title, content) {\\n    return `<style>\\n    .application:has(.halitosis-dialog){width:min(480px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.halitosis-dialog) .window-content{overflow:auto;min-width:0}\\n    .application:has(.halitosis-dialog) button{white-space:normal;min-width:0;height:auto;min-height:38px}\\n    </style><section class=\\\"halitosis-dialog\\\" style=\\\"padding:18px;border:1px solid #9aad58;border-radius:12px;background:radial-gradient(ellipse at top right,#3e4b29,#22291b 60%,#151913);color:#e9efda;line-height:1.5;overflow-wrap:anywhere\\\">\\n    <h2 style=\\\"border:0;color:#d3e882;margin-top:0\\\">${title}</h2>${content}</section>`;\\n}\\nasync function fumesActive(template) {\\n    let state = fumesFlag(template);\\n    if (!state || !template.parent.templates.has(template.id)) return false;\\n    if (state.expiresAt != null && game.time.worldTime >= state.expiresAt) return false;\\n    let concentration = await fromUuid(state.concentrationUuid);\\n    return Boolean(concentration && !concentration.disabled && !concentration.isSuppressed);\\n}\\n\\nlet uuid = fumesFlag(trigger.entity)?.controllerUuid;\\nlet controller = uuid && await fromUuid(uuid);\\nif (controller) await genericUtils.remove(controller);\\n\"}];\nlet fumesControllerMacros = [{\"name\":\"Watch for Wind Sources\",\"type\":\"effect\",\"pass\":\"created\",\"priority\":50,\"macro\":\"let fumesFlag = document => document?.flags?.[\\\"chris-premades\\\"]?.halitosis;\\nlet fumesEscape = value => foundry.utils.escapeHTML(String(value ?? \\\"\\\"));\\nfunction fumesPanel(title, content) {\\n    return `<style>\\n    .application:has(.halitosis-dialog){width:min(480px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.halitosis-dialog) .window-content{overflow:auto;min-width:0}\\n    .application:has(.halitosis-dialog) button{white-space:normal;min-width:0;height:auto;min-height:38px}\\n    </style><section class=\\\"halitosis-dialog\\\" style=\\\"padding:18px;border:1px solid #9aad58;border-radius:12px;background:radial-gradient(ellipse at top right,#3e4b29,#22291b 60%,#151913);color:#e9efda;line-height:1.5;overflow-wrap:anywhere\\\">\\n    <h2 style=\\\"border:0;color:#d3e882;margin-top:0\\\">${title}</h2>${content}</section>`;\\n}\\nasync function fumesActive(template) {\\n    let state = fumesFlag(template);\\n    if (!state || !template.parent.templates.has(template.id)) return false;\\n    if (state.expiresAt != null && game.time.worldTime >= state.expiresAt) return false;\\n    let concentration = await fromUuid(state.concentrationUuid);\\n    return Boolean(concentration && !concentration.disabled && !concentration.isSuppressed);\\n}\\n\\nfunction fumesPolygon(template) {\\n    let shape = template.object?.shape;\\n    if (!shape) return [];\\n    let coords = shape.points;\\n    if (!coords?.length && Number.isFinite(shape.width) && Number.isFinite(shape.height)) {\\n        coords = [shape.x, shape.y, shape.x + shape.width, shape.y,\\n            shape.x + shape.width, shape.y + shape.height, shape.x, shape.y + shape.height];\\n    }\\n    if (!coords?.length) return [];\\n    let points = [];\\n    for (let j = 0; j + 1 < coords.length; j += 2) points.push([template.x + coords[j], template.y + coords[j + 1]]);\\n    return points;\\n}\\nfunction fumesOverlap(a, b) {\\n    if (a.length < 3 || b.length < 3) return false;\\n    for (let polygon of [a, b]) {\\n        for (let i = 0; i < polygon.length; i++) {\\n            let p = polygon[i], q = polygon[(i + 1) % polygon.length];\\n            let x = p[1] - q[1], y = q[0] - p[0];\\n            if (!x && !y) continue;\\n            let aa = a.map(point => point[0] * x + point[1] * y);\\n            let bb = b.map(point => point[0] * x + point[1] * y);\\n            if (Math.max(...aa) <= Math.min(...bb) || Math.max(...bb) <= Math.min(...aa)) return false;\\n        }\\n    }\\n    return true;\\n}\\nasync function fumesWindName(template) {\\n    let cpr = template.flags[\\\"chris-premades\\\"];\\n    if (cpr?.macros?.template?.includes(\\\"gustOfWindGust\\\")) return cpr.template?.name ?? \\\"Gust of Wind\\\";\\n    let uuid = template.flags.dnd5e?.item;\\n    if (!uuid) return;\\n    let item = await fromUuid(uuid);\\n    if (item?.system?.identifier === \\\"gust-of-wind\\\" || item?.flags[\\\"chris-premades\\\"]?.info?.identifier === \\\"gustOfWind\\\") return item.name;\\n}\\nfunction fumesWindPosition(template) {\\n    return [template.x, template.y, template.direction, template.distance, template.width, template.elevation];\\n}\\nasync function fumesReviewCandidate(template, {key, signature, title, detail, reaches}) {\\n    if (!await fumesActive(template)) return false;\\n    if (fumesFlag(template).windReviewed?.[key] === signature || !reaches()) return true;\\n    let gm = game.users.get(socketUtils.gmID());\\n    if (!gm?.active || !gm.isGM) gm = game.users.activeGM;\\n    if (!gm?.active) return true;\\n    await genericUtils.update(template, {[\\\"flags.chris-premades.halitosis.windReviewed.\\\" + key]: signature});\\n    let answer = await dialogUtils.buttonDialog(\\\"Humperdink's Halitosis - Wind\\\",\\n        fumesPanel(title, detail + \\\"<p>Confirm whether a moderate or stronger wind reaches the fumes at their elevation. Dispersal clears the whole cloud and stops future saves. Damage already resolved still stands.</p>\\\"),\\n        [[\\\"Disperse the Fumes\\\", \\\"disperse\\\"], [\\\"Keep the Fumes\\\", \\\"keep\\\"]], {userId: gm.id});\\n    if (!await fumesActive(template)) return false;\\n    if (answer === \\\"disperse\\\" && reaches()) {\\n        await genericUtils.remove(template);\\n        return false;\\n    }\\n    return true;\\n}\\nasync function reviewFumesWind(template) {\\n    if (!await fumesActive(template)) return false;\\n    let footprint = fumesPolygon(template);\\n    if (!footprint.length) return true;\\n    for (let wind of template.parent.templates) {\\n        if (wind.id === template.id || !fumesOverlap(footprint, fumesPolygon(wind))) continue;\\n        let name = await fumesWindName(wind);\\n        if (!name) continue;\\n        let keep = await fumesReviewCandidate(template, {\\n            key: wind.id, signature: JSON.stringify([...fumesWindPosition(wind), ...fumesWindPosition(template)]),\\n            title: \\\"A Gust Meets the Fumes\\\",\\n            detail: `<p><strong>${fumesEscape(name)}</strong> overlaps the lingering acid cone on the map.</p>`,\\n            reaches: () => wind.parent.templates.has(wind.id) && fumesOverlap(fumesPolygon(template), fumesPolygon(wind))\\n        });\\n        if (!keep) return false;\\n    }\\n    return fumesActive(template);\\n}\\nasync function fumesQueueWind(template, operation) {\\n    let key = Symbol.for(\\\"world.halitosis.windReviews\\\");\\n    let pending = globalThis[key] ??= new Map();\\n    let previous = pending.get(template.uuid) ?? Promise.resolve();\\n    let review = previous.catch(() => {}).then(operation);\\n    pending.set(template.uuid, review);\\n    try {\\n        return await review;\\n    } finally {\\n        if (pending.get(template.uuid) === review) pending.delete(template.uuid);\\n    }\\n}\\nlet fumesCheckWind = template => fumesQueueWind(template, () => reviewFumesWind(template));\\n\\nlet namedFumesWinds = new Set([\\\"freedomofthewinds\\\", \\\"investitureofthewind\\\", \\\"investitureofwind\\\",\\n    \\\"wardingwind\\\", \\\"windsprint\\\", \\\"zephyrstrike\\\", \\\"zephyrsfeather\\\"]);\\nlet fumesWindTextCache = new Map();\\nlet fumesWordKey = value => String(value ?? \\\"\\\").toLowerCase().replace(/[^a-z0-9]/g, \\\"\\\");\\nfunction fumesWindEvidence(item) {\\n    let key = fumesWordKey(item.system.identifier) || fumesWordKey(item.name);\\n    if (key === \\\"humperdinkshalitosis\\\") return;\\n    let html = item.system.description?.value ?? \\\"\\\";\\n    let identity = item.uuid ?? item;\\n    let cached = fumesWindTextCache.get(identity);\\n    if (cached?.html === html) return cached.evidence;\\n    let document = new DOMParser().parseFromString(html, \\\"text/html\\\");\\n    for (let element of document.querySelectorAll(\\\"script, style\\\")) element.remove();\\n    let text = document.body.innerText || document.body.textContent;\\n    let clauses = text.match(/[^.!?;]+[.!?;]?/g) ?? [];\\n    let wind = \\\"\\\\\\\\b(?:winds?|gusts?|air currents?|whirlwinds?|cyclones?|gales?)\\\\\\\\b\\\";\\n    let creates = new RegExp(\\\"\\\\\\\\b(?:create|conjure|summon|generate|produce|unleash|stir up|call forth|surround yourself with)\\\\\\\\b[^.!?;]{0,100}\\\" + wind, \\\"i\\\");\\n    let blows = new RegExp(wind + \\\"[^.!?;]{0,70}\\\\\\\\b(?:blows?|swirls?|whips?|rush(?:es)?|bursts?|howls?|emanates?|erupts?|surrounds?|encircles?)\\\\\\\\b\\\", \\\"i\\\");\\n    let blocked = /\\\\b(?:dispersed by|blown away by|unaffected by|protected from|resistant to|ignore the effects of|winds?\\\\s+(?:can\\\\s+)?(?:disperses?|dissipates?|clears?|removes?|ends?))\\\\b/i;\\n    let line = clauses.map(clause => clause.trim().replace(/\\\\s+/g, \\\" \\\").split(/\\\\b(?:until|unless)\\\\b/i)[0].trim())\\n        .find(clause => !blocked.test(clause) && (creates.test(clause) || blows.test(clause)));\\n    let evidence;\\n    if (line || namedFumesWinds.has(key) || namedFumesWinds.has(fumesWordKey(item.name))) {\\n        evidence = {key, excerpt: line?.slice(0, 280)};\\n    }\\n    fumesWindTextCache.set(identity, {html, evidence});\\n    return evidence;\\n}\\nfunction fumesPointSegmentDistance(point, start, end) {\\n    let dx = end[0] - start[0], dy = end[1] - start[1];\\n    let length = dx * dx + dy * dy;\\n    let t = length ? Math.min(1, Math.max(0, ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / length)) : 0;\\n    return Math.hypot(point[0] - start[0] - t * dx, point[1] - start[1] - t * dy);\\n}\\nfunction fumesWindReachesToken(template, token, radius = 0) {\\n    if (token.parent.uuid !== template.parent.uuid || !token.parent.tokens.has(token.id)) return false;\\n    let footprint = fumesPolygon(template);\\n    let {x, y, width, height} = token;\\n    let grid = token.parent.grid;\\n    let w = width * grid.size, h = height * grid.size;\\n    if (!footprint.length || !Number.isFinite(x) || !Number.isFinite(y) || !(w > 0) || !(h > 0)) return false;\\n    let bounds = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];\\n    if (fumesOverlap(footprint, bounds)) return true;\\n    let padding = radius * grid.size / grid.distance;\\n    if (!(padding > 0)) return false;\\n    let nearEdge = (points, edges) => points.some(point => edges.some((start, i) =>\\n        fumesPointSegmentDistance(point, start, edges[(i + 1) % edges.length]) <= padding\\n    ));\\n    return nearEdge(bounds, footprint) || nearEdge(footprint, bounds);\\n}\\nfunction fumesEmanation(activity) {\\n    let target = activity?.target?.template;\\n    return target?.type === \\\"emanation\\\" ? Math.max(0, Number(target.size) || 0) : 0;\\n}\\nfunction fumesSourceActivity(item) {\\n    return item.system.activities?.find(activity => activity.target?.template?.type === \\\"emanation\\\")\\n        ?? item.system.activities?.find(activity => !activity.midiProperties?.automationOnly);\\n}\\nasync function fumesReviewSpell(template, token, item, activity, sourceIsActive = () => true) {\\n    let area = activity?.target?.template?.type;\\n    if (item?.type !== \\\"spell\\\" || (area && area !== \\\"emanation\\\")) return true;\\n    let radius = fumesEmanation(activity);\\n    let reaches = () => sourceIsActive() && fumesWindReachesToken(template, token, radius);\\n    if (!reaches()) return true;\\n    let evidence = fumesWindEvidence(item);\\n    if (!evidence) return true;\\n    let position = radius ? `has a ${radius}-foot emanation that overlaps the cone` : \\\"is acting on a creature whose token overlaps the cone\\\";\\n    let excerpt = evidence.excerpt ? `<blockquote>${fumesEscape(evidence.excerpt)}</blockquote>` : \\\"\\\";\\n    return fumesReviewCandidate(template, {\\n        key: \\\"spell-\\\" + evidence.key + \\\"-\\\" + token.id,\\n        signature: JSON.stringify([token.elevation, radius, ...fumesWindPosition(template)]),\\n        title: \\\"Wind from a Spell\\\",\\n        detail: `<p><strong>${fumesEscape(item.name)}</strong> ${position}. The mapped creature is <strong>${fumesEscape(token.name)}</strong>.</p>${excerpt}`,\\n        reaches\\n    });\\n}\\nasync function fumesReviewToken(template, token) {\\n    let actor = token.actor;\\n    if (!actor) return true;\\n    let airElemental = [token.name, actor.name].some(name => fumesWordKey(name) === \\\"airelemental\\\");\\n    if (airElemental) {\\n        let reaches = () => !actor.statuses.has(\\\"dead\\\") && (actor.system.attributes?.hp?.value ?? 1) > 0\\n            && fumesWindReachesToken(template, token);\\n        if (!await fumesReviewCandidate(template, {\\n            key: \\\"elemental-\\\" + token.id,\\n            signature: JSON.stringify([token.elevation, ...fumesWindPosition(template)]),\\n            title: \\\"An Air Elemental Enters the Fumes\\\",\\n            detail: `<p><strong>${fumesEscape(token.name)}</strong> overlaps the acid cone. Decide whether its airflow is strong enough to disperse the fumes.</p>`,\\n            reaches\\n        })) return false;\\n    }\\n    for (let effect of actor.effects) {\\n        if (!effect.active || !effect.origin) continue;\\n        let origin = fromUuidSync(effect.flags.dnd5e?.activity?.uuid ?? effect.origin, {strict: false});\\n        let item = origin?.item ?? (origin?.documentName === \\\"ActiveEffect\\\" ? origin.parent : origin);\\n        if (item?.type !== \\\"spell\\\") continue;\\n        let activity = origin?.item ? origin : fumesSourceActivity(item);\\n        if (effect.statuses.has(\\\"concentrating\\\") && activity?.range?.units !== \\\"self\\\"\\n            && activity?.target?.affects?.type !== \\\"self\\\" && !fumesEmanation(activity)) continue;\\n        if (!await fumesReviewSpell(template, token, item, activity, () => actor.effects.get(effect.id)?.active)) return false;\\n    }\\n    return true;\\n}\\nasync function fumesReviewUsage(template, message) {\\n    let data = message.flags.dnd5e;\\n    let activity = fromUuidSync(data.activity.uuid, {strict: false});\\n    let item = activity?.item;\\n    if (item?.type !== \\\"spell\\\") return;\\n    let caster = template.parent.tokens.get(message.speaker.token);\\n    let tokens = [];\\n    if (activity.target?.template?.type === \\\"emanation\\\" || activity.target?.affects?.type === \\\"self\\\") {\\n        if (caster) tokens.push(caster);\\n    } else {\\n        for (let descriptor of data.targets ?? []) {\\n            let matches = template.parent.tokens.filter(token => token.actor?.uuid === descriptor.uuid);\\n            if (matches.length === 1) tokens.push(matches[0]);\\n        }\\n        if (!tokens.length && !data.targets?.length && activity.range?.units === \\\"self\\\" && caster) tokens.push(caster);\\n    }\\n    for (let token of tokens) if (!await fumesReviewSpell(template, token, item, activity)) return;\\n}\\n\\nlet controller = trigger.entity;\\nlet uuid = fumesFlag(controller)?.templateUuid;\\nlet cloud = uuid && await fromUuid(uuid);\\nif (!cloud) return;\\nlet hooks = [];\\nlet timer;\\nlet initialScan = true;\\nlet tokenChecks = new Set();\\nfunction stop() {\\n    clearTimeout(timer);\\n    for (let [name, id] of hooks) Hooks.off(name, id);\\n}\\nfunction listen(name, callback) {\\n    hooks.push([name, Hooks.on(name, callback)]);\\n}\\nfunction submit(check) {\\n    return fumesQueueWind(cloud, async () => {\\n        if (!cloud.parent.templates.has(cloud.id) || !controller.parent.effects.has(controller.id)) return stop();\\n        if (await fumesActive(cloud)) await check();\\n    }).catch(error => console.error(\\\"Halitosis wind detection failed\\\", error));\\n}\\nfunction schedule() {\\n    clearTimeout(timer);\\n    timer = setTimeout(() => submit(async () => {\\n        if (!await reviewFumesWind(cloud)) return;\\n        if (initialScan && cloud.object?.shape) {\\n            initialScan = false;\\n            for (let token of cloud.parent.tokens) if (!await fumesReviewToken(cloud, token)) return;\\n        }\\n    }), 150);\\n}\\nfor (let name of [\\\"createMeasuredTemplate\\\", \\\"updateMeasuredTemplate\\\"]) {\\n    listen(name, template => {\\n        if (template.parent.uuid === cloud.parent.uuid) schedule();\\n    });\\n}\\nlisten(\\\"canvasReady\\\", canvas => {\\n    if (canvas.scene?.uuid === cloud.parent.uuid) schedule();\\n});\\nlisten(\\\"createChatMessage\\\", message => {\\n    let data = message.flags.dnd5e;\\n    if (message.speaker?.scene !== cloud.parent.id || data?.messageType !== \\\"usage\\\" || !data.activity?.uuid) return;\\n    if (data.item?.type && data.item.type !== \\\"spell\\\") return;\\n    submit(() => fumesReviewUsage(cloud, message));\\n});\\nfunction reviewToken(token) {\\n    if (token.parent.uuid !== cloud.parent.uuid || !token.actor || tokenChecks.has(token.id)) return;\\n    tokenChecks.add(token.id);\\n    void submit(() => fumesReviewToken(cloud, token)).finally(() => tokenChecks.delete(token.id));\\n}\\nlisten(\\\"createToken\\\", reviewToken);\\nlisten(\\\"updateToken\\\", (token, changes) => {\\n    if ([\\\"x\\\", \\\"y\\\", \\\"elevation\\\", \\\"actorId\\\"].some(key => Object.hasOwn(changes, key))) reviewToken(token);\\n});\\nfunction reviewEffect(effect) {\\n    if (!effect.active || !effect.origin || effect.parent?.documentName !== \\\"Actor\\\") return;\\n    let tokens = cloud.parent.tokens.filter(token => token.actor?.uuid === effect.parent.uuid);\\n    for (let token of tokens) reviewToken(token);\\n}\\nlisten(\\\"createActiveEffect\\\", reviewEffect);\\nlisten(\\\"updateActiveEffect\\\", (effect, changes) => {\\n    if (changes.disabled === false) reviewEffect(effect);\\n});\\nlisten(\\\"deleteMeasuredTemplate\\\", template => {\\n    if (template.uuid === cloud.uuid) stop();\\n});\\nlisten(\\\"deleteActiveEffect\\\", effect => {\\n    if (effect.uuid === controller.uuid) stop();\\n});\\nschedule();\\n\"},{\"name\":\"Finish After the Caster's Next Turn\",\"type\":\"combat\",\"pass\":\"turnEnd\",\"priority\":90,\"macro\":\"let fumesFlag = document => document?.flags?.[\\\"chris-premades\\\"]?.halitosis;\\nlet fumesEscape = value => foundry.utils.escapeHTML(String(value ?? \\\"\\\"));\\nfunction fumesPanel(title, content) {\\n    return `<style>\\n    .application:has(.halitosis-dialog){width:min(480px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.halitosis-dialog) .window-content{overflow:auto;min-width:0}\\n    .application:has(.halitosis-dialog) button{white-space:normal;min-width:0;height:auto;min-height:38px}\\n    </style><section class=\\\"halitosis-dialog\\\" style=\\\"padding:18px;border:1px solid #9aad58;border-radius:12px;background:radial-gradient(ellipse at top right,#3e4b29,#22291b 60%,#151913);color:#e9efda;line-height:1.5;overflow-wrap:anywhere\\\">\\n    <h2 style=\\\"border:0;color:#d3e882;margin-top:0\\\">${title}</h2>${content}</section>`;\\n}\\nasync function fumesActive(template) {\\n    let state = fumesFlag(template);\\n    if (!state || !template.parent.templates.has(template.id)) return false;\\n    if (state.expiresAt != null && game.time.worldTime >= state.expiresAt) return false;\\n    let concentration = await fromUuid(state.concentrationUuid);\\n    return Boolean(concentration && !concentration.disabled && !concentration.isSuppressed);\\n}\\n\\nlet state = fumesFlag(trigger.entity);\\nif (!state || trigger.token?.combatant?.id !== state.combatantId || trigger.previousRound < state.endRound) return;\\nawait genericUtils.remove(trigger.entity);\\n\"},{\"name\":\"Check Overlapping Wind\",\"type\":\"combat\",\"pass\":\"everyTurn\",\"priority\":50,\"macro\":\"let fumesFlag = document => document?.flags?.[\\\"chris-premades\\\"]?.halitosis;\\nlet fumesEscape = value => foundry.utils.escapeHTML(String(value ?? \\\"\\\"));\\nfunction fumesPanel(title, content) {\\n    return `<style>\\n    .application:has(.halitosis-dialog){width:min(480px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.halitosis-dialog) .window-content{overflow:auto;min-width:0}\\n    .application:has(.halitosis-dialog) button{white-space:normal;min-width:0;height:auto;min-height:38px}\\n    </style><section class=\\\"halitosis-dialog\\\" style=\\\"padding:18px;border:1px solid #9aad58;border-radius:12px;background:radial-gradient(ellipse at top right,#3e4b29,#22291b 60%,#151913);color:#e9efda;line-height:1.5;overflow-wrap:anywhere\\\">\\n    <h2 style=\\\"border:0;color:#d3e882;margin-top:0\\\">${title}</h2>${content}</section>`;\\n}\\nasync function fumesActive(template) {\\n    let state = fumesFlag(template);\\n    if (!state || !template.parent.templates.has(template.id)) return false;\\n    if (state.expiresAt != null && game.time.worldTime >= state.expiresAt) return false;\\n    let concentration = await fromUuid(state.concentrationUuid);\\n    return Boolean(concentration && !concentration.disabled && !concentration.isSuppressed);\\n}\\n\\nfunction fumesPolygon(template) {\\n    let shape = template.object?.shape;\\n    if (!shape) return [];\\n    let coords = shape.points;\\n    if (!coords?.length && Number.isFinite(shape.width) && Number.isFinite(shape.height)) {\\n        coords = [shape.x, shape.y, shape.x + shape.width, shape.y,\\n            shape.x + shape.width, shape.y + shape.height, shape.x, shape.y + shape.height];\\n    }\\n    if (!coords?.length) return [];\\n    let points = [];\\n    for (let j = 0; j + 1 < coords.length; j += 2) points.push([template.x + coords[j], template.y + coords[j + 1]]);\\n    return points;\\n}\\nfunction fumesOverlap(a, b) {\\n    if (a.length < 3 || b.length < 3) return false;\\n    for (let polygon of [a, b]) {\\n        for (let i = 0; i < polygon.length; i++) {\\n            let p = polygon[i], q = polygon[(i + 1) % polygon.length];\\n            let x = p[1] - q[1], y = q[0] - p[0];\\n            if (!x && !y) continue;\\n            let aa = a.map(point => point[0] * x + point[1] * y);\\n            let bb = b.map(point => point[0] * x + point[1] * y);\\n            if (Math.max(...aa) <= Math.min(...bb) || Math.max(...bb) <= Math.min(...aa)) return false;\\n        }\\n    }\\n    return true;\\n}\\nasync function fumesWindName(template) {\\n    let cpr = template.flags[\\\"chris-premades\\\"];\\n    if (cpr?.macros?.template?.includes(\\\"gustOfWindGust\\\")) return cpr.template?.name ?? \\\"Gust of Wind\\\";\\n    let uuid = template.flags.dnd5e?.item;\\n    if (!uuid) return;\\n    let item = await fromUuid(uuid);\\n    if (item?.system?.identifier === \\\"gust-of-wind\\\" || item?.flags[\\\"chris-premades\\\"]?.info?.identifier === \\\"gustOfWind\\\") return item.name;\\n}\\nfunction fumesWindPosition(template) {\\n    return [template.x, template.y, template.direction, template.distance, template.width, template.elevation];\\n}\\nasync function fumesReviewCandidate(template, {key, signature, title, detail, reaches}) {\\n    if (!await fumesActive(template)) return false;\\n    if (fumesFlag(template).windReviewed?.[key] === signature || !reaches()) return true;\\n    let gm = game.users.get(socketUtils.gmID());\\n    if (!gm?.active || !gm.isGM) gm = game.users.activeGM;\\n    if (!gm?.active) return true;\\n    await genericUtils.update(template, {[\\\"flags.chris-premades.halitosis.windReviewed.\\\" + key]: signature});\\n    let answer = await dialogUtils.buttonDialog(\\\"Humperdink's Halitosis - Wind\\\",\\n        fumesPanel(title, detail + \\\"<p>Confirm whether a moderate or stronger wind reaches the fumes at their elevation. Dispersal clears the whole cloud and stops future saves. Damage already resolved still stands.</p>\\\"),\\n        [[\\\"Disperse the Fumes\\\", \\\"disperse\\\"], [\\\"Keep the Fumes\\\", \\\"keep\\\"]], {userId: gm.id});\\n    if (!await fumesActive(template)) return false;\\n    if (answer === \\\"disperse\\\" && reaches()) {\\n        await genericUtils.remove(template);\\n        return false;\\n    }\\n    return true;\\n}\\nasync function reviewFumesWind(template) {\\n    if (!await fumesActive(template)) return false;\\n    let footprint = fumesPolygon(template);\\n    if (!footprint.length) return true;\\n    for (let wind of template.parent.templates) {\\n        if (wind.id === template.id || !fumesOverlap(footprint, fumesPolygon(wind))) continue;\\n        let name = await fumesWindName(wind);\\n        if (!name) continue;\\n        let keep = await fumesReviewCandidate(template, {\\n            key: wind.id, signature: JSON.stringify([...fumesWindPosition(wind), ...fumesWindPosition(template)]),\\n            title: \\\"A Gust Meets the Fumes\\\",\\n            detail: `<p><strong>${fumesEscape(name)}</strong> overlaps the lingering acid cone on the map.</p>`,\\n            reaches: () => wind.parent.templates.has(wind.id) && fumesOverlap(fumesPolygon(template), fumesPolygon(wind))\\n        });\\n        if (!keep) return false;\\n    }\\n    return fumesActive(template);\\n}\\nasync function fumesQueueWind(template, operation) {\\n    let key = Symbol.for(\\\"world.halitosis.windReviews\\\");\\n    let pending = globalThis[key] ??= new Map();\\n    let previous = pending.get(template.uuid) ?? Promise.resolve();\\n    let review = previous.catch(() => {}).then(operation);\\n    pending.set(template.uuid, review);\\n    try {\\n        return await review;\\n    } finally {\\n        if (pending.get(template.uuid) === review) pending.delete(template.uuid);\\n    }\\n}\\nlet fumesCheckWind = template => fumesQueueWind(template, () => reviewFumesWind(template));\\n\\nlet state = fumesFlag(trigger.entity);\\nlet template = state?.templateUuid && await fromUuid(state.templateUuid);\\nif (template) await fumesCheckWind(template);\\n\"},{\"name\":\"Clean Up the Cloud and Concentration\",\"type\":\"effect\",\"pass\":\"deleted\",\"priority\":50,\"macro\":\"let fumesFlag = document => document?.flags?.[\\\"chris-premades\\\"]?.halitosis;\\nlet fumesEscape = value => foundry.utils.escapeHTML(String(value ?? \\\"\\\"));\\nfunction fumesPanel(title, content) {\\n    return `<style>\\n    .application:has(.halitosis-dialog){width:min(480px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.halitosis-dialog) .window-content{overflow:auto;min-width:0}\\n    .application:has(.halitosis-dialog) button{white-space:normal;min-width:0;height:auto;min-height:38px}\\n    </style><section class=\\\"halitosis-dialog\\\" style=\\\"padding:18px;border:1px solid #9aad58;border-radius:12px;background:radial-gradient(ellipse at top right,#3e4b29,#22291b 60%,#151913);color:#e9efda;line-height:1.5;overflow-wrap:anywhere\\\">\\n    <h2 style=\\\"border:0;color:#d3e882;margin-top:0\\\">${title}</h2>${content}</section>`;\\n}\\nasync function fumesActive(template) {\\n    let state = fumesFlag(template);\\n    if (!state || !template.parent.templates.has(template.id)) return false;\\n    if (state.expiresAt != null && game.time.worldTime >= state.expiresAt) return false;\\n    let concentration = await fromUuid(state.concentrationUuid);\\n    return Boolean(concentration && !concentration.disabled && !concentration.isSuppressed);\\n}\\n\\nlet state = fumesFlag(trigger.entity);\\nif (!state) return;\\nfor (let uuid of [state.templateUuid, state.concentrationUuid]) {\\n    let document = uuid && await fromUuid(uuid);\\n    if (document) await genericUtils.remove(document);\\n}\\n\"}];\nif (workflow.aborted) return;\nlet template = workflow.template;\nlet concentration = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);\nif (!template || !concentration) {\n    if (template) await genericUtils.remove(template);\n    if (concentration) await genericUtils.remove(concentration);\n    ui.notifications.warn(\"Halitosis could not create a lingering cloud. It needs a placed cone and Midi's Concentrating effect.\");\n    return;\n}\nlet caster = workflow.token?.combatant;\nlet combat = caster?.combat;\nlet inCombat = combat?.started && combat.turns.some(combatant => combatant.id === caster.id);\nlet state = {templateUuid: template.uuid, concentrationUuid: concentration.uuid};\nlet duration = {};\nif (inCombat) {\n    let ownTurn = combat.turns.findIndex(combatant => combatant.id === caster.id);\n    state.combatantId = caster.id;\n    state.endRound = combat.round + (combat.turn >= ownTurn ? 1 : 0);\n} else {\n    let seconds = CONFIG.time.roundTime ?? 6;\n    duration = {seconds, startTime: game.time.worldTime};\n    state.expiresAt = game.time.worldTime + seconds;\n}\nlet level = workflowUtils.getCastLevel(workflow);\nlet dc = activityUtils.getSaveDC(workflow.activity);\nlet controller, helper;\ntry {\n    controller = await effectUtils.createEffect(workflow.actor, {\n        name: \"Halitosis: Lingering Fumes\", img: workflow.item.img, origin: workflow.item.uuid,\n        transfer: false, duration,\n        flags: {dae: {showIcon: true, specialDuration: inCombat ? [\"combatEnd\"] : []}, \"chris-premades\": {\n            halitosis: state, castData: {...workflow.castData, castLevel: level, saveDC: dc}, embeddedMacros: fumesControllerMacros\n        }}\n    }, {parentEntity: concentration, identifier: \"halitosisLingeringFumes\", animate: false});\n    if (!controller) throw Error(\"Missing cloud controller\");\n    let feature = foundry.utils.deepClone(fumesFeature);\n    feature.flags.dnd5e.dependentOn = controller.uuid;\n    feature.flags[\"chris-premades\"].halitosis = {templateUuid: template.uuid};\n    let save = feature.system.activities.halitoLingering1;\n    save.damage.parts[0].number = level + 2;\n    save.save.dc.formula = String(dc);\n    [helper] = await itemUtils.createItems(workflow.actor, [feature]);\n    if (!helper) throw Error(\"Missing lingering save activity\");\n    if (!await fromUuid(concentration.uuid) || !await fromUuid(controller.uuid)) throw Error(\"Concentration ended during cloud setup\");\n    await genericUtils.update(template, {\n        \"flags.dnd5e.dependentOn\": controller.uuid,\n        \"flags.chris-premades.halitosis\": {...state, controllerUuid: controller.uuid, helperUuid: helper.uuid},\n        \"flags.chris-premades.template.name\": \"Halitosis: Lingering Fumes \" + template.id,\n        \"flags.chris-premades.castData\": {...workflow.castData, castLevel: level, saveDC: dc},\n        \"flags.chris-premades.embeddedMacros\": fumesTemplateMacros\n    });\n} catch (error) {\n    console.error(\"Halitosis could not set up the lingering cone\", error);\n    for (let document of [helper, template, controller, concentration]) {\n        if (document && await fromUuid(document.uuid)) await genericUtils.remove(document);\n    }\n    ui.notifications.warn(\"Halitosis could not set up the lingering cone. The initial damage still stands.\");\n    return;\n}\nif (!itemUtils.getConfig(workflow.item, \"playAnimation\")) return;\ntry {\n    let asset = itemUtils.getConfig(workflow.item, \"fumesAnimation\");\n    let opacity = Math.clamp(Number(itemUtils.getConfig(workflow.item, \"fumesOpacity\")) || 0, 0, 100) / 100;\n    if (asset && opacity && (!asset.startsWith(\"jb2a.\") || Sequencer.Database.entryExists(asset))) {\n        await new Sequence().effect().file(asset).attachTo(template).scaleToObject(1.05)\n            .opacity(opacity).mask(template).tieToDocuments([template]).persist().fadeIn(300).fadeOut(250).play();\n    }\n} catch (error) {\n    console.warn(\"Halitosis fumes animation could not play\", error);\n}\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/acid/dissolve-vomit-green-brown.webp",
+  "folder": "66d212b9e6a813e2",
+  "_id": "IIenPmNEFvjoU9OV",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!IIenPmNEFvjoU9OV"
+}

@@ -1,0 +1,121 @@
+{
+  "_id": "hRKkbpwB8VTZd9pM",
+  "name": "Tongue Twister Tart (Uncommon)",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "damageTongTwTaUn": {
+        "_id": "damageTongTwTaUn",
+        "name": "Share Meal",
+        "type": "utility",
+        "activation": {
+          "type": "minute",
+          "value": 10,
+          "override": true
+        },
+        "range": {
+          "override": true,
+          "units": "touch"
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature"
+          }
+        },
+        "duration": {
+          "override": true,
+          "value": "8",
+          "units": "hour"
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "tongue-twister-tart-uncommon",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "food",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "tongueTwisterTartUncommon",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonTongueTwisterTart"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "mealRecipe": "tongueTwisterTartLegendary",
+      "uncommonMeal": true
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 100000,
+  "effects": [],
+  "_key": "!items!hRKkbpwB8VTZd9pM"
+}

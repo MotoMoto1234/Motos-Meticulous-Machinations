@@ -1,0 +1,112 @@
+{
+  "_id": "5Q1ZpKPPbLfCmIfT",
+  "name": "Sovereign Glue",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilitySoverGlue": {
+        "_id": "utilitySoverGlue",
+        "type": "utility",
+        "name": "Apply One Ounce",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "object"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "autoDestroy": true,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "sovereign-glue",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200000,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "trinket",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "sovereignGlue",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmLegendarySovereignGlue"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "measureOunces": true
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 5900000,
+  "effects": [],
+  "_key": "!items!5Q1ZpKPPbLfCmIfT"
+}

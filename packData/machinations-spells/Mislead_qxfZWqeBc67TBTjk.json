@@ -1,0 +1,602 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "summonMisleadIII": {
+        "type": "utility",
+        "_id": "summonMisleadIII",
+        "name": "Cast Mislead (GM Only)",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "value": "1",
+          "units": "hour",
+          "concentration": true,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "effects": [],
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "midiProperties": {
+          "autoTargetType": "none",
+          "confirmTargets": "never",
+          "rollMode": "gmroll",
+          "triggeredActivityId": "none",
+          "ignoreTraits": [],
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true
+      },
+      "misleadMove00001": {
+        "type": "utility",
+        "_id": "misleadMove00001",
+        "name": "Direct Double",
+        "sort": 100000,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "effects": [],
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "midiProperties": {
+          "autoTargetType": "none",
+          "confirmTargets": "never",
+          "rollMode": "gmroll",
+          "triggeredActivityId": "none",
+          "ignoreTraits": [],
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true
+      },
+      "misleadView00001": {
+        "type": "utility",
+        "_id": "misleadView00001",
+        "name": "View Through Double",
+        "sort": 200000,
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "effects": [],
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "midiProperties": {
+          "autoTargetType": "none",
+          "confirmTargets": "never",
+          "rollMode": "gmroll",
+          "triggeredActivityId": "none",
+          "ignoreTraits": [],
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true
+      },
+      "misleadEnd000001": {
+        "type": "utility",
+        "_id": "misleadEnd000001",
+        "name": "End Mislead",
+        "sort": 300000,
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "effects": [],
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "midiProperties": {
+          "autoTargetType": "none",
+          "confirmTargets": "never",
+          "rollMode": "gmroll",
+          "triggeredActivityId": "none",
+          "ignoreTraits": [],
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "mislead",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "1",
+      "units": "hour"
+    },
+    "level": 5,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "somatic",
+      "concentration"
+    ],
+    "range": {
+      "units": "self"
+    },
+    "school": "ill",
+    "target": {
+      "affects": {
+        "count": "1",
+        "type": "space",
+        "choice": false,
+        "special": "unoccupied"
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "prepared": 0
+  },
+  "effects": [],
+  "name": "Mislead",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "forceCEOff": true
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "misleadMasquerade",
+        "version": "1.4",
+        "rules": "modern"
+      },
+      "activityIdentifiers": {
+        "misleadCast": "summonMisleadIII",
+        "misleadMove": "misleadMove00001",
+        "misleadView": "misleadView00001",
+        "misleadEnd": "misleadEnd000001"
+      },
+      "spellActivities": [
+        "misleadMove",
+        "misleadView",
+        "misleadEnd"
+      ],
+      "customConfig": [
+        {
+          "value": "coverAnimation",
+          "label": "Cover Smoke Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.smoke.ring.01.white",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "coverAnimation": "jb2a.smoke.ring.01.white"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Mislead Private Preparation",
+          "type": "midi-item",
+          "pass": "preTargeting",
+          "priority": 50,
+          "macro": "let misleadEscape = value => String(value).replace(/[&<>\"']/g, c => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", \"\\\"\": \"&quot;\", \"'\": \"&#39;\"})[c]);\nlet misleadDisguises = [\n    {name: \"Mage Armor\", level: 1, img: \"icons/magic/defensive/shield-barrier-glowing-triangle-purple-orange.webp\", text: \"A protective magical force surrounds the caster, replacing unarmored defenses with a base AC of 13 + Dexterity modifier.\", color: \"#685292\"},\n    {name: \"Blur\", level: 2, img: \"icons/magic/air/wind-vortex-swirl-blue.webp\", text: \"The caster's outline shimmers and wavers, making it difficult to land an attack against them.\", color: \"#36577a\"},\n    {name: \"Mirror Image\", level: 2, img: \"icons/magic/control/debuff-energy-hold-levitate-pink.webp\", text: \"Illusory duplicates flicker around the caster, confusing foes and diverting incoming attacks.\", color: \"#764d79\"},\n    {name: \"Stoneskin\", level: 4, img: \"icons/magic/defensive/armor-stone-skin.webp\", text: \"The caster's flesh takes on a stone-like appearance, warding against Bludgeoning, Piercing, and Slashing damage.\", color: \"#5d625e\"},\n    {name: \"Fire Shield\", level: 4, img: \"icons/magic/defensive/shield-barrier-flaming-diamond-orange.webp\", text: \"Flames wreathe the caster in a protective shield, guarding against an elemental threat and threatening creatures that strike in close combat.\", color: \"#8c4429\"}\n];\nfunction misleadPanel(title, body) {\n    return `<style>\n    .application:has(.mislead-stage){width:min(520px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.mislead-stage) .window-content{overflow-y:auto;min-width:0}\n    .application:has(.mislead-stage) label,.application:has(.mislead-stage) .form-button{white-space:normal;overflow-wrap:anywhere;height:auto;min-height:40px}\n    </style><section class=\"mislead-stage\" style=\"padding:20px;border:1px solid #b996d1;border-radius:14px;background:radial-gradient(ellipse at top right,#67476a,#262039 60%,#181820);color:#f3eaf7;line-height:1.55\">\n    <div style=\"font-size:11px;letter-spacing:3px;color:#d7bce7\">BEHIND THE CURTAIN · GM ONLY</div>\n    <h2 style=\"color:#f4dfb5;border:0;margin:12px 0\"><i class=\"fas fa-masks-theater\"></i> ${title}</h2>${body}</section>`;\n}\nasync function misleadWhisper(spell, text) {\n    await ChatMessage.implementation.create({\n        speaker: {alias: \"Behind the Curtain\"}, whisper: game.users.filter(u => u.isGM).map(u => u.id),\n        content: misleadPanel(\"Mislead\", text), flags: {\"chris-premades\": {misleadSpellUuid: spell.uuid}}\n    });\n}\nmessage.rollMode = \"gmroll\";\nmessage.data ??= {};\nmessage.data.whisper = game.users.filter(u => u.isGM).map(u => u.id);\nif (!game.user.isGM) {\n    ui.notifications.warn(\"This covert Mislead automation is configured for GM-controlled creatures.\");\n    return true;\n}\nif (!token) {\n    ui.notifications.warn(\"Mislead needs the caster's token on the current scene.\");\n    return true;\n}\nif (activity.id !== \"summonMisleadIII\") {\n    let state = activity.item.flags[\"chris-premades\"]?.mislead;\n    let double = state?.doubleUuid ? await fromUuid(state.doubleUuid) : null;\n    if (!double || double.parent.id !== canvas.scene.id) {\n        ui.notifications.warn(\"There is no active Mislead double on this scene.\");\n        return true;\n    }\n    if (activity.id === \"misleadView00001\") {\n        double.object.control({releaseOthers: true});\n        await canvas.animatePan({x: double.object.center.x, y: double.object.center.y});\n        return true;\n    }\n    if (activity.id === \"misleadEnd000001\") return;\n    let limit = Math.max(0, Number(actor.system.attributes.movement.walk) || 0) * 2;\n    let proceed = await dialogUtils.buttonDialog(\"Mislead - Direct the Double\", misleadPanel(\"Move the Performance\",\n        `<p>Use the caster's <strong>Magic action</strong> to move the intangible double up to <strong>${limit} feet</strong>. You can also make it gesture, speak and behave as you choose.</p><p>This moves only the illusion. It can pass through creatures and barriers; adjudicate its apparent behavior yourself.</p>`), [[\"Choose Destination\", true], [\"Cancel\", false]]);\n    if (!proceed) return true;\n    let destination = await Crosshairs.showCrosshairs({size: double.width * canvas.scene.grid.distance / 2, label: \"Double Only - \" + limit + \" ft\", drawOutline: true, rememberControlled: true});\n    if (destination.cancelled) return true;\n    let distance = Math.hypot(destination.x - double.object.center.x, destination.y - double.object.center.y) * canvas.scene.grid.distance / canvas.scene.grid.size;\n    if (distance > limit + 0.001) {\n        ui.notifications.warn(\"That destination exceeds twice the caster's Speed.\");\n        return true;\n    }\n    config.midiOptions ??= {};\n    config.midiOptions.workflowOptions ??= {};\n    config.midiOptions.workflowOptions.misleadMove = {session: state.session, x: destination.x - double.object.w / 2, y: destination.y - double.object.h / 2};\n    return;\n}\nif (!animationUtils.sequencerCheck()) {\n    ui.notifications.warn(\"Enable Sequencer before casting this version of Mislead: its opaque cover is required for the hidden swap.\");\n    return true;\n}\nlet inaudible = CONFIG.statusEffects.find(status => status.id && (status.id === \"inaudible\" || status.id === CONFIG.specialStatusEffects.INAUDIBLE\n    || game.i18n.localize(status.name ?? status.label ?? \"\").toLowerCase() === \"inaudible\"));\nif (!inaudible) {\n    ui.notifications.warn(\"Mislead needs the world's Inaudible status to be available. Enable the module that provides it before casting.\");\n    return true;\n}\nlet dummies = game.actors.filter(a => a.name === \"Combat Dummy\" && a.type === \"npc\");\nif (dummies.length !== 1) {\n    ui.notifications.warn(\"Mislead requires exactly one NPC sidebar actor named Combat Dummy.\");\n    return true;\n}\nlet choice = await dialogUtils.buttonDialog(\"Mislead - Behind the Curtain\", misleadPanel(\"Prepare the Switch\",\n    \"<p>The public will see a randomly chosen protective spell. The real Mislead card and instructions remain GM-only.</p><p>Click where the real caster should appear on this scene. The caster keeps its elevation. An opaque screen and smoke will cover the switch; the visible double stays in the original space.</p><p>The double copies the caster's artwork and disposition. It is intangible and invulnerable. Decoy spells grant <strong>no actual defenses</strong>.</p>\"), [[\"Choose Hidden Destination\", true], [\"Cancel\", false]]);\nif (!choice) return true;\nlet destination = await Crosshairs.showCrosshairs({size: token.document.width * canvas.scene.grid.distance / 2, label: \"GM Only - Hidden Destination\", drawOutline: true, rememberControlled: true});\nif (destination.cancelled) return true;\nconfig.midiOptions ??= {};\nconfig.midiOptions.workflowOptions ??= {};\nconfig.midiOptions.workflowOptions.misleadSetup = {\n    dummyUuid: dummies[0].uuid, destination: {x: destination.x, y: destination.y},\n    inaudibleStatusId: inaudible.id,\n    casterUuid: token.document.uuid,\n    disguise: Math.floor(Math.random() * misleadDisguises.length)\n};\n"
+        },
+        {
+          "name": "Mislead Hidden Swap and Controls",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let misleadEscape = value => String(value).replace(/[&<>\"']/g, c => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", \"\\\"\": \"&quot;\", \"'\": \"&#39;\"})[c]);\nlet misleadDisguises = [\n    {name: \"Mage Armor\", level: 1, img: \"icons/magic/defensive/shield-barrier-glowing-triangle-purple-orange.webp\", text: \"A protective magical force surrounds the caster, replacing unarmored defenses with a base AC of 13 + Dexterity modifier.\", color: \"#685292\"},\n    {name: \"Blur\", level: 2, img: \"icons/magic/air/wind-vortex-swirl-blue.webp\", text: \"The caster's outline shimmers and wavers, making it difficult to land an attack against them.\", color: \"#36577a\"},\n    {name: \"Mirror Image\", level: 2, img: \"icons/magic/control/debuff-energy-hold-levitate-pink.webp\", text: \"Illusory duplicates flicker around the caster, confusing foes and diverting incoming attacks.\", color: \"#764d79\"},\n    {name: \"Stoneskin\", level: 4, img: \"icons/magic/defensive/armor-stone-skin.webp\", text: \"The caster's flesh takes on a stone-like appearance, warding against Bludgeoning, Piercing, and Slashing damage.\", color: \"#5d625e\"},\n    {name: \"Fire Shield\", level: 4, img: \"icons/magic/defensive/shield-barrier-flaming-diamond-orange.webp\", text: \"Flames wreathe the caster in a protective shield, guarding against an elemental threat and threatening creatures that strike in close combat.\", color: \"#8c4429\"}\n];\nfunction misleadPanel(title, body) {\n    return `<style>\n    .application:has(.mislead-stage){width:min(520px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.mislead-stage) .window-content{overflow-y:auto;min-width:0}\n    .application:has(.mislead-stage) label,.application:has(.mislead-stage) .form-button{white-space:normal;overflow-wrap:anywhere;height:auto;min-height:40px}\n    </style><section class=\"mislead-stage\" style=\"padding:20px;border:1px solid #b996d1;border-radius:14px;background:radial-gradient(ellipse at top right,#67476a,#262039 60%,#181820);color:#f3eaf7;line-height:1.55\">\n    <div style=\"font-size:11px;letter-spacing:3px;color:#d7bce7\">BEHIND THE CURTAIN · GM ONLY</div>\n    <h2 style=\"color:#f4dfb5;border:0;margin:12px 0\"><i class=\"fas fa-masks-theater\"></i> ${title}</h2>${body}</section>`;\n}\nasync function misleadWhisper(spell, text) {\n    await ChatMessage.implementation.create({\n        speaker: {alias: \"Behind the Curtain\"}, whisper: game.users.filter(u => u.isGM).map(u => u.id),\n        content: misleadPanel(\"Mislead\", text), flags: {\"chris-premades\": {misleadSpellUuid: spell.uuid}}\n    });\n}\nasync function misleadCover(token, destination, color, spell, name) {\n    let center = token.center;\n    let footprint = Math.max(token.w, token.h);\n    let radius = footprint + Math.min(Math.hypot(destination.x - center.x, destination.y - center.y), footprint);\n    await new Sequence().effect().name(name).atLocation(center)\n        .shape(\"circle\", {radius, fillColor: color, fillAlpha: 1, lineSize: 0})\n        .opacity(1).aboveInterface().persist().play();\n    let file = String(itemUtils.getConfig(spell, \"coverAnimation\") || \"jb2a.smoke.ring.01.white\").trim();\n    if (!file.startsWith(\"jb2a.\") || Sequencer.Database.entryExists(file)) {\n        try {\n            await new Sequence().effect().name(name + \":smoke\").file(file).atLocation(center)\n                .size(radius * 2.4).opacity(1).aboveInterface().persist().play();\n        } catch (error) {console.error(\"Mislead smoke animation\", error);}\n    }\n    await genericUtils.sleep(1500);\n}\nasync function misleadUncover(name) {\n    await Sequencer.EffectManager.endEffects({name: name + \":smoke\"});\n    await Sequencer.EffectManager.endEffects({name});\n}\n\nlet misleadInvisibleMacros = [{\"name\":\"Mislead Invisibility Break\",\"type\":\"midi-actor\",\"pass\":\"attackRollComplete\",\"priority\":50,\"macro\":\"let data = trigger.entity.flags[\\\"chris-premades\\\"]?.misleadInvisible;\\nif (!data || workflow.actor.uuid !== trigger.entity.parent.uuid || workflow.id === data.castWorkflowId) return;\\nlet spellCast = workflow.item.type === \\\"spell\\\" && !workflowUtils.isSustainedRoll(workflow);\\nlet damageDealt = workflow.damageList?.some(entry => Number(entry.hpDamage) > 0 || Number(entry.tempDamage) > 0);\\nif (workflow.attackRoll || spellCast || damageDealt) await genericUtils.remove(trigger.entity);\\n\"},{\"name\":\"Mislead Invisibility Break\",\"type\":\"midi-actor\",\"pass\":\"rollFinished\",\"priority\":50,\"macro\":\"let data = trigger.entity.flags[\\\"chris-premades\\\"]?.misleadInvisible;\\nif (!data || workflow.actor.uuid !== trigger.entity.parent.uuid || workflow.id === data.castWorkflowId) return;\\nlet spellCast = workflow.item.type === \\\"spell\\\" && !workflowUtils.isSustainedRoll(workflow);\\nlet damageDealt = workflow.damageList?.some(entry => Number(entry.hpDamage) > 0 || Number(entry.tempDamage) > 0);\\nif (workflow.attackRoll || spellCast || damageDealt) await genericUtils.remove(trigger.entity);\\n\"}];\nlet misleadDoubleMacros = [{\"name\":\"Mislead Invulnerable Double\",\"type\":\"midi-actor\",\"pass\":\"targetApplyDamage\",\"priority\":1000,\"macro\":\"if (!ditem) return;\\nditem.newHP = ditem.oldHP;\\nditem.newTempHP = ditem.oldTempHP;\\nditem.hpDamage = 0;\\nditem.tempDamage = 0;\\nditem.totalDamage = 0;\\nditem.healingAdjustedTotalDamage = 0;\\nfor (let part of ditem.damageDetail ?? []) {\\n    if (\\\"value\\\" in part) part.value = 0;\\n    if (\\\"damage\\\" in part) part.damage = 0;\\n}\\n\"}];\nlet misleadControllerMacros = [{\"name\":\"Mislead Cleanup\",\"type\":\"effect\",\"pass\":\"deleted\",\"priority\":50,\"macro\":\"let data = trigger.entity.flags[\\\"chris-premades\\\"]?.misleadController;\\nif (!data) return;\\nfor (let uuid of [data.invisibleUuid, data.inaudibleUuid].filter(Boolean)) {\\n    let document = await fromUuid(uuid);\\n    if (document) await genericUtils.remove(document);\\n}\\nlet spell = await fromUuid(data.spellUuid);\\nif (spell?.flags[\\\"chris-premades\\\"]?.mislead?.session === data.session) await genericUtils.update(spell, {\\\"flags.chris-premades.-=mislead\\\": null});\\n\"}];\nif (workflow.aborted || workflow.misleadHandled) return;\nworkflow.misleadHandled = true;\nif (workflow.activity.id !== \"summonMisleadIII\") {\n    let state = workflow.item.flags[\"chris-premades\"]?.mislead;\n    if (!state) return;\n    if (workflow.activity.id === \"misleadEnd000001\") {\n        let concentration = await fromUuid(state.concentrationUuid);\n        let controller = await fromUuid(state.controllerUuid);\n        if (concentration) await genericUtils.remove(concentration);\n        else if (controller) await genericUtils.remove(controller);\n        return;\n    }\n    let move = workflow.workflowOptions.misleadMove;\n    if (move?.session === state.session) {\n        let double = await fromUuid(state.doubleUuid);\n        if (double) await genericUtils.update(double, {x: move.x, y: move.y}, {animate: false});\n    }\n    return;\n}\nlet setup = workflow.workflowOptions.misleadSetup;\nlet concentration = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);\nif (!setup || !concentration) {\n    ui.notifications.warn(\"Mislead requires its GM setup and an active Concentrating effect.\");\n    return;\n}\nlet caster = workflow.token;\nlet dummy = await fromUuid(setup.dummyUuid);\nif (!dummy || caster?.document?.uuid !== setup.casterUuid || !canvas.ready || caster.document.parent.id !== canvas.scene?.id) {\n    await misleadWhisper(workflow.item, \"<p>The caster or Combat Dummy was unavailable when the spell finished. The double was not created. Check the caster's scene, Combat Dummy, and the spell slot.</p>\");\n    return;\n}\nlet origin = {x: caster.document.x, y: caster.document.y};\nlet session = foundry.utils.randomID();\nlet coverName = \"misleadCover:\" + session;\nlet disguise = misleadDisguises[setup.disguise];\nlet double, invisible, inaudible, controller;\ntry {\n    await misleadCover(caster, setup.destination, disguise.color, workflow.item, coverName);\n    let tokenData = (await dummy.getTokenDocument()).toObject();\n    delete tokenData._id;\n    let source = caster.document.toObject();\n    for (let key of [\"name\", \"texture\", \"width\", \"height\", \"rotation\", \"elevation\", \"disposition\", \"displayName\", \"displayBars\", \"sight\", \"light\", \"lockRotation\", \"bar1\", \"bar2\"]) tokenData[key] = foundry.utils.deepClone(source[key]);\n    Object.assign(tokenData, {actorLink: false, hidden: true, x: origin.x, y: origin.y, flags: {\"chris-premades\": {misleadDouble: {spellUuid: workflow.item.uuid, session}}}});\n    tokenData.sight.enabled = true;\n    tokenData.delta = {\n        name: workflow.actor.name, img: workflow.actor.img,\n        items: dummy.items.map(item => ({_id: item.id, _tombstone: true})),\n        effects: [...dummy.effects.map(effect => ({_id: effect.id, _tombstone: true})), {\n            _id: foundry.utils.randomID(), name: \"Illusory Double\", img: workflow.item.img, description: \"\", transfer: false,\n            flags: {\"chris-premades\": {embeddedMacros: misleadDoubleMacros}}\n        }],\n        system: {\n            attributes: {hp: {value: Math.max(1, workflow.actor.system.attributes.hp.value), max: Math.max(1, workflow.actor.system.attributes.hp.max), temp: 0}, ac: {calc: \"flat\", flat: workflow.actor.system.attributes.ac.value}, movement: foundry.utils.deepClone(workflow.actor.system.attributes.movement)},\n            traits: {di: {value: Object.keys(CONFIG.DND5E.damageTypes), custom: \"\"}, ci: {value: Object.keys(CONFIG.DND5E.conditionTypes), custom: \"\"}}\n        },\n        ownership: Object.fromEntries([...Object.keys(dummy.ownership ?? {}), \"default\"].map(key => [key, 0])),\n        flags: Object.fromEntries(Object.keys(dummy.flags).map(key => [key, null]))\n    };\n    [double] = await genericUtils.createEmbeddedDocuments(caster.document.parent, \"Token\", [tokenData]);\n    if (!double || double.actorLink) throw new Error(\"Could not create an unlinked illusion.\");\n    let invisibleData = (await ActiveEffect.implementation.fromStatusEffect(\"invisible\")).toObject();\n    delete invisibleData._id;\n    invisibleData.name = \"Mislead - Invisible\";\n    invisibleData.description = \"\";\n    invisibleData.duration = {seconds: 3600, startTime: game.time.worldTime};\n    invisibleData.flags ??= {};\n    invisibleData.flags[\"chris-premades\"] = {\n        misleadInvisible: {tokenUuid: caster.document.uuid, castWorkflowId: workflow.id},\n        embeddedMacros: misleadInvisibleMacros\n    };\n    invisible = await effectUtils.createEffect(workflow.actor, invisibleData, {parentEntity: concentration});\n    if (!invisible) throw new Error(\"Could not create invisibility.\");\n    let inaudibleData = (await ActiveEffect.implementation.fromStatusEffect(setup.inaudibleStatusId)).toObject();\n    delete inaudibleData._id;\n    inaudibleData.name = \"Mislead - Inaudible\";\n    inaudibleData.description = \"\";\n    inaudibleData.duration = {seconds: 3600, startTime: game.time.worldTime};\n    inaudible = await effectUtils.createEffect(workflow.actor, inaudibleData, {parentEntity: invisible});\n    if (!inaudible) throw new Error(\"Could not apply Inaudible.\");\n    await genericUtils.update(caster.document, {\n        x: setup.destination.x - caster.w / 2, y: setup.destination.y - caster.h / 2\n    }, {animate: false, teleport: true});\n    await genericUtils.update(double, {hidden: false});\n    let state = {\n        session, tokenUuid: caster.document.uuid, doubleUuid: double.uuid, invisibleUuid: invisible.uuid, inaudibleUuid: inaudible.uuid,\n        concentrationUuid: concentration.uuid, spellUuid: workflow.item.uuid,\n        disguise: disguise.name\n    };\n    controller = await effectUtils.createEffect(workflow.actor, {\n        name: \"Mislead - Double\", img: workflow.item.img, description: \"\", duration: {seconds: 3600, startTime: game.time.worldTime},\n        changes: [{key: \"flags.dae.deleteUuid\", mode: 0, value: double.uuid, priority: 20}],\n        flags: {\"chris-premades\": {misleadController: state, embeddedMacros: misleadControllerMacros}}\n    }, {parentEntity: concentration});\n    if (!controller || !concentration.active) throw new Error(\"Mislead concentration ended during setup.\");\n    state.controllerUuid = controller?.uuid;\n    await genericUtils.update(workflow.item, {\"flags.chris-premades.mislead\": state});\n    await genericUtils.update(concentration, {name: \"Concentrating: \" + disguise.name});\n    await ChatMessage.implementation.create({\n        speaker: ChatMessage.implementation.getSpeaker({actor: workflow.actor, token: double.object}), whisper: [],\n        content: `<div class=\"dnd5e2 chat-card item-card\"><header class=\"card-header flexrow\"><img src=\"${misleadEscape(disguise.img)}\" width=\"36\" height=\"36\"><h3>${misleadEscape(disguise.name)}</h3></header><div class=\"card-content\"><p><strong>Level ${disguise.level} Spell · Self</strong></p><p>${misleadEscape(disguise.text)}</p></div></div>`\n    }, {rollMode: \"publicroll\"});\n    await misleadWhisper(workflow.item, `<p><strong>${misleadEscape(workflow.actor.name)}</strong> actually cast <strong>Mislead</strong>, using its real spell slot. The public card showed <strong>${misleadEscape(disguise.name)}</strong>; none of that spell's mechanical benefits were applied.</p><p>The visible token is an unlinked, damage-immune illusion based on Combat Dummy. Its artwork, name, size and disposition match the caster. The original sidebar actor is unchanged.</p><p>The real caster has <strong>Invisible and Inaudible</strong> at your chosen location. Its GM-hidden setting is unchanged; your world's detection rules apply. Making an attack roll, dealing damage or casting a new spell ends these two Mislead effects; the double remains until concentration ends.</p><p>Use <strong>Direct Double</strong> for its Magic-action movement (up to twice the caster's walking Speed), <strong>View Through Double</strong> to select its vision, or <strong>End Mislead</strong> to dismiss everything. Speech, gestures and physical interactions remain GM-adjudicated.</p>`);\n    await genericUtils.sleep(1200);\n} catch (error) {\n    console.error(\"Mislead setup\", error);\n    for (let document of [controller, invisible, inaudible, double]) if (document && await fromUuid(document.uuid)) await genericUtils.remove(document);\n    await genericUtils.update(caster.document, {...origin}, {animate: false, teleport: true});\n    ui.notifications.error(\"Mislead setup failed; the incomplete double was removed and the caster restored. Check the GM console and spell slot.\");\n} finally {\n    await misleadUncover(coverName);\n}\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/control/debuff-energy-hold-levitate-yellow.webp",
+  "folder": "13f1ce47ac426845",
+  "_id": "qxfZWqeBc67TBTjk",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!qxfZWqeBc67TBTjk"
+}

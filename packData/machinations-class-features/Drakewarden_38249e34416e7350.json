@@ -1,0 +1,17 @@
+{
+  "_id": "38249e34416e7350",
+  "name": "Drakewarden",
+  "type": "Item",
+  "folder": "e659cce28036dee4",
+  "sorting": "a",
+  "sort": 10000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!38249e34416e7350"
+}

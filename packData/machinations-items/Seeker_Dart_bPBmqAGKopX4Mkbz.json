@@ -1,0 +1,213 @@
+{
+  "_id": "bPBmqAGKopX4Mkbz",
+  "name": "Seeker Dart",
+  "type": "weapon",
+  "effects": [],
+  "system": {
+    "activities": {
+      "attackSeekeDartI": {
+        "_id": "attackSeekeDartI",
+        "name": "Seek a Seen Target",
+        "type": "save",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": 120,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [],
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "16"
+          }
+        },
+        "damage": {
+          "includeBase": false,
+          "onSave": "none",
+          "parts": [
+            {
+              "custom": {
+                "enabled": true,
+                "formula": "1d4"
+              },
+              "types": [
+                "piercing"
+              ]
+            },
+            {
+              "custom": {
+                "enabled": true,
+                "formula": "3d4"
+              },
+              "types": [
+                "lightning"
+              ]
+            }
+          ]
+        }
+      },
+      "05732e6af6beb3fc": {
+        "_id": "05732e6af6beb3fc",
+        "name": "Seek without a Clear Path",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "seeker-dart",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0.25,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "ammunition": {},
+    "armor": {},
+    "damage": {
+      "base": {
+        "number": 1,
+        "denomination": 4,
+        "bonus": "",
+        "types": [
+          "piercing"
+        ],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "mode": "",
+          "number": null,
+          "formula": ""
+        }
+      },
+      "versatile": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "mastery": "vex",
+    "properties": [
+      "fin",
+      "thr",
+      "mgc"
+    ],
+    "proficient": null,
+    "range": {
+      "value": 20,
+      "long": 60,
+      "units": "ft",
+      "reach": null
+    },
+    "type": {
+      "value": "simpleR",
+      "baseItem": "dart"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "seekerDart",
+        "version": "1.0",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {}
+  },
+  "img": "icons/weapons/ammunition/arrows-bodkin-yellow-red.webp",
+  "folder": "MMMWeapons000001",
+  "sort": 17800000,
+  "_key": "!items!bPBmqAGKopX4Mkbz"
+}

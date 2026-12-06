@@ -1,0 +1,191 @@
+{
+  "_id": "HbMJtCwnAgbeGjOV",
+  "name": "Mosshide Troll Belt",
+  "type": "equipment",
+  "img": "icons/equipment/waist/belt-leaves-green.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "MosshideHeal0001": {
+        "_id": "MosshideHeal0001",
+        "name": "Trollhide Regeneration",
+        "type": "heal",
+        "description": {
+          "value": ""
+        },
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1",
+            "choice": true
+          },
+          "prompt": false,
+          "template": {},
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "effects": [],
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "confirmTargets": "never",
+          "otherActivityCompatible": false,
+          "magicDamage": true
+        },
+        "healing": {
+          "number": 1,
+          "denomination": 4,
+          "bonus": "1",
+          "types": [
+            "healing"
+          ],
+          "custom": {
+            "enabled": false,
+            "formula": ""
+          },
+          "scaling": {
+            "mode": ""
+          }
+        }
+      }
+    },
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "mosshide-troll-belt",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "required",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "mosshideTrollBelt",
+        "version": "1.1",
+        "rules": "legacy",
+        "hasAnimation": false
+      },
+      "macros": {
+        "combat": [
+          "mmmRareMosshideTrollBelt"
+        ]
+      }
+    }
+  },
+  "effects": [
+    {
+      "img": "icons/equipment/waist/belt-leaves-green.webp",
+      "name": "Mosshide Troll Belt",
+      "statuses": [],
+      "changes": [
+        {
+          "key": "system.abilities.con.value",
+          "value": "max(@abilities.con.value, min(20, @abilities.con.value + 2))",
+          "mode": 5,
+          "priority": 5
+        }
+      ],
+      "duration": {
+        "seconds": null,
+        "startTime": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null,
+        "combat": null
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": false,
+      "flags": {
+        "dae": {
+          "showIcon": false,
+          "transfer": true,
+          "stackable": "noneNameOnly"
+        },
+        "midi-qol": {
+          "forceCEOff": true
+        },
+        "core": {}
+      },
+      "description": "",
+      "_id": "NQZGoLhQpXv1lF0N",
+      "type": "base",
+      "system": {},
+      "origin": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!HbMJtCwnAgbeGjOV.NQZGoLhQpXv1lF0N"
+    }
+  ],
+  "_key": "!items!HbMJtCwnAgbeGjOV"
+}

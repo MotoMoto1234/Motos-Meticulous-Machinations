@@ -1,0 +1,353 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "nimbusCast000001": {
+        "_id": "nimbusCast000001",
+        "name": "Cast Rageful Nimbus",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": true,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "description": {},
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "value": "60",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": true,
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "autoCEEffects": "none",
+          "ignoreFullCover": false,
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false
+        },
+        "flags": {},
+        "sort": 0,
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true
+      },
+      "nimbusManual0001": {
+        "_id": "nimbusManual0001",
+        "name": "Retribution Strike — Manual Trigger",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 0,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": true,
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "autoCEEffects": "none",
+          "ignoreFullCover": true,
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false
+        },
+        "flags": {},
+        "sort": 0,
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "rageful-nimbus",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "bonus",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "level": 2,
+    "materials": {
+      "value": "a drop of water",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "range": {
+      "value": "60",
+      "units": "ft"
+    },
+    "school": "evo",
+    "target": {
+      "affects": {
+        "count": "1",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "sourceClass": "sorcerer",
+    "prepared": 1
+  },
+  "effects": [],
+  "name": "Rageful Nimbus",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "last": {
+        "attackRagefNimbu": {
+          "damageType": {
+            "0": "lightning"
+          }
+        }
+      },
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "version": "1.2",
+        "identifier": "ragefulNimbus",
+        "rules": "modern"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Create Nimbus",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let nimbusEffectData = {\"name\":\"Rageful Nimbus\",\"type\":\"base\",\"description\":\"\",\"img\":\"icons/magic/lightning/bolt-cloud-sky-white.webp\",\"changes\":[],\"statuses\":[],\"transfer\":false,\"disabled\":false,\"duration\":{\"seconds\":60},\"flags\":{\"dae\":{\"showIcon\":true,\"stackable\":\"multi\"},\"chris-premades\":{\"embeddedMacros\":[{\"name\":\"Record Nimbus Damage\",\"type\":\"midi-actor\",\"pass\":\"targetApplyDamage\",\"priority\":10000,\"macro\":\"if (!trigger.entity.active || workflow.aborted) return;\\nif (!(ditem.totalDamage > 0 || ditem.hpDamage > 0 || ditem.tempDamage > 0)) return;\\nworkflow.ragefulNimbusDamaged ??= new Set();\\nworkflow.ragefulNimbusDamaged.add(trigger.entity.uuid);\\n\"},{\"name\":\"Offer Nimbus Retribution\",\"type\":\"midi-actor\",\"pass\":\"targetRollFinished\",\"priority\":500,\"macro\":\"let reactionApi = game.modules.get(\\\"motos-meticulous-machinations\\\")?.api;\\nlet prompts = reactionApi?.prompts;\\nif (!prompts) return;\\nlet nimbusCloudOffset = 5;\\nlet nimbusEscape = value => String(value ?? \\\"\\\").replace(/[&<>]/g, character => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\"})[character]);\\nlet nimbusPanel = (title, body) => `<style>.application:has(.nimbus-dialog){width:min(520px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh}.application:has(.nimbus-dialog) .window-content{overflow-y:auto}.application:has(.nimbus-dialog) .form-button{height:auto !important;min-height:44px;white-space:normal}</style><section class=\\\"nimbus-dialog\\\" style=\\\"padding:20px;border:1px solid #99c7ed;border-radius:14px;background:linear-gradient(140deg,#152238,#334865,#172136);color:#eff6ff;line-height:1.6;overflow-wrap:anywhere\\\"><div style=\\\"font-size:10px;letter-spacing:3px;color:#b7dbff\\\">A QUIET CLOUD &bull; A SUDDEN TEMPEST</div><h2 style=\\\"color:#ffe39b;border:0\\\">${title}</h2>${body}</section>`;\\nfunction nimbusOrigin(protectedToken, casterToken) {\\n    let elevation = Number(protectedToken.losHeight ?? protectedToken.document.elevation ?? 0) + nimbusCloudOffset;\\n    let document = new Proxy(protectedToken.document, {get(target, key) {\\n        if (key === \\\"elevation\\\") return elevation;\\n        if (key === \\\"actor\\\") return casterToken.actor;\\n        if (key === \\\"actorId\\\") return casterToken.actor.id;\\n        if (key === \\\"disposition\\\") return casterToken.document.disposition;\\n        let value = Reflect.get(target, key, target);\\n        return typeof value === \\\"function\\\" ? value.bind(target) : value;\\n    }});\\n    return new Proxy(protectedToken, {get(target, key) {\\n        if (key === \\\"document\\\") return document;\\n        if (key === \\\"actor\\\") return casterToken.actor;\\n        if (key === \\\"losHeight\\\") return elevation;\\n        if (key === \\\"name\\\") return \\\"Rageful Nimbus\\\";\\n        let value = Reflect.get(target, key, target);\\n        return typeof value === \\\"function\\\" ? value.bind(target) : value;\\n    }});\\n}\\nasync function nimbusContext(item, attacker) {\\n    let info = item.flags[\\\"chris-premades\\\"]?.ragefulNimbus;\\n    if (!info || !attacker?.actor) return;\\n    let effect = await fromUuid(info.effectUuid);\\n    if (!effect?.active || game.time.worldTime >= info.expiresAt) return;\\n    let caster = (await fromUuid(info.casterTokenUuid))?.object;\\n    let protectedToken = (await fromUuid(info.protectedTokenUuid))?.object;\\n    if (!caster || !protectedToken || caster.document.parent.id !== protectedToken.document.parent.id || attacker.document.parent.id !== protectedToken.document.parent.id) return;\\n    if (tokenUtils.checkIncapacitated(caster) || actorUtils.hasUsedReaction(item.actor)) return;\\n    if (attacker.actor.uuid === item.actor.uuid || attacker.document.disposition === protectedToken.document.disposition) return;\\n    if (!tokenUtils.canSee(caster, attacker)) return;\\n    let distance = tokenUtils.getDistance(protectedToken, attacker, {wallsBlock: false});\\n    if (distance < 0 || distance > 60) return;\\n    return {effect, caster, protectedToken, origin: nimbusOrigin(protectedToken, caster), info};\\n}\\n\\nif (workflow.aborted || !workflow.ragefulNimbusDamaged?.has(trigger.entity.uuid)) return;\\nworkflow.ragefulNimbusDamaged.delete(trigger.entity.uuid);\\nlet helper = await fromUuid(trigger.entity.flags[\\\"chris-premades\\\"]?.ragefulNimbus?.helperUuid);\\nif (!helper || !await nimbusContext(helper, workflow.token)) return;\\nasync function launchNimbus(helper, attacker, session) {\\n    let context = await nimbusContext(helper, attacker);\\n    if (!context || !session.valid()) return;\\n    let choice = await prompts.buttons(session, \\\"Rageful Nimbus - Retribution\\\", nimbusPanel(\\\"The Cloud Answers\\\",\\n        `<p><strong>${nimbusEscape(context.protectedToken.name)}</strong> is sheltered by your cloud.</p><p>Spend your Reaction to make a ranged spell attack against <strong>${nimbusEscape(attacker.name)}</strong> for <strong>${context.info.dice}d8 Lightning damage</strong>? Range and cover are measured from the cloud.</p>`),\\n        [[\\\"Strike with Lightning\\\", \\\"strike\\\"], [\\\"Decline\\\", \\\"decline\\\"]]);\\n    let gm = game.users.activeGM;\\n    if (choice !== \\\"strike\\\" || !gm?.active || !session.valid() || !await nimbusContext(helper, attacker)) return;\\n    await workflowUtils.syntheticActivityRoll(helper.system.activities.get(\\\"nimbusStrike0001\\\"), [attacker], {\\n        userId: gm.id, dialog: {configure: false}, options: {workflowOptions: {\\n            nimbusApprovedTarget: attacker.document.uuid, targetConfirmation: \\\"never\\\"\\n        }}\\n    });\\n}\\nlet phase = workflow.currentAction;\\nlet valid = () => !workflow.aborted && workflow.currentAction === phase && trigger.entity.active;\\nawait launchNimbus(helper, workflow.token, prompts.promptSession(helper.actor, valid));\"}]}}};\nlet nimbusHelperData = {\"name\":\"Rageful Nimbus — Retribution\",\"type\":\"feat\",\"img\":\"icons/magic/lightning/bolt-cloud-sky-white.webp\",\"effects\":[],\"system\":{\"description\":{\"value\":\"\",\"chat\":\"\"},\"type\":{\"value\":\"spellFeature\"},\"activities\":{\"nimbusStrike0001\":{\"_id\":\"nimbusStrike0001\",\"name\":\"Retribution Strike\",\"type\":\"attack\",\"activation\":{\"type\":\"special\",\"value\":0,\"override\":true},\"consumption\":{\"targets\":[],\"spellSlot\":false},\"description\":{\"value\":\"\"},\"duration\":{\"units\":\"inst\",\"concentration\":false,\"override\":true},\"range\":{\"units\":\"any\",\"override\":true},\"target\":{\"affects\":{\"type\":\"creature\",\"count\":\"1\"},\"template\":{},\"prompt\":true,\"override\":true},\"effects\":[],\"uses\":{\"spent\":0,\"max\":\"\",\"recovery\":[]},\"midiProperties\":{\"confirmTargets\":\"never\",\"autoCEEffects\":\"none\",\"ignoreFullCover\":true,\"magicDamage\":true},\"flags\":{},\"attack\":{\"ability\":\"spellcasting\",\"bonus\":\"\",\"flat\":false,\"type\":{\"value\":\"ranged\",\"classification\":\"spell\"},\"critical\":{\"threshold\":null}},\"damage\":{\"includeBase\":false,\"critical\":{\"bonus\":\"\"},\"parts\":[{\"number\":2,\"denomination\":8,\"bonus\":\"\",\"types\":[\"lightning\"],\"custom\":{\"enabled\":false},\"scaling\":{\"mode\":\"\"}}]}}},\"uses\":{\"max\":\"\",\"spent\":0,\"recovery\":[]}},\"flags\":{\"chris-premades\":{\"info\":{\"identifier\":\"ragefulNimbusRetribution\",\"version\":\"1.0\"},\"embeddedMacros\":[{\"name\":\"Offer Caster Reaction\",\"type\":\"midi-item\",\"pass\":\"preItemRoll\",\"priority\":1,\"macro\":\"let reactionApi = game.modules.get(\\\"motos-meticulous-machinations\\\")?.api;\\nlet prompts = reactionApi?.prompts;\\nif (!prompts) return;\\nlet nimbusCloudOffset = 5;\\nlet nimbusEscape = value => String(value ?? \\\"\\\").replace(/[&<>]/g, character => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\"})[character]);\\nlet nimbusPanel = (title, body) => `<style>.application:has(.nimbus-dialog){width:min(520px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh}.application:has(.nimbus-dialog) .window-content{overflow-y:auto}.application:has(.nimbus-dialog) .form-button{height:auto !important;min-height:44px;white-space:normal}</style><section class=\\\"nimbus-dialog\\\" style=\\\"padding:20px;border:1px solid #99c7ed;border-radius:14px;background:linear-gradient(140deg,#152238,#334865,#172136);color:#eff6ff;line-height:1.6;overflow-wrap:anywhere\\\"><div style=\\\"font-size:10px;letter-spacing:3px;color:#b7dbff\\\">A QUIET CLOUD &bull; A SUDDEN TEMPEST</div><h2 style=\\\"color:#ffe39b;border:0\\\">${title}</h2>${body}</section>`;\\nfunction nimbusOrigin(protectedToken, casterToken) {\\n    let elevation = Number(protectedToken.losHeight ?? protectedToken.document.elevation ?? 0) + nimbusCloudOffset;\\n    let document = new Proxy(protectedToken.document, {get(target, key) {\\n        if (key === \\\"elevation\\\") return elevation;\\n        if (key === \\\"actor\\\") return casterToken.actor;\\n        if (key === \\\"actorId\\\") return casterToken.actor.id;\\n        if (key === \\\"disposition\\\") return casterToken.document.disposition;\\n        let value = Reflect.get(target, key, target);\\n        return typeof value === \\\"function\\\" ? value.bind(target) : value;\\n    }});\\n    return new Proxy(protectedToken, {get(target, key) {\\n        if (key === \\\"document\\\") return document;\\n        if (key === \\\"actor\\\") return casterToken.actor;\\n        if (key === \\\"losHeight\\\") return elevation;\\n        if (key === \\\"name\\\") return \\\"Rageful Nimbus\\\";\\n        let value = Reflect.get(target, key, target);\\n        return typeof value === \\\"function\\\" ? value.bind(target) : value;\\n    }});\\n}\\nasync function nimbusContext(item, attacker) {\\n    let info = item.flags[\\\"chris-premades\\\"]?.ragefulNimbus;\\n    if (!info || !attacker?.actor) return;\\n    let effect = await fromUuid(info.effectUuid);\\n    if (!effect?.active || game.time.worldTime >= info.expiresAt) return;\\n    let caster = (await fromUuid(info.casterTokenUuid))?.object;\\n    let protectedToken = (await fromUuid(info.protectedTokenUuid))?.object;\\n    if (!caster || !protectedToken || caster.document.parent.id !== protectedToken.document.parent.id || attacker.document.parent.id !== protectedToken.document.parent.id) return;\\n    if (tokenUtils.checkIncapacitated(caster) || actorUtils.hasUsedReaction(item.actor)) return;\\n    if (attacker.actor.uuid === item.actor.uuid || attacker.document.disposition === protectedToken.document.disposition) return;\\n    if (!tokenUtils.canSee(caster, attacker)) return;\\n    let distance = tokenUtils.getDistance(protectedToken, attacker, {wallsBlock: false});\\n    if (distance < 0 || distance > 60) return;\\n    return {effect, caster, protectedToken, origin: nimbusOrigin(protectedToken, caster), info};\\n}\\n\\nlet attacker = workflow.targets.size === 1 ? workflow.targets.first() : null;\\nlet context = await nimbusContext(workflow.item, attacker);\\nif (!context) { workflow.aborted = true; return true; }\\nif (workflow.workflowOptions?.nimbusApprovedTarget === attacker.document.uuid) return;\\nlet phase = workflow.currentAction;\\nlet valid = () => !workflow.aborted && workflow.currentAction === phase && workflow.targets.has(attacker);\\nlet choice = await prompts.buttons(prompts.promptSession(workflow.actor, valid), \\\"Rageful Nimbus - Retribution\\\",\\n    nimbusPanel(\\\"The Cloud Answers\\\", `<p>Spend your Reaction to strike <strong>${nimbusEscape(attacker.name)}</strong> from the cloud?</p>`),\\n    [[\\\"Strike with Lightning\\\", \\\"strike\\\"], [\\\"Decline\\\", \\\"decline\\\"]]);\\nif (choice !== \\\"strike\\\" || !valid() || !await nimbusContext(workflow.item, attacker)) {workflow.aborted = true; return true;}\"},{\"name\":\"Set Cloud Origin\",\"type\":\"midi-item\",\"pass\":\"preambleComplete\",\"priority\":1,\"macro\":\"let nimbusCloudOffset = 5;\\nlet nimbusEscape = value => String(value ?? \\\"\\\").replace(/[&<>]/g, character => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\"})[character]);\\nlet nimbusPanel = (title, body) => `<style>.application:has(.nimbus-dialog){width:min(520px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh}.application:has(.nimbus-dialog) .window-content{overflow-y:auto}.application:has(.nimbus-dialog) .form-button{height:auto !important;min-height:44px;white-space:normal}</style><section class=\\\"nimbus-dialog\\\" style=\\\"padding:20px;border:1px solid #99c7ed;border-radius:14px;background:linear-gradient(140deg,#152238,#334865,#172136);color:#eff6ff;line-height:1.6;overflow-wrap:anywhere\\\"><div style=\\\"font-size:10px;letter-spacing:3px;color:#b7dbff\\\">A QUIET CLOUD &bull; A SUDDEN TEMPEST</div><h2 style=\\\"color:#ffe39b;border:0\\\">${title}</h2>${body}</section>`;\\nfunction nimbusOrigin(protectedToken, casterToken) {\\n    let elevation = Number(protectedToken.losHeight ?? protectedToken.document.elevation ?? 0) + nimbusCloudOffset;\\n    let document = new Proxy(protectedToken.document, {get(target, key) {\\n        if (key === \\\"elevation\\\") return elevation;\\n        if (key === \\\"actor\\\") return casterToken.actor;\\n        if (key === \\\"actorId\\\") return casterToken.actor.id;\\n        if (key === \\\"disposition\\\") return casterToken.document.disposition;\\n        let value = Reflect.get(target, key, target);\\n        return typeof value === \\\"function\\\" ? value.bind(target) : value;\\n    }});\\n    return new Proxy(protectedToken, {get(target, key) {\\n        if (key === \\\"document\\\") return document;\\n        if (key === \\\"actor\\\") return casterToken.actor;\\n        if (key === \\\"losHeight\\\") return elevation;\\n        if (key === \\\"name\\\") return \\\"Rageful Nimbus\\\";\\n        let value = Reflect.get(target, key, target);\\n        return typeof value === \\\"function\\\" ? value.bind(target) : value;\\n    }});\\n}\\nasync function nimbusContext(item, attacker) {\\n    let info = item.flags[\\\"chris-premades\\\"]?.ragefulNimbus;\\n    if (!info || !attacker?.actor) return;\\n    let effect = await fromUuid(info.effectUuid);\\n    if (!effect?.active || game.time.worldTime >= info.expiresAt) return;\\n    let caster = (await fromUuid(info.casterTokenUuid))?.object;\\n    let protectedToken = (await fromUuid(info.protectedTokenUuid))?.object;\\n    if (!caster || !protectedToken || caster.document.parent.id !== protectedToken.document.parent.id || attacker.document.parent.id !== protectedToken.document.parent.id) return;\\n    if (tokenUtils.checkIncapacitated(caster) || actorUtils.hasUsedReaction(item.actor)) return;\\n    if (attacker.actor.uuid === item.actor.uuid || attacker.document.disposition === protectedToken.document.disposition) return;\\n    if (!tokenUtils.canSee(caster, attacker)) return;\\n    let distance = tokenUtils.getDistance(protectedToken, attacker, {wallsBlock: false});\\n    if (distance < 0 || distance > 60) return;\\n    return {effect, caster, protectedToken, origin: nimbusOrigin(protectedToken, caster), info};\\n}\\n\\nlet attacker = workflow.targets.first();\\nlet context = await nimbusContext(workflow.item, attacker);\\nif (!context) { workflow.aborted = true; return; }\\nif (!game.modules.get(\\\"levelsautocover\\\")?.active || !game.settings.get(\\\"levelsautocover\\\", \\\"apiMode\\\")) {\\n    ui.notifications.warn(\\\"Rageful Nimbus requires Levels Auto Cover in API mode to validate its cloud-origin cover.\\\");\\n    workflow.aborted = true;\\n    return;\\n}\\nlet cover = AutoCover.calculateCover(context.origin, attacker, {apiMode: true});\\nif (cover.rawCover === 0 || attacker.actor.statuses.has(\\\"coverTotal\\\")) {\\n    ui.notifications.warn(\\\"Rageful Nimbus: the attacker has total cover from the cloud. Your Reaction was not spent.\\\");\\n    workflow.aborted = true;\\n    return;\\n}\\nworkflow.token = context.origin;\\nlet activityId = workflow.activity.id;\\nworkflow.item = itemUtils.cloneItem(workflow.item, {[`system.activities.${activityId}.midiProperties.ignoreFullCover`]: false});\\nworkflow.activity = workflow.item.system.activities.get(activityId);\\n\"},{\"name\":\"Spend Caster Reaction\",\"type\":\"midi-item\",\"pass\":\"preambleComplete\",\"priority\":999,\"macro\":\"let reactionApi = game.modules.get(\\\"motos-meticulous-machinations\\\")?.api;\\nlet prompts = reactionApi?.prompts;\\nif (!prompts) return;\\nlet nimbusCloudOffset = 5;\\nlet nimbusEscape = value => String(value ?? \\\"\\\").replace(/[&<>]/g, character => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\"})[character]);\\nlet nimbusPanel = (title, body) => `<style>.application:has(.nimbus-dialog){width:min(520px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh}.application:has(.nimbus-dialog) .window-content{overflow-y:auto}.application:has(.nimbus-dialog) .form-button{height:auto !important;min-height:44px;white-space:normal}</style><section class=\\\"nimbus-dialog\\\" style=\\\"padding:20px;border:1px solid #99c7ed;border-radius:14px;background:linear-gradient(140deg,#152238,#334865,#172136);color:#eff6ff;line-height:1.6;overflow-wrap:anywhere\\\"><div style=\\\"font-size:10px;letter-spacing:3px;color:#b7dbff\\\">A QUIET CLOUD &bull; A SUDDEN TEMPEST</div><h2 style=\\\"color:#ffe39b;border:0\\\">${title}</h2>${body}</section>`;\\nfunction nimbusOrigin(protectedToken, casterToken) {\\n    let elevation = Number(protectedToken.losHeight ?? protectedToken.document.elevation ?? 0) + nimbusCloudOffset;\\n    let document = new Proxy(protectedToken.document, {get(target, key) {\\n        if (key === \\\"elevation\\\") return elevation;\\n        if (key === \\\"actor\\\") return casterToken.actor;\\n        if (key === \\\"actorId\\\") return casterToken.actor.id;\\n        if (key === \\\"disposition\\\") return casterToken.document.disposition;\\n        let value = Reflect.get(target, key, target);\\n        return typeof value === \\\"function\\\" ? value.bind(target) : value;\\n    }});\\n    return new Proxy(protectedToken, {get(target, key) {\\n        if (key === \\\"document\\\") return document;\\n        if (key === \\\"actor\\\") return casterToken.actor;\\n        if (key === \\\"losHeight\\\") return elevation;\\n        if (key === \\\"name\\\") return \\\"Rageful Nimbus\\\";\\n        let value = Reflect.get(target, key, target);\\n        return typeof value === \\\"function\\\" ? value.bind(target) : value;\\n    }});\\n}\\nasync function nimbusContext(item, attacker) {\\n    let info = item.flags[\\\"chris-premades\\\"]?.ragefulNimbus;\\n    if (!info || !attacker?.actor) return;\\n    let effect = await fromUuid(info.effectUuid);\\n    if (!effect?.active || game.time.worldTime >= info.expiresAt) return;\\n    let caster = (await fromUuid(info.casterTokenUuid))?.object;\\n    let protectedToken = (await fromUuid(info.protectedTokenUuid))?.object;\\n    if (!caster || !protectedToken || caster.document.parent.id !== protectedToken.document.parent.id || attacker.document.parent.id !== protectedToken.document.parent.id) return;\\n    if (tokenUtils.checkIncapacitated(caster) || actorUtils.hasUsedReaction(item.actor)) return;\\n    if (attacker.actor.uuid === item.actor.uuid || attacker.document.disposition === protectedToken.document.disposition) return;\\n    if (!tokenUtils.canSee(caster, attacker)) return;\\n    let distance = tokenUtils.getDistance(protectedToken, attacker, {wallsBlock: false});\\n    if (distance < 0 || distance > 60) return;\\n    return {effect, caster, protectedToken, origin: nimbusOrigin(protectedToken, caster), info};\\n}\\n\\nif (workflow.aborted || workflow.ragefulNimbusCommitted) return;\\nlet context = await nimbusContext(workflow.item, workflow.targets.first());\\nif (!context) { workflow.aborted = true; return; }\\nworkflow.token = context.origin;\\nif (!await reactionApi.reactionCasts.spendReaction(workflow.actor, \\\"ragefulNimbusRetribution\\\")) {workflow.aborted = true; return;}\\nworkflow.ragefulNimbusCommitted = true;\\n\"}]},\"midi-qol\":{\"onUseMacroName\":\"\"}}};\nif (workflow.aborted || workflow.activity.id !== \"nimbusCast000001\") return;\nlet target = workflow.targets.first();\nif (!workflow.token || !target?.actor) return;\nlet level = Math.max(2, Number(workflow.castData?.castLevel ?? workflow.item.system.level));\nlet info = {casterTokenUuid: workflow.token.document.uuid, protectedTokenUuid: target.document.uuid, spellUuid: workflow.item.uuid, castLevel: level, dice: 2 + Math.floor((level - 2) / 2), expiresAt: game.time.worldTime + 60};\nlet data = foundry.utils.deepClone(nimbusEffectData);\ndata.img = workflow.item.img;\ndata.origin = workflow.item.uuid;\ndata.duration = {seconds: 60, startTime: game.time.worldTime};\ndata.flags[\"chris-premades\"].ragefulNimbus = info;\nlet previous = target.actor.effects.filter(effect => effect.flags[\"chris-premades\"]?.info?.identifier === \"ragefulNimbusEffect\" && effect.origin === workflow.item.uuid);\nlet effect = await effectUtils.createEffect(target.actor, data, {identifier: \"ragefulNimbusEffect\", parentEntity: workflow.item});\nif (!effect) return;\ntry {\n    let helper = foundry.utils.deepClone(nimbusHelperData);\n    helper.name = \"Rageful Nimbus — \" + target.name;\n    helper.img = workflow.item.img;\n    helper.flags[\"chris-premades\"].ragefulNimbus = {...info, effectUuid: effect.uuid};\n    helper.system.activities.nimbusStrike0001.attack.ability = workflow.activity.spellcastingAbility || workflow.actor.system.attributes.spellcasting;\n    helper.system.activities.nimbusStrike0001.damage.parts[0].number = info.dice;\n    let [created] = await itemUtils.createItems(workflow.actor, [helper], {parentEntity: effect});\n    if (!created) throw new Error(\"Rageful Nimbus attack could not be created.\");\n    await genericUtils.update(effect, {\"flags.chris-premades.ragefulNimbus.helperUuid\": created.uuid});\n    for (let old of previous) await genericUtils.remove(old);\n} catch (error) {\n    await genericUtils.remove(effect);\n    throw error;\n}\n"
+        },
+        {
+          "name": "Manual Nimbus Retribution",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let reactionApi = game.modules.get(\"motos-meticulous-machinations\")?.api;\nlet prompts = reactionApi?.prompts;\nif (!prompts) return;\nlet nimbusCloudOffset = 5;\nlet nimbusEscape = value => String(value ?? \"\").replace(/[&<>]/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\"})[character]);\nlet nimbusPanel = (title, body) => `<style>.application:has(.nimbus-dialog){width:min(520px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh}.application:has(.nimbus-dialog) .window-content{overflow-y:auto}.application:has(.nimbus-dialog) .form-button{height:auto !important;min-height:44px;white-space:normal}</style><section class=\"nimbus-dialog\" style=\"padding:20px;border:1px solid #99c7ed;border-radius:14px;background:linear-gradient(140deg,#152238,#334865,#172136);color:#eff6ff;line-height:1.6;overflow-wrap:anywhere\"><div style=\"font-size:10px;letter-spacing:3px;color:#b7dbff\">A QUIET CLOUD &bull; A SUDDEN TEMPEST</div><h2 style=\"color:#ffe39b;border:0\">${title}</h2>${body}</section>`;\nfunction nimbusOrigin(protectedToken, casterToken) {\n    let elevation = Number(protectedToken.losHeight ?? protectedToken.document.elevation ?? 0) + nimbusCloudOffset;\n    let document = new Proxy(protectedToken.document, {get(target, key) {\n        if (key === \"elevation\") return elevation;\n        if (key === \"actor\") return casterToken.actor;\n        if (key === \"actorId\") return casterToken.actor.id;\n        if (key === \"disposition\") return casterToken.document.disposition;\n        let value = Reflect.get(target, key, target);\n        return typeof value === \"function\" ? value.bind(target) : value;\n    }});\n    return new Proxy(protectedToken, {get(target, key) {\n        if (key === \"document\") return document;\n        if (key === \"actor\") return casterToken.actor;\n        if (key === \"losHeight\") return elevation;\n        if (key === \"name\") return \"Rageful Nimbus\";\n        let value = Reflect.get(target, key, target);\n        return typeof value === \"function\" ? value.bind(target) : value;\n    }});\n}\nasync function nimbusContext(item, attacker) {\n    let info = item.flags[\"chris-premades\"]?.ragefulNimbus;\n    if (!info || !attacker?.actor) return;\n    let effect = await fromUuid(info.effectUuid);\n    if (!effect?.active || game.time.worldTime >= info.expiresAt) return;\n    let caster = (await fromUuid(info.casterTokenUuid))?.object;\n    let protectedToken = (await fromUuid(info.protectedTokenUuid))?.object;\n    if (!caster || !protectedToken || caster.document.parent.id !== protectedToken.document.parent.id || attacker.document.parent.id !== protectedToken.document.parent.id) return;\n    if (tokenUtils.checkIncapacitated(caster) || actorUtils.hasUsedReaction(item.actor)) return;\n    if (attacker.actor.uuid === item.actor.uuid || attacker.document.disposition === protectedToken.document.disposition) return;\n    if (!tokenUtils.canSee(caster, attacker)) return;\n    let distance = tokenUtils.getDistance(protectedToken, attacker, {wallsBlock: false});\n    if (distance < 0 || distance > 60) return;\n    return {effect, caster, protectedToken, origin: nimbusOrigin(protectedToken, caster), info};\n}\n\nif (workflow.aborted || workflow.activity.id !== \"nimbusManual0001\") return;\nlet attacker = workflow.targets.size === 1 ? workflow.targets.first() : null;\nif (!attacker) return ui.notifications.warn(\"Target one hostile creature that just damaged someone protected by your Nimbus.\");\nlet helpers = workflow.actor.items.filter(item => item.flags[\"chris-premades\"]?.ragefulNimbus?.spellUuid === workflow.item.uuid);\nlet eligible = [];\nfor (let helper of helpers) if (await nimbusContext(helper, attacker)) eligible.push(helper);\nif (!eligible.length) return ui.notifications.warn(\"No eligible Rageful Nimbus cloud, or your Reaction is unavailable.\");\nasync function launchNimbus(helper, attacker, session) {\n    let context = await nimbusContext(helper, attacker);\n    if (!context || !session.valid()) return;\n    let choice = await prompts.buttons(session, \"Rageful Nimbus - Retribution\", nimbusPanel(\"The Cloud Answers\",\n        `<p><strong>${nimbusEscape(context.protectedToken.name)}</strong> is sheltered by your cloud.</p><p>Spend your Reaction to make a ranged spell attack against <strong>${nimbusEscape(attacker.name)}</strong> for <strong>${context.info.dice}d8 Lightning damage</strong>? Range and cover are measured from the cloud.</p>`),\n        [[\"Strike with Lightning\", \"strike\"], [\"Decline\", \"decline\"]]);\n    let gm = game.users.activeGM;\n    if (choice !== \"strike\" || !gm?.active || !session.valid() || !await nimbusContext(helper, attacker)) return;\n    await workflowUtils.syntheticActivityRoll(helper.system.activities.get(\"nimbusStrike0001\"), [attacker], {\n        userId: gm.id, dialog: {configure: false}, options: {workflowOptions: {\n            nimbusApprovedTarget: attacker.document.uuid, targetConfirmation: \"never\"\n        }}\n    });\n}\nlet phase = workflow.currentAction;\nlet valid = () => !workflow.aborted && workflow.currentAction === phase && workflow.targets.has(attacker);\nlet session = prompts.promptSession(workflow.actor, valid);\nlet helper = eligible[0];\nif (eligible.length > 1) {\n    let choice = await prompts.buttons(session, \"Rageful Nimbus\", nimbusPanel(\"Choose Your Cloud\", \"<p>Choose the cloud protecting the creature that was damaged.</p>\"),\n        [...eligible.map(item => [item.name, item.uuid]), [\"Cancel\", \"cancel\"]]);\n    helper = eligible.find(item => item.uuid === choice);\n}\nif (helper && valid()) await launchNimbus(helper, attacker, session);"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/lightning/bolt-cloud-sky-white.webp",
+  "folder": "a8ac1467bc3c1f42",
+  "_id": "kznCAD2rqLNMDRd0",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!kznCAD2rqLNMDRd0"
+}

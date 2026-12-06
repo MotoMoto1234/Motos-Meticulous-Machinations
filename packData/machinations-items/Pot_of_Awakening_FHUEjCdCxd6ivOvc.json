@@ -1,0 +1,202 @@
+{
+  "_id": "FHUEjCdCxd6ivOvc",
+  "name": "Pot of Awakening",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilityPotOfAwaI": {
+        "_id": "utilityPotOfAwaI",
+        "name": "Awaken Shrub after 30 Days",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [],
+        "profiles": [
+          {
+            "_id": "2608e4633e045f7c",
+            "name": "Awaken Shrub after 30 Days",
+            "count": "1",
+            "uuid": "Compendium.dnd5e.actors24.Actor.mmAwakenedShrub0"
+          }
+        ],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        }
+      },
+      "b8789543347026a9": {
+        "_id": "b8789543347026a9",
+        "name": "Open Summon",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      },
+      "01e2aeba8c28082b": {
+        "_id": "01e2aeba8c28082b",
+        "name": "Plant Shrub",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "pot-of-awakening",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "potOfAwakening",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonPotOfAwakening"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Awaken Shrub after 30 Days",
+        "seconds": 0,
+        "summon": "actors24.mmAwakenedShrub0",
+        "range": 5,
+        "special": "plantShrub",
+        "retainSummon": true,
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/containers/kitchenware/pot-meal.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 15250000,
+  "effects": [],
+  "_key": "!items!FHUEjCdCxd6ivOvc"
+}

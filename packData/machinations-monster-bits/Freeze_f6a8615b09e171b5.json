@@ -1,0 +1,58 @@
+{
+  "name": "Freeze",
+  "type": "feat",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "<div class=\"ddb\">\n<p><em><strong>Freeze.</strong></em> If the elemental takes Cold damage, its Speed decreases by 20 feet until the end of its next turn.</p>\n</div>",
+      "chat": ""
+    },
+    "identifier": "freeze",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "waterElementalFreeze",
+        "rules": "modern",
+        "version": "1.0"
+      }
+    }
+  },
+  "img": "icons/commodities/gems/gem-rough-rectangular-teal.webp",
+  "folder": "63798fca5b07ef98",
+  "_id": "f6a8615b09e171b5",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!f6a8615b09e171b5"
+}

@@ -1,0 +1,254 @@
+{
+  "_id": "3X8pNkaxEnCTBV9e",
+  "name": "Magnificent Pocket Vanity",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "vanityApplySelf1": {
+        "_id": "vanityApplySelf1",
+        "name": "Apply To Yourself",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      },
+      "vanityApplyOther": {
+        "_id": "vanityApplyOther",
+        "name": "Apply To Other",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "3",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "magnificent-pocket-vanity",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "magnificentPocketVanity",
+        "version": "1.3",
+        "rules": "legacy"
+      },
+      "customConfig": [
+        {
+          "value": "gnomishWoman",
+          "label": "Gnomish woman token image (optional)",
+          "type": "text",
+          "category": "mechanics",
+          "default": ""
+        },
+        {
+          "value": "halfOrcMan",
+          "label": "Half-orc veteran token image (optional)",
+          "type": "text",
+          "category": "mechanics",
+          "default": ""
+        },
+        {
+          "value": "regalElf",
+          "label": "Regal elf token image (optional)",
+          "type": "text",
+          "category": "mechanics",
+          "default": ""
+        },
+        {
+          "value": "humanBoy",
+          "label": "Human boy token image (optional)",
+          "type": "text",
+          "category": "mechanics",
+          "default": ""
+        },
+        {
+          "value": "tieflingWoman",
+          "label": "Tiefling knight token image (optional)",
+          "type": "text",
+          "category": "mechanics",
+          "default": ""
+        },
+        {
+          "value": "dwarvenSailor",
+          "label": "Dwarven sailor token image (optional)",
+          "type": "text",
+          "category": "mechanics",
+          "default": ""
+        }
+      ],
+      "config": {
+        "gnomishWoman": "",
+        "halfOrcMan": "",
+        "regalElf": "",
+        "humanBoy": "",
+        "tieflingWoman": "",
+        "dwarvenSailor": ""
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonMagnificentPocketVanity"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmApplyToYourself": "vanityApplySelf1",
+        "mmmApplyToOther": "vanityApplyOther"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "vanity": {
+        "self": "vanityApplySelf1",
+        "other": "vanityApplyOther",
+        "granted": [
+          {
+            "activity": {
+              "_id": "9bbaac8ed6af5a91",
+              "name": "Dismiss Disguise",
+              "type": "utility",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "override": true
+              },
+              "target": {
+                "override": true,
+                "prompt": false,
+                "affects": {
+                  "type": "self"
+                }
+              },
+              "range": {
+                "units": "self",
+                "override": true
+              },
+              "duration": {
+                "units": "inst",
+                "override": true
+              },
+              "consumption": {
+                "spellSlot": false,
+                "targets": []
+              },
+              "effects": []
+            },
+            "rule": {
+              "name": "Dismiss Disguise",
+              "end": true,
+              "action": "action"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 16750000,
+  "effects": [],
+  "_key": "!items!3X8pNkaxEnCTBV9e"
+}

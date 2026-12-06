@@ -1,0 +1,96 @@
+{
+  "name": "Reflexive Adaptation",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "reflexive-adaptation",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 11,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "reflexiveAdaptation",
+        "version": "1.1"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Expand Self-Restoration",
+          "type": "item",
+          "pass": "created",
+          "priority": 60,
+          "macro": "let restoration = itemUtils.getItemByIdentifier(trigger.actor, \"selfRestoration\");\nif (!restoration) return;\nlet conditions = itemUtils.getConfig(restoration, \"conditions\") ?? [\"charmed\", \"frightened\", \"poisoned\"];\nlet additions = [\"blinded\", \"deafened\", \"grappled\"].filter(condition => !conditions.includes(condition));\nif (!additions.length) return;\nlet tracked = restoration.flags[\"chris-premades\"]?.livingWeaponConditions ?? [];\nawait genericUtils.update(restoration, {\n    \"flags.chris-premades.config.conditions\": [...conditions, ...additions],\n    \"flags.chris-premades.livingWeaponConditions\": Array.from(new Set([...tracked, ...additions]))\n});\n"
+        },
+        {
+          "name": "Expand Self-Restoration",
+          "type": "item",
+          "pass": "itemMedkit",
+          "priority": 60,
+          "macro": "let restoration = itemUtils.getItemByIdentifier(trigger.actor, \"selfRestoration\");\nif (!restoration) return;\nlet conditions = itemUtils.getConfig(restoration, \"conditions\") ?? [\"charmed\", \"frightened\", \"poisoned\"];\nlet additions = [\"blinded\", \"deafened\", \"grappled\"].filter(condition => !conditions.includes(condition));\nif (!additions.length) return;\nlet tracked = restoration.flags[\"chris-premades\"]?.livingWeaponConditions ?? [];\nawait genericUtils.update(restoration, {\n    \"flags.chris-premades.config.conditions\": [...conditions, ...additions],\n    \"flags.chris-premades.livingWeaponConditions\": Array.from(new Set([...tracked, ...additions]))\n});\n"
+        },
+        {
+          "name": "Restore Self-Restoration Settings",
+          "type": "item",
+          "pass": "deleted",
+          "priority": 50,
+          "macro": "if (trigger.actor.items.some(item => item.id !== trigger.entity.id && genericUtils.getIdentifier(item) === \"reflexiveAdaptation\")) return;\nlet restoration = itemUtils.getItemByIdentifier(trigger.actor, \"selfRestoration\");\nlet tracked = restoration?.flags[\"chris-premades\"]?.livingWeaponConditions;\nif (!tracked?.length) return;\nlet conditions = itemUtils.getConfig(restoration, \"conditions\") ?? [];\nawait genericUtils.update(restoration, {\"flags.chris-premades.config.conditions\": conditions.filter(condition => !tracked.includes(condition)), \"flags.chris-premades.-=livingWeaponConditions\": null});\n"
+        },
+        {
+          "name": "Ensure Expanded Self-Restoration",
+          "type": "midi-actor",
+          "pass": "preItemRoll",
+          "priority": 1,
+          "macro": "if (genericUtils.getIdentifier(workflow.item) !== \"selfRestoration\") return;\nlet restoration = itemUtils.getItemByIdentifier(workflow.actor, \"selfRestoration\");\nif (!restoration) return;\nlet conditions = itemUtils.getConfig(restoration, \"conditions\") ?? [\"charmed\", \"frightened\", \"poisoned\"];\nlet additions = [\"blinded\", \"deafened\", \"grappled\"].filter(condition => !conditions.includes(condition));\nif (!additions.length) return;\nlet tracked = restoration.flags[\"chris-premades\"]?.livingWeaponConditions ?? [];\nawait genericUtils.update(restoration, {\n    \"flags.chris-premades.config.conditions\": [...conditions, ...additions],\n    \"flags.chris-premades.livingWeaponConditions\": Array.from(new Set([...tracked, ...additions]))\n});\n"
+        },
+        {
+          "name": "Recover Exhaustion",
+          "type": "rest",
+          "pass": "short",
+          "priority": 50,
+          "macro": "let exhaustion = Number(actor.system.attributes.exhaustion ?? 0);\nlet remaining = trigger.data.longRest ? 0 : Math.max(0, exhaustion - 1);\nif (remaining !== exhaustion) await genericUtils.update(actor, {\"system.attributes.exhaustion\": remaining});\n"
+        }
+      ]
+    }
+  },
+  "folder": "f29a251174f58f41",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "_id": "CI8ZQMiTSsOsPAoK",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!CI8ZQMiTSsOsPAoK"
+}

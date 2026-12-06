@@ -1,0 +1,161 @@
+/* Embedded macros can append their own !important width rules when a prompt opens.
+   Important declarations in this layer take precedence over those unlayered rules. */
+@layer mmm-dialog-bounds {
+    .application:is(
+        [data-mmm-midi-dialog],
+        #mmm-cinematic-hero-points,
+        #mmm-weapon-mastery-settings,
+        :has(> .window-content > .cpr-dialog),
+        :has(> .window-content :is(.at-your-side-panel, #mmm-death-touch-weapon))
+    ) {
+        min-width: 0 !important;
+        max-width: min(560px, calc(100vw - 24px)) !important;
+    }
+}
+
+.application:is(
+    [data-mmm-midi-dialog],
+    #mmm-cinematic-hero-points,
+    #mmm-weapon-mastery-settings,
+    :has(> .window-content > .cpr-dialog),
+    :has(> .window-content :is(.at-your-side-panel, #mmm-death-touch-weapon))
+) {
+    > .window-header .window-title {
+        min-width: 0;
+    }
+
+    > .window-content {
+        min-width: 0;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-wrap: anywhere;
+    }
+
+    .window-content :is(.dialog-form, .dialog-content, .form-group, .form-fields, .form-footer, fieldset, legend) {
+        min-width: 0;
+    }
+
+    .window-content :is(input, select, multi-select, file-picker, img:not(.button-image, .label-image)) {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .window-content :is(.form-footer, .dialog-buttons) > button {
+        min-width: 0;
+        height: auto;
+        min-height: var(--input-height, 32px);
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+.application > .window-content > .cpr-dialog {
+    .form-group > :is(.row-display, .flex-col) {
+        min-width: 0;
+        margin-inline: 0;
+    }
+
+    .form-group > .row-display {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 5fr);
+        align-items: center;
+        gap: 5px 8px;
+    }
+
+    .form-group > .row-display:has(> :is(input[type="checkbox"], input[type="radio"])) {
+        grid-template-columns: 24px minmax(0, 1fr);
+    }
+
+    .form-group > .row-display > label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .form-group > .row-display img.label-image {
+        flex: 0 0 auto;
+        width: 38px !important;
+        height: 38px !important;
+        object-fit: cover;
+        margin-inline: 0;
+    }
+
+    .form-group > .row-display p.label-text {
+        min-width: 0;
+        margin: 0;
+        text-align: start;
+        overflow-wrap: anywhere;
+    }
+
+    .form-group button.form-button {
+        min-width: 0;
+        height: auto;
+        min-height: calc(1.25 * var(--input-height));
+        margin-inline: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .form-group button.form-button .button-text {
+        min-width: 0;
+    }
+}
+.mmm-indomitable {
+    padding: 16px;
+    border: 1px solid #c49357;
+    border-radius: 12px;
+    background: radial-gradient(ellipse at top right, #493126, #222732 70%);
+    color: #f6eddd;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.mmm-indomitable .mmm-indomitable-resolve {
+    color: #ebbc7d;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mmm-indomitable h2 {
+    margin: 8px 0;
+    border: 0;
+    color: #ffd8a4;
+}
+
+.mmm-indomitable p {
+    margin: 0 0 8px;
+}
+
+.mmm-indomitable p:last-child {
+    margin-bottom: 0;
+}
+
+.mmm-tactical-shift {
+    padding: 14px 16px;
+    border: 1px solid #70c3bf;
+    border-radius: 12px;
+    background: radial-gradient(ellipse at top right, #244c57, #192431 70%);
+    color: #e5f9f5;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.mmm-tactical-shift h2 {
+    margin: 0 0 8px;
+    border: 0;
+    color: #a0efe6;
+}
+
+.mmm-tactical-shift p {
+    margin: 0 0 8px;
+}
+
+.mmm-tactical-shift p:last-child {
+    margin-bottom: 0;
+}
+
+.mmm-tactical-shift-ruler .action-label {
+    color: #a0efe6;
+}

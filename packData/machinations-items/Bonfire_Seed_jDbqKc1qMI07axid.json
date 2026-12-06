@@ -1,0 +1,224 @@
+{
+  "_id": "jDbqKc1qMI07axid",
+  "name": "Bonfire Seed",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "damageBonfiSeedI": {
+        "_id": "damageBonfiSeedI",
+        "name": "Throw Bonfire Seed",
+        "type": "attack",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [],
+        "attack": {
+          "ability": "dex",
+          "type": {
+            "value": "ranged",
+            "classification": "weapon"
+          }
+        }
+      },
+      "f4f3d53104afccff": {
+        "_id": "f4f3d53104afccff",
+        "name": "Throw into Empty Space",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bonfire-seed",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "bonfireSeed",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonBonfireSeed"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Throw Bonfire Seed",
+        "seconds": 0,
+        "special": "bonfire",
+        "message": "Bonfire lifetime in hours. If thrown at a creature, use the ranged attack. On a miss it moves to a neighboring space.",
+        "granted": [
+          {
+            "activity": {
+              "_id": "e242216313bbaa8e",
+              "name": "Start Turn in Bonfire",
+              "type": "damage",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "override": true
+              },
+              "target": {
+                "override": true,
+                "prompt": true,
+                "affects": {
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": true
+              },
+              "duration": {
+                "units": "inst",
+                "override": true
+              },
+              "consumption": {
+                "spellSlot": false,
+                "targets": []
+              },
+              "effects": [],
+              "damage": {
+                "parts": [
+                  {
+                    "custom": {
+                      "enabled": true,
+                      "formula": "2d6"
+                    },
+                    "types": [
+                      "fire"
+                    ]
+                  }
+                ],
+                "includeBase": false,
+                "onSave": "none"
+              }
+            },
+            "rule": {
+              "name": "Start Turn in Bonfire",
+              "formula": "2d6",
+              "type": "fire"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/commodities/gems/pearl-purple-smooth.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 200000,
+  "effects": [],
+  "_key": "!items!jDbqKc1qMI07axid"
+}

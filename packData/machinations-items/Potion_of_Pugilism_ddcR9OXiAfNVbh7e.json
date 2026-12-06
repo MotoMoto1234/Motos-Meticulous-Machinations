@@ -1,0 +1,208 @@
+{
+  "_id": "ddcR9OXiAfNVbh7e",
+  "name": "Potion of Pugilism",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "BvtKIMRciQvvdqPX": {
+        "_id": "BvtKIMRciQvvdqPX",
+        "name": "Drink Yourself",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "minute",
+          "value": "10",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "359ec886b344a392"
+          }
+        ]
+      },
+      "2c9181e4fdd6f268": {
+        "_id": "2c9181e4fdd6f268",
+        "name": "Feed To Other",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "minute",
+          "value": "10",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "359ec886b344a392"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "potion-of-pugilism",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "potionOfPugilism",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonPotionOfPugilism"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Drink Yourself",
+        "drink": true,
+        "seconds": 600,
+        "special": "uncommonPugilism",
+        "feedId": "2c9181e4fdd6f268",
+        "granted": [],
+        "nativeBenefit": true
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 8800000,
+  "effects": [
+    {
+      "_id": "359ec886b344a392",
+      "name": "Potion of Pugilism",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "seconds": 600
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        },
+        "motos-meticulous-machinations": {
+          "commonEffect": {
+            "kind": "uncommonPugilism"
+          }
+        },
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmUncommonPotionOfPugilismPotionOfPugilismEffect"
+              ]
+            }
+          }
+        }
+      },
+      "_key": "!items.effects!ddcR9OXiAfNVbh7e.359ec886b344a392"
+    }
+  ],
+  "_key": "!items!ddcR9OXiAfNVbh7e"
+}

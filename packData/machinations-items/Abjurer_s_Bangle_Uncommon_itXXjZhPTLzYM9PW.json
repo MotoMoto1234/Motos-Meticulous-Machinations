@@ -1,0 +1,164 @@
+{
+  "_id": "itXXjZhPTLzYM9PW",
+  "name": "Abjurer's Bangle (Uncommon)",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "MBWr8B8bTVyHx1wk": {
+        "_id": "MBWr8B8bTVyHx1wk",
+        "name": "Clasp or Remove",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature"
+          },
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "30",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "abjurers-bangle",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": null,
+    "type": {
+      "value": "wondrous",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "abjurersBangleUncommon",
+        "version": "1.2",
+        "rules": "legacy",
+        "hasAnimation": true
+      },
+      "config": {
+        "playAnimation": true,
+        "wardFlash": "jb2a.shield.02.complete.01.white"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play ward flash",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "wardFlash",
+          "label": "Ward flash animation key",
+          "type": "text",
+          "default": "jb2a.shield.02.complete.01.white",
+          "category": "animation"
+        }
+      ],
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonAbjurersBangle"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmClaspOrRemove": "MBWr8B8bTVyHx1wk"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "bangle": true
+    }
+  },
+  "img": "icons/equipment/wrist/bracer-yellow-fancy.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 150000,
+  "effects": [
+    {
+      "_id": "PnyeSHphGC30dn06",
+      "name": "Abjurer's Bangle Ward",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {},
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "multi"
+        },
+        "motos-meticulous-machinations": {
+          "bangleWard": true
+        },
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmUncommonAbjurersBangleAbjurersBangleWardEffect"
+              ]
+            }
+          }
+        }
+      },
+      "_key": "!items.effects!itXXjZhPTLzYM9PW.PnyeSHphGC30dn06"
+    }
+  ],
+  "_key": "!items!itXXjZhPTLzYM9PW"
+}

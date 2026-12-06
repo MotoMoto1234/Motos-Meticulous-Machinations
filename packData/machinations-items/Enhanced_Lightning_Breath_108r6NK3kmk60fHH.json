@@ -1,0 +1,235 @@
+{
+  "_id": "108r6NK3kmk60fHH",
+  "name": "Enhanced Lightning Breath",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "saveEnhaLighBrea": {
+        "_id": "saveEnhaLighBrea",
+        "name": "Drink Yourself",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "day",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      },
+      "59affb7c3424b4b4": {
+        "_id": "59affb7c3424b4b4",
+        "name": "Feed To Other",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "day",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "enhanced-lightning-breath",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "enhancedLightningBreath",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonEnhancedLightningBreath"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Drink Yourself",
+        "drink": true,
+        "seconds": 86400,
+        "feedId": "59affb7c3424b4b4",
+        "granted": [
+          {
+            "activity": {
+              "_id": "2b080165630abb3a",
+              "name": "Exhale Lightning",
+              "type": "save",
+              "activation": {
+                "type": "bonus",
+                "value": 1,
+                "override": true
+              },
+              "target": {
+                "override": true,
+                "prompt": true,
+                "affects": {
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "range": {
+                "value": 30,
+                "units": "ft",
+                "override": true
+              },
+              "duration": {
+                "units": "inst",
+                "override": true
+              },
+              "consumption": {
+                "spellSlot": false,
+                "targets": []
+              },
+              "effects": [],
+              "save": {
+                "ability": [
+                  "dex"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "16"
+                }
+              },
+              "damage": {
+                "parts": [
+                  {
+                    "custom": {
+                      "enabled": true,
+                      "formula": "3d10"
+                    },
+                    "types": [
+                      "lightning"
+                    ]
+                  }
+                ],
+                "includeBase": false,
+                "onSave": "half"
+              }
+            },
+            "rule": {
+              "name": "Exhale Lightning",
+              "formula": "3d10",
+              "type": "lightning",
+              "save": "dex",
+              "dc": 16,
+              "half": true,
+              "range": 30,
+              "action": "bonus",
+              "end": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 10200000,
+  "effects": [],
+  "_key": "!items!108r6NK3kmk60fHH"
+}

@@ -1,0 +1,322 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "utilityTamhGoFFF": {
+        "type": "utility",
+        "_id": "utilityTamhGoFFF",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "12",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "otherActivityAsParentType": true,
+        "name": "Serve the Festival Feast"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "tamh-gons-fiery-festival-feast",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "minute",
+      "value": 10,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": "inst"
+    },
+    "level": 5,
+    "materials": {
+      "value": "an uncommon ingredient, which the spell consumes",
+      "consumed": true,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "range": {
+      "value": "30",
+      "units": "ft"
+    },
+    "school": "abj",
+    "target": {
+      "affects": {
+        "count": "12",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "prepared": 0
+  },
+  "effects": [
+    {
+      "_id": "festivalFeastB01",
+      "name": "Tamh Gon's Festival Blessing",
+      "img": "icons/consumables/food/plate-chicken-grilled-mushroom-brown.webp",
+      "description": "",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "changes": [
+        {
+          "key": "system.attributes.movement.all",
+          "mode": 0,
+          "value": "+10",
+          "priority": 20
+        },
+        {
+          "key": "system.abilities.dex.bonuses.save",
+          "mode": 2,
+          "value": "2",
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "showIcon": true,
+          "stackable": "multi"
+        },
+        "chris-premades": {
+          "info": {
+            "identifier": "tamhGonsFeastBenefit"
+          },
+          "embeddedMacros": [
+            {
+              "name": "Remove the Associated Breath Activity",
+              "type": "effect",
+              "pass": "deleted",
+              "priority": 50,
+              "macro": "let effect = trigger.target;\nlet charge = effect.flags[\"chris-premades\"]?.emberBelly;\nlet feature = effect.parent.items.get(charge?.featureId);\nif (feature && feature.flags[\"chris-premades\"]?.emberBelly?.id === charge?.id) await genericUtils.remove(feature);\n\n"
+            }
+          ]
+        }
+      },
+      "system": {},
+      "duration": {
+        "startTime": null,
+        "combat": null
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!DbsEflyCo4czQEd3.festivalFeastB01"
+    }
+  ],
+  "name": "Tamh Gon's Fiery Festival Feast",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "tamhGonsFieryFestivalFeast",
+        "version": "1.1",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "tamhGonsFieryFestivalFeastCast": "utilityTamhGoFFF"
+      },
+      "config": {
+        "playAnimation": true,
+        "breathAnimation": "jb2a.breath_weapons.fire.line.orange",
+        "feastAnimation": "jb2a.cast_generic.01.yellow.0"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Animations",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "breathAnimation",
+          "label": "Ember Belly Fire Line Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.breath_weapons.fire.line.orange",
+          "category": "animation"
+        },
+        {
+          "value": "feastAnimation",
+          "label": "Feast Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.cast_generic.01.yellow.0",
+          "category": "animation"
+        }
+      ],
+      "embeddedMacros": [
+        {
+          "name": "Choose Who Ate the Feast",
+          "type": "midi-item",
+          "pass": "preTargeting",
+          "priority": 50,
+          "macro": "if (!token || !canvas.ready) return true;\nfunction canDine(diner) {\n    if (diner.document.parent !== canvas.scene || !diner.actor?.system.isCreature || diner.actor.statuses.has(\"dead\")) return false;\n    if (diner.document.hidden && !diner.isVisible && !game.user.isGM) return false;\n    if (diner === token) return true;\n    let distance = tokenUtils.getDistance(token, diner, {wallsBlock: true, checkCover: true});\n    return distance >= 0 && distance <= 30;\n}\nlet candidates = canvas.tokens.placeables.filter(canDine);\nif (!candidates.length) {\n    ui.notifications.warn(\"Choose diners within 30 feet of the feast caster.\");\n    return true;\n}\nlet preselected = Object.fromEntries(candidates.map(candidate => [candidate.id, game.user.targets.has(candidate)]));\nlet panel = `<style>\n    .application:has(.festival-feast){width:min(520px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.festival-feast) .window-content{overflow:auto;min-width:0}\n    .application:has(.festival-feast) :is(button,label,.form-group,.row-display){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n</style><section class=\"festival-feast\" style=\"padding:18px;border:1px solid #e6a749;border-radius:13px;background:radial-gradient(ellipse at top right,#6a361f,#46272d 57%,#231e25);color:#fff0dd;line-height:1.5\">\n    <h2 style=\"color:#ffd58b;border:0;margin:0 0 10px\">Set the Festival Table</h2>\n    <p>Choose <strong>up to twelve diners</strong>. Include the caster if they are eating.</p>\n    <p>Each diner gains <strong>+10 feet of speed</strong>, <strong>+2 to Dexterity saves</strong>, and <strong>one Ember Belly breath</strong> for 24 hours. The feast also removes one level of Exhaustion immediately. Resolve the uncommon ingredient separately.</p></section>`;\nwhile (true) {\n    let result = await dialogUtils.selectTargetDialog(\"Tamh Gon's Fiery Festival Feast\", panel, candidates,\n        {type: \"multiple\", maxAmount: 12, skipDeadAndUnconscious: false, preselected});\n    if (!result) return true;\n    let diners = result[0] ?? [];\n    if (diners.length && diners.length <= 12 && new Set(diners.map(diner => diner.actor.uuid)).size === diners.length) {\n        if (!diners.every(canDine)) {\n            ui.notifications.warn(\"A selected diner is no longer within range of the feast.\");\n            return true;\n        }\n        config.midiOptions.targetsToUse = new Set(diners);\n        config.workflow.festivalFeastDiners = diners.map(diner => diner.document.uuid);\n        break;\n    }\n    ui.notifications.warn(\"Choose between one and twelve different diners.\");\n    preselected = Object.fromEntries(candidates.map(candidate => [candidate.id, diners.includes(candidate)]));\n}\n\n"
+        },
+        {
+          "name": "Grant the Festival Blessing and Breath",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let emberChargeTemplate = {\"type\":\"feat\",\"name\":\"Ember Belly - Exhale\",\"img\":\"icons/creatures/abilities/dragon-fire-breath-orange.webp\",\"system\":{\"type\":{\"value\":\"feat\"},\"description\":{\"value\":\"<p>Exhale once as a Bonus Action in a 5-foot-wide, 30-foot-long line. Creatures make a Dexterity save against 2d10 Fire damage, taking half on a success.</p>\"},\"activities\":{\"saveExhaleEmber1\":{\"type\":\"save\",\"_id\":\"saveExhaleEmber1\",\"sort\":0,\"activation\":{\"type\":\"bonus\",\"value\":1,\"override\":true},\"consumption\":{\"spellSlot\":false,\"targets\":[{\"type\":\"activityUses\",\"target\":\"\",\"value\":\"1\"}]},\"description\":{\"chatFlavor\":\"\"},\"duration\":{\"units\":\"inst\",\"override\":true},\"effects\":[],\"range\":{\"units\":\"self\",\"override\":true},\"target\":{\"template\":{\"count\":\"\",\"contiguous\":false,\"type\":\"line\",\"size\":\"30\",\"width\":\"5\",\"height\":\"\",\"units\":\"ft\"},\"affects\":{\"type\":\"creature\",\"special\":\"-self\"},\"override\":true,\"prompt\":true},\"uses\":{\"max\":\"1\",\"spent\":0,\"recovery\":[]},\"damage\":{\"parts\":[{\"number\":2,\"denomination\":10,\"bonus\":\"\",\"types\":[\"fire\"],\"custom\":{\"enabled\":false,\"formula\":\"\"},\"scaling\":{\"mode\":\"\",\"number\":null,\"formula\":\"\"}}],\"onSave\":\"half\",\"critical\":{\"allow\":false}},\"save\":{\"ability\":[\"dex\"],\"dc\":{\"calculation\":\"\",\"formula\":\"10\"}},\"useConditionText\":\"\",\"useConditionReason\":\"\",\"effectConditionText\":\"\",\"macroData\":{\"name\":\"\",\"command\":\"\"},\"ignoreTraits\":{\"idi\":false,\"idr\":false,\"idv\":false,\"ida\":false,\"idm\":false},\"midiProperties\":{\"ignoreTraits\":[],\"triggeredActivityId\":\"none\",\"triggeredActivityConditionText\":\"\",\"triggeredActivityTargets\":\"targets\",\"triggeredActivityRollAs\":\"self\",\"confirmTargets\":\"default\",\"automationOnly\":false,\"identifier\":\"\",\"autoTargetType\":\"any\",\"autoTargetAction\":\"default\",\"otherActivityCompatible\":false,\"displayActivityName\":false,\"rollMode\":\"default\",\"chooseEffects\":false,\"ignoreFullCover\":false,\"removeChatButtons\":\"default\",\"magicEffect\":true,\"magicDamage\":true,\"noConcentrationCheck\":false,\"autoCEEffects\":\"default\",\"triggeredActivityConsume\":true,\"triggeredActivityConfigure\":true,\"autoConsume\":false,\"forceConsumeDialog\":\"default\",\"forceRollDialog\":\"default\",\"forceDamageDialog\":\"default\",\"otherActivityAsParentType\":true,\"toggleEffect\":false,\"skipConcentrationCheck\":false},\"isOverTimeFlag\":false,\"overTimeProperties\":{\"saveRemoves\":true,\"preRemoveConditionText\":\"\",\"postRemoveConditionText\":\"\",\"rollAs\":\"target\"},\"otherActivityId\":\"none\",\"friendlySave\":\"default\",\"flags\":{},\"visibility\":{\"level\":{},\"requireAttunement\":false,\"requireIdentification\":false,\"requireMagic\":false},\"otherActivityAsParentType\":true,\"name\":\"Exhale Embers\"}}},\"effects\":[],\"flags\":{\"chris-premades\":{\"info\":{\"identifier\":\"emberBellyExhale\"},\"activityIdentifiers\":{\"emberBellyExhale\":\"saveExhaleEmber1\"},\"embeddedMacros\":[{\"name\":\"Require an Active Ember Belly Charge\",\"type\":\"midi-item\",\"pass\":\"preTargeting\",\"priority\":50,\"macro\":\"let charge = activity.item.flags[\\\"chris-premades\\\"]?.emberBelly;\\nlet source = charge && actor.effects.find(effect => effect.active && effect.flags[\\\"chris-premades\\\"]?.emberBelly?.id === charge.id);\\nif (!source || game.time.worldTime >= charge.expiresAt || !(activity.uses.value > 0)) {\\n    ui.notifications.warn(\\\"This Ember Belly breath has already been used or has expired.\\\");\\n    return true;\\n}\\n\\n\"},{\"name\":\"Animate the Ember Belly Line\",\"type\":\"midi-item\",\"pass\":\"preambleComplete\",\"priority\":50,\"macro\":\"let template = workflow.template;\\nif (!template || !itemUtils.getConfig(workflow.item, \\\"playAnimation\\\")) return;\\nlet file = String(itemUtils.getConfig(workflow.item, \\\"breathAnimation\\\") ?? \\\"\\\").trim();\\nif (!file) return;\\nlet scene = template.parent;\\nlet angle = Math.toRadians(template.direction);\\nlet length = template.distance / scene.grid.distance * scene.grid.size;\\nlet origin = {x: template.x, y: template.y, elevation: template.elevation};\\nlet end = {x: origin.x + Math.cos(angle) * length, y: origin.y + Math.sin(angle) * length, elevation: origin.elevation};\\ntry {\\n    if (file.startsWith(\\\"jb2a.\\\") && !Sequencer.Database.entryExists(file)) return;\\n    new Sequence().effect().file(file).atLocation(origin).stretchTo(end).belowTokens().play()\\n        .catch(error => console.warn(\\\"Ember Belly animation\\\", error));\\n} catch (error) { console.warn(\\\"Ember Belly animation\\\", error); }\\n\\n\"},{\"name\":\"End the Ember Belly Charge\",\"type\":\"midi-item\",\"pass\":\"rollFinished\",\"priority\":50,\"macro\":\"if (workflow.aborted || !workflow.templateUuids.length) return;\\nlet charge = workflow.item.flags[\\\"chris-premades\\\"]?.emberBelly;\\nif (!charge) return;\\nlet effect = workflow.actor.effects.find(effect => effect.flags[\\\"chris-premades\\\"]?.emberBelly?.id === charge.id);\\nif (charge.kind === \\\"spell\\\" && effect) await genericUtils.remove(effect);\\nlet feature = workflow.actor.items.get(workflow.item.id);\\nif (charge.kind === \\\"feast\\\" && feature?.flags[\\\"chris-premades\\\"]?.emberBelly?.id === charge.id) await genericUtils.remove(feature);\\n\\n\"}]}}};\nlet emberBreathId = \"saveExhaleEmber1\";\nasync function grantEmberCharge(actor, spell, dc, kind, seconds, startTime) {\n    let identifier = kind === \"feast\" ? \"tamhGonsFeastBenefit\" : \"emberBellyReady\";\n    let earlier = actor.effects.filter(effect => effect.flags[\"chris-premades\"]?.info?.identifier === identifier);\n    let id = foundry.utils.randomID();\n    let data = foundry.utils.deepClone(emberChargeTemplate);\n    if (kind === \"feast\") data.name = \"Festival Feast - Ember Belly\";\n    let breath = data.system.activities[emberBreathId];\n    breath.save.dc.formula = String(dc);\n    let flags = data.flags[\"chris-premades\"];\n    flags.emberBelly = {id, kind, expiresAt: startTime + seconds};\n    flags.config = {playAnimation: itemUtils.getConfig(spell, \"playAnimation\"), breathAnimation: itemUtils.getConfig(spell, \"breathAnimation\")};\n    let [feature] = await genericUtils.createEmbeddedDocuments(actor, \"Item\", [data]);\n    if (!feature) return;\n    let effect;\n    try {\n        let source = spell.effects.find(candidate => candidate.flags[\"chris-premades\"]?.info?.identifier === identifier);\n        let effectData = source.toObject();\n        delete effectData._id;\n        effectData.origin = spell.uuid;\n        effectData.duration = {seconds, startTime};\n        effectData.flags[\"chris-premades\"].emberBelly = {...flags.emberBelly, featureId: feature.id};\n        [effect] = await genericUtils.createEmbeddedDocuments(actor, \"ActiveEffect\", [effectData]);\n        if (!effect) throw new Error(\"The active effect could not be created.\");\n        if (earlier.length) await genericUtils.deleteEmbeddedDocuments(actor, \"ActiveEffect\", earlier.map(doc => doc.id));\n    } catch (error) {\n        if (effect && actor.effects.has(effect.id)) await genericUtils.remove(effect);\n        if (actor.items.has(feature.id)) await genericUtils.remove(feature);\n        throw error;\n    }\n    return effect;\n}\n\nif (workflow.aborted || workflow.festivalFeastApplied || !workflow.festivalFeastDiners?.length) return;\nworkflow.festivalFeastApplied = true;\nlet spell = workflow.item;\nlet dc = itemUtils.getSaveDC(spell);\nif (!Number.isFinite(dc)) return;\nlet startTime = game.time.worldTime;\nlet served = [];\nfor (let diner of workflow.targets) {\n    if (!diner.actor || !workflow.festivalFeastDiners.includes(diner.document.uuid)) continue;\n    try {\n        let effect = await grantEmberCharge(diner.actor, spell, dc, \"feast\", 24 * 3600, startTime);\n        if (!effect) continue;\n        let level = diner.actor.system.attributes.exhaustion;\n        if (level > 0) await genericUtils.update(diner.actor, {\"system.attributes.exhaustion\": level - 1});\n        served.push(diner);\n    } catch (error) {\n        console.error(`Tamh Gon's feast could not finish serving ${diner.name}`, error);\n        ui.notifications.warn(`Check ${diner.name}'s feast benefits. An update could not finish.`);\n    }\n}\nif (!served.length || !workflow.token || !itemUtils.getConfig(spell, \"playAnimation\")) return;\nlet file = String(itemUtils.getConfig(spell, \"feastAnimation\") ?? \"\").trim();\ntry {\n    if (!file || file.startsWith(\"jb2a.\") && !Sequencer.Database.entryExists(file)) return;\n    let sequence = new Sequence();\n    sequence.effect().file(file).atLocation(workflow.token).scaleToObject(2);\n    for (let diner of served) if (diner !== workflow.token) sequence.effect().file(file).atLocation(diner).scaleToObject(1).delay(200);\n    sequence.play().catch(error => console.warn(\"Festival Feast animation\", error));\n} catch (error) { console.warn(\"Festival Feast animation\", error); }\n\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/consumables/food/plate-chicken-grilled-mushroom-brown.webp",
+  "folder": "13f1ce47ac426845",
+  "_id": "DbsEflyCo4czQEd3",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!DbsEflyCo4czQEd3"
+}

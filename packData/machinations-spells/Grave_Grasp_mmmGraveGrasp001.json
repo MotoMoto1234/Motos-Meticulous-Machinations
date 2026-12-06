@@ -1,0 +1,339 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "castGraveGrasp01": {
+        "_id": "castGraveGrasp01",
+        "type": "utility",
+        "name": "Cast Grave Grasp",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1",
+          "concentration": true,
+          "override": true
+        },
+        "midiProperties": {
+          "magicEffect": true
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [],
+        "range": {
+          "units": "ft",
+          "value": "60",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "count": "@item.level",
+            "type": "creature",
+            "choice": false
+          },
+          "template": {
+            "units": "ft"
+          },
+          "prompt": true,
+          "override": true
+        }
+      },
+      "attackGraveGrasp": {
+        "type": "attack",
+        "_id": "attackGraveGrasp",
+        "sort": 1,
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "ft",
+          "value": "60",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "template": {
+            "units": "ft"
+          },
+          "prompt": true,
+          "override": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "attack": {
+          "ability": "spellcasting",
+          "bonus": "",
+          "critical": {},
+          "flat": false,
+          "type": {
+            "value": "ranged",
+            "classification": "spell"
+          }
+        },
+        "damage": {
+          "critical": {},
+          "parts": [],
+          "includeBase": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": true,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": true,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true,
+        "attackMode": "oneHanded",
+        "ammunition": "",
+        "otherActivityUuid": "",
+        "attackRollPerTarget": "never",
+        "fumbleThreshold": 1,
+        "name": "Grave Grasp - Spell Attack"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "grave-grasp",
+    "source": {
+      "book": "TMC",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "level": 1,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "method": "spell",
+    "prepared": 0,
+    "properties": [
+      "vocal",
+      "somatic",
+      "concentration"
+    ],
+    "range": {
+      "value": "60",
+      "units": "ft"
+    },
+    "school": "nec",
+    "target": {
+      "affects": {
+        "count": "@item.level",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    }
+  },
+  "effects": [
+    {
+      "_id": "graveGraspBind01",
+      "type": "base",
+      "name": "Grave Grasp: Restrained",
+      "img": "icons/magic/death/hand-withered-gray.webp",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "flags": {
+        "dae": {
+          "showIcon": true,
+          "stackable": "noneNameOnly"
+        },
+        "chris-premades": {
+          "embeddedMacros": [
+            {
+              "name": "Grave Grasp - Turn Escape Offer",
+              "pass": "turnStart",
+              "type": "combat",
+              "priority": 50,
+              "macro": "await game.modules.get(\"motos-meticulous-machinations\")?.api?.necromancy?.graveTurn(trigger);"
+            }
+          ]
+        }
+      },
+      "duration": {
+        "seconds": 60,
+        "rounds": 10
+      },
+      "statuses": [
+        "restrained"
+      ],
+      "changes": [],
+      "_key": "!items.effects!mmmGraveGrasp001.graveGraspBind01"
+    }
+  ],
+  "name": "Grave Grasp",
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "graveGrasp",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "config": {
+        "playAnimation": true,
+        "animation": "jb2a.impact.009.purple"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play the spell animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "animation",
+          "label": "Animation key or file",
+          "type": "text",
+          "default": "jb2a.impact.009.purple",
+          "category": "animation"
+        }
+      ],
+      "embeddedMacros": [
+        {
+          "name": "Grave Grasp - Resolve Rider",
+          "pass": "rollFinished",
+          "type": "midi-item",
+          "priority": 50,
+          "macro": "await game.modules.get(\"motos-meticulous-machinations\")?.api?.necromancy?.finishSpell(workflow);"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/death/hand-withered-gray.webp",
+  "folder": "66d212b9e6a813e2",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_id": "mmmGraveGrasp001",
+  "sort": 0,
+  "_key": "!items!mmmGraveGrasp001"
+}

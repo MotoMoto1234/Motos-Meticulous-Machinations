@@ -1,0 +1,116 @@
+{
+  "_id": "3S0TBBeHkOllqryn",
+  "name": "Bottle of Boundless Coffee",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "7d944cfb0acfe597": {
+        "_id": "7d944cfb0acfe597",
+        "name": "Drink Coffee",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bottle-of-boundless-coffee",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "bottleOfBoundlessCoffee",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonBottleOfBoundlessCoffee"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Drink Coffee",
+        "seconds": 0,
+        "reusable": true,
+        "special": "coffee",
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/consumables/drinks/wine-amphora-clay-gray.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 400000,
+  "effects": [],
+  "_key": "!items!3S0TBBeHkOllqryn"
+}

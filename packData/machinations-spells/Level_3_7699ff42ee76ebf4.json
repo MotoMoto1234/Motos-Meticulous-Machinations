@@ -1,0 +1,17 @@
+{
+  "_id": "7699ff42ee76ebf4",
+  "name": "Level 3",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 4000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!7699ff42ee76ebf4"
+}

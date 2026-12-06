@@ -1,0 +1,113 @@
+{
+  "_id": "MMMFireBreath001",
+  "name": "Fire Breath",
+  "type": "consumable",
+  "img": "icons/creatures/abilities/dragon-fire-breath-orange.webp",
+  "folder": null,
+  "effects": [],
+  "system": {
+    "type": {
+      "value": "trinket",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "quantity": 1,
+    "equipped": true,
+    "identified": true,
+    "properties": [
+      "mgc"
+    ],
+    "uses": {
+      "max": "3",
+      "spent": 0,
+      "autoDestroy": true,
+      "recovery": []
+    },
+    "activities": {
+      "savePotOfFirBreI": {
+        "_id": "savePotOfFirBreI",
+        "type": "save",
+        "name": "Exhale Fire",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": 30,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "13"
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "number": 4,
+              "denomination": 6,
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "effects": []
+      }
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "potionOfFireBreathGrant",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "item": [
+          "mmmFireBreathGrant"
+        ]
+      }
+    },
+    "tidy5e-sheet": {
+      "section": "Boons",
+      "actionSection": "Boons"
+    }
+  },
+  "_key": "!items!MMMFireBreath001"
+}

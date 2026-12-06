@@ -1,0 +1,246 @@
+{
+  "name": "Threatening Presence",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {
+      "bulwarkPresence1": {
+        "name": "Threatening Presence",
+        "type": "save",
+        "_id": "bulwarkPresence1",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": ""
+              }
+            }
+          ],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "range": {
+          "value": "30",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "damage": {
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "number": 5,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "psychic"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "mode": "",
+                "number": 1
+              }
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "con",
+            "formula": ""
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "none",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": true,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "none",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "flags": {},
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "identifier": "",
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "img": "icons/svg/item-bag.svg"
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "2 + floor(@classes.fighter.levels / 15)",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "threatening-presence",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 7,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "advancementRoot": "VzmrqFIjXqGS96Fx.d32ZO55IXErvpueA",
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "threateningPresence",
+        "version": "1.1"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Choose Hearing Creatures",
+          "type": "midi-item",
+          "pass": "preItemRoll",
+          "priority": 50,
+          "macro": "let bulwarkEscape = value => String(value).replace(/[&<>]/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\"})[character]);\nlet bulwarkPanel = (title, body) => `<style>.application:has(.bulwark-dialog){width:min(540px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh !important}.application:has(.bulwark-dialog) .window-content{min-width:0;overflow-y:auto}.application:has(.bulwark-dialog) .form-button{height:auto !important;min-height:44px;white-space:normal}.application:has(.bulwark-dialog) .button-text,.application:has(.bulwark-dialog) .label-text{min-width:0;white-space:normal;overflow-wrap:anywhere}.application:has(.bulwark-dialog) label{min-width:0}</style><section class=\"bulwark-dialog\" style=\"box-sizing:border-box;padding:20px;border:1px solid #99b5c7;border-radius:12px;background:linear-gradient(140deg,#152335,#344653,#171e29);color:#edf3f8;line-height:1.6;overflow-wrap:anywhere\"><div style=\"font-size:10px;letter-spacing:3px;color:#bdd9e8\">STEEL &bull; RESOLVE &bull; THE UNBROKEN LINE</div><h2 style=\"border:0;color:#e2cb91\"><i class=\"fas fa-shield-alt\"></i> ${title}</h2>${body}</section>`;\n\nif (!workflow.token) {workflow.aborted = true; return ui.notifications.warn(\"Threatening Presence requires a source token on the scene.\");}\nlet owner = socketUtils.firstOwner(workflow.actor);\nif (!owner?.active) {workflow.aborted = true; return;}\nlet candidates = workflow.token.document.parent.tokens.filter(document => document.actor && document.object && document.actor.uuid !== workflow.actor.uuid\n    && !document.actor.statuses.has(\"deafened\") && (!document.hidden || game.users.get(owner.id)?.isGM)\n    && tokenUtils.getDistance(workflow.token, document.object, {wallsBlock: false}) <= 30).map(document => document.object);\nif (!candidates.length) {\n    let choice = await dialogUtils.buttonDialog(\"Threatening Presence\", bulwarkPanel(\"A Challenge Without an Answer\", \"<p>No eligible creatures were found within 30 feet. Use the feature anyway to restore Weather the Storm?</p>\"), [[\"Use and restore Weather the Storm\", \"use\"], [\"Cancel\", \"cancel\"]], {userId: owner.id});\n    if (choice !== \"use\") workflow.aborted = true;\n    workflow.bulwarkTargets = [];\n    return;\n}\nlet selection = await dialogUtils.selectDocumentsDialog(\"Threatening Presence - Who Can Hear You?\", bulwarkPanel(\"Let Them Hear Your Resolve\", \"<p>Select the creatures you choose within <strong>30 feet</strong> that can hear you. Deafened creatures are excluded; judge silence, barriers, and other hearing restrictions yourself.</p><p>A failed Constitution-based DC Wisdom save deals <strong>5d6 Psychic damage</strong> and permanently imposes Disadvantage against anyone other than you. Success avoids both. Confirming also restores <strong>Weather the Storm</strong>, even if you select no creatures.</p>\"), candidates.map(token => ({id: token.id, name: token.name, img: token.document.texture.src})), {checkbox: true, userId: owner.id});\nif (!selection) {workflow.aborted = true; return;}\nworkflow.bulwarkTargets = selection.filter(entry => entry.amount > 0).map(entry => candidates.find(token => token.id === entry.document.id)?.document.uuid).filter(Boolean);\n"
+        },
+        {
+          "name": "Set Presence Targets and Restore Storm",
+          "type": "midi-item",
+          "pass": "preambleComplete",
+          "priority": 50,
+          "macro": "if (!workflow.bulwarkTargets) return;\nlet targets = workflow.token.document.parent.tokens.filter(document => workflow.bulwarkTargets.includes(document.uuid) && document.object && !document.actor.statuses.has(\"deafened\")\n    && tokenUtils.getDistance(workflow.token, document.object, {wallsBlock: false}) <= 30).map(document => document.object);\nawait workflowUtils.updateTargets(workflow, targets);\nlet storm = itemUtils.getItemByIdentifier(workflow.actor, \"weatherTheStorm\") ?? workflow.actor.items.find(item => item.name === \"Weather the Storm\");\nif (storm) await genericUtils.update(storm, {\"system.uses.spent\": 0});\n"
+        },
+        {
+          "name": "Apply Permanent Threatening Presence",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let bulwarkChallenge = {\"name\":\"Bulwark Challenge\",\"type\":\"base\",\"img\":\"icons/svg/target.svg\",\"description\":\"\",\"changes\":[],\"statuses\":[],\"disabled\":false,\"transfer\":false,\"duration\":{},\"flags\":{\"dae\":{\"showIcon\":true},\"chris-premades\":{\"embeddedMacros\":[{\"name\":\"Bulwark Challenge Disadvantage\",\"type\":\"midi-actor\",\"pass\":\"preAttackRollConfig\",\"priority\":50,\"macro\":\"let state = trigger.entity.flags[\\\"chris-premades\\\"]?.bulwark;\\nif (!trigger.entity.active || !state || !workflow.targets.size) return;\\nif (state.temporary) {\\n    let source = await fromUuid(state.sourceActorUuid);\\n    if (!source || source.statuses.has(\\\"incapacitated\\\") || source.statuses.has(\\\"dead\\\") || (state.expiresAt && game.time.worldTime >= state.expiresAt)) {\\n        await genericUtils.remove(trigger.entity);\\n        return;\\n    }\\n}\\nif (workflow.targets.first().actor.uuid === state.sourceActorUuid) return;\\nworkflow.tracker.disadvantage.add(trigger.entity.uuid, trigger.entity.name);\\n\"}]}}};\nif (workflow.aborted) return;\nfor (let target of workflow.failedSaves) {\n    let existing = target.actor.effects.find(effect => effect.flags[\"chris-premades\"]?.info?.identifier === \"threateningPresenceEffect\" && effect.flags[\"chris-premades\"]?.bulwark?.sourceActorUuid === workflow.actor.uuid);\n    let data = foundry.utils.deepClone(bulwarkChallenge);\n    data.name = \"Threatening Presence - \" + workflow.actor.name;\n    data.img = workflow.item.img;\n    data.origin = workflow.item.uuid;\n    data.flags[\"chris-premades\"].info = {identifier: \"threateningPresenceEffect\", version: \"1.0\"};\n    data.flags[\"chris-premades\"].bulwark = {sourceActorUuid: workflow.actor.uuid, temporary: false};\n    if (existing) await genericUtils.update(existing, data);\n    else await effectUtils.createEffect(target.actor, data, {identifier: \"threateningPresenceEffect\"});\n}\n"
+        }
+      ]
+    }
+  },
+  "folder": "5dfe171b307a1e06",
+  "img": "icons/svg/hazard.svg",
+  "_id": "Ahz19ZU5qXH0BSn5",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!Ahz19ZU5qXH0BSn5"
+}

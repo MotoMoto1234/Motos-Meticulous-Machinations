@@ -1,0 +1,461 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "attackMarroTrans": {
+        "type": "attack",
+        "_id": "attackMarroTrans",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "value": "30",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "attack": {
+          "ability": "spellcasting",
+          "bonus": "",
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {
+            "value": "ranged",
+            "classification": "spell"
+          }
+        },
+        "damage": {
+          "critical": {
+            "bonus": ""
+          },
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 4,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "necrotic"
+              ],
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ],
+          "includeBase": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "triggeredActivityConsume": false,
+          "triggeredActivityConfigure": false,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": true,
+          "magicDamage": true,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "attackMode": "",
+        "ammunition": "",
+        "otherActivityUuid": "",
+        "attackRollPerTarget": "default",
+        "fumbleThreshold": 1,
+        "name": "Drain Marrow"
+      },
+      "healHealing1IIII": {
+        "name": "Transfer Life",
+        "type": "heal",
+        "_id": "healHealing1IIII",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "value": "30",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "healing": {
+          "number": 0,
+          "denomination": 0,
+          "bonus": "0",
+          "types": [
+            "healing"
+          ],
+          "custom": {
+            "enabled": false,
+            "formula": ""
+          },
+          "scaling": {
+            "mode": "",
+            "number": 0,
+            "formula": ""
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": true,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": false,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "none",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": true,
+          "magicDamage": true,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "marrow-transplant",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": "inst"
+    },
+    "level": 4,
+    "materials": {
+      "value": "a piece of spinal bone and a diamond worth 300+ GP, which the spell consumes",
+      "consumed": true,
+      "cost": 0,
+      "supply": 0
+    },
+    "method": "spell",
+    "prepared": 0,
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "range": {
+      "value": "30",
+      "units": "ft"
+    },
+    "school": "nec",
+    "target": {
+      "affects": {
+        "count": "1",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    }
+  },
+  "effects": [],
+  "name": "Marrow Transplant",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "marrowTransplant",
+        "version": "1.3",
+        "rules": "modern"
+      },
+      "activityIdentifiers": {
+        "marrowTransplantAttack": "attackMarroTrans",
+        "marrowTransplantHealing": "healHealing1IIII"
+      },
+      "spellActivities": [
+        "marrowTransplantHealing"
+      ],
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Life-Force Transfer Animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "transferAnimation",
+          "label": "Transfer Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.energy_strands.range.standard.purple.04",
+          "category": "animation"
+        },
+        {
+          "value": "animationOpacity",
+          "label": "Transfer Animation Opacity (%)",
+          "type": "number",
+          "default": 85,
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "transferAnimation": "jb2a.energy_strands.range.standard.purple.04",
+        "animationOpacity": 85
+      },
+      "embeddedMacros": [
+        {
+          "name": "Marrow Transplant Transfer Guard",
+          "type": "midi-item",
+          "pass": "preTargeting",
+          "priority": 50,
+          "macro": "\nif (activity.id === \"healHealing1IIII\" && !(Number(config.midiOptions?.workflowOptions?.marrowHealingAmount) > 0)) {\n    ui.notifications.info(\"Transfer Life is resolved from a successful Marrow Transplant attack, not rolled separately.\");\n    return true;\n}"
+        },
+        {
+          "name": "Marrow Transplant Eligibility",
+          "type": "midi-item",
+          "pass": "preItemRoll",
+          "priority": 50,
+          "macro": "let marrowEscape = value => String(value).replace(/[&<>\"']/g, c => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", \"\\\"\": \"&quot;\", \"'\": \"&#39;\"})[c]);\nfunction marrowPanel(title, body) {\n    return `<style>\n    .application:has(.marrow-dialog){width:min(530px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.marrow-dialog) .window-content{overflow-y:auto;min-width:0}\n    .application:has(.marrow-dialog) label,.application:has(.marrow-dialog) .form-group{min-width:0;white-space:normal;overflow-wrap:anywhere}\n    .application:has(.marrow-dialog) .form-button{white-space:normal;height:auto;min-height:40px}\n    .application:has(.marrow-dialog) img{max-width:42px;max-height:42px;object-fit:contain}\n    .application:has(.marrow-dialog) input[type=\"radio\"]{appearance:none!important;-webkit-appearance:none!important;width:18px;height:18px;min-width:18px;border:2px solid #c5c49c;border-radius:50%;background:transparent;box-shadow:none}\n    .application:has(.marrow-dialog) input[type=\"radio\"]::before,.application:has(.marrow-dialog) input[type=\"radio\"]::after{content:none!important}\n    .application:has(.marrow-dialog) input[type=\"radio\"]:checked{background:radial-gradient(circle,#cce4b3 0 42%,transparent 46%)}\n    </style><section class=\"marrow-dialog\" style=\"padding:19px;margin-bottom:12px;border:1px solid #c5c49c;border-radius:14px;background:radial-gradient(ellipse at top right,#4e6353,#2f2334 60%,#191b20);color:#f2eedf;line-height:1.55\">\n    <div style=\"font-size:11px;letter-spacing:3px;color:#c9d8ae\">MARROW TRANSPLANT · LIFE FROM BONE</div>\n    <h2 style=\"color:#eee5c9;border:0;margin:12px 0\"><i class=\"fas fa-bone\"></i> ${title}</h2>${body}</section>`;\n}\nfunction marrowLoss(record, actor) {\n    if (!record) return {resolved: 0, observed: 0};\n    let oldHP = Math.max(0, Number(record.oldHP) || 0);\n    let oldTemp = Math.max(0, Number(record.oldTempHP) || 0);\n    let resolved = Math.min(oldHP, Math.max(0, Number(record.hpDamage) || 0))\n        + Math.min(oldTemp, Math.max(0, Number(record.tempDamage) || 0));\n    let observed = Math.max(0, oldHP - Math.max(0, Number(actor.system.attributes.hp.value) || 0))\n        + Math.max(0, oldTemp - Math.max(0, Number(actor.system.attributes.hp.temp) || 0));\n    return {resolved: Math.floor(resolved), observed: Math.floor(Math.min(resolved, observed))};\n}\nfunction marrowLifeState(token) {\n    let actor = token.actor;\n    let effects = actorUtils.getEffects(actor).filter(effect => effect.active);\n    let has = (id, name = id) => actor.statuses.has(id) || effects.some(effect =>\n        effect.name.toLowerCase() === name || effect.statuses.has(id));\n    let atZero = actor.system.attributes.hp.value === 0;\n    if (has(\"dead\") || (atZero && actor.system.attributes.death?.failure >= 3)) return \"dead\";\n    if (!atZero || has(\"bleeding-out\", \"bleeding out\") || has(\"stable\") || has(\"unconscious\")) return \"alive\";\n    if (token.combatant?.defeated) return \"dead\";\n    return \"uncertain\";\n}\nasync function marrowNote(workflow, text, gmOnly = false) {\n    await ChatMessage.implementation.create({\n        speaker: ChatMessage.implementation.getSpeaker({actor: workflow.actor, token: workflow.token}),\n        content: marrowPanel(\"The Transfer\", text),\n        whisper: gmOnly ? game.users.filter(u => u.isGM).map(u => u.id) : []\n    });\n}\nasync function marrowRestoreLife(target, revive) {\n    let statuses = new Set([\"unconscious\", \"stable\", \"bleeding-out\", ...(revive ? [\"dead\"] : [])]);\n    let names = new Set([\"Unconscious\", \"Stable\", \"Bleeding Out\", ...(revive ? [\"Dead\"] : [])]);\n    let effects = actorUtils.getEffects(target.actor).filter(e => names.has(e.name) || Array.from(e.statuses).some(s => statuses.has(s)));\n    for (let effect of effects) {\n        let parentUuid = effect.flags.dnd5e?.dependentOn ?? effect.flags[\"chris-premades\"]?.parentEntityUuid;\n        let parent = parentUuid ? await fromUuid(parentUuid) : null;\n        if (parent?.documentName === \"ActiveEffect\" && !parent.statuses.has(\"concentrating\") && !parent.name.toLowerCase().includes(\"concentrat\")) {\n            await genericUtils.remove(parent);\n        }\n        if (await fromUuid(effect.uuid)) await genericUtils.remove(effect);\n    }\n    await genericUtils.update(target.actor, {\"system.attributes.death.success\": 0, \"system.attributes.death.failure\": 0});\n    for (let combat of game.combats) for (let combatant of combat.combatants) {\n        if (combatant.actor?.uuid === target.actor.uuid && combatant.defeated) await genericUtils.update(combatant, {defeated: false});\n    }\n}\n\nif (workflow.activity.id !== \"attackMarroTrans\") return;\nif (workflow.targets.size !== 1) {\n    ui.notifications.warn(\"Marrow Transplant requires exactly one creature as the attack target.\");\n    return true;\n}\nif (!game.users.get(socketUtils.gmID())?.active) {\n    ui.notifications.warn(\"Marrow Transplant needs an active GM to confirm eligibility.\");\n    return true;\n}\nlet donor = workflow.targets.first();\nlet recipients = tokenUtils.findNearby(workflow.token, 30, null, {includeToken: true, includeIncapacitated: true})\n    .filter(t => t.actor.uuid !== donor.actor.uuid);\nif (!recipients.length) {\n    ui.notifications.warn(\"There is no other creature within 30 feet to receive the transfer.\");\n    return true;\n}\nconst prompts = game.modules.get(\"motos-meticulous-machinations\")?.api?.prompts;\nif (!prompts) return true;\nconst visible = recipients.filter(token => !token.document.hidden || game.users.get(socketUtils.firstOwner(workflow.actor, true))?.isGM);\nif (!visible.length) return true;\nconst phase = workflow.currentAction;\nconst pending = prompts.promptSession(workflow.actor, () => !workflow.aborted && workflow.currentAction === phase);\nconst choice = await prompts.ask(pending, {\n    title: \"Marrow Transplant - Recipient\",\n    content: marrowPanel(\"Who Receives the Life?\", \"<p>Choose a different creature within 30 feet to receive the transfer, including yourself. The GM will confirm eligibility.</p>\"),\n    inputs: [[\"radio\", visible.map(token => ({label: marrowEscape(token.name), name: token.document.uuid, options: {image: token.document.texture?.src}})), {radioName: \"recipient\", displayAsRows: true}]],\n    buttons: \"okCancel\"\n});\nlet recipient = choice?.buttons ? visible.find(token => token.document.uuid === choice.recipient) : undefined;\nif (recipient && !tokenUtils.findNearby(workflow.token, 30, null, {includeToken: true, includeIncapacitated: true}).some(token => token.document.uuid === recipient.document.uuid)) return true;\nif (!recipient) return true;\nlet approved = await dialogUtils.buttonDialog(\"Marrow Transplant - GM Eligibility\", marrowPanel(\"The Price Written in Bone\",\n    `<p><strong>Victim:</strong> ${marrowEscape(donor.name)}<br><strong>Recipient:</strong> ${marrowEscape(recipient.name)}</p><p>Confirm that <strong>both creatures have bones</strong>. If either lacks bones, the spell cannot work. This checks eligibility before the attack.</p><p>Resurrection eligibility will be checked separately after a successful drain. No missing body parts will be restored.</p>`), [[\"Both Have Bones - Continue\", true], [\"Ineligible - Cancel\", false]], {userId: socketUtils.gmID()});\nif (!approved) return true;\nworkflow.marrowTransfer = {donorUuid: donor.document.uuid, recipientUuid: recipient.document.uuid};\n"
+        },
+        {
+          "name": "Marrow Transplant Damage Record",
+          "type": "midi-item",
+          "pass": "applyDamage",
+          "priority": 10000,
+          "macro": "if (workflow.activity.id !== \"attackMarroTrans\" || !workflow.marrowTransfer || !ditem) return;\nlet donor = await fromUuid(workflow.marrowTransfer.donorUuid);\nif (ditem.actorUuid === donor?.actor?.uuid || ditem.tokenUuid === donor?.uuid || ditem.tokenId === donor?.id) workflow.marrowDamageRecord = ditem;\n"
+        },
+        {
+          "name": "Marrow Transplant Exact Healing",
+          "type": "midi-item",
+          "pass": "damageRollComplete",
+          "priority": 10000,
+          "macro": "if (workflow.activity.id !== \"healHealing1IIII\") return;\nlet amount = Number(workflow.workflowOptions.marrowHealingAmount);\nif (!Number.isFinite(amount) || amount <= 0) return;\nlet roll = await new CONFIG.Dice.DamageRoll(String(Math.floor(amount)), {}, {type: \"healing\"}).evaluate();\nawait workflow.setDamageRolls([roll]);\nif (workflow.bonusDamageRolls?.length) await workflow.setBonusDamageRolls([]);\n"
+        },
+        {
+          "name": "Marrow Transplant Transfer",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let marrowEscape = value => String(value).replace(/[&<>\"']/g, c => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", \"\\\"\": \"&quot;\", \"'\": \"&#39;\"})[c]);\nfunction marrowPanel(title, body) {\n    return `<style>\n    .application:has(.marrow-dialog){width:min(530px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.marrow-dialog) .window-content{overflow-y:auto;min-width:0}\n    .application:has(.marrow-dialog) label,.application:has(.marrow-dialog) .form-group{min-width:0;white-space:normal;overflow-wrap:anywhere}\n    .application:has(.marrow-dialog) .form-button{white-space:normal;height:auto;min-height:40px}\n    .application:has(.marrow-dialog) img{max-width:42px;max-height:42px;object-fit:contain}\n    .application:has(.marrow-dialog) input[type=\"radio\"]{appearance:none!important;-webkit-appearance:none!important;width:18px;height:18px;min-width:18px;border:2px solid #c5c49c;border-radius:50%;background:transparent;box-shadow:none}\n    .application:has(.marrow-dialog) input[type=\"radio\"]::before,.application:has(.marrow-dialog) input[type=\"radio\"]::after{content:none!important}\n    .application:has(.marrow-dialog) input[type=\"radio\"]:checked{background:radial-gradient(circle,#cce4b3 0 42%,transparent 46%)}\n    </style><section class=\"marrow-dialog\" style=\"padding:19px;margin-bottom:12px;border:1px solid #c5c49c;border-radius:14px;background:radial-gradient(ellipse at top right,#4e6353,#2f2334 60%,#191b20);color:#f2eedf;line-height:1.55\">\n    <div style=\"font-size:11px;letter-spacing:3px;color:#c9d8ae\">MARROW TRANSPLANT · LIFE FROM BONE</div>\n    <h2 style=\"color:#eee5c9;border:0;margin:12px 0\"><i class=\"fas fa-bone\"></i> ${title}</h2>${body}</section>`;\n}\nfunction marrowLoss(record, actor) {\n    if (!record) return {resolved: 0, observed: 0};\n    let oldHP = Math.max(0, Number(record.oldHP) || 0);\n    let oldTemp = Math.max(0, Number(record.oldTempHP) || 0);\n    let resolved = Math.min(oldHP, Math.max(0, Number(record.hpDamage) || 0))\n        + Math.min(oldTemp, Math.max(0, Number(record.tempDamage) || 0));\n    let observed = Math.max(0, oldHP - Math.max(0, Number(actor.system.attributes.hp.value) || 0))\n        + Math.max(0, oldTemp - Math.max(0, Number(actor.system.attributes.hp.temp) || 0));\n    return {resolved: Math.floor(resolved), observed: Math.floor(Math.min(resolved, observed))};\n}\nfunction marrowLifeState(token) {\n    let actor = token.actor;\n    let effects = actorUtils.getEffects(actor).filter(effect => effect.active);\n    let has = (id, name = id) => actor.statuses.has(id) || effects.some(effect =>\n        effect.name.toLowerCase() === name || effect.statuses.has(id));\n    let atZero = actor.system.attributes.hp.value === 0;\n    if (has(\"dead\") || (atZero && actor.system.attributes.death?.failure >= 3)) return \"dead\";\n    if (!atZero || has(\"bleeding-out\", \"bleeding out\") || has(\"stable\") || has(\"unconscious\")) return \"alive\";\n    if (token.combatant?.defeated) return \"dead\";\n    return \"uncertain\";\n}\nasync function marrowNote(workflow, text, gmOnly = false) {\n    await ChatMessage.implementation.create({\n        speaker: ChatMessage.implementation.getSpeaker({actor: workflow.actor, token: workflow.token}),\n        content: marrowPanel(\"The Transfer\", text),\n        whisper: gmOnly ? game.users.filter(u => u.isGM).map(u => u.id) : []\n    });\n}\nasync function marrowRestoreLife(target, revive) {\n    let statuses = new Set([\"unconscious\", \"stable\", \"bleeding-out\", ...(revive ? [\"dead\"] : [])]);\n    let names = new Set([\"Unconscious\", \"Stable\", \"Bleeding Out\", ...(revive ? [\"Dead\"] : [])]);\n    let effects = actorUtils.getEffects(target.actor).filter(e => names.has(e.name) || Array.from(e.statuses).some(s => statuses.has(s)));\n    for (let effect of effects) {\n        let parentUuid = effect.flags.dnd5e?.dependentOn ?? effect.flags[\"chris-premades\"]?.parentEntityUuid;\n        let parent = parentUuid ? await fromUuid(parentUuid) : null;\n        if (parent?.documentName === \"ActiveEffect\" && !parent.statuses.has(\"concentrating\") && !parent.name.toLowerCase().includes(\"concentrat\")) {\n            await genericUtils.remove(parent);\n        }\n        if (await fromUuid(effect.uuid)) await genericUtils.remove(effect);\n    }\n    await genericUtils.update(target.actor, {\"system.attributes.death.success\": 0, \"system.attributes.death.failure\": 0});\n    for (let combat of game.combats) for (let combatant of combat.combatants) {\n        if (combatant.actor?.uuid === target.actor.uuid && combatant.defeated) await genericUtils.update(combatant, {defeated: false});\n    }\n}\n\nasync function marrowAnimation(spell, donor, recipient) {\n    if (!itemUtils.getConfig(spell, \"playAnimation\") || !animationUtils.sequencerCheck()) return;\n    let file = String(itemUtils.getConfig(spell, \"transferAnimation\") || \"jb2a.energy_strands.range.standard.purple.04\").trim();\n    if (file.startsWith(\"jb2a.\") && !Sequencer.Database.entryExists(file)) {\n        ui.notifications.warn(\"Marrow Transplant resolved, but its animation key was unavailable. Change it in the CPR Medkit.\");\n        return;\n    }\n    let opacity = Number(itemUtils.getConfig(spell, \"animationOpacity\") ?? 85);\n    opacity = Math.min(100, Math.max(0, Number.isFinite(opacity) ? opacity : 85)) / 100;\n    if (!opacity) return;\n    try {\n        await new Sequence().effect().file(file).atLocation(donor).stretchTo(recipient).opacity(opacity).play();\n    } catch (error) {console.error(\"Marrow Transplant animation\", error);}\n}\n\nif (workflow.aborted || workflow.activity.id !== \"attackMarroTrans\" || !workflow.marrowTransfer || workflow.marrowResolved) return;\nworkflow.marrowResolved = true;\nlet donor = (await fromUuid(workflow.marrowTransfer.donorUuid))?.object;\nlet recipient = (await fromUuid(workflow.marrowTransfer.recipientUuid))?.object;\nif (!donor?.actor || !recipient?.actor || !workflow.hitTargets.has(donor)) return;\nlet record = workflow.damageList?.find(entry => entry.actorUuid === donor.actor.uuid || entry.tokenUuid === donor.document.uuid || entry.tokenId === donor.id) ?? workflow.marrowDamageRecord;\nlet loss = marrowLoss(record, donor.actor);\nif (!loss.resolved) {\n    await marrowNote(workflow, \"<p>The victim lost no transferable HP or temporary HP. No healing or resurrection occurs.</p>\");\n    return;\n}\nif (loss.observed < loss.resolved) {\n    let choice = await dialogUtils.buttonDialog(\"Marrow Transplant - Verify Applied Damage\", marrowPanel(\"Count Only Life Actually Lost\",\n        `<p>Midi-QOL resolved <strong>${loss.resolved}</strong> HP/temporary-HP loss, but the victim's current values show only <strong>${loss.observed}</strong>.</p><p>If damage is waiting for manual application, apply it now before continuing. The transfer will be capped by the loss visible on the actor and by the resolved damage record.</p>`), [[\"Check Applied Damage and Continue\", true], [\"Cancel Transfer\", false]], {userId: socketUtils.gmID()});\n    if (!choice) return;\n    loss = marrowLoss(record, donor.actor);\n}\nlet amount = loss.observed;\nif (!amount) return;\nif (recipient.actor.uuid === donor.actor.uuid || !tokenUtils.findNearby(workflow.token, 30, null, {includeToken: true, includeIncapacitated: true}).some(t => t.document.uuid === recipient.document.uuid)) {\n    await marrowNote(workflow, \"<p>The chosen recipient is no longer a different creature within 30 feet. The drain resolved, but no healing was transferred.</p>\", true);\n    return;\n}\nlet lifeState = marrowLifeState(recipient);\nlet revive = false;\nif (lifeState !== \"alive\") {\n    let buttons = [[\"Eligible - Return to Life\", \"revive\"], ...(lifeState === \"uncertain\" ? [[\"Alive at 0 HP - Heal Normally\", \"heal\"]] : []), [\"Ineligible - No Transfer\", \"cancel\"]];\n    let answer = await dialogUtils.buttonDialog(\"Marrow Transplant - GM Resurrection\", marrowPanel(\"Call Them Back\",\n        `<p><strong>${marrowEscape(recipient.name)}</strong> can receive <strong>${amount} HP</strong>.</p><p>To return this creature to life, confirm it has been dead for <strong>less than 1 minute</strong> and <strong>did not die of old age</strong>. Missing body parts are not restored; adjudicate whether its body can sustain life.</p><p>Revival clears Dead/Defeated and death-related Unconscious, Bleeding Out and Stable effects after healing succeeds. A creature at 0 HP with Bleeding Out is treated as dying, not automatically dead.</p>`), buttons, {userId: socketUtils.gmID()});\n    if (!answer || answer === \"cancel\") return;\n    revive = answer === \"revive\";\n}\nlet wasAtZero = Number(recipient.actor.system.attributes.hp.value) === 0;\nlet activityData = workflow.item.system.activities.get(\"healHealing1IIII\").toObject();\nactivityData.healing = {number: 0, denomination: 0, bonus: String(amount), types: [\"healing\"], custom: {enabled: false, formula: \"\"}, scaling: {mode: \"\", number: 0, formula: \"\"}};\nlet result = await workflowUtils.syntheticActivityDataRoll(activityData, workflow.item, workflow.actor, [recipient], {\n    options: {workflowOptions: {marrowHealingAmount: amount, targetConfirmation: \"none\"}}\n});\nif (!result || result.aborted) return;\nif (Number(recipient.actor.system.attributes.hp.value) <= 0) {\n    await dialogUtils.buttonDialog(\"Marrow Transplant - Apply Healing\", marrowPanel(\"Awaiting the Transfer\",\n        \"<p>The healing workflow has finished, but the recipient is still at 0 HP. If healing is waiting for manual application, apply it now, then confirm.</p><p>Death effects will only be cleared if the creature has actually regained HP.</p>\"), [[\"Check Recipient's HP\", true]], {userId: socketUtils.gmID()});\n}\nif (Number(recipient.actor.system.attributes.hp.value) > 0 && (revive || wasAtZero)) await marrowRestoreLife(recipient, revive);\nawait marrowAnimation(workflow.item, donor, recipient);\nawait marrowNote(workflow, `<p><strong>${marrowEscape(donor.name)}</strong> lost <strong>${amount}</strong> HP and temporary HP to the attack. The transfer supplied <strong>${amount} healing</strong> to <strong>${marrowEscape(recipient.name)}</strong>, subject to its maximum HP and healing defenses.</p>${revive ? `<p>${Number(recipient.actor.system.attributes.hp.value) > 0 ? \"The recipient was returned to life after GM approval.\" : \"The recipient remains at 0 HP; death effects were not cleared.\"}</p>` : \"\"}`);\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "21cdcaa3cf549c9d",
+  "_id": "svJtvCUofxLNFaPQ",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!svJtvCUofxLNFaPQ"
+}

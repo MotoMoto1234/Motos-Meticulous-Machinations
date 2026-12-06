@@ -1,0 +1,161 @@
+{
+  "name": "Invisible in Water",
+  "type": "feat",
+  "system": {
+    "activities": {
+      "WaterFullyIn0001": {
+        "_id": "WaterFullyIn0001",
+        "name": "Fully Immersed",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "WaterEmerge00001": {
+        "_id": "WaterEmerge00001",
+        "name": "Leave Full Immersion",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "<div class=\"ddb\">\n<p><em><strong>Invisible in Water.</strong></em> The water weird has the Invisible condition while fully immersed in water.</p>\n</div>",
+      "chat": ""
+    },
+    "identifier": "invisible-in-water",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "waterWeirdInvisibleInWater",
+        "rules": "modern",
+        "version": "1.0"
+      },
+      "embeddedActivityMacros": {
+        "WaterFullyIn0001": [
+          {
+            "name": "Fully Immersed",
+            "type": "midi-item",
+            "pass": "rollFinished",
+            "priority": 50,
+            "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.waterInvisibility(workflow, true);"
+          }
+        ],
+        "WaterEmerge00001": [
+          {
+            "name": "Leave Full Immersion",
+            "type": "midi-item",
+            "pass": "rollFinished",
+            "priority": 50,
+            "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.waterInvisibility(workflow, false);"
+          }
+        ]
+      },
+      "activityIdentifiers": {
+        "immerse": "WaterFullyIn0001",
+        "emerge": "WaterEmerge00001"
+      }
+    }
+  },
+  "img": "icons/commodities/materials/glass-orb.webp",
+  "folder": "63798fca5b07ef98",
+  "_id": "918e00e37da60d09",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!918e00e37da60d09"
+}

@@ -1,0 +1,272 @@
+{
+  "name": "Arrow of Echoed Wounds",
+  "type": "consumable",
+  "img": "icons/weapons/ammunition/arrow-broadhead-bent-teal.webp",
+  "system": {
+    "activities": {
+      "EchoedWoundLodge": {
+        "_id": "EchoedWoundLodge",
+        "type": "utility",
+        "name": "Echoed Wounds: Lodge",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "value": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "1",
+          "units": "minute",
+          "special": "",
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "EchoedWoundEff00",
+            "level": {}
+          }
+        ],
+        "range": {
+          "units": "any",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "useConditionText": "",
+        "effectConditionText": "",
+        "useConditionReason": "",
+        "otherActivityId": "none",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "confirmTargets": "never",
+          "identifier": "",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "displayActivityName": true,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "forceConsumeDialog": "never",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "img": null,
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false,
+      "max": ""
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "arrow-of-echoed-wounds",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0.05,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100000,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "number": 1
+        },
+        "number": null,
+        "denomination": null,
+        "bonus": ""
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "arrow"
+    }
+  },
+  "folder": "31e9da14a1a0a8be",
+  "flags": {
+    "midi-qol": {
+      "onUseMacroName": "[postActiveEffects]ItemMacro"
+    },
+    "dae": {
+      "macro": {
+        "type": "script",
+        "name": "Arrow of Echoed Wounds",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.echoedWounds(macroItem, args, actor, scope.workflow, token);"
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "arrowOfEchoedWounds",
+        "version": "1.3",
+        "rules": "modern"
+      }
+    }
+  },
+  "_id": "SgXtrybIl5Ao0D8V",
+  "sort": 115625,
+  "effects": [
+    {
+      "_id": "EchoedWoundEff00",
+      "name": "Echoed Wound",
+      "type": "base",
+      "img": "icons/weapons/ammunition/arrow-broadhead-bent-teal.webp",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "",
+      "system": {},
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "macroRepeat": "none",
+          "specialDuration": [],
+          "durationExpression": "",
+          "showIcon": true
+        },
+        "midi-qol": {
+          "echoedWound": true
+        }
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "changes": [
+        {
+          "key": "flags.midi-qol.onUseMacroName",
+          "mode": 0,
+          "value": "ItemMacro, isDamaged",
+          "priority": 20
+        },
+        {
+          "key": "macro.itemMacro.GM",
+          "mode": 0,
+          "value": "",
+          "priority": 20
+        }
+      ],
+      "_key": "!items.effects!SgXtrybIl5Ao0D8V.EchoedWoundEff00"
+    }
+  ],
+  "_key": "!items!SgXtrybIl5Ao0D8V"
+}

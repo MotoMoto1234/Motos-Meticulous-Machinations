@@ -1,0 +1,181 @@
+{
+  "_id": "ulqfXi8oQL4L8qOJ",
+  "name": "Lunar Elixir",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilityLunarElix": {
+        "_id": "utilityLunarElix",
+        "name": "Pour Lunar Elixir",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "space"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "override": true,
+          "value": "8",
+          "units": "hour"
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [],
+        "midiProperties": {
+          "confirmTargets": "never"
+        }
+      },
+      "cbbdb08840ab7a32": {
+        "_id": "cbbdb08840ab7a32",
+        "name": "Expend Dose",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": ""
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [],
+        "midiProperties": {
+          "automationOnly": true
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "lunar-elixir",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "lunarElixir",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonLunarElixir"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmPourLunarElixir": "utilityLunarElix"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "lunarElixir": {
+        "place": "utilityLunarElix",
+        "spend": "cbbdb08840ab7a32",
+        "marker": "e817ebf8ebde3bfb"
+      }
+    }
+  },
+  "img": "icons/magic/nature/symbol-moon-stars-white.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 8200000,
+  "effects": [
+    {
+      "_id": "e817ebf8ebde3bfb",
+      "type": "base",
+      "name": "Lunar Gravity · Triple Jump Distance",
+      "transfer": false,
+      "disabled": false,
+      "img": "icons/magic/nature/symbol-moon-stars-white.webp",
+      "duration": {},
+      "statuses": [],
+      "changes": [],
+      "flags": {
+        "dae": {
+          "stackable": "multi"
+        }
+      },
+      "_key": "!items.effects!ulqfXi8oQL4L8qOJ.e817ebf8ebde3bfb"
+    }
+  ],
+  "_key": "!items!ulqfXi8oQL4L8qOJ"
+}

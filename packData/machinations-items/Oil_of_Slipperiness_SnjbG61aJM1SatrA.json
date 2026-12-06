@@ -1,0 +1,163 @@
+{
+  "_id": "SnjbG61aJM1SatrA",
+  "name": "Oil of Slipperiness",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "utilityOilOfSliI": {
+        "_id": "utilityOilOfSliI",
+        "name": "Anoint Creature",
+        "type": "cast",
+        "activation": {
+          "type": "minute",
+          "value": 10,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": 5,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "duration": {
+          "override": true,
+          "value": "8",
+          "units": "hour"
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [],
+        "spell": {
+          "uuid": "Compendium.dnd5e.spells24.Item.phbsplFreedomofM",
+          "spellbook": false,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ]
+        }
+      },
+      "4db2796898c69741": {
+        "_id": "4db2796898c69741",
+        "name": "Pour Grease",
+        "type": "cast",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "duration": {
+          "override": true,
+          "value": "8",
+          "units": "hour"
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [],
+        "spell": {
+          "uuid": "Compendium.dnd5e.spells24.Item.phbsplGrease0000",
+          "spellbook": false,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ]
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "oil-of-slipperiness",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "OilOfSlipperiness",
+        "version": "1.0",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {}
+  },
+  "img": "icons/consumables/potions/bottle-round-corked-yellow.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 10950000,
+  "_key": "!items!SnjbG61aJM1SatrA"
+}

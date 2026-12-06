@@ -1,0 +1,140 @@
+{
+  "_id": "Y5VYSEndLcFaUMMz",
+  "name": "Dust of Corrosion",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "saveDustOfCorrII": {
+        "_id": "saveDustOfCorrII",
+        "name": "Throw Dust at Ferrous Metal",
+        "type": "save",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature"
+          },
+          "template": {
+            "type": "cube",
+            "size": "10",
+            "units": "ft",
+            "count": "1"
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [],
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "13"
+          }
+        },
+        "damage": {
+          "includeBase": false,
+          "onSave": "half",
+          "parts": [
+            {
+              "custom": {
+                "enabled": true,
+                "formula": "4d8"
+              },
+              "types": [
+                "necrotic"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "dust-of-corrosion",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "dustOfCorrosion",
+        "version": "1.0",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {}
+  },
+  "img": "icons/commodities/materials/bowl-powder-yellow.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 3200000,
+  "_key": "!items!Y5VYSEndLcFaUMMz"
+}

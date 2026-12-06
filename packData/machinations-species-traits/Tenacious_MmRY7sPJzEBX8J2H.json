@@ -1,0 +1,90 @@
+{
+  "_id": "MmRY7sPJzEBX8J2H",
+  "name": "Tenacious",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "tenacious",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "0a2e26ca820afba7",
+      "name": "Tenacious",
+      "img": "systems/dnd5e/icons/svg/items/feature.svg",
+      "type": "base",
+      "disabled": false,
+      "transfer": true,
+      "description": "",
+      "duration": {},
+      "statuses": [],
+      "origin": null,
+      "changes": [
+        {
+          "key": "flags.midi-qol.advantage.deathSave",
+          "value": "1",
+          "mode": 0,
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!MmRY7sPJzEBX8J2H.0a2e26ca820afba7"
+    }
+  ],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "arisenTenacious",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": false
+      }
+    }
+  },
+  "folder": "20963d488131870a",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!MmRY7sPJzEBX8J2H"
+}

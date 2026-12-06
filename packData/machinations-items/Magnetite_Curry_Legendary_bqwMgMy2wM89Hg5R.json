@@ -1,0 +1,122 @@
+{
+  "_id": "bqwMgMy2wM89Hg5R",
+  "name": "Magnetite Curry (Legendary)",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "damageMagnCurLeg": {
+        "_id": "damageMagnCurLeg",
+        "type": "utility",
+        "name": "Share Meal",
+        "activation": {
+          "type": "minute",
+          "value": 10,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "duration": {
+          "value": "8",
+          "units": "hour",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "autoDestroy": true,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "magnetite-curry-legendary",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "food",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "magnetiteCurryLegendary",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmLegendaryMagnetiteCurry"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/consumables/food/bowl-stew-brown.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 125000,
+  "effects": [],
+  "_key": "!items!bqwMgMy2wM89Hg5R"
+}

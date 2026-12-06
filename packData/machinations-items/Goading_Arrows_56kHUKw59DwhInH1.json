@@ -1,0 +1,162 @@
+{
+  "_id": "56kHUKw59DwhInH1",
+  "name": "Goading Arrows",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "bf1cf5d69457b65e",
+      "type": "base",
+      "name": "Goaded",
+      "img": "icons/svg/item-bag.svg",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 6
+      },
+      "statuses": [],
+      "changes": [
+        {
+          "key": "flags.midi-qol.actions.reactionsMax",
+          "mode": 5,
+          "value": "0",
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [
+            "turnStart"
+          ]
+        }
+      },
+      "_key": "!items.effects!56kHUKw59DwhInH1.bf1cf5d69457b65e"
+    }
+  ],
+  "system": {
+    "activities": {
+      "8fdf64fdb35c3172": {
+        "_id": "8fdf64fdb35c3172",
+        "name": "Resist Goading",
+        "type": "save",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [
+          {
+            "_id": "bf1cf5d69457b65e",
+            "onSave": false
+          }
+        ],
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "magicEffect": true
+        },
+        "save": {
+          "ability": [
+            "cha"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "13"
+          }
+        }
+      }
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "goading-arrows",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": []
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "arrow"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "goadingArrows",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "activityIdentifiers": {
+        "ammunitionRider": "8fdf64fdb35c3172"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommonAmmo": "goad"
+    },
+    "dae": {
+      "macro": {
+        "name": "Goading Arrows",
+        "type": "script",
+        "scope": "global",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.selected(workflow, macroItem, midiData.macroPass);"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[preDamageApplication]ItemMacro,[postRollFinished]ItemMacro"
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "0948cf8500e136df",
+  "sort": 0,
+  "_key": "!items!56kHUKw59DwhInH1"
+}

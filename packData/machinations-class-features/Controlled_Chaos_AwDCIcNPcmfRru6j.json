@@ -1,0 +1,59 @@
+{
+  "name": "Controlled Chaos",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "controlled-chaos",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 14,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "motos-meticulous-machinations": {
+      "wildMagic": "controlled"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "controlledChaos",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": false
+      }
+    }
+  },
+  "img": "icons/magic/lightning/bolt-strike-beam-purple.webp",
+  "folder": "ffc18dcf4024c6ee",
+  "_id": "AwDCIcNPcmfRru6j",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!AwDCIcNPcmfRru6j"
+}

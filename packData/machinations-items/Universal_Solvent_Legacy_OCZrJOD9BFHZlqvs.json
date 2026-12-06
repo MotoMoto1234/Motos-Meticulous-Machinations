@@ -1,0 +1,102 @@
+{
+  "_id": "OCZrJOD9BFHZlqvs",
+  "name": "Universal Solvent (Legacy)",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "447acc177c99d84f": {
+        "_id": "447acc177c99d84f",
+        "type": "utility",
+        "name": "Pour Entire Tube",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "object"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "autoDestroy": true,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "universal-solvent",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "trinket",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "universalSolventLegacy",
+        "version": "1.0",
+        "rules": "legacy"
+      }
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 26300000,
+  "_key": "!items!OCZrJOD9BFHZlqvs"
+}

@@ -1,0 +1,345 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "shillCast0000001": {
+        "_id": "shillCast0000001",
+        "type": "utility",
+        "name": "Cast Shillelagh",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [],
+        "description": {},
+        "midiProperties": {
+          "confirmTargets": "never",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "sort": 0,
+        "flags": {},
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true
+      },
+      "shillEnd00000001": {
+        "_id": "shillEnd00000001",
+        "type": "utility",
+        "name": "End Shillelagh",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [],
+        "description": {},
+        "midiProperties": {
+          "confirmTargets": "never",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "sort": 0,
+        "flags": {},
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "shillelagh",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "bonus",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "level": 0,
+    "materials": {
+      "value": "mistletoe",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "range": {
+      "units": "self"
+    },
+    "school": "trs",
+    "target": {
+      "affects": {
+        "count": "",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "prepared": 2
+  },
+  "effects": [],
+  "name": "Shillelagh",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "forceCEOff": true
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "shillelagh",
+        "version": "1.1"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Choose Shillelagh Weapon",
+          "type": "midi-item",
+          "pass": "preTargeting",
+          "priority": 50,
+          "macro": "if (activity.id !== \"shillCast0000001\") return;\nlet weapons = actor.items.filter(weapon => weapon.type === \"weapon\" && weapon.system.equipped\n    && [\"club\", \"quarterstaff\"].includes(weapon.system.type.baseItem));\nif (!weapons.length) {\n    ui.notifications.warn(\"Shillelagh requires an equipped Club or Quarterstaff. Check the weapon's base weapon type on its sheet.\");\n    return true;\n}\nlet owner = socketUtils.firstOwner(actor);\nif (!owner?.active) return true;\nlet content = `<style>\n.application:has(.shillelagh-picker){width:min(520px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh}\n.application:has(.shillelagh-picker) .window-content{overflow-y:auto;min-width:0}\n.application:has(.shillelagh-picker) .form-button{white-space:normal;height:auto;min-height:44px;overflow-wrap:anywhere}\n</style><section class=\"shillelagh-picker\" style=\"padding:20px;border:1px solid #a6bb73;border-radius:14px;background:linear-gradient(140deg,#142b22,#2e4530,#423623);color:#f0efd9;line-height:1.6\">\n<h2 style=\"border:0;color:#dce7af\"><i class=\"fas fa-leaf\"></i> Awaken the Wood</h2>\n<p>Choose the Club or Quarterstaff you are holding. Nature's power strengthens it for <strong>1 minute</strong>.</p>\n<p>Its damage scales with your cantrip level and starts as <strong>Force</strong>. Use the weapon's <strong>Switch Damage</strong> activity to toggle its damage type freely. Unequipping the weapon ends the spell.</p>\n</section>`;\nlet selected = await dialogUtils.selectDocumentDialog(\"Shillelagh\", content, weapons, {userId: owner.id});\nif (!selected || !selected.system.equipped || selected.actor?.uuid !== actor.uuid) return true;\nconfig.workflow.workflowOptions.shillelaghWeaponId = selected.id;\n"
+        },
+        {
+          "name": "Enchant Shillelagh Weapon",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let shillelaghToggleActivity = {\"_id\":\"shillToggle00001\",\"type\":\"utility\",\"name\":\"Switch Damage\",\"activation\":{\"type\":\"special\",\"value\":1,\"override\":true},\"consumption\":{\"spellSlot\":false,\"targets\":[]},\"duration\":{\"units\":\"inst\",\"override\":true},\"range\":{\"units\":\"self\",\"override\":true},\"target\":{\"affects\":{\"type\":\"self\"},\"template\":{},\"override\":true,\"prompt\":false},\"roll\":{\"prompt\":false,\"visible\":false},\"effects\":[],\"description\":{\"value\":\"\"},\"midiProperties\":{\"confirmTargets\":\"never\"},\"flags\":{\"chris-premades\":{\"embeddedMacros\":[{\"name\":\"Switch Shillelagh Damage\",\"type\":\"midi-item\",\"pass\":\"rollFinished\",\"priority\":50,\"macro\":\"if (workflow.aborted || workflow.shillelaghToggled) return;\\nlet effect = workflow.item.effects.get(workflow.activity.flags.dnd5e?.dependentOn);\\nif (!effect || genericUtils.getIdentifier(effect) !== \\\"shillelaghEnchantment\\\") return;\\nlet state = effect.flags[\\\"chris-premades\\\"].shillelagh;\\nif (game.time.worldTime >= state.expiresAt) return;\\nworkflow.shillelaghToggled = true;\\nlet useForce = !state.force;\\nlet changes = foundry.utils.deepClone(effect.changes);\\nfor (let change of changes) {\\n    if (change.key.endsWith(\\\".types\\\")) {\\n        let normal = state.originalTypes[change.key.slice(0, -6)];\\n        if (normal) change.value = JSON.stringify([useForce ? \\\"force\\\" : normal]);\\n    } else if (change.key.endsWith(\\\".damage.parts\\\") && state.originalTypes[change.key]) {\\n        let parts = JSON.parse(change.value);\\n        parts[0].types = [useForce ? \\\"force\\\" : state.originalTypes[change.key]];\\n        change.value = JSON.stringify(parts);\\n    }\\n}\\nlet nextType = useForce ? state.originalTypes[\\\"system.damage.base\\\"] : \\\"force\\\";\\nlet nameKey = \\\"system.activities.\\\" + workflow.activity.id + \\\".name\\\";\\nlet name = \\\"Switch to \\\" + game.i18n.localize(CONFIG.DND5E.damageTypes[nextType].label);\\nlet nameChange = changes.find(change => change.key === nameKey);\\nif (nameChange) nameChange.value = name;\\nelse changes.push({key: nameKey, mode: 5, value: name, priority: 50});\\nawait genericUtils.update(effect, {changes, \\\"flags.chris-premades.shillelagh.force\\\": useForce});\\n\"}]}}};\nif (workflow.aborted || workflow.shillelaghResolved) return;\nworkflow.shillelaghResolved = true;\nlet previous = actorUtils.getEffects(workflow.actor, {includeItemEffects: true})\n    .filter(effect => genericUtils.getIdentifier(effect) === \"shillelaghEnchantment\");\nif (workflow.activity.id === \"shillEnd00000001\") {\n    for (let effect of previous) await genericUtils.remove(effect);\n    return;\n}\nif (workflow.activity.id !== \"shillCast0000001\") return;\nlet weapon = workflow.actor.items.get(workflow.workflowOptions.shillelaghWeaponId);\nif (!weapon?.system.equipped || ![\"club\", \"quarterstaff\"].includes(weapon.system.type.baseItem)) {\n    ui.notifications.warn(\"The selected Shillelagh weapon is no longer equipped or eligible.\");\n    return;\n}\nlet ability = workflow.activity.spellcastingAbility;\nif (!workflow.actor.system.abilities[ability]) {\n    ui.notifications.warn(\"Set a spellcasting ability for Shillelagh before enchanting the weapon.\");\n    return;\n}\nif (workflow.actor.system.abilities.str.mod > workflow.actor.system.abilities[ability].mod) ability = \"str\";\nlet level = workflow.actor.system.cantripLevel(workflow.item);\nlet number = level >= 17 ? 2 : 1;\nlet denomination = level >= 17 ? 6 : level >= 11 ? 12 : level >= 5 ? 10 : 8;\nlet changes = [{key: \"system.properties\", mode: 2, value: \"mgc\", priority: 50}];\nlet earlier = previous.find(effect => effect.parent?.uuid === weapon.uuid)?.flags[\"chris-premades\"].shillelagh;\nlet originalTypes = {};\nfunction enhanceDamage(path, damage) {\n    originalTypes[path] = earlier?.originalTypes?.[path] ?? Array.from(damage.types)[0] ?? \"bludgeoning\";\n    changes.push(\n        {key: path + \".number\", mode: 5, value: String(number), priority: 50},\n        {key: path + \".denomination\", mode: 5, value: String(denomination), priority: 50},\n        {key: path + \".custom.enabled\", mode: 5, value: \"false\", priority: 50},\n        {key: path + \".types\", mode: 5, value: JSON.stringify([\"force\"]), priority: 50}\n    );\n}\nenhanceDamage(\"system.damage.base\", weapon.system.damage.base);\nif (weapon.system.properties.has(\"ver\")) enhanceDamage(\"system.damage.versatile\", weapon.system.damage.versatile);\nfor (let attack of weapon.system.activities.getByType(\"attack\")) {\n    if (attack.attack.type.value !== \"melee\") continue;\n    changes.push({key: \"system.activities.\" + attack.id + \".attack.ability\", mode: 5, value: ability, priority: 50});\n    if (!attack.damage.includeBase && attack.damage.parts.length) {\n        let parts = foundry.utils.deepClone(weapon.toObject().system.activities[attack.id].damage.parts);\n        let key = \"system.activities.\" + attack.id + \".damage.parts\";\n        originalTypes[key] = earlier?.originalTypes?.[key] ?? Array.from(attack.damage.parts[0].types)[0] ?? \"bludgeoning\";\n        Object.assign(parts[0], {number, denomination, custom: {...parts[0].custom, enabled: false},\n            types: [\"force\"]});\n        changes.push({key, mode: 5, value: JSON.stringify(parts), priority: 50});\n    }\n}\nlet effect = await itemUtils.enchantItem(weapon, {\n    name: \"Shillelagh (\" + number + \"d\" + denomination + \")\", img: workflow.item.img,\n    origin: workflow.item.uuid, description: \"\", changes,\n    duration: {seconds: 60, startTime: game.time.worldTime},\n    flags: {\"chris-premades\": {info: {identifier: \"shillelaghEnchantment\", version: \"1.0\"},\n        shillelagh: {expiresAt: game.time.worldTime + 60, originalTypes, force: true}}}\n}, {parentEntity: workflow.item, identifier: \"shillelaghEnchantment\"});\nif (!effect) return ui.notifications.warn(\"Shillelagh could not create its weapon enchantment.\");\nlet toggle = foundry.utils.deepClone(shillelaghToggleActivity);\ntoggle._id = foundry.utils.randomID();\ntoggle.flags.dnd5e = {dependentOn: effect.id};\nlet normalType = originalTypes[\"system.damage.base\"];\ntoggle.name = \"Switch to \" + game.i18n.localize(CONFIG.DND5E.damageTypes[normalType].label);\ntry {\n    await genericUtils.update(weapon, {[\"system.activities.\" + toggle._id]: toggle});\n} catch (error) {\n    await genericUtils.remove(effect);\n    throw error;\n}\nfor (let old of previous) await genericUtils.remove(old);\n"
+        },
+        {
+          "name": "Release Shillelagh Weapon",
+          "type": "item",
+          "pass": "actorUpdated",
+          "priority": 50,
+          "macro": "if (trigger.item.type !== \"weapon\" || (trigger.item.system.equipped && trigger.item.system.quantity !== 0)) return;\nlet effects = trigger.item.effects.filter(effect => genericUtils.getIdentifier(effect) === \"shillelaghEnchantment\");\nfor (let effect of effects) await genericUtils.remove(effect);\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/skills/melee/hand-grip-staff-yellow-brown.webp",
+  "folder": "33bee034dd9caaf4",
+  "_id": "BjskLrsXaLPnN8Gu",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!BjskLrsXaLPnN8Gu"
+}

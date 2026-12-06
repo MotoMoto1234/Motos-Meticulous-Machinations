@@ -1,0 +1,146 @@
+{
+  "_id": "yEqCupsCyccTFdQX",
+  "name": "Painted Juniper Stone",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "utilityPaiJunSto": {
+        "_id": "utilityPaiJunSto",
+        "name": "Activate Juniper Stone",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "44014321f1eeb0e7"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "painted-juniper-stone",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "paintedJuniperStone",
+        "version": "1.2",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonPaintedJuniperStone"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "paintedStone": "juniper"
+    }
+  },
+  "img": "icons/commodities/gems/pearl-white-oval.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 184600000,
+  "effects": [
+    {
+      "_id": "44014321f1eeb0e7",
+      "name": "Painted Juniper Stone",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "uncommonKind": "paintedStone",
+          "stone": "juniper"
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_key": "!items.effects!yEqCupsCyccTFdQX.44014321f1eeb0e7"
+    }
+  ],
+  "_key": "!items!yEqCupsCyccTFdQX"
+}

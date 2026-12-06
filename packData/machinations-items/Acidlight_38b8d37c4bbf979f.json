@@ -1,0 +1,17 @@
+{
+  "_id": "38b8d37c4bbf979f",
+  "name": "Acidlight",
+  "type": "Item",
+  "folder": "31e9da14a1a0a8be",
+  "sorting": "a",
+  "sort": 2000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!38b8d37c4bbf979f"
+}

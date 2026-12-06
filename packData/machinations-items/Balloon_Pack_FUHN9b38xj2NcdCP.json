@@ -1,0 +1,167 @@
+{
+  "_id": "FUHN9b38xj2NcdCP",
+  "name": "Balloon Pack",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "utilityBalloPack": {
+        "_id": "utilityBalloPack",
+        "name": "Deploy to Levitate",
+        "type": "cast",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "override": true,
+          "value": "10",
+          "units": "minute"
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [],
+        "spell": {
+          "uuid": "Compendium.dnd5e.spells24.Item.phbsplLevitate00",
+          "spellbook": false,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material",
+            "concentration"
+          ]
+        }
+      },
+      "eb858282e0cf0177": {
+        "_id": "eb858282e0cf0177",
+        "name": "Deploy to Arrest Fall",
+        "type": "cast",
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [],
+        "spell": {
+          "uuid": "Compendium.dnd5e.spells24.Item.phbsplFeatherFal",
+          "spellbook": false,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ]
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "balloon-pack",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "balloonPack",
+        "version": "1.0",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {}
+  },
+  "img": "icons/containers/bags/pack-simple-leather-fur-tan.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 2200000,
+  "_key": "!items!FUHN9b38xj2NcdCP"
+}

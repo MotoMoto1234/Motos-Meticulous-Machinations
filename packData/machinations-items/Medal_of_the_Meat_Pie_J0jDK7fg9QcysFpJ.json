@@ -1,0 +1,134 @@
+{
+  "_id": "J0jDK7fg9QcysFpJ",
+  "name": "Medal of the Meat Pie",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "0d3db7933cf0a7dc": {
+        "_id": "0d3db7933cf0a7dc",
+        "name": "Press Medal to Mouth",
+        "type": "heal",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [],
+        "healing": {
+          "custom": {
+            "enabled": true,
+            "formula": "2d4+2"
+          },
+          "types": [
+            "temphp"
+          ]
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "medal-of-the-meat-pie",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "medalOfTheMeatPie",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonMedalOfTheMeatPie"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Press Medal to Mouth",
+        "seconds": 0,
+        "primary": {
+          "name": "Press Medal to Mouth",
+          "formula": "2d4+2",
+          "type": "temphp"
+        },
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/equipment/neck/collar-carved-bone-teeth-yellow.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 500000,
+  "effects": [],
+  "_key": "!items!J0jDK7fg9QcysFpJ"
+}

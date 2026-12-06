@@ -1,0 +1,70 @@
+{
+  "name": "Protective Taunt",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "protective-taunt",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "dae": {},
+    "chris-premades": {
+      "info": {
+        "identifier": "protectiveTaunt",
+        "version": "1.2"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Offer Protective Taunt",
+          "type": "midi-actor",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let bulwarkAnchor = {\"name\":\"Protective Taunt - Source\",\"type\":\"base\",\"img\":\"icons/svg/target.svg\",\"description\":\"\",\"changes\":[],\"statuses\":[],\"disabled\":false,\"transfer\":false,\"duration\":{},\"flags\":{\"chris-premades\":{\"specialDuration\":[\"incapacitated\",\"dead\",\"stunned\",\"paralyzed\",\"unconscious\",\"petrified\"],\"embeddedMacros\":[{\"name\":\"Check Taunt Incapacitation\",\"type\":\"effect\",\"pass\":\"actorCreated\",\"priority\":50,\"macro\":\"let source = trigger.entity.parent;\\nif (source.statuses.has(\\\"incapacitated\\\") || source.statuses.has(\\\"dead\\\")) await genericUtils.remove(trigger.entity);\\n\"},{\"name\":\"Check Taunt Each Turn\",\"type\":\"combat\",\"pass\":\"everyTurn\",\"priority\":50,\"macro\":\"let source = trigger.entity.parent;\\nif (source.statuses.has(\\\"incapacitated\\\") || source.statuses.has(\\\"dead\\\")) await genericUtils.remove(trigger.entity);\\n\"}]}}};\nlet bulwarkChallenge = {\"name\":\"Bulwark Challenge\",\"type\":\"base\",\"img\":\"icons/svg/target.svg\",\"description\":\"\",\"changes\":[],\"statuses\":[],\"disabled\":false,\"transfer\":false,\"duration\":{},\"flags\":{\"dae\":{\"showIcon\":true},\"chris-premades\":{\"embeddedMacros\":[{\"name\":\"Bulwark Challenge Disadvantage\",\"type\":\"midi-actor\",\"pass\":\"preAttackRollConfig\",\"priority\":50,\"macro\":\"let state = trigger.entity.flags[\\\"chris-premades\\\"]?.bulwark;\\nif (!trigger.entity.active || !state || !workflow.targets.size) return;\\nif (state.temporary) {\\n    let source = await fromUuid(state.sourceActorUuid);\\n    if (!source || source.statuses.has(\\\"incapacitated\\\") || source.statuses.has(\\\"dead\\\") || (state.expiresAt && game.time.worldTime >= state.expiresAt)) {\\n        await genericUtils.remove(trigger.entity);\\n        return;\\n    }\\n}\\nif (workflow.targets.first().actor.uuid === state.sourceActorUuid) return;\\nworkflow.tracker.disadvantage.add(trigger.entity.uuid, trigger.entity.name);\\n\"}]}}};\nlet bulwarkEscape = value => String(value).replace(/[&<>]/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\"})[character]);\nlet bulwarkPanel = (title, body) => `<style>.application:has(.bulwark-dialog){width:min(540px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh !important}.application:has(.bulwark-dialog) .window-content{min-width:0;overflow-y:auto}.application:has(.bulwark-dialog) .form-button{height:auto !important;min-height:44px;white-space:normal}.application:has(.bulwark-dialog) .button-text,.application:has(.bulwark-dialog) .label-text{min-width:0;white-space:normal;overflow-wrap:anywhere}.application:has(.bulwark-dialog) label{min-width:0}</style><section class=\"bulwark-dialog\" style=\"box-sizing:border-box;padding:20px;border:1px solid #99b5c7;border-radius:12px;background:linear-gradient(140deg,#152335,#344653,#171e29);color:#edf3f8;line-height:1.6;overflow-wrap:anywhere\"><div style=\"font-size:10px;letter-spacing:3px;color:#bdd9e8\">STEEL &bull; RESOLVE &bull; THE UNBROKEN LINE</div><h2 style=\"border:0;color:#e2cb91\"><i class=\"fas fa-shield-alt\"></i> ${title}</h2>${body}</section>`;\n\nif (workflow.aborted || !workflow.hitTargets.size || !workflowUtils.isAttackType(workflow, \"meleeAttack\")) return;\nif (![\"weapon\", \"unarmed\"].includes(workflow.activity.attack.type.classification) || tokenUtils.checkIncapacitated(workflow.token)) return;\nlet turn = game.combat?.started ? game.combat.uuid + \":\" + game.combat.round + \":\" + game.combat.turn : workflow.id;\nif (trigger.entity.flags[\"chris-premades\"]?.bulwarkTurn === turn) return;\nlet owner = socketUtils.firstOwner(workflow.actor);\nif (!owner?.active) return;\nlet candidates = Array.from(workflow.hitTargets);\nlet selected = await dialogUtils.selectDocumentDialog(\"Protective Taunt\", bulwarkPanel(\"Face Me\", \"<p>Taunt one creature hit by your melee attack? It has Disadvantage when attacking anyone other than you until <strong>the start of your next turn</strong> or you become <strong>Incapacitated</strong>.</p><p>This replaces any existing Protective Taunt on that creature. Choose None to keep your once-per-turn use.</p>\"), candidates.map(token => ({id: token.id, name: token.name, img: token.document.texture.src})), {userId: owner.id, addNoneDocument: true});\nlet target = candidates.find(token => token.id === selected?.id);\nif (!target || workflow.aborted || tokenUtils.checkIncapacitated(workflow.token) || trigger.entity.flags[\"chris-premades\"]?.bulwarkTurn === turn\n    || (game.combat?.started && turn !== game.combat.uuid + \":\" + game.combat.round + \":\" + game.combat.turn)) return;\nlet anchor = workflow.actor.effects.find(effect => effect.active && effect.flags[\"chris-premades\"]?.info?.identifier === \"protectiveTauntAnchor\");\nif (!anchor) {\n    let data = foundry.utils.deepClone(bulwarkAnchor);\n    data.img = trigger.entity.img;\n    data.origin = trigger.entity.uuid;\n    data.flags[\"chris-premades\"].bulwark = {};\n    let combat = workflow.token?.combatant?.combat ?? game.combat;\n    let tracked = combat?.started && combat.combatants.some(entry => entry.actor?.uuid === workflow.actor.uuid);\n    data.duration = tracked\n        ? {startRound: combat.round, startTurn: combat.turn, combat: combat.id}\n        : {seconds: 6, startTime: game.time.worldTime};\n    data.flags.dae ??= {};\n    data.flags.dae.specialDuration = tracked ? [\"turnStart\", \"combatEnd\"] : [];\n    if (!tracked) data.flags[\"chris-premades\"].bulwark.expiresAt = game.time.worldTime + 6;\n    anchor = await effectUtils.createEffect(workflow.actor, data, {identifier: \"protectiveTauntAnchor\"});\n}\nif (!anchor) return;\nlet previous = target.actor.effects.filter(effect => effect.flags[\"chris-premades\"]?.info?.identifier === \"protectiveTauntEffect\" || effect.name === \"Protective Taunt\");\nlet data = foundry.utils.deepClone(bulwarkChallenge);\ndata.name = \"Protective Taunt\";\ndata.img = trigger.entity.img;\ndata.origin = trigger.entity.uuid;\ndata.flags[\"chris-premades\"].bulwark = {sourceActorUuid: workflow.actor.uuid, temporary: true, expiresAt: anchor.flags[\"chris-premades\"]?.bulwark?.expiresAt};\nlet created = await effectUtils.createEffect(target.actor, data, {identifier: \"protectiveTauntEffect\", parentEntity: anchor});\nif (!created) return;\nfor (let old of previous) await genericUtils.remove(old);\nawait genericUtils.update(trigger.entity, {\"flags.chris-premades.bulwarkTurn\": turn});\nawait ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({token: workflow.token}), content: bulwarkPanel(\"The Challenge Is Issued\", \"<p><strong>\" + bulwarkEscape(target.name) + \"</strong> is taunted by <strong>\" + bulwarkEscape(workflow.actor.name) + \"</strong>.</p>\")});\n"
+        }
+      ]
+    }
+  },
+  "folder": "5dfe171b307a1e06",
+  "img": "icons/svg/target.svg",
+  "_id": "Z35mGhDb5QBZmIJx",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!Z35mGhDb5QBZmIJx"
+}

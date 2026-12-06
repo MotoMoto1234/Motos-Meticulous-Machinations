@@ -1,0 +1,250 @@
+{
+  "name": "Eldritch Invocations: Eldritch Smite",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {
+      "eldritchSmiteMan": {
+        "_id": "eldritchSmiteMan",
+        "name": "Manual Smite",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": true,
+          "condition": "After a confirmed pact-weapon hit"
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": true
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "midiProperties": {
+          "identifier": "manualSmite",
+          "automationOnly": false,
+          "confirmTargets": "default",
+          "otherActivityCompatible": false,
+          "autoTargetAction": "default"
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "eldritch-invocations-eldritch-smite",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 1,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": "eldritchInvocation"
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "eldritchSmite2024",
+        "version": "1.1",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "manualSmite": "eldritchSmiteMan"
+      },
+      "customConfig": [
+        {
+          "value": "autoOffer",
+          "label": "Offer automatically after a hit",
+          "type": "checkbox",
+          "default": true,
+          "category": "mechanics"
+        },
+        {
+          "value": "healthWindowOnly",
+          "label": "Only offer when target is at 11–75% HP",
+          "type": "checkbox",
+          "default": true,
+          "category": "mechanics"
+        },
+        {
+          "value": "criticalOnly",
+          "label": "Only offer on critical hits that are not negated",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "combatOnly",
+          "label": "Only offer during combat",
+          "type": "checkbox",
+          "default": true,
+          "category": "mechanics"
+        },
+        {
+          "value": "minCR",
+          "label": "Minimum target CR (rounds up, 0 disables filter)",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        },
+        {
+          "value": "reserveSlots",
+          "label": "Keep this many Pact Magic slots in reserve",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        },
+        {
+          "value": "playAnimation",
+          "label": "Play smite impact animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "impactAnimation",
+          "label": "Impact animation key or filepath",
+          "type": "text",
+          "default": "jb2a.impact.009.purple",
+          "category": "animation"
+        },
+        {
+          "value": "screenEffect",
+          "label": "Eye Candy Screen Effect",
+          "type": "select",
+          "default": "off",
+          "category": "animation",
+          "options": [
+            {
+              "value": "off",
+              "label": "Off"
+            },
+            {
+              "value": "shake",
+              "label": "Screen Shake",
+              "requiredModules": [
+                "eye-candy"
+              ]
+            },
+            {
+              "value": "flash",
+              "label": "Purple Flash",
+              "requiredModules": [
+                "eye-candy"
+              ]
+            },
+            {
+              "value": "both",
+              "label": "Shake and Purple Flash",
+              "requiredModules": [
+                "eye-candy"
+              ]
+            }
+          ]
+        }
+      ],
+      "config": {
+        "autoOffer": true,
+        "healthWindowOnly": true,
+        "criticalOnly": false,
+        "combatOnly": true,
+        "minCR": 0,
+        "reserveSlots": 0,
+        "playAnimation": true,
+        "impactAnimation": "jb2a.impact.009.purple",
+        "screenEffect": "off"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Offer Eldritch Smite on confirmed hit",
+          "type": "midi-actor",
+          "pass": "attackRollComplete",
+          "priority": 160,
+          "macro": "const smite = game.modules.get(\"motos-meticulous-machinations\")?.api?.eldritchSmite;\nawait smite?.offerSmite(trigger.entity, workflow);"
+        },
+        {
+          "name": "Add Force damage to the selected hit",
+          "type": "midi-actor",
+          "pass": "damageRollComplete",
+          "priority": 220,
+          "macro": "const smite = game.modules.get(\"motos-meticulous-machinations\")?.api?.eldritchSmite;\nawait smite?.addSmiteDamage(trigger.entity, workflow);"
+        },
+        {
+          "name": "Resolve Eldritch Smite rider",
+          "type": "midi-actor",
+          "pass": "rollFinished",
+          "priority": 220,
+          "macro": "const smite = game.modules.get(\"motos-meticulous-machinations\")?.api?.eldritchSmite;\nawait smite?.finishSmite(trigger.entity, workflow);"
+        },
+        {
+          "name": "Resolve Manual Smite",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 160,
+          "macro": "const smite = game.modules.get(\"motos-meticulous-machinations\")?.api?.eldritchSmite;\nawait smite?.manualSmite(trigger.entity, workflow);"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/unholy/beam-impact-purple.webp",
+  "folder": "e1fc373e974d6a5c",
+  "_id": "3a739da80671840a",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!3a739da80671840a"
+}

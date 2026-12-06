@@ -1,0 +1,290 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "rimeIceCast00001": {
+        "_id": "rimeIceCast00001",
+        "type": "save",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "self"
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 3,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "cold"
+              ],
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ],
+          "critical": {
+            "allow": false
+          }
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "sort": 0,
+        "useConditionText": "",
+        "effectConditionText": "",
+        "name": "Rime's Binding Ice",
+        "useConditionReason": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "forceDamageDialog": "false",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        }
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "rimes-binding-ice",
+    "source": {
+      "page": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "ability": "",
+    "activation": {
+      "type": "action",
+      "condition": "",
+      "value": 1
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "level": 2,
+    "materials": {
+      "value": "a vial of meltwater",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "somatic",
+      "material"
+    ],
+    "range": {
+      "units": "self",
+      "special": ""
+    },
+    "school": "evo",
+    "target": {
+      "affects": {
+        "choice": false,
+        "count": "",
+        "type": ""
+      },
+      "template": {
+        "units": "ft",
+        "type": "cone",
+        "size": "30",
+        "contiguous": false,
+        "count": ""
+      }
+    },
+    "method": "spell",
+    "prepared": 0,
+    "sourceClass": ""
+  },
+  "effects": [],
+  "name": "Rime's Binding Ice",
+  "flags": {
+    "tidy5e-sheet": {},
+    "midiProperties": {
+      "magicdam": true,
+      "magiceffect": true,
+      "confirmTargets": "never",
+      "nodam": false,
+      "fulldam": false,
+      "halfdam": true,
+      "autoFailFriendly": false,
+      "autoSaveFriendly": false,
+      "rollOther": false,
+      "critOther": false,
+      "offHandWeapon": false,
+      "concentration": false,
+      "noConcentrationCheck": false,
+      "toggleEffect": false,
+      "ignoreTotalCover": false,
+      "saveDamage": "halfdam",
+      "bonusSaveDamage": "default",
+      "idr": false,
+      "idi": false,
+      "idv": false,
+      "ida": false
+    },
+    "midi-qol": {
+      "effectActivation": false,
+      "AoETargetType": "any",
+      "AoETargetTypeIncludeSelf": true,
+      "autoTarget": "default",
+      "rollAttackPerTarget": "default",
+      "removeAttackDamageButtons": "default",
+      "itemCondition": "",
+      "effectCondition": "",
+      "reactionCondition": "",
+      "otherCondition": ""
+    },
+    "dnd5e": {
+      "last": {
+        "rimeIceCast00001": {
+          "damageType": {
+            "0": "cold"
+          }
+        }
+      },
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "name": "Rime's Binding Ice",
+        "version": "1.1.13",
+        "hasAnimation": false,
+        "identifier": "rimesBindingIceCustom",
+        "rules": "legacy"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Apply Informative Binding Ice",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let iceIdentifier = \"rimesBindingIceCustomFrozen\";\nlet iceEffects = actor => actorUtils.getEffects(actor).filter(effect => effect.flags[\"chris-premades\"]?.info?.identifier === iceIdentifier);\nlet icePanel = (title, body) => `<style>\n.application:has(.rime-dialog){width:490px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;max-height:90vh}\n.application:has(.rime-dialog) .window-content{overflow:auto;min-width:0}\n.cpr-dialog:has(.rime-dialog) :is(.form-group,.flex-col,.row-display,label,p,button){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n.cpr-dialog:has(.rime-dialog) button.form-button{height:auto;min-height:42px;padding:9px;margin:3px 0}\n</style><div class=\"rime-dialog\" style=\"padding:18px;border:1px solid #b9eeff;border-radius:12px;background:linear-gradient(135deg,#143348,#24233e);color:#effbff\"><small style=\"letter-spacing:2px;color:#a5e5ff\">RIME'S BINDING ICE</small><h2 style=\"color:#e1f8ff\">${title}</h2>${body}</div>`;\nlet iceExplanation = \"<p><strong>Your speed is 0.</strong> Ice formations prevent you from moving using your speed.</p><p>You are <strong>not Restrained</strong>. The ice itself does not stop attacks, spellcasting, or reactions and does not impose advantage or disadvantage.</p><p><strong>Break free automatically:</strong> use your Action, or have another creature within reach use its Action to break away the ice. No roll or repeat saving throw is required.</p><p>The ice lasts up to <strong>1 minute</strong>. Taking damage does not break it, and the caster does not need concentration.</p>\";\nlet iceDialog = (actor, title, body, buttons) => dialogUtils.buttonDialog(title, icePanel(title, body), buttons, {userId: socketUtils.firstOwner(actor, true)});\r\nasync function releaseIce(actor, spendAction) {\n    let effects = iceEffects(actor);\n    if (!effects.length) return;\n    if (spendAction && game.combat) await genericUtils.update(actor, {\"flags.midi-qol.actions.action\": true});\n    await genericUtils.deleteEmbeddedDocuments(actor, \"ActiveEffect\", effects.map(effect => effect.id));\n    await ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor}),\n        content: `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong> is freed from Rime's Binding Ice. ${spendAction ? \"They used their Action to break it.\" : \"Another creature within reach used its Action to break it (confirmed by the victim's owner).\"}</p>`});\n}\r\n\nlet iceEffectData = {\"name\":\"Rime's Binding Ice: Icebound\",\"img\":\"icons/magic/water/barrier-ice-wall-explosion.webp\",\"description\":\"\",\"transfer\":false,\"disabled\":false,\"statuses\":[],\"duration\":{\"seconds\":60},\"changes\":[{\"key\":\"system.attributes.movement.all\",\"mode\":0,\"value\":\"0\",\"priority\":99}],\"flags\":{\"dae\":{\"showIcon\":true,\"stackable\":\"noneName\"},\"world\":{\"bindingIce\":{}},\"chris-premades\":{\"info\":{\"identifier\":\"rimesBindingIceCustomFrozen\"},\"embeddedMacros\":[{\"name\":\"Explain Binding Ice\",\"type\":\"effect\",\"pass\":\"created\",\"priority\":50,\"macro\":\"let iceIdentifier = \\\"rimesBindingIceCustomFrozen\\\";\\nlet iceEffects = actor => actorUtils.getEffects(actor).filter(effect => effect.flags[\\\"chris-premades\\\"]?.info?.identifier === iceIdentifier);\\nlet icePanel = (title, body) => `<style>\\n.application:has(.rime-dialog){width:490px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;max-height:90vh}\\n.application:has(.rime-dialog) .window-content{overflow:auto;min-width:0}\\n.cpr-dialog:has(.rime-dialog) :is(.form-group,.flex-col,.row-display,label,p,button){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\\n.cpr-dialog:has(.rime-dialog) button.form-button{height:auto;min-height:42px;padding:9px;margin:3px 0}\\n</style><div class=\\\"rime-dialog\\\" style=\\\"padding:18px;border:1px solid #b9eeff;border-radius:12px;background:linear-gradient(135deg,#143348,#24233e);color:#effbff\\\"><small style=\\\"letter-spacing:2px;color:#a5e5ff\\\">RIME'S BINDING ICE</small><h2 style=\\\"color:#e1f8ff\\\">${title}</h2>${body}</div>`;\\nlet iceExplanation = \\\"<p><strong>Your speed is 0.</strong> Ice formations prevent you from moving using your speed.</p><p>You are <strong>not Restrained</strong>. The ice itself does not stop attacks, spellcasting, or reactions and does not impose advantage or disadvantage.</p><p><strong>Break free automatically:</strong> use your Action, or have another creature within reach use its Action to break away the ice. No roll or repeat saving throw is required.</p><p>The ice lasts up to <strong>1 minute</strong>. Taking damage does not break it, and the caster does not need concentration.</p>\\\";\\nlet iceDialog = (actor, title, body, buttons) => dialogUtils.buttonDialog(title, icePanel(title, body), buttons, {userId: socketUtils.firstOwner(actor, true)});\\r\\nasync function releaseIce(actor, spendAction) {\\n    let effects = iceEffects(actor);\\n    if (!effects.length) return;\\n    if (spendAction && game.combat) await genericUtils.update(actor, {\\\"flags.midi-qol.actions.action\\\": true});\\n    await genericUtils.deleteEmbeddedDocuments(actor, \\\"ActiveEffect\\\", effects.map(effect => effect.id));\\n    await ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor}),\\n        content: `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong> is freed from Rime's Binding Ice. ${spendAction ? \\\"They used their Action to break it.\\\" : \\\"Another creature within reach used its Action to break it (confirmed by the victim's owner).\\\"}</p>`});\\n}\\r\\n\\nlet victim = trigger.entity.parent;\\nif (!iceEffects(victim).length) return;\\nawait iceDialog(victim, \\\"Ice Locks Around You\\\", iceExplanation + \\\"<p>Your sheet now receives a temporary <strong>Break Binding Ice</strong> feature. Use its self-release activity or confirm that an ally has spent an Action helping you.</p>\\\", [[\\\"Understood\\\", \\\"ok\\\"]]);\\r\\n\"},{\"name\":\"Icebound Turn Reminder\",\"type\":\"combat\",\"pass\":\"turnStart\",\"priority\":50,\"macro\":\"let iceIdentifier = \\\"rimesBindingIceCustomFrozen\\\";\\nlet iceEffects = actor => actorUtils.getEffects(actor).filter(effect => effect.flags[\\\"chris-premades\\\"]?.info?.identifier === iceIdentifier);\\nlet icePanel = (title, body) => `<style>\\n.application:has(.rime-dialog){width:490px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;max-height:90vh}\\n.application:has(.rime-dialog) .window-content{overflow:auto;min-width:0}\\n.cpr-dialog:has(.rime-dialog) :is(.form-group,.flex-col,.row-display,label,p,button){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\\n.cpr-dialog:has(.rime-dialog) button.form-button{height:auto;min-height:42px;padding:9px;margin:3px 0}\\n</style><div class=\\\"rime-dialog\\\" style=\\\"padding:18px;border:1px solid #b9eeff;border-radius:12px;background:linear-gradient(135deg,#143348,#24233e);color:#effbff\\\"><small style=\\\"letter-spacing:2px;color:#a5e5ff\\\">RIME'S BINDING ICE</small><h2 style=\\\"color:#e1f8ff\\\">${title}</h2>${body}</div>`;\\nlet iceExplanation = \\\"<p><strong>Your speed is 0.</strong> Ice formations prevent you from moving using your speed.</p><p>You are <strong>not Restrained</strong>. The ice itself does not stop attacks, spellcasting, or reactions and does not impose advantage or disadvantage.</p><p><strong>Break free automatically:</strong> use your Action, or have another creature within reach use its Action to break away the ice. No roll or repeat saving throw is required.</p><p>The ice lasts up to <strong>1 minute</strong>. Taking damage does not break it, and the caster does not need concentration.</p>\\\";\\nlet iceDialog = (actor, title, body, buttons) => dialogUtils.buttonDialog(title, icePanel(title, body), buttons, {userId: socketUtils.firstOwner(actor, true)});\\r\\nasync function releaseIce(actor, spendAction) {\\n    let effects = iceEffects(actor);\\n    if (!effects.length) return;\\n    if (spendAction && game.combat) await genericUtils.update(actor, {\\\"flags.midi-qol.actions.action\\\": true});\\n    await genericUtils.deleteEmbeddedDocuments(actor, \\\"ActiveEffect\\\", effects.map(effect => effect.id));\\n    await ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor}),\\n        content: `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong> is freed from Rime's Binding Ice. ${spendAction ? \\\"They used their Action to break it.\\\" : \\\"Another creature within reach used its Action to break it (confirmed by the victim's owner).\\\"}</p>`});\\n}\\r\\n\\nlet victim = trigger.entity.parent;\\r\\nif (!iceEffects(victim).length) return;\\r\\nlet turn = `${game.combat?.uuid}:${game.combat?.round}:${game.combat?.turn}`;\\r\\nif (trigger.entity.flags.world?.bindingIce?.lastTurn === turn) return;\\r\\nawait genericUtils.update(trigger.entity, {\\\"flags.world.bindingIce.lastTurn\\\": turn});\\r\\nlet unavailable = victim.system.attributes.hp?.value === 0 || victim.statuses.has(\\\"incapacitated\\\") || victim.statuses.has(\\\"unconscious\\\") || victim.statuses.has(\\\"paralyzed\\\") || victim.statuses.has(\\\"stunned\\\") || victim.statuses.has(\\\"dead\\\");\\r\\nlet used = !!victim.flags[\\\"midi-qol\\\"]?.actions?.action;\\r\\nlet buttons = [[\\\"Keep My Action / Decide Later\\\", \\\"later\\\"]];\\r\\nif (!unavailable && !used) buttons.unshift([\\\"Use My Action to Break Free\\\", \\\"self\\\"]);\\r\\nlet choice = await iceDialog(victim, \\\"Your Turn: Still Icebound\\\", iceExplanation + (unavailable ? \\\"<p><strong>Your current condition prevents taking an Action.</strong> Another creature can still help you.</p>\\\" : used ? \\\"<p>Midi-QOL currently marks your Action as spent. Use the feature later if an additional Action becomes available.</p>\\\" : \\\"<p>Breaking free here spends your Action for this turn.</p>\\\"), buttons);\\r\\nif (choice !== \\\"self\\\" || !iceEffects(victim).length) return;\\r\\nif (`${game.combat?.uuid}:${game.combat?.round}:${game.combat?.turn}` !== turn) {\\r\\n    ui.notifications.warn(\\\"The turn changed. Use Break Binding Ice on the character sheet when appropriate.\\\");\\r\\n    return;\\r\\n}\\r\\nif (victim.flags[\\\"midi-qol\\\"]?.actions?.action || [\\\"incapacitated\\\", \\\"unconscious\\\", \\\"paralyzed\\\", \\\"stunned\\\", \\\"dead\\\"].some(status => victim.system.attributes.hp?.value === 0 || victim.statuses.has(status))) return;\\r\\nawait releaseIce(victim, true);\\r\\n\"}]}}};\nlet iceHelperData={\"name\":\"Break Binding Ice\",\"type\":\"feat\",\"img\":\"icons/magic/water/barrier-ice-wall-explosion.webp\",\"effects\":[],\"system\":{\"description\":{\"value\":\"\",\"chat\":\"\"},\"type\":{\"value\":\"class\"},\"activities\":{\"iceBreakSelf0001\":{\"_id\":\"iceBreakSelf0001\",\"name\":\"Break My Ice\",\"type\":\"utility\",\"activation\":{\"type\":\"action\",\"value\":1,\"override\":true},\"consumption\":{\"spellSlot\":false,\"targets\":[],\"scaling\":{\"allowed\":false}},\"duration\":{\"units\":\"inst\",\"concentration\":false,\"override\":true},\"range\":{\"units\":\"self\",\"override\":true},\"target\":{\"affects\":{\"type\":\"self\",\"choice\":false},\"template\":{},\"override\":true,\"prompt\":false},\"effects\":[],\"roll\":{\"prompt\":false,\"visible\":false},\"midiProperties\":{\"confirmTargets\":\"never\",\"otherActivityCompatible\":false}},\"iceAllyFree00001\":{\"_id\":\"iceAllyFree00001\",\"name\":\"An Ally Breaks My Ice\",\"type\":\"utility\",\"activation\":{\"type\":\"special\",\"value\":1,\"override\":true},\"consumption\":{\"spellSlot\":false,\"targets\":[],\"scaling\":{\"allowed\":false}},\"duration\":{\"units\":\"inst\",\"concentration\":false,\"override\":true},\"range\":{\"units\":\"self\",\"override\":true},\"target\":{\"affects\":{\"type\":\"self\",\"choice\":false},\"template\":{},\"override\":true,\"prompt\":false},\"effects\":[],\"roll\":{\"prompt\":false,\"visible\":false},\"midiProperties\":{\"confirmTargets\":\"never\",\"otherActivityCompatible\":false}}}},\"flags\":{\"world\":{},\"chris-premades\":{\"info\":{\"identifier\":\"breakRimesBindingIce\",\"version\":\"1.1.11\"},\"embeddedMacros\":[{\"name\":\"Confirm Ice Release\",\"type\":\"midi-item\",\"pass\":\"preItemRoll\",\"priority\":50,\"macro\":\"let iceIdentifier = \\\"rimesBindingIceCustomFrozen\\\";\\nlet iceEffects = actor => actorUtils.getEffects(actor).filter(effect => effect.flags[\\\"chris-premades\\\"]?.info?.identifier === iceIdentifier);\\nlet icePanel = (title, body) => `<style>\\n.application:has(.rime-dialog){width:490px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;max-height:90vh}\\n.application:has(.rime-dialog) .window-content{overflow:auto;min-width:0}\\n.cpr-dialog:has(.rime-dialog) :is(.form-group,.flex-col,.row-display,label,p,button){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\\n.cpr-dialog:has(.rime-dialog) button.form-button{height:auto;min-height:42px;padding:9px;margin:3px 0}\\n</style><div class=\\\"rime-dialog\\\" style=\\\"padding:18px;border:1px solid #b9eeff;border-radius:12px;background:linear-gradient(135deg,#143348,#24233e);color:#effbff\\\"><small style=\\\"letter-spacing:2px;color:#a5e5ff\\\">RIME'S BINDING ICE</small><h2 style=\\\"color:#e1f8ff\\\">${title}</h2>${body}</div>`;\\nlet iceExplanation = \\\"<p><strong>Your speed is 0.</strong> Ice formations prevent you from moving using your speed.</p><p>You are <strong>not Restrained</strong>. The ice itself does not stop attacks, spellcasting, or reactions and does not impose advantage or disadvantage.</p><p><strong>Break free automatically:</strong> use your Action, or have another creature within reach use its Action to break away the ice. No roll or repeat saving throw is required.</p><p>The ice lasts up to <strong>1 minute</strong>. Taking damage does not break it, and the caster does not need concentration.</p>\\\";\\nlet iceDialog = (actor, title, body, buttons) => dialogUtils.buttonDialog(title, icePanel(title, body), buttons, {userId: socketUtils.firstOwner(actor, true)});\\r\\nasync function releaseIce(actor, spendAction) {\\n    let effects = iceEffects(actor);\\n    if (!effects.length) return;\\n    if (spendAction && game.combat) await genericUtils.update(actor, {\\\"flags.midi-qol.actions.action\\\": true});\\n    await genericUtils.deleteEmbeddedDocuments(actor, \\\"ActiveEffect\\\", effects.map(effect => effect.id));\\n    await ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor}),\\n        content: `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong> is freed from Rime's Binding Ice. ${spendAction ? \\\"They used their Action to break it.\\\" : \\\"Another creature within reach used its Action to break it (confirmed by the victim's owner).\\\"}</p>`});\\n}\\r\\n\\nlet victim = workflow.actor;\\r\\nif (!iceEffects(victim).length) {\\r\\n    ui.notifications.info(\\\"This actor is no longer hindered by Binding Ice.\\\");\\r\\n    return true;\\r\\n}\\r\\nlet self = workflow.activity.id === \\\"iceBreakSelf0001\\\";\\r\\nif (self && [\\\"incapacitated\\\", \\\"unconscious\\\", \\\"paralyzed\\\", \\\"stunned\\\", \\\"dead\\\"].some(status => victim.system.attributes.hp?.value === 0 || victim.statuses.has(status))) {\\r\\n    ui.notifications.warn(\\\"Your current condition prevents using an Action. Another creature can still break your ice.\\\");\\r\\n    return true;\\r\\n}\\r\\nlet body = self ? \\\"<p>Spend your <strong>Action</strong> to break away the ice automatically. No roll is required. Confirm you can take this Action; if your Action is already spent, this requires an additional Action.</p>\\\" : \\\"<p>Confirm that <strong>another creature within reach has used its Action</strong> to break your ice. Resolve the helper's reach and Action at the table.</p><p>This does <strong>not</strong> spend your Action.</p>\\\";\\r\\nlet choice = await iceDialog(victim, self ? \\\"Shatter Your Shackles\\\" : \\\"A Helping Hand\\\", body, [[self ? \\\"Spend My Action and Break Free\\\" : \\\"Confirm Ally Used Their Action\\\", \\\"yes\\\"], [\\\"Cancel\\\", \\\"no\\\"]]);\\r\\nif (choice !== \\\"yes\\\") return true;\\r\\nworkflow.bindingIceRelease = self ? \\\"self\\\" : \\\"ally\\\";\\r\\n\"},{\"name\":\"Release Binding Ice\",\"type\":\"midi-item\",\"pass\":\"rollFinished\",\"priority\":50,\"macro\":\"let iceIdentifier = \\\"rimesBindingIceCustomFrozen\\\";\\nlet iceEffects = actor => actorUtils.getEffects(actor).filter(effect => effect.flags[\\\"chris-premades\\\"]?.info?.identifier === iceIdentifier);\\nlet icePanel = (title, body) => `<style>\\n.application:has(.rime-dialog){width:490px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;max-height:90vh}\\n.application:has(.rime-dialog) .window-content{overflow:auto;min-width:0}\\n.cpr-dialog:has(.rime-dialog) :is(.form-group,.flex-col,.row-display,label,p,button){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\\n.cpr-dialog:has(.rime-dialog) button.form-button{height:auto;min-height:42px;padding:9px;margin:3px 0}\\n</style><div class=\\\"rime-dialog\\\" style=\\\"padding:18px;border:1px solid #b9eeff;border-radius:12px;background:linear-gradient(135deg,#143348,#24233e);color:#effbff\\\"><small style=\\\"letter-spacing:2px;color:#a5e5ff\\\">RIME'S BINDING ICE</small><h2 style=\\\"color:#e1f8ff\\\">${title}</h2>${body}</div>`;\\nlet iceExplanation = \\\"<p><strong>Your speed is 0.</strong> Ice formations prevent you from moving using your speed.</p><p>You are <strong>not Restrained</strong>. The ice itself does not stop attacks, spellcasting, or reactions and does not impose advantage or disadvantage.</p><p><strong>Break free automatically:</strong> use your Action, or have another creature within reach use its Action to break away the ice. No roll or repeat saving throw is required.</p><p>The ice lasts up to <strong>1 minute</strong>. Taking damage does not break it, and the caster does not need concentration.</p>\\\";\\nlet iceDialog = (actor, title, body, buttons) => dialogUtils.buttonDialog(title, icePanel(title, body), buttons, {userId: socketUtils.firstOwner(actor, true)});\\r\\nasync function releaseIce(actor, spendAction) {\\n    let effects = iceEffects(actor);\\n    if (!effects.length) return;\\n    if (spendAction && game.combat) await genericUtils.update(actor, {\\\"flags.midi-qol.actions.action\\\": true});\\n    await genericUtils.deleteEmbeddedDocuments(actor, \\\"ActiveEffect\\\", effects.map(effect => effect.id));\\n    await ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor}),\\n        content: `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong> is freed from Rime's Binding Ice. ${spendAction ? \\\"They used their Action to break it.\\\" : \\\"Another creature within reach used its Action to break it (confirmed by the victim's owner).\\\"}</p>`});\\n}\\r\\n\\nif (workflow.aborted || !workflow.bindingIceRelease) return;\\nawait releaseIce(workflow.actor, workflow.bindingIceRelease === \\\"self\\\");\\r\\n\"}]}}};\nif (workflow.aborted || workflow.bindingIceApplied) return;\nworkflow.bindingIceApplied = true;\nawait workflowUtils.handleInstantTemplate(workflow);\nlet seen = new Set();\nfor (let target of workflow.failedSaves ?? []) {\n    let victim = target.actor;\n    if (!victim || seen.has(victim.uuid)) continue;\n    seen.add(victim.uuid);\n    let existing = iceEffects(victim);\n    let data = foundry.utils.deepClone(iceEffectData);\n    data.origin = workflow.item.uuid;\n    data.img = workflow.item.img;\n    data.duration.startTime = game.time.worldTime;\n    data.flags.world.bindingIce.expiresAt = game.time.worldTime + 60;\n    if (existing.length) {\n        await genericUtils.update(existing[0], {\n            duration: {...data.duration, rounds: null, turns: null, startRound: null, startTurn: null, combat: null},\n            \"flags.times-up.-=durationSeconds\": null,\n            \"flags.world.bindingIce.expiresAt\": data.flags.world.bindingIce.expiresAt\n        });\n        continue;\n    }\n    let effect = await effectUtils.createEffect(victim, data, {identifier: iceIdentifier});\n    if (!effect) continue;\n    let helper = foundry.utils.deepClone(iceHelperData);\n    helper.flags.world.bindingIceEffect = effect.uuid;\n    await itemUtils.createItems(victim, [helper], {parentEntity: effect});\n}\r\n"
+        }
+      ]
+    },
+    "core": {}
+  },
+  "img": "icons/magic/water/barrier-ice-wall-explosion.webp",
+  "folder": "a8ac1467bc3c1f42",
+  "_id": "xpNKc4bXV9rU3wX7",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!xpNKc4bXV9rU3wX7"
+}

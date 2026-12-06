@@ -1,0 +1,268 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "mmmSmiteCast0001": {
+        "_id": "mmmSmiteCast0001",
+        "name": "Cast Searing Smite",
+        "type": "utility",
+        "sort": 0,
+        "effects": [],
+        "activation": {
+          "type": "bonus",
+          "override": true,
+          "value": 1,
+          "condition": "Immediately after a qualifying hit"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "concentration": false,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1"
+            }
+          ],
+          "scaling": {
+            "allowed": true
+          }
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "midiProperties": {
+          "identifier": "mmmSmiteCast",
+          "confirmTargets": "never"
+        }
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "searing-smite",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "bonus",
+      "value": 1,
+      "condition": "Bonus Action, which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike"
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "level": 1,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal"
+    ],
+    "range": {
+      "units": "self"
+    },
+    "school": "evo",
+    "target": {
+      "affects": {
+        "count": "",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "sourceClass": "",
+    "method": "spell",
+    "prepared": 1
+  },
+  "effects": [
+    {
+      "_id": "mmmSmiteOption01",
+      "name": "Searing Smite — Smite Options",
+      "img": "icons/magic/fire/dagger-rune-enchant-flame-orange.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "statuses": [],
+      "description": "",
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesearingSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesearingSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesearingSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Searing Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesearingSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"searingSmite\", workflow, options?.damageRolls) ?? false"
+        }
+      ],
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!x6vHvI6M850pDVDA.mmmSmiteOption01"
+    }
+  ],
+  "name": "Searing Smite",
+  "flags": {
+    "motos-meticulous-machinations": {
+      "smite": "searingSmite"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "searingSmite",
+        "version": "1.2.22",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "value": "automatic",
+          "label": "Offer smites in the damage bonus menu",
+          "type": "checkbox",
+          "default": true,
+          "category": "mechanics"
+        },
+        {
+          "value": "combatOnly",
+          "label": "Offer only in combat",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "criticalOnly",
+          "label": "Offer only on critical hits",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "minHP",
+          "label": "Minimum target HP percent (0 disables)",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        },
+        {
+          "value": "maxHP",
+          "label": "Maximum target HP percent (100 disables)",
+          "type": "number",
+          "default": 100,
+          "category": "mechanics"
+        },
+        {
+          "value": "minCR",
+          "label": "Minimum target CR, rounded up (0 disables)",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        },
+        {
+          "value": "reserveSlots",
+          "label": "Keep this many total spell slots in reserve",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        },
+        {
+          "value": "playAnimation",
+          "label": "Play an impact animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "impactAnimation",
+          "label": "Impact animation key or filepath",
+          "type": "text",
+          "default": "jb2a.impact.fire.01.orange",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "automatic": true,
+        "combatOnly": false,
+        "criticalOnly": false,
+        "minHP": 0,
+        "maxHP": 100,
+        "minCR": 0,
+        "reserveSlots": 0,
+        "playAnimation": true,
+        "impactAnimation": "jb2a.impact.fire.01.orange"
+      }
+    },
+    "midi-qol": {
+      "forceCEOff": true
+    }
+  },
+  "img": "icons/magic/fire/dagger-rune-enchant-flame-orange.webp",
+  "folder": "66d212b9e6a813e2",
+  "_id": "x6vHvI6M850pDVDA",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!x6vHvI6M850pDVDA"
+}

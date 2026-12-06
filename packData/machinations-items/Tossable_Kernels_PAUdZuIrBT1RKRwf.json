@@ -1,0 +1,1309 @@
+{
+  "_id": "PAUdZuIrBT1RKRwf",
+  "name": "Tossable Kernels",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "iC9iMpiIXuhl0AV2": {
+        "type": "utility",
+        "name": "Open Pouch or Throw a Kernel",
+        "_id": "iC9iMpiIXuhl0AV2",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": true,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": true,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "automationOnly": false,
+          "otherActivityCompatible": false,
+          "forceConsumeDialog": "never"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true
+      },
+      "rO7KaT41426daKQL": {
+        "type": "save",
+        "name": "Round, Black",
+        "_id": "rO7KaT41426daKQL",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": true,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "override": true,
+          "units": "spec"
+        },
+        "effects": [
+          {
+            "_id": "3bqpqmKi2aFfSjGi",
+            "onSave": false
+          }
+        ],
+        "flags": {},
+        "range": {
+          "units": "ft",
+          "override": true,
+          "special": "",
+          "value": "20"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "sphere",
+            "size": "10",
+            "count": "1"
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "onSave": "half",
+          "critical": {
+            "allow": false
+          },
+          "parts": []
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "13"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "forceConsumeDialog": "never"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
+      },
+      "Uote5ZbadZdvQ8Pj": {
+        "type": "utility",
+        "_id": "Uote5ZbadZdvQ8Pj",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": true,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "override": true,
+          "units": "spec"
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "ft",
+          "override": true,
+          "special": "",
+          "value": "20"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "sphere",
+            "size": "10",
+            "count": "1"
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "forceConsumeDialog": "never"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Oval, Yellow"
+      },
+      "zjQZyXGMTeXrhx09": {
+        "type": "heal",
+        "name": "Teardrop, Brown",
+        "_id": "zjQZyXGMTeXrhx09",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": true,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "override": true,
+          "units": "spec"
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "ft",
+          "override": true,
+          "special": "",
+          "value": "20"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "sphere",
+            "size": "10",
+            "count": "1"
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "healing": {
+          "types": [
+            "temphp"
+          ],
+          "custom": {
+            "enabled": false
+          },
+          "scaling": {
+            "number": 1
+          },
+          "number": 2,
+          "denomination": 4,
+          "bonus": "2"
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "forceConsumeDialog": "never"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": null
+      },
+      "46tFem1rfeNHCydW": {
+        "type": "save",
+        "name": "Teardrop, Orange",
+        "_id": "46tFem1rfeNHCydW",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": true,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "override": true,
+          "units": "spec"
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "ft",
+          "override": true,
+          "special": "",
+          "value": "20"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "sphere",
+            "size": "10",
+            "count": "1"
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 2,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "acid"
+              ],
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "14"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "forceConsumeDialog": "never"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
+      },
+      "84MSaOq3oHCiclDF": {
+        "type": "save",
+        "name": "Round, Red",
+        "_id": "84MSaOq3oHCiclDF",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": true,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "override": true,
+          "units": "spec"
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "ft",
+          "override": true,
+          "special": "",
+          "value": "20"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "sphere",
+            "size": "10",
+            "count": "1"
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "onSave": "half",
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 5,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "fire"
+              ],
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "14"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "forceConsumeDialog": "never"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
+      },
+      "MF4ULTNBmOklRdpb": {
+        "type": "utility",
+        "name": "Oval, Russet",
+        "_id": "MF4ULTNBmOklRdpb",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": true,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "override": true,
+          "units": "spec"
+        },
+        "effects": [
+          {
+            "_id": "fyWb7CJA7mFx3an0",
+            "onSave": false
+          }
+        ],
+        "flags": {},
+        "range": {
+          "units": "ft",
+          "override": true,
+          "special": "",
+          "value": "20"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "sphere",
+            "size": "10",
+            "count": "1"
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "forceConsumeDialog": "never"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true
+      },
+      "9kRRAzfm8BlniWUa": {
+        "type": "save",
+        "name": "Heart, Green",
+        "_id": "9kRRAzfm8BlniWUa",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": true,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "override": true,
+          "units": "spec"
+        },
+        "effects": [
+          {
+            "_id": "oQt9dPr19zgTO1yO",
+            "onSave": false
+          }
+        ],
+        "flags": {},
+        "range": {
+          "units": "ft",
+          "override": true,
+          "special": "",
+          "value": "20"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "sphere",
+            "size": "10",
+            "count": "1"
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "damage": {
+          "onSave": "half",
+          "critical": {
+            "allow": false
+          },
+          "parts": []
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "14"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "forceConsumeDialog": "never"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
+      },
+      "vj1eFi5XYu5cQeRV": {
+        "type": "save",
+        "name": "Teardrop, Purple",
+        "_id": "vj1eFi5XYu5cQeRV",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": true,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "override": true,
+          "units": "spec"
+        },
+        "effects": [
+          {
+            "_id": "kernelConfuse001",
+            "onSave": false
+          }
+        ],
+        "flags": {},
+        "range": {
+          "units": "ft",
+          "override": true,
+          "special": "",
+          "value": "20"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "sphere",
+            "size": "5",
+            "count": "1"
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "onSave": "half",
+          "critical": {
+            "allow": false
+          },
+          "parts": []
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "14"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "forceConsumeDialog": "never"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
+      },
+      "kernelGasSave001": {
+        "_id": "kernelGasSave001",
+        "type": "save",
+        "name": "Breathe Kernel Gas",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "range": {
+          "override": true,
+          "units": "any"
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "14"
+          }
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false
+        },
+        "effects": [
+          {
+            "_id": "kernelGasSick001",
+            "onSave": false
+          }
+        ]
+      },
+      "kernelWakeAct001": {
+        "_id": "kernelWakeAct001",
+        "type": "utility",
+        "name": "Wake Sleeper",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "override": true,
+          "units": "touch"
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "autoDestroy": false,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "tossable-kernels",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "tossableKernels",
+        "version": "1.2",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonTossableKernels"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmRoundBlack": "rO7KaT41426daKQL",
+        "mmmOvalYellow": "Uote5ZbadZdvQ8Pj",
+        "mmmTeardropBrown": "zjQZyXGMTeXrhx09",
+        "mmmTeardropOrange": "46tFem1rfeNHCydW",
+        "mmmRoundRed": "84MSaOq3oHCiclDF",
+        "mmmOvalRusset": "MF4ULTNBmOklRdpb",
+        "mmmHeartGreen": "9kRRAzfm8BlniWUa",
+        "mmmTeardropPurple": "vj1eFi5XYu5cQeRV",
+        "mmmOpenPouchOrThrowAKernel": "iC9iMpiIXuhl0AV2",
+        "mmmWakeSleeper": "kernelWakeAct001"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "kernels": {
+        "open": "iC9iMpiIXuhl0AV2",
+        "colors": [
+          "rO7KaT41426daKQL",
+          "Uote5ZbadZdvQ8Pj",
+          "zjQZyXGMTeXrhx09",
+          "46tFem1rfeNHCydW",
+          "84MSaOq3oHCiclDF",
+          "MF4ULTNBmOklRdpb",
+          "9kRRAzfm8BlniWUa",
+          "vj1eFi5XYu5cQeRV"
+        ],
+        "exposure": "kernelGasSave001",
+        "wake": "kernelWakeAct001",
+        "opened": false
+      },
+      "cloud": {
+        "packItem": "Compendium.motos-meticulous-machinations.machinations-items.Item.PAUdZuIrBT1RKRwf",
+        "seconds": 60,
+        "exposure": "kernelGasSave001",
+        "startOnly": true,
+        "obscured": true
+      }
+    }
+  },
+  "img": "icons/containers/bags/pouch-silver-purple.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 137500,
+  "effects": [
+    {
+      "_id": "3bqpqmKi2aFfSjGi",
+      "name": "Kernel Pollen Sleep",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [
+        "unconscious"
+      ],
+      "changes": [],
+      "duration": {
+        "seconds": 60
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        },
+        "motos-meticulous-machinations": {
+          "kernelEffect": "sleep"
+        },
+        "chris-premades": {
+          "macros": {
+            "effect": [
+              "mmmUncommonTossableKernelsKernelPollenSleepEffect"
+            ]
+          }
+        }
+      },
+      "_key": "!items.effects!PAUdZuIrBT1RKRwf.3bqpqmKi2aFfSjGi"
+    },
+    {
+      "_id": "fyWb7CJA7mFx3an0",
+      "name": "Kernel Burrs",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "changes": [
+        {
+          "key": "system.traits.dv.value",
+          "mode": 2,
+          "value": "fire",
+          "priority": 20
+        }
+      ],
+      "duration": {
+        "seconds": 60
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        },
+        "motos-meticulous-machinations": {
+          "kernelEffect": "burrs"
+        }
+      },
+      "_key": "!items.effects!PAUdZuIrBT1RKRwf.fyWb7CJA7mFx3an0"
+    },
+    {
+      "_id": "oQt9dPr19zgTO1yO",
+      "name": "Pacifying Kernel Mist",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "changes": [
+        {
+          "key": "flags.midi-qol.OverTime",
+          "mode": 0,
+          "priority": 20,
+          "value": "turn=start,rollType=save,saveAbility=wis,saveDC=14,saveMagic=true,saveRemove=true,label=Kernel repeat save"
+        }
+      ],
+      "duration": {
+        "seconds": 60
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [
+            "isAttacked"
+          ]
+        },
+        "motos-meticulous-machinations": {
+          "kernelEffect": "peace"
+        },
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmUncommonTossableKernelsPacifyingKernelMistEffect"
+              ]
+            }
+          }
+        }
+      },
+      "_key": "!items.effects!PAUdZuIrBT1RKRwf.oQt9dPr19zgTO1yO"
+    },
+    {
+      "_id": "kernelConfuse001",
+      "name": "Befuddling Kernel Spores",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "changes": [
+        {
+          "key": "flags.midi-qol.OverTime",
+          "mode": 0,
+          "priority": 20,
+          "value": "turn=end,rollType=save,saveAbility=con,saveDC=14,saveMagic=true,saveRemove=true,label=Kernel repeat save"
+        }
+      ],
+      "duration": {
+        "seconds": 60
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        },
+        "motos-meticulous-machinations": {
+          "kernelEffect": "confusion"
+        },
+        "chris-premades": {
+          "macros": {
+            "combat": [
+              "mmmUncommonTossableKernelsBefuddlingKernelSporesEffect"
+            ],
+            "midi": {
+              "actor": [
+                "mmmUncommonTossableKernelsBefuddlingKernelSporesEffect"
+              ]
+            }
+          }
+        }
+      },
+      "_key": "!items.effects!PAUdZuIrBT1RKRwf.kernelConfuse001"
+    },
+    {
+      "_id": "kernelGasSick001",
+      "name": "Nauseating Kernel Gas",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [
+        "poisoned"
+      ],
+      "changes": [],
+      "duration": {
+        "seconds": 60
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [
+            "turnEnd"
+          ]
+        },
+        "motos-meticulous-machinations": {
+          "kernelEffect": "gas"
+        },
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmUncommonTossableKernelsNauseatingKernelGasEffect"
+              ]
+            }
+          }
+        }
+      },
+      "_key": "!items.effects!PAUdZuIrBT1RKRwf.kernelGasSick001"
+    }
+  ],
+  "_key": "!items!PAUdZuIrBT1RKRwf"
+}

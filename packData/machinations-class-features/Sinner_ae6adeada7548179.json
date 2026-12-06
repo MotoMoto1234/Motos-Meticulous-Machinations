@@ -1,0 +1,17 @@
+{
+  "_id": "ae6adeada7548179",
+  "name": "Sinner",
+  "type": "Item",
+  "folder": "35530d635066ee93",
+  "sorting": "a",
+  "sort": 12000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!ae6adeada7548179"
+}

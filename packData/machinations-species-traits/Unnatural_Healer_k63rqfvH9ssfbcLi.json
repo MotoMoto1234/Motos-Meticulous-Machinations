@@ -1,0 +1,80 @@
+{
+  "_id": "k63rqfvH9ssfbcLi",
+  "name": "Unnatural Healer",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "unnatural-healer",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "arisenUnnaturalHealer",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": false
+      },
+      "customConfig": [
+        {
+          "value": "recoverExhaustionAndMaxHp",
+          "label": "Clear Exhaustion and temporary max HP reductions on a Long Rest",
+          "type": "checkbox",
+          "default": false,
+          "category": "homebrew",
+          "homebrew": true
+        }
+      ],
+      "config": {
+        "recoverExhaustionAndMaxHp": false
+      },
+      "embeddedMacros": [
+        {
+          "name": "Unnatural Healer: Long Rest",
+          "type": "rest",
+          "pass": "long",
+          "priority": 50,
+          "macro": "await game.modules.get(\"motos-meticulous-machinations\")?.api?.arisen?.recoverOnLongRest(trigger.entity, trigger.data);"
+        }
+      ]
+    }
+  },
+  "folder": "20963d488131870a",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!k63rqfvH9ssfbcLi"
+}

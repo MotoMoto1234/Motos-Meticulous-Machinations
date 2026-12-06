@@ -1,0 +1,258 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "wallForceCast001": {
+        "name": "Shape Wall of Force",
+        "type": "utility",
+        "_id": "wallForceCast001",
+        "img": "icons/magic/water/barrier-ice-wall-snow.webp",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "autoTargetType": "none",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "wall-of-force",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "10",
+      "units": "minute"
+    },
+    "level": 5,
+    "materials": {
+      "value": "a shard of glass",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "somatic",
+      "material",
+      "concentration"
+    ],
+    "range": {
+      "value": "120",
+      "units": "ft"
+    },
+    "school": "evo",
+    "target": {
+      "affects": {
+        "count": "",
+        "type": "",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "prepared": 0
+  },
+  "effects": [],
+  "name": "Wall of Force",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "wallOfForce",
+        "version": "1.2"
+      },
+      "customConfig": [
+        {
+          "value": "forceWallAnimation",
+          "label": "Wall Animation (Sequencer key or filepath)",
+          "type": "text",
+          "default": "jb2a.energy_beam.normal.yellow.03",
+          "category": "animation"
+        },
+        {
+          "value": "forceSphereAnimation",
+          "label": "Globe / Dome Animation (Sequencer key or filepath)",
+          "type": "text",
+          "default": "jb2a.energy_field.02.above.blue",
+          "category": "animation"
+        },
+        {
+          "value": "forceOpacity",
+          "label": "Animation Opacity (%) - 0 disables animation",
+          "type": "number",
+          "default": 35,
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "forceWallAnimation": "jb2a.energy_beam.normal.yellow.03",
+        "forceSphereAnimation": "jb2a.energy_field.02.above.blue",
+        "forceOpacity": 35
+      },
+      "embeddedMacros": [
+        {
+          "name": "Design Wall of Force",
+          "type": "midi-item",
+          "pass": "preItemRoll",
+          "priority": 50,
+          "macro": "if (workflow.wallOfForcePlan) return;\r\nif (!canvas.ready || !workflow.token || !game.modules.get(\"wall-height\")?.active || !game.users.some(user => user.active && user.isGM)) {\r\n    ui.notifications.warn(\"Wall of Force needs a caster token, Wall Height, and an active GM.\");\r\n    return true;\r\n}\r\nlet scene = canvas.scene;\r\nlet pixels = scene.grid.size / scene.grid.distance;\r\nlet origin = workflow.token.center;\r\nlet elevation = workflow.token.document.elevation;\r\nlet content = (title, body) => `<style>\r\n.application:has(.force-placement){width:480px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;max-height:90vh}\r\n.application:has(.force-placement) .window-content{overflow:auto;min-width:0}\r\n.cpr-dialog:has(.force-placement) :is(.form-group,.flex-col,.row-display,label,p,button){min-width:0;white-space:normal;overflow-wrap:anywhere}\r\n.cpr-dialog:has(.force-placement) button.form-button{height:auto;min-height:42px;padding:8px;margin:3px 0}\r\n.cpr-dialog:has(.force-placement) .row-display{grid-template-columns:minmax(80px,1fr) minmax(0,2fr)}\r\n</style><div class=\"force-placement\" style=\"padding:16px;border:1px solid #93c5fd;border-radius:12px;background:linear-gradient(135deg,#14253d,#281f43);color:#eef7ff\"><small>WALL OF FORCE</small><h2>${title}</h2>${body}</div>`;\r\nlet ask = (title, body, buttons) => dialogUtils.buttonDialog(title, content(title, body), buttons);\r\nlet form = await ask(\"Shape the Invisible\", \"<p>Vertical walls block movement but allow sight and light. Globe/dome perimeters are vertical walls; roofs, floors, and horizontal/angled surfaces need manual enforcement.</p>\", [[\"Vertical Panels\", \"vertical\"], [\"Globe\", \"globe\"], [\"Dome\", \"dome\"], [\"Horizontal / Angled Surface (Visual)\", \"surface\"]]);\r\nif (!form) return true;\r\nlet inputs = [[\"number\", [{name: \"base\", label: form === \"globe\" ? \"Center elevation\" : \"Bottom / surface elevation (not height)\", options: {currentValue: elevation}}], {displayAsRows: true}]];\r\nif ([\"globe\", \"dome\"].includes(form)) inputs.push([\"number\", [{name: \"radius\", label: \"Radius (up to 10 ft)\", options: {currentValue: 10}}], {displayAsRows: true}]);\r\nif (form === \"vertical\") inputs.push([\"number\", [{name: \"height\", label: \"Wall height (feet)\", options: {currentValue: 10}}], {displayAsRows: true}]);\r\nlet settings = await DialogApp.dialog(\"Wall of Force Dimensions\", content(\"Set the Boundaries\", \"<p><strong>Bottom elevation</strong> is where the wall starts above the scene floor. For a wall standing on ground at elevation 0, enter <strong>0</strong>.</p><p><strong>Wall height</strong> is how tall it is. Leave it at <strong>10 feet</strong> for up to <strong>100 feet of wall length</strong>. A 20-foot-tall wall allows up to 50 feet of length. Taller walls spend panels stacked vertically.</p>\"), inputs, \"okCancel\", {width: 480});\r\nif (!settings?.buttons) return true;\r\nlet base = Number(settings.base);\r\nlet radius = Number(settings.radius);\r\nlet rows = form === \"vertical\" ? Number(settings.height) / 10 : 1;\r\nif (!Number.isFinite(base) || ([\"globe\", \"dome\"].includes(form) && (!Number.isFinite(radius) || radius <= 0 || radius > 10)) || !Number.isInteger(rows) || rows < 1 || rows > 10) {\r\n    ui.notifications.warn(\"Enter a finite elevation, radius above 0 and at most 10, and wall height from 10 to 100 feet in increments of 10.\");\r\n    return true;\r\n}\r\nlet pick = async label => {\r\n    let point = await Crosshairs.showCrosshairs({size: 0.2, label, drawOutline: false, rememberControlled: true});\r\n    if (point.cancelled || canvas.scene !== scene) return null;\r\n    if (Math.hypot((point.x - origin.x) / pixels, (point.y - origin.y) / pixels, base - elevation) > 120) {\r\n        ui.notifications.warn(\"Choose a point within 120 feet of the caster.\");\r\n        return null;\r\n    }\r\n    return {x: point.x, y: point.y};\r\n};\r\nlet points = [];\r\nlet preview = new PIXI.Graphics();\r\ncanvas.stage.addChild(preview);\r\nlet cost = list => list.slice(1).reduce((total, p, i) => total + Math.ceil((Math.hypot(p.x - list[i].x, p.y - list[i].y) / pixels - 0.001) / 10) * rows, 0);\r\ntry {\r\n    if ([\"globe\", \"dome\"].includes(form)) {\r\n        let center = await pick(\"Choose the globe / dome center\");\r\n        if (!center) return true;\r\n        points.push(center);\r\n        preview.lineStyle(3, 0xa8ddff, 0.8).drawCircle(center.x, center.y, radius * pixels);\r\n    } else {\r\n        while (true) {\r\n            let buttons = [[\"Place Next Point\", \"add\"]];\r\n            if (points.length) buttons.push([\"Undo Last Point\", \"undo\"]);\r\n            if (points.length >= (form === \"surface\" ? 3 : 2)) buttons.push([\"Finish Placement\", \"finish\"]);\r\n            buttons.push([\"Cancel Cast\", \"cancel\"]);\r\n            let action = await ask(\"Trace the Force\", `<p>${form === \"vertical\" ? `${cost(points)}/10 panels used. <strong>${rows * 10} feet tall</strong>, from elevation ${base} to ${base + rows * 10}. Up to ${Math.floor((10 - cost(points)) / rows) * 10} feet of additional wall length remain. Each segment uses whole 10-foot panels; a shorter segment still costs a panel.` : \"Trace the surface footprint. The GM verifies area (up to 1,000 square feet), orientation, and contiguous panels. Visual only.\"}</p><p>Choose Place Next Point, then click the map. Right-click cancels that point.</p>`, buttons);\r\n            if (!action || action === \"cancel\") return true;\r\n            if (action === \"finish\") break;\r\n            if (action === \"undo\") points.pop();\r\n            if (action === \"add\") {\r\n                let p = await pick(\"Click the next point; right-click to cancel this point\");\r\n                if (p && (!points.length || Math.hypot(p.x - points.at(-1).x, p.y - points.at(-1).y) > 1)) {\r\n                    if (form === \"vertical\" && cost([...points, p]) > 10) ui.notifications.warn(`That segment needs ${cost([...points, p]) - cost(points)} panels at ${rows * 10} feet tall, but only ${10 - cost(points)} remain. Choose a closer endpoint or undo a point.`);\r\n                    else points.push(p);\r\n                }\r\n            }\r\n            preview.clear().lineStyle(3, 0xa8ddff, 0.8);\r\n            if (points.length) {\r\n                preview.moveTo(points[0].x, points[0].y);\r\n                for (let p of points.slice(1)) preview.lineTo(p.x, p.y);\r\n            }\r\n        }\r\n    }\r\n    let confirmed = await ask(\"Seal the Design\", \"<p>Confirm and continue casting. Creature displacement and Disintegrate are manual. Sphere perimeters use 96 wall segments, with manual roof/floor enforcement. Horizontal/angled surfaces are visual only.</p>\", [[\"Confirm Placement\", \"yes\"], [\"Cancel Cast\", \"no\"]]);\r\n    if (confirmed !== \"yes\" || canvas.scene !== scene) return true;\r\n    workflow.wallOfForcePlan = {sceneUuid: scene.uuid, form, points, base, radius: Number.isFinite(radius) ? radius : 0, rows, pixels};\r\n} finally {\r\n    preview.destroy();\r\n}\r\n"
+        },
+        {
+          "name": "Build Wall of Force",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "function buildForceGeometry(plan) {\n    let {form, points, base, radius, rows, pixels} = plan;\n    let segments = [];\n    let bottom = form === \"globe\" ? base - radius : base;\n    let top = form === \"vertical\" ? base + 10 * rows : base + radius;\n    if (form === \"vertical\") segments = points.slice(1).map((p, i) => [points[i].x, points[i].y, p.x, p.y]);\n    if ([\"globe\", \"dome\"].includes(form)) {\n        let p = points[0];\n        let r = radius * pixels;\n        for (let i = 0; i < 96; i++) {\n            let a = i * Math.PI / 48;\n            let b = (i + 1) * Math.PI / 48;\n            segments.push([p.x + Math.cos(a) * r, p.y + Math.sin(a) * r, p.x + Math.cos(b) * r, p.y + Math.sin(b) * r]);\n        }\n    }\n    segments = segments.map(c => c.map(Math.round)).filter(c => c[0] !== c[2] || c[1] !== c[3]);\n    let drawing;\n    if ([\"globe\", \"dome\"].includes(form)) {\n        let diameter = radius * pixels * 2;\n        drawing = {x: points[0].x - diameter / 2, y: points[0].y - diameter / 2, shape: {type: \"e\", width: diameter, height: diameter}};\n    } else {\n        let x = Math.min(...points.map(p => p.x));\n        let y = Math.min(...points.map(p => p.y));\n        let outline = form === \"surface\" ? [...points, points[0]] : points;\n        drawing = {x, y, shape: {type: \"p\", width: Math.max(...points.map(p => p.x)) - x, height: Math.max(...points.map(p => p.y)) - y, points: outline.flatMap(p => [p.x - x, p.y - y])}};\n    }\n    return {segments, bottom, top, drawing};\n}\n\nasync function animateForce(item, plan, geometry, controller, drawing) {\n    if (!animationUtils.sequencerCheck() || canvas.scene?.uuid !== plan.sceneUuid) return;\n    let configured = Number(itemUtils.getConfig(item, \"forceOpacity\") ?? 35);\n    let opacity = Math.max(0, Math.min(100, Number.isFinite(configured) ? configured : 35)) / 100;\n    if (!opacity) return;\n    let round = [\"globe\", \"dome\"].includes(plan.form);\n    let file = String(itemUtils.getConfig(item, round ? \"forceSphereAnimation\" : \"forceWallAnimation\") ?? \"\").trim();\n    if (!file) return;\n    if (file.startsWith(\"jb2a.\") && !Sequencer.Database.entryExists(file)) {\n        ui.notifications.warn(\"Wall of Force is active, but its JB2A entry is unavailable. Choose a path in the spell's Medkit configuration.\");\n        return;\n    }\n    try {\n        let sequence = new Sequence();\n        if (round) {\n            sequence.effect().file(file).attachTo(drawing, {bindAlpha: false, bindScale: false})\n                .size(plan.radius * plan.pixels * 2).opacity(opacity).belowTokens().fadeIn(400).fadeOut(400)\n                .name(\"wallOfForce:\" + controller.uuid).persist().tieToDocuments([controller, drawing]);\n        } else {\n            let points = plan.form === \"surface\" ? [...plan.points, plan.points[0]] : plan.points;\n            for (let i = 1; i < points.length; i++) {\n                sequence.effect().file(file).atLocation(points[i - 1]).stretchTo(points[i])\n                    .opacity(opacity).belowTokens().fadeIn(400).fadeOut(400)\n                    .name(\"wallOfForce:\" + controller.uuid).persist().tieToDocuments([controller, drawing]);\n            }\n        }\n        await sequence.play();\n    } catch (error) {\n        console.error(\"Wall of Force animation\", error);\n        ui.notifications.warn(\"The barrier is active, but its animation could not load. Check its Medkit animation paths.\");\n    }\n}\n\nlet cleanupScript = \"let data = trigger.entity.flags.world?.wallOfForce;\\nlet scene = data && await fromUuid(data.sceneUuid);\\nif (!scene) return;\\nfor (let [type, collection] of [[\\\"Wall\\\", scene.walls], [\\\"Drawing\\\", scene.drawings]]) {\\n    let ids = collection.filter(document => document.flags.world?.wallOfForce?.effectUuid === trigger.entity.uuid).map(document => document.id);\\n    if (ids.length) await genericUtils.deleteEmbeddedDocuments(scene, type, ids);\\n}\\r\\n\";\nif (workflow.aborted || !workflow.wallOfForcePlan || workflow.wallOfForceCreated) return;\nworkflow.wallOfForceCreated = true;\nlet plan = workflow.wallOfForcePlan;\nlet scene = await fromUuid(plan.sceneUuid);\nlet concentration = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);\nif (!scene || !concentration) {\n    ui.notifications.warn(\"Wall of Force could not find its scene or concentration effect. No barriers were created.\");\n    return;\n}\nlet geometry = buildForceGeometry(plan);\nlet controller;\nlet created = [];\ntry {\n    controller = await effectUtils.createEffect(workflow.actor, {\n        name: \"Wall of Force — Barrier\", img: workflow.item.img, description: \"\", transfer: false,\n        duration: {seconds: 600, startTime: game.time.worldTime}, changes: [],\n        flags: {world: {wallOfForce: {sceneUuid: scene.uuid, form: plan.form}},\n            \"chris-premades\": {embeddedMacros: [{name: \"Remove Force Barriers\", type: \"effect\", pass: \"deleted\", priority: 50, macro: cleanupScript}]}}\n    }, {parentEntity: concentration, identifier: \"wallOfForceBarrier\"});\n    if (!controller) throw new Error(\"Could not create the barrier controller.\");\n    let flags = {world: {wallOfForce: {effectUuid: controller.uuid, form: plan.form}}};\n    if (geometry.segments.length) {\n        let walls = geometry.segments.map(c => ({c, move: CONST.WALL_MOVEMENT_TYPES.NORMAL,\n            sight: CONST.WALL_SENSE_TYPES.NONE, light: CONST.WALL_SENSE_TYPES.NONE, sound: CONST.WALL_SENSE_TYPES.NONE,\n            dir: CONST.WALL_DIRECTIONS.BOTH, door: CONST.WALL_DOOR_TYPES.NONE,\n            flags: {...flags, \"wall-height\": {bottom: geometry.bottom, top: geometry.top}}}));\n        created.push(...await genericUtils.createEmbeddedDocuments(scene, \"Wall\", walls));\n    }\n    created.push(...await genericUtils.createEmbeddedDocuments(scene, \"Drawing\", [{...geometry.drawing,\n        author: game.user.id, elevation: plan.base, locked: true, strokeWidth: 2, strokeColor: \"#a8ddff\", strokeAlpha: 0.45,\n        fillType: plan.form === \"vertical\" ? 0 : 1, fillColor: \"#a8ddff\", fillAlpha: 0.08,\n        flags, text: \"\", bezierFactor: 0}]));\n    if (!workflow.actor.effects.has(controller.id) || !workflow.actor.effects.has(concentration.id)) throw new Error(\"Concentration ended during placement.\");\n    await animateForce(workflow.item, plan, geometry, controller, created.find(document => document.documentName === \"Drawing\"));\n    await ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor: workflow.actor}),\n        content: `<p><strong>Wall of Force:</strong> ${plan.form}. ${geometry.segments.length ? `Barrier elevations: ${geometry.bottom} to ${geometry.top}.` : \"Visual surface only.\"}</p><p>Resolve creatures crossing the initial boundary manually. Globe/dome roofs and floors, horizontal/angled surfaces, and Disintegrate require GM handling. Remove the caster's <strong>Wall of Force — Barrier</strong> effect to destroy these barriers without touching other scene walls.</p>`});\n} catch (error) {\n    for (let type of [\"Wall\", \"Drawing\"]) {\n        let collection = type === \"Wall\" ? scene.walls : scene.drawings;\n        let ids = collection.filter(document => controller && document.flags.world?.wallOfForce?.effectUuid === controller.uuid).map(document => document.id);\n        if (ids.length) await genericUtils.deleteEmbeddedDocuments(scene, type, ids);\n    }\n    if (controller && workflow.actor.effects.has(controller.id)) await genericUtils.remove(controller);\n    console.error(\"Wall of Force creation failed\", error);\n    ui.notifications.error(\"Wall of Force could not finish creating its barriers. Created barriers were removed; check the console and resolve the spent spell slot with the GM.\");\n}\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/air/air-burst-spiral-large-blue.webp",
+  "folder": "13f1ce47ac426845",
+  "_id": "6tVkHVm0YbIWp8ab",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!6tVkHVm0YbIWp8ab"
+}

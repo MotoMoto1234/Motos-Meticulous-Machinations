@@ -1,0 +1,17 @@
+{
+  "_id": "ab6a0aec25ca4727",
+  "name": "The Fathomless",
+  "type": "Item",
+  "folder": "e1fc373e974d6a5c",
+  "sorting": "a",
+  "sort": 14000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!ab6a0aec25ca4727"
+}

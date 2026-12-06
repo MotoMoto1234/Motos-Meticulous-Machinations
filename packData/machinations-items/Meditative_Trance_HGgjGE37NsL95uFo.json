@@ -1,0 +1,163 @@
+{
+  "_id": "HGgjGE37NsL95uFo",
+  "name": "Meditative Trance",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "tranceRequest001": {
+        "_id": "tranceRequest001",
+        "name": "Drink for a Meditative Rest",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [],
+        "midiProperties": {
+          "autoConsume": true,
+          "forceConsumeDialog": "never"
+        }
+      },
+      "4e3dd77a0ee5e6b8": {
+        "_id": "4e3dd77a0ee5e6b8",
+        "name": "Short Rest Reminder",
+        "type": "utility",
+        "activation": {
+          "type": "shortRest",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [],
+        "midiProperties": {
+          "automationOnly": true,
+          "forceConsumeDialog": "never"
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "meditative-trance",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": true,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "meditativeTrance",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonMeditativeTrance"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmShortRestReminder": "4e3dd77a0ee5e6b8",
+        "mmmDrinkForAMeditativeRest": "tranceRequest001"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "meditativeTrance": "tranceRequest001"
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 12350000,
+  "effects": [],
+  "_key": "!items!HGgjGE37NsL95uFo"
+}

@@ -1,0 +1,47 @@
+{
+  "MMM": {
+    "CombatAmmunitionReminder": {
+      "Name": "Combat Ammunition Reminder",
+      "Hint": "At combat start, remind players whose participating characters own an ammunition weapon, even if it is unequipped. The GM sees all participating player characters."
+    },
+    "PointBlankCones": {
+      "Name": "Point-Blank Volumetric Cones",
+      "Hint": "On gridless scenes, include nearby tokens when both edges of a caster-anchored Midi-QOL cone cross their footprint and the cone reaches their height. The nearby check uses Midi-QOL's gridless fudge factor. Levels' collision checks still apply."
+    },
+    "CombatRecharge": {
+      "NPCName": "Refill NPC Recharges at Combat Start",
+      "NPCHint": "Refill spent item and activity uses marked with a numbered recharge, such as Recharge 5–6, when combat starts.",
+      "CharacterName": "Automatically Roll PC Recharges",
+      "CharacterHint": "Extend the D&D 5e automatic recharge setting to player character turns. Uses the system's existing chat or silent option."
+    },
+    "MidiDialogs": {
+      "Decline": "Decline",
+      "ThrownTitle": "Thrown Weapon · Check Attack Mode",
+      "ThrownOnly": "This attack uses {thrown}.",
+      "ThrownChoice": "Throwing this weapon? Select {thrown} before you roll.",
+      "ThrownOffhandChoice": "Throwing this weapon? Select {thrown} or {offhand} before you roll."
+    },
+    "SummonArt": {
+      "Name": "CPR Summon Token Art",
+      "Hint": "Supply art for supported CPR summons whose token image is still the default placeholder. Changes apply to future summons.",
+      "Off": "CPR defaults",
+      "System": "Bundled D&D 5e tokens",
+      "Premium": "Prefer JB2A Premium"
+    },
+    "WeaponMastery": {
+      "Title": "Weapon Mastery Enhancements",
+      "Button": "Configure Weapon Masteries",
+      "Hint": "Configure Machinations enhancements to CPR's weapon masteries.",
+      "VexLegend": "Vex",
+      "VexMode": "Pending Vex markers",
+      "VexPaired": "Paired tinted icons (default)",
+      "VexPrivate": "Private pulse and marker (requires Sequencer)",
+      "VexOff": "CPR default",
+      "VexHint": "Paired icons use the same reticle color for the attacker and target. The private mode shows a brief pulse to the attacker and a marker while they control their token. Changes apply to new Vexes.",
+      "SequencerInactive": "Sequencer is disabled. Private mode uses paired icons until Sequencer is enabled.",
+      "VexAgainst": "Vex against {name}",
+      "VexFrom": "Vex from {name}",
+      "Save": "Save Changes"
+    }
+  }
+}

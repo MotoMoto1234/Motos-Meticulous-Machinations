@@ -1,0 +1,17 @@
+{
+  "_id": "7630565727066f73",
+  "name": "Fanfare",
+  "type": "Item",
+  "folder": "31e9da14a1a0a8be",
+  "sorting": "a",
+  "sort": 1000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!7630565727066f73"
+}

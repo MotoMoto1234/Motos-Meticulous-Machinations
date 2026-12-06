@@ -1,0 +1,272 @@
+{
+  "name": "Wytchwood Sap",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "wytchSapApply001": {
+        "type": "utility",
+        "_id": "wytchSapApply001",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {},
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "special": "",
+          "override": true,
+          "concentration": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "type": "self",
+            "count": "1",
+            "choice": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "name": "Apply Wytchwood Sap",
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "wytchwood-sap",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "trinket",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "infusions": {
+      "maps": [],
+      "applied": [],
+      "infused": false
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "tidy5e-sheet": {
+      "section": "Expendables",
+      "actionSection": "Expendables"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "wytchwoodSap",
+        "version": "1.3"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareWytchwoodSap"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/consumables/potions/potion-jar-corked-orange.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "_id": "Y7pSGDLHDna87gS7",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "effects": [
+    {
+      "_id": "wytchSapEffect01",
+      "name": "Wytchwood Sap Coating",
+      "img": "icons/consumables/potions/potion-jar-corked-orange.webp",
+      "description": "",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60,
+        "startTime": null,
+        "combat": null
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "wytchwoodSapCoating",
+            "version": "1.0"
+          },
+          "macros": {
+            "effect": [
+              "mmmRareWytchwoodSapWytchwoodSapCoatingEffect"
+            ],
+            "midi": {
+              "actor": [
+                "mmmRareWytchwoodSapWytchwoodSapCoatingEffect"
+              ]
+            }
+          }
+        }
+      },
+      "type": "base",
+      "system": {},
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!Y7pSGDLHDna87gS7.wytchSapEffect01"
+    }
+  ],
+  "_key": "!items!Y7pSGDLHDna87gS7"
+}

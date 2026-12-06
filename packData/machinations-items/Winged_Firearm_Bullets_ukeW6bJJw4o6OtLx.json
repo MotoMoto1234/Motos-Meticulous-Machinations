@@ -1,0 +1,89 @@
+{
+  "_id": "ukeW6bJJw4o6OtLx",
+  "name": "Winged Firearm Bullets",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "8c4498652f993735",
+      "type": "base",
+      "name": "Winged Ammunition",
+      "transfer": true,
+      "disabled": false,
+      "changes": [
+        {
+          "key": "flags.midi-qol.sharpShooter",
+          "mode": 0,
+          "value": "(typeof workflow !== \"undefined\" && workflow?.attackRoll ? workflow.ammunition : activity.ammunitionItem)?.flags?.[\"motos-meticulous-machinations\"]?.uncommonAmmo === \"winged\"",
+          "priority": 20
+        }
+      ],
+      "duration": {},
+      "statuses": [],
+      "flags": {},
+      "_key": "!items.effects!ukeW6bJJw4o6OtLx.8c4498652f993735"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "winged-modern-bullets",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": []
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "firearmBullet"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "wingedFirearmBullets",
+        "version": "1.1",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommonAmmo": "winged"
+    }
+  },
+  "img": "icons/containers/ammunition/bullets-belt.webp",
+  "folder": "08586d3454dacb8d",
+  "sort": -200000,
+  "_key": "!items!ukeW6bJJw4o6OtLx"
+}

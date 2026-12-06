@@ -1,0 +1,119 @@
+{
+  "_id": "0df2209cd5a17f40",
+  "name": "Mushroom Mélange (Uncommon, Thunder)",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "utilityMusMlaUnc": {
+        "_id": "utilityMusMlaUnc",
+        "name": "Share Meal",
+        "type": "utility",
+        "activation": {
+          "type": "minute",
+          "value": 10,
+          "override": true
+        },
+        "range": {
+          "override": true,
+          "units": "touch"
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature"
+          }
+        },
+        "duration": {
+          "override": true,
+          "value": "8",
+          "units": "hour"
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "mushroom-melange-uncommon-thunder",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "mushroomMelangeUncommonThunder",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonMushroomMelange"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "mealRecipe": "mushroomMelangeLegendary",
+      "uncommonMeal": true,
+      "mealDamageType": "thunder"
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "c030bc1936f2a23b",
+  "sort": 16500000,
+  "effects": [],
+  "_key": "!items!0df2209cd5a17f40"
+}

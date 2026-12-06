@@ -1,0 +1,89 @@
+{
+  "_id": "YSXM86IIuehhcUWp",
+  "name": "Winged Arrows",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "72b49b96f74fd61d",
+      "type": "base",
+      "name": "Winged Ammunition",
+      "transfer": true,
+      "disabled": false,
+      "changes": [
+        {
+          "key": "flags.midi-qol.sharpShooter",
+          "mode": 0,
+          "value": "(typeof workflow !== \"undefined\" && workflow?.attackRoll ? workflow.ammunition : activity.ammunitionItem)?.flags?.[\"motos-meticulous-machinations\"]?.uncommonAmmo === \"winged\"",
+          "priority": 20
+        }
+      ],
+      "duration": {},
+      "statuses": [],
+      "flags": {},
+      "_key": "!items.effects!YSXM86IIuehhcUWp.72b49b96f74fd61d"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "winged-arrows",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": []
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "arrow"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "wingedArrows",
+        "version": "1.1",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommonAmmo": "winged"
+    }
+  },
+  "img": "icons/weapons/ammunition/arrows-fletching.webp",
+  "folder": "08586d3454dacb8d",
+  "sort": 100000,
+  "_key": "!items!YSXM86IIuehhcUWp"
+}

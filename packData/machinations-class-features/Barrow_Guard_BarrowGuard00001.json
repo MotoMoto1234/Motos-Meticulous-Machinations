@@ -1,0 +1,17 @@
+{
+  "_id": "BarrowGuard00001",
+  "name": "Barrow Guard",
+  "type": "Item",
+  "folder": "58cc43c1ec0661f2",
+  "sorting": "a",
+  "sort": 12000,
+  "color": null,
+  "flags": {},
+  "description": "",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!BarrowGuard00001"
+}

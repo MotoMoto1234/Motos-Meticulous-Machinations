@@ -1,0 +1,590 @@
+{
+  "name": "Risk",
+  "type": "feat",
+  "effects": [
+    {
+      "_id": "riskBlindEffect1",
+      "name": "Blindfire",
+      "img": "systems/dnd5e/icons/svg/items/feature.svg",
+      "type": "base",
+      "system": {},
+      "description": "",
+      "disabled": false,
+      "transfer": false,
+      "statuses": [],
+      "duration": {
+        "seconds": 6,
+        "startTime": null,
+        "combat": null
+      },
+      "changes": [
+        {
+          "key": "system.attributes.senses.blindsight",
+          "mode": 4,
+          "value": "30",
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "turnEnd"
+          ]
+        },
+        "chris-premades": {
+          "info": {
+            "identifier": "riskBlindfire"
+          }
+        }
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!64m1J325HzLX2UIW.riskBlindEffect1"
+    }
+  ],
+  "system": {
+    "activities": {
+      "riskBiteBullet01": {
+        "name": "Bite the Bullet",
+        "type": "heal",
+        "_id": "riskBiteBullet01",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "prompt": false,
+          "affects": {
+            "type": "self",
+            "count": "",
+            "choice": false,
+            "special": ""
+          },
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "riskBiteBullet01",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "healing": {
+          "number": null,
+          "denomination": null,
+          "bonus": "",
+          "types": [
+            "temphp"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "1d@scale.gunslinger.risk.faces + @classes.gunslinger.levels"
+          },
+          "scaling": {
+            "mode": "",
+            "number": null,
+            "formula": ""
+          }
+        }
+      },
+      "riskBlindfire001": {
+        "name": "Blindfire",
+        "type": "utility",
+        "_id": "riskBlindfire001",
+        "sort": 100000,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "riskBlindEffect1",
+            "level": {}
+          }
+        ],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "prompt": false,
+          "affects": {
+            "type": "self",
+            "count": "",
+            "choice": false,
+            "special": ""
+          },
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "riskBlindfire001",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true
+      },
+      "riskDodgeRoll001": {
+        "name": "Dodge Roll",
+        "type": "utility",
+        "_id": "riskDodgeRoll001",
+        "sort": 200000,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "prompt": false,
+          "affects": {
+            "type": "self",
+            "count": "",
+            "choice": false,
+            "special": ""
+          },
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "riskDodgeRoll001",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "@scale.gunslinger.risk.number",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "risk",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 2,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "riskGunslinger",
+        "version": "1.0"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Risk: Gunslinger Requirement",
+          "type": "midi-item",
+          "pass": "preTargeting",
+          "priority": 50,
+          "macro": "if ((actor.classes.gunslinger?.system.levels ?? 0) < 2) {\r\n    ui.notifications.warn(\"Risk requires a Gunslinger class with identifier gunslinger and at least 2 levels.\");\r\n    return true;\r\n}\r\n\r\nlet scale = actor.system.scale?.gunslinger?.risk;\r\nif (!scale?.number || !scale?.faces) {\r\n    ui.notifications.warn(\"Risk requires the gunslinger.risk dice scale with a number of dice and die faces.\");\r\n    return true;\r\n}\r\n"
+        },
+        {
+          "name": "Dodge Roll",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "if (workflow.activity.id !== \"riskDodgeRoll001\" || workflow.aborted) return;\r\nlet playAnimation = true;\r\nlet movementRange = 15;\r\nif (workflow.token) {\r\n    let sheetWasOpen = workflow.actor.sheet.rendered && !workflow.actor.sheet.minimized;\r\n    if (sheetWasOpen) await workflow.actor.sheet.minimize();\r\n    try {\r\n        let destination;\r\n        while (true) {\r\n            destination = await crosshairUtils.aimCrosshair({\r\n                token: workflow.token,\r\n                maxRange: movementRange,\r\n                centerpoint: workflow.token.center,\r\n                drawBoundries: true,\r\n                trackDistance: true,\r\n                crosshairsConfig: {\r\n                    size: canvas.grid.distance * workflow.token.document.width / 2,\r\n                    icon: workflow.token.document.texture.src,\r\n                    resolution: workflow.token.document.width % 2 ? 1 : -1\r\n                }\r\n            });\r\n            if (destination.cancelled) break;\r\n            let distance = canvas.grid.measurePath([workflow.token.center, destination]).distance;\r\n            let blocked = workflow.token.checkCollision(destination, {origin: workflow.token.center, type: \"move\", mode: \"any\"});\r\n            if (destination.valid !== false && distance <= movementRange + 0.001 && !blocked) break;\r\n            ui.notifications.warn(\"Choose an unobstructed destination within 15 feet, or cancel to stay put.\");\r\n        }\r\n        if (!destination.cancelled) {\r\n            let destinationX = Math.round(destination.x - workflow.token.w / 2);\r\n            let destinationY = Math.round(destination.y - workflow.token.h / 2);\r\n            if (playAnimation && game.modules.get(\"sequencer\")?.active && globalThis.Sequence) {\r\n                try {\r\n                    await new Sequence()\r\n                        .effect()\r\n                        .copySprite(workflow.token)\r\n                        .atLocation(workflow.token)\r\n                        .moveTowards(destination, {rotate: false, ease: \"easeInOutQuad\"})\r\n                        .moveSpeed(1500)\r\n                        .duration(400)\r\n                        .animateProperty(\"sprite\", \"rotation\", {from: 0, to: Math.PI * 2, duration: 400})\r\n                        .fadeIn(50)\r\n                        .fadeOut(100)\r\n                        .scale(workflow.token.document.texture.scaleX)\r\n                        .waitUntilFinished()\r\n                        .play();\r\n                } catch (error) {\r\n                    console.warn(\"Dodge Roll animation failed; completing movement without animation.\", error);\r\n                }\r\n            }\r\n            await genericUtils.updateEmbeddedDocuments(workflow.token.document.parent, \"Token\", [{\r\n                _id: workflow.token.id, x: destinationX, y: destinationY\r\n            }], {isPaste: true, animate: false});\r\n        }\r\n    } finally {\r\n        if (sheetWasOpen) await workflow.actor.sheet.maximize();\r\n    }\r\n}\r\nlet reloads = workflow.actor.items.filter(weapon => weapon.type === \"weapon\" && weapon.system.equipped\r\n    && ([\"simpleR\", \"martialR\"].includes(weapon.system.type.value)\r\n        || [...weapon.system.activities].some(activity => activity.actionType === \"rwak\")))\r\n    .flatMap(weapon => [...weapon.system.activities].filter(activity => /reload/i.test(activity.name)));\r\nlet userId = socketUtils.firstOwner(workflow.actor, true);\r\nlet choice = await dialogUtils.buttonDialog(\"Dodge Roll\",\r\n    riskDialog(\"Dodge Roll\", \"Keep moving. Keep firing.\", \"fa-bolt\",\r\n        `<div style=\"padding:12px;background:#0003;border:1px solid #b58a4540;border-radius:8px;color:#e8d3ae;\">Movement step complete or skipped.</div><p style=\"margin-bottom:0;\">${reloads.length ? \"Select a ranged weapon you are holding to run its Reload activity, or finish without reloading.\" : \"No Reload activity was found on an equipped ranged weapon. You can finish this maneuver and handle reloading manually if needed.\"}</p>`,\r\n        \"Reloading is part of this Dodge Roll. No additional Risk Die or Bonus Action is required.\"),\r\n    [...reloads.map(activity => [`${activity.item.name}: ${activity.name}`, activity.uuid]), [\"Finish Without Reloading\", \"skip\"]], {userId});\r\nlet reload = reloads.find(activity => activity.uuid === choice);\r\nif (!reload) return;\r\nawait workflowUtils.syntheticActivityRoll(reload, [], {\r\n    userId,\r\n    consumeUsage: true,\r\n    consumeResources: true,\r\n    options: {workflowOptions: {notBonusAction: true, notReaction: true}}\r\n});\r\n\r\nfunction riskDialog(title, subtitle, icon, content, footer) {\r\n    return `<section style=\"background:linear-gradient(145deg,#11151d 0%,#211d20 60%,#30251c 100%);color:#eee8df;border:1px solid #a7864c;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0005;\">\r\n        <header style=\"display:flex;align-items:center;gap:14px;padding:20px 20px 16px;border-bottom:1px solid #b58a4540;\">\r\n            <div style=\"display:grid;place-items:center;flex:0 0 46px;height:46px;border:1px solid #c29a58;border-radius:50%;background:#d9a55215;color:#e9c37d;font-size:23px;\"><i class=\"fas ${icon}\" aria-hidden=\"true\"></i></div>\r\n            <div><div style=\"font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c6a46d;\">Gunslinger / Risk</div>\r\n            <h2 style=\"margin:4px 0 3px;border:0;color:#f5dfb5;font-family:Georgia,serif;font-size:23px;line-height:1.15;\">${title}</h2>\r\n            <div style=\"font-size:12px;color:#c1b5a3;\">${subtitle}</div></div>\r\n        </header>\r\n        <div style=\"padding:18px 20px;line-height:1.6;font-size:14px;\">${content}</div>\r\n        <footer style=\"padding:11px 20px;background:#0004;border-top:1px solid #b58a4530;color:#d3b887;font-size:12px;line-height:1.5;\">${footer}</footer>\r\n    </section>`;\r\n}\r\n"
+        },
+        {
+          "name": "Grazing Shot",
+          "type": "midi-actor",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "if (workflow.aborted || !workflow.attackRoll || workflow.item?.type !== \"weapon\") return;\r\nif (workflowUtils.getActionType(workflow) !== \"rwak\") return;\r\nlet level = workflow.actor.classes.gunslinger?.system.levels ?? 0;\r\nlet die = Number(workflow.actor.system.scale?.gunslinger?.risk?.faces);\r\nif (!Number.isInteger(die) || die < 2) return;\r\nif (level < 2 || trigger.entity.system.uses.value < 1) return;\r\nlet turnKey = game.combat?.started ? `${game.combat.uuid}:${game.combat.round}:${game.combat.turn}` : null;\r\nif (turnKey && trigger.entity.flags[\"chris-premades\"]?.riskGrazingTurn === turnKey) return;\r\nlet missed = [...workflow.targets].filter(target => !workflow.hitTargets.has(target) && !workflow.hitTargetsEC?.has(target));\r\nif (!missed.length) return;\r\nlet userId = socketUtils.firstOwner(workflow.actor, true);\r\nlet target = missed.length === 1 ? missed[0] : await dialogUtils.selectTargetDialog(\r\n    \"Grazing Shot\", riskDialog(\"Grazing Shot\", \"Make the miss count.\", \"fa-crosshairs\", \"<p>Choose which missed creature takes the grazing shot.</p>\", \"Choose a target first. No Risk Die is spent yet.\"), missed, {userId, skipDeadAndUnconscious: false, displayDistance: false});\r\nif (Array.isArray(target)) target = target[0];\r\nif (!target) return;\r\nlet types = [...(workflow.item.system.damage.base.types ?? [])];\r\nif (!types.length && CONFIG.DND5E.damageTypes[workflow.defaultDamageType]) types = [workflow.defaultDamageType];\r\nif (!types.length) {\r\n    ui.notifications.warn(\"Grazing Shot: set the weapon's base damage type before using this maneuver.\");\r\n    return;\r\n}\r\nlet damageType = types.length === 1 ? types[0] : await dialogUtils.buttonDialog(\r\n    \"Grazing Shot\", riskDialog(\"Grazing Shot\", \"Match the shot.\", \"fa-crosshairs\", \"<p>Choose the weapon damage type used for this attack.</p>\", \"No Risk Die is spent until you confirm the maneuver.\"),\r\n    types.map(type => [game.i18n.localize(CONFIG.DND5E.damageTypes[type]?.label ?? type), type]), {userId});\r\nif (!damageType) return;\r\nlet choice = await dialogUtils.buttonDialog(\"Grazing Shot\",\r\n    riskDialog(\"Grazing Shot\", \"Make the miss count.\", \"fa-crosshairs\",\r\n        `<div style=\"padding:14px;text-align:center;background:#0003;border:1px solid #b58a4540;border-radius:8px;\"><div style=\"font-size:26px;color:#f6d99c;font-weight:700;\">1d${die} + DEX</div><div style=\"font-size:12px;color:#cbbfa9;\">Minimum 1 damage / weapon damage type</div></div><p style=\"margin-bottom:0;\">Deal this damage to the missed creature. Other damage bonuses do not apply.</p>`,\r\n        `Cost: 1 Risk Die &nbsp; / &nbsp; Available: ${trigger.entity.system.uses.value}<br>No action required. Once per turn.`),\r\n    [[\"Spend Risk Die\", \"spend\"], [\"Skip\", \"skip\"]], {userId});\r\nif (choice !== \"spend\" || trigger.entity.system.uses.value < 1) return;\r\nif (turnKey && trigger.entity.flags[\"chris-premades\"]?.riskGrazingTurn === turnKey) return;\r\nlet roll = await rollUtils.rollDice(`max(1, 1d${die} + @abilities.dex.mod)`, {entity: workflow.actor});\r\nlet updates = {\"system.uses.spent\": trigger.entity.system.uses.spent + 1};\r\nif (turnKey) updates[\"flags.chris-premades.riskGrazingTurn\"] = turnKey;\r\nawait genericUtils.update(trigger.entity, updates);\r\nawait roll.toMessage({speaker: ChatMessage.implementation.getSpeaker({actor: workflow.actor}), flavor: \"Grazing Shot\"});\r\nawait workflowUtils.applyDamage([target], roll.total, damageType);\r\n\r\nfunction riskDialog(title, subtitle, icon, content, footer) {\r\n    return `<section style=\"background:linear-gradient(145deg,#11151d 0%,#211d20 60%,#30251c 100%);color:#eee8df;border:1px solid #a7864c;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0005;\">\r\n        <header style=\"display:flex;align-items:center;gap:14px;padding:20px 20px 16px;border-bottom:1px solid #b58a4540;\">\r\n            <div style=\"display:grid;place-items:center;flex:0 0 46px;height:46px;border:1px solid #c29a58;border-radius:50%;background:#d9a55215;color:#e9c37d;font-size:23px;\"><i class=\"fas ${icon}\" aria-hidden=\"true\"></i></div>\r\n            <div><div style=\"font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c6a46d;\">Gunslinger / Risk</div>\r\n            <h2 style=\"margin:4px 0 3px;border:0;color:#f5dfb5;font-family:Georgia,serif;font-size:23px;line-height:1.15;\">${title}</h2>\r\n            <div style=\"font-size:12px;color:#c1b5a3;\">${subtitle}</div></div>\r\n        </header>\r\n        <div style=\"padding:18px 20px;line-height:1.6;font-size:14px;\">${content}</div>\r\n        <footer style=\"padding:11px 20px;background:#0004;border-top:1px solid #b58a4530;color:#d3b887;font-size:12px;line-height:1.5;\">${footer}</footer>\r\n    </section>`;\r\n}\r\n"
+        },
+        {
+          "name": "Skin of Your Teeth",
+          "type": "midi-actor",
+          "pass": "targetAttackRollComplete",
+          "priority": 90,
+          "macro": "if (!workflow.attackRoll || workflow.isCritical || workflow.isFumble || !workflow.token) return;\r\nif (!workflow.hitTargets.has(trigger.token)) return;\r\nlet defender = trigger.entity.actor;\r\nlet level = defender.classes.gunslinger?.system.levels ?? 0;\r\nlet die = Number(defender.system.scale?.gunslinger?.risk?.faces);\r\nif (!Number.isInteger(die) || die < 2) return;\r\nif (level < 2 || trigger.entity.system.uses.value < 1 || actorUtils.hasUsedReaction(defender)) return;\r\nif (!tokenUtils.canSee(trigger.token, workflow.token)) return;\r\nlet hitData = workflow.hitDisplayData[trigger.token.document.uuid];\r\nif (!hitData || !Number.isFinite(hitData.ac)) return;\r\nlet userId = socketUtils.firstOwner(defender, true);\r\nlet choice = await dialogUtils.buttonDialog(\"Skin of Your Teeth\",\r\n    riskDialog(\"Skin of Your Teeth\", \"A split-second escape.\", \"fa-shield-alt\",\r\n        `<div style=\"padding:14px;text-align:center;background:#0003;border:1px solid #b58a4540;border-radius:8px;\"><div style=\"font-size:28px;color:#f6d99c;font-weight:700;\">+1d${die} AC</div><div style=\"font-size:12px;color:#cbbfa9;\">Against this attack only</div></div><p style=\"margin-bottom:0;\">You were hit by an attacker you can see. Spend your Reaction to increase your AC and potentially turn the hit into a miss.</p>`,\r\n        `Cost: 1 Reaction + 1 Risk Die<br>Risk Dice available: ${trigger.entity.system.uses.value}. The die is spent even if the attack still hits.`),\r\n    [[\"Use Reaction\", \"use\"], [\"Take Hit\", \"skip\"]], {userId});\r\nif (choice !== \"use\" || trigger.entity.system.uses.value < 1 || actorUtils.hasUsedReaction(defender)) return;\r\nlet roll = await rollUtils.rollDice(`1d${die}`, {entity: defender});\r\nawait genericUtils.update(trigger.entity, {\"system.uses.spent\": trigger.entity.system.uses.spent + 1});\r\nawait actorUtils.setReactionUsed(defender);\r\nawait roll.toMessage({speaker: ChatMessage.implementation.getSpeaker({actor: defender}), flavor: \"Skin of Your Teeth: AC bonus against this attack\"});\r\nworkflow.targetACModifiers.set(defender.uuid, (workflow.targetACModifiers.get(defender.uuid) ?? 0) + roll.total);\r\nhitData.ac += roll.total;\r\nhitData.acDisplay = String(hitData.ac);\r\nhitData.acTooltip = `${hitData.ac} (includes +${roll.total} from Skin of Your Teeth)`;\r\nif (workflow.attackTotal < hitData.ac) {\r\n    workflow.hitTargets.delete(trigger.token);\r\n    workflow.hitTargetsEC?.delete(trigger.token);\r\n    hitData.isHit = false;\r\n    hitData.hitClass = \"failure\";\r\n    hitData.hitSymbol = \"\\u274c\";\r\n    hitData.hitResultNumeric = workflow.attackTotal - hitData.ac;\r\n}\r\nawait workflow.displayHits(workflow.whisperAttackCard, true);\r\n\r\nfunction riskDialog(title, subtitle, icon, content, footer) {\r\n    return `<section style=\"background:linear-gradient(145deg,#11151d 0%,#211d20 60%,#30251c 100%);color:#eee8df;border:1px solid #a7864c;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0005;\">\r\n        <header style=\"display:flex;align-items:center;gap:14px;padding:20px 20px 16px;border-bottom:1px solid #b58a4540;\">\r\n            <div style=\"display:grid;place-items:center;flex:0 0 46px;height:46px;border:1px solid #c29a58;border-radius:50%;background:#d9a55215;color:#e9c37d;font-size:23px;\"><i class=\"fas ${icon}\" aria-hidden=\"true\"></i></div>\r\n            <div><div style=\"font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c6a46d;\">Gunslinger / Risk</div>\r\n            <h2 style=\"margin:4px 0 3px;border:0;color:#f5dfb5;font-family:Georgia,serif;font-size:23px;line-height:1.15;\">${title}</h2>\r\n            <div style=\"font-size:12px;color:#c1b5a3;\">${subtitle}</div></div>\r\n        </header>\r\n        <div style=\"padding:18px 20px;line-height:1.6;font-size:14px;\">${content}</div>\r\n        <footer style=\"padding:11px 20px;background:#0004;border-top:1px solid #b58a4530;color:#d3b887;font-size:12px;line-height:1.5;\">${footer}</footer>\r\n    </section>`;\r\n}\r\n"
+        },
+        {
+          "name": "Maverick Spirit: check",
+          "type": "check",
+          "pass": "bonus",
+          "priority": 90,
+          "macro": "let ability = trigger.config?.ability ?? trigger.saveId ?? trigger.checkId\r\n    ?? trigger.actor.system.skills[trigger.skillId]?.ability\r\n    ?? trigger.actor.system.tools[trigger.tool]?.ability;\r\nif (![\"int\", \"wis\", \"cha\"].includes(ability)) return;\r\nif (trigger.config?.hookNames?.includes(\"deathSave\")) return;\r\nlet level = trigger.actor.classes.gunslinger?.system.levels ?? 0;\r\nlet die = Number(trigger.actor.system.scale?.gunslinger?.risk?.faces);\r\nif (!Number.isInteger(die) || die < 2) return;\r\nif (level < 2 || !trigger.roll || trigger.entity.system.uses.value < 1) return;\r\nlet turnKey = game.combat?.started ? `${game.combat.uuid}:${game.combat.round}:${game.combat.turn}` : null;\r\nif (turnKey && trigger.entity.flags[\"chris-premades\"]?.riskMaverickTurn === turnKey) return;\r\nlet dc = trigger.roll.options.target;\r\nlet knownDC = dc !== undefined && dc !== null && dc !== \"\" && Number.isFinite(Number(dc));\r\nif (knownDC && trigger.roll.total >= Number(dc)) return;\r\nlet userId = socketUtils.firstOwner(trigger.actor, true);\r\nlet prompt = riskDialog(\"Maverick Spirit\", \"One more chance to change the outcome.\", \"fa-dice-d20\",\r\n    `<div style=\"text-align:center;padding:12px;background:#0003;border:1px solid #b58a4540;border-radius:8px;\">\r\n        <div style=\"font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#c9b796;\">Your final roll total</div>\r\n        <div style=\"font-size:48px;font-weight:700;line-height:1.15;color:#f6d99c;\">${trigger.roll.total}</div>\r\n        <div style=\"font-size:12px;color:#ddd0bb;\">All applied modifiers included.<br><strong>Do not add your modifiers again.</strong></div>\r\n    </div>\r\n    <p style=\"margin:16px 0 0;\">${knownDC\r\n        ? \"This roll failed. Spend one Risk Die to add <strong>1d\" + die + \"</strong>, potentially turning it into a success.\"\r\n        : \"<strong style=\\\"color:#f4c879;\\\">No DC was supplied.</strong> Only spend a die if the GM has confirmed this roll failed. Add <strong>1d\" + die + \"</strong> to the total above.\"}</p>`,\r\n    `Cost: 1 Risk Die &nbsp; / &nbsp; Available: ${trigger.entity.system.uses.value}<br>Once per turn. The die is spent even if the roll still fails.`);\r\nlet choice = await dialogUtils.buttonDialog(\"Maverick Spirit\", prompt,\r\n    [[\"Spend Risk Die\", \"spend\"], [\"Keep Roll\", \"skip\"]], {userId});\r\nif (choice !== \"spend\" || trigger.entity.system.uses.value < 1) return;\r\nif (turnKey && trigger.entity.flags[\"chris-premades\"]?.riskMaverickTurn === turnKey) return;\r\nlet result = await rollUtils.addToRoll(trigger.roll, `1d${die}`);\r\nlet updates = {\"system.uses.spent\": trigger.entity.system.uses.spent + 1};\r\nif (turnKey) updates[\"flags.chris-premades.riskMaverickTurn\"] = turnKey;\r\nawait genericUtils.update(trigger.entity, updates);\r\nreturn result;\r\n\r\nfunction riskDialog(title, subtitle, icon, content, footer) {\r\n    return `<section style=\"background:linear-gradient(145deg,#11151d 0%,#211d20 60%,#30251c 100%);color:#eee8df;border:1px solid #a7864c;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0005;\">\r\n        <header style=\"display:flex;align-items:center;gap:14px;padding:20px 20px 16px;border-bottom:1px solid #b58a4540;\">\r\n            <div style=\"display:grid;place-items:center;flex:0 0 46px;height:46px;border:1px solid #c29a58;border-radius:50%;background:#d9a55215;color:#e9c37d;font-size:23px;\"><i class=\"fas ${icon}\" aria-hidden=\"true\"></i></div>\r\n            <div><div style=\"font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c6a46d;\">Gunslinger / Risk</div>\r\n            <h2 style=\"margin:4px 0 3px;border:0;color:#f5dfb5;font-family:Georgia,serif;font-size:23px;line-height:1.15;\">${title}</h2>\r\n            <div style=\"font-size:12px;color:#c1b5a3;\">${subtitle}</div></div>\r\n        </header>\r\n        <div style=\"padding:18px 20px;line-height:1.6;font-size:14px;\">${content}</div>\r\n        <footer style=\"padding:11px 20px;background:#0004;border-top:1px solid #b58a4530;color:#d3b887;font-size:12px;line-height:1.5;\">${footer}</footer>\r\n    </section>`;\r\n}\r\n"
+        },
+        {
+          "name": "Maverick Spirit: save",
+          "type": "save",
+          "pass": "bonus",
+          "priority": 90,
+          "macro": "let ability = trigger.config?.ability ?? trigger.saveId ?? trigger.checkId\r\n    ?? trigger.actor.system.skills[trigger.skillId]?.ability\r\n    ?? trigger.actor.system.tools[trigger.tool]?.ability;\r\nif (![\"int\", \"wis\", \"cha\"].includes(ability)) return;\r\nif (trigger.config?.hookNames?.includes(\"deathSave\")) return;\r\nlet level = trigger.actor.classes.gunslinger?.system.levels ?? 0;\r\nlet die = Number(trigger.actor.system.scale?.gunslinger?.risk?.faces);\r\nif (!Number.isInteger(die) || die < 2) return;\r\nif (level < 2 || !trigger.roll || trigger.entity.system.uses.value < 1) return;\r\nlet turnKey = game.combat?.started ? `${game.combat.uuid}:${game.combat.round}:${game.combat.turn}` : null;\r\nif (turnKey && trigger.entity.flags[\"chris-premades\"]?.riskMaverickTurn === turnKey) return;\r\nlet dc = trigger.roll.options.target;\r\nlet knownDC = dc !== undefined && dc !== null && dc !== \"\" && Number.isFinite(Number(dc));\r\nif (knownDC && trigger.roll.total >= Number(dc)) return;\r\nlet userId = socketUtils.firstOwner(trigger.actor, true);\r\nlet prompt = riskDialog(\"Maverick Spirit\", \"One more chance to change the outcome.\", \"fa-dice-d20\",\r\n    `<div style=\"text-align:center;padding:12px;background:#0003;border:1px solid #b58a4540;border-radius:8px;\">\r\n        <div style=\"font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#c9b796;\">Your final roll total</div>\r\n        <div style=\"font-size:48px;font-weight:700;line-height:1.15;color:#f6d99c;\">${trigger.roll.total}</div>\r\n        <div style=\"font-size:12px;color:#ddd0bb;\">All applied modifiers included.<br><strong>Do not add your modifiers again.</strong></div>\r\n    </div>\r\n    <p style=\"margin:16px 0 0;\">${knownDC\r\n        ? \"This roll failed. Spend one Risk Die to add <strong>1d\" + die + \"</strong>, potentially turning it into a success.\"\r\n        : \"<strong style=\\\"color:#f4c879;\\\">No DC was supplied.</strong> Only spend a die if the GM has confirmed this roll failed. Add <strong>1d\" + die + \"</strong> to the total above.\"}</p>`,\r\n    `Cost: 1 Risk Die &nbsp; / &nbsp; Available: ${trigger.entity.system.uses.value}<br>Once per turn. The die is spent even if the roll still fails.`);\r\nlet choice = await dialogUtils.buttonDialog(\"Maverick Spirit\", prompt,\r\n    [[\"Spend Risk Die\", \"spend\"], [\"Keep Roll\", \"skip\"]], {userId});\r\nif (choice !== \"spend\" || trigger.entity.system.uses.value < 1) return;\r\nif (turnKey && trigger.entity.flags[\"chris-premades\"]?.riskMaverickTurn === turnKey) return;\r\nlet result = await rollUtils.addToRoll(trigger.roll, `1d${die}`);\r\nlet updates = {\"system.uses.spent\": trigger.entity.system.uses.spent + 1};\r\nif (turnKey) updates[\"flags.chris-premades.riskMaverickTurn\"] = turnKey;\r\nawait genericUtils.update(trigger.entity, updates);\r\nreturn result;\r\n\r\nfunction riskDialog(title, subtitle, icon, content, footer) {\r\n    return `<section style=\"background:linear-gradient(145deg,#11151d 0%,#211d20 60%,#30251c 100%);color:#eee8df;border:1px solid #a7864c;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0005;\">\r\n        <header style=\"display:flex;align-items:center;gap:14px;padding:20px 20px 16px;border-bottom:1px solid #b58a4540;\">\r\n            <div style=\"display:grid;place-items:center;flex:0 0 46px;height:46px;border:1px solid #c29a58;border-radius:50%;background:#d9a55215;color:#e9c37d;font-size:23px;\"><i class=\"fas ${icon}\" aria-hidden=\"true\"></i></div>\r\n            <div><div style=\"font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c6a46d;\">Gunslinger / Risk</div>\r\n            <h2 style=\"margin:4px 0 3px;border:0;color:#f5dfb5;font-family:Georgia,serif;font-size:23px;line-height:1.15;\">${title}</h2>\r\n            <div style=\"font-size:12px;color:#c1b5a3;\">${subtitle}</div></div>\r\n        </header>\r\n        <div style=\"padding:18px 20px;line-height:1.6;font-size:14px;\">${content}</div>\r\n        <footer style=\"padding:11px 20px;background:#0004;border-top:1px solid #b58a4530;color:#d3b887;font-size:12px;line-height:1.5;\">${footer}</footer>\r\n    </section>`;\r\n}\r\n"
+        },
+        {
+          "name": "Maverick Spirit: skill",
+          "type": "skill",
+          "pass": "bonus",
+          "priority": 90,
+          "macro": "let ability = trigger.config?.ability ?? trigger.saveId ?? trigger.checkId\r\n    ?? trigger.actor.system.skills[trigger.skillId]?.ability\r\n    ?? trigger.actor.system.tools[trigger.tool]?.ability;\r\nif (![\"int\", \"wis\", \"cha\"].includes(ability)) return;\r\nif (trigger.config?.hookNames?.includes(\"deathSave\")) return;\r\nlet level = trigger.actor.classes.gunslinger?.system.levels ?? 0;\r\nlet die = Number(trigger.actor.system.scale?.gunslinger?.risk?.faces);\r\nif (!Number.isInteger(die) || die < 2) return;\r\nif (level < 2 || !trigger.roll || trigger.entity.system.uses.value < 1) return;\r\nlet turnKey = game.combat?.started ? `${game.combat.uuid}:${game.combat.round}:${game.combat.turn}` : null;\r\nif (turnKey && trigger.entity.flags[\"chris-premades\"]?.riskMaverickTurn === turnKey) return;\r\nlet dc = trigger.roll.options.target;\r\nlet knownDC = dc !== undefined && dc !== null && dc !== \"\" && Number.isFinite(Number(dc));\r\nif (knownDC && trigger.roll.total >= Number(dc)) return;\r\nlet userId = socketUtils.firstOwner(trigger.actor, true);\r\nlet prompt = riskDialog(\"Maverick Spirit\", \"One more chance to change the outcome.\", \"fa-dice-d20\",\r\n    `<div style=\"text-align:center;padding:12px;background:#0003;border:1px solid #b58a4540;border-radius:8px;\">\r\n        <div style=\"font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#c9b796;\">Your final roll total</div>\r\n        <div style=\"font-size:48px;font-weight:700;line-height:1.15;color:#f6d99c;\">${trigger.roll.total}</div>\r\n        <div style=\"font-size:12px;color:#ddd0bb;\">All applied modifiers included.<br><strong>Do not add your modifiers again.</strong></div>\r\n    </div>\r\n    <p style=\"margin:16px 0 0;\">${knownDC\r\n        ? \"This roll failed. Spend one Risk Die to add <strong>1d\" + die + \"</strong>, potentially turning it into a success.\"\r\n        : \"<strong style=\\\"color:#f4c879;\\\">No DC was supplied.</strong> Only spend a die if the GM has confirmed this roll failed. Add <strong>1d\" + die + \"</strong> to the total above.\"}</p>`,\r\n    `Cost: 1 Risk Die &nbsp; / &nbsp; Available: ${trigger.entity.system.uses.value}<br>Once per turn. The die is spent even if the roll still fails.`);\r\nlet choice = await dialogUtils.buttonDialog(\"Maverick Spirit\", prompt,\r\n    [[\"Spend Risk Die\", \"spend\"], [\"Keep Roll\", \"skip\"]], {userId});\r\nif (choice !== \"spend\" || trigger.entity.system.uses.value < 1) return;\r\nif (turnKey && trigger.entity.flags[\"chris-premades\"]?.riskMaverickTurn === turnKey) return;\r\nlet result = await rollUtils.addToRoll(trigger.roll, `1d${die}`);\r\nlet updates = {\"system.uses.spent\": trigger.entity.system.uses.spent + 1};\r\nif (turnKey) updates[\"flags.chris-premades.riskMaverickTurn\"] = turnKey;\r\nawait genericUtils.update(trigger.entity, updates);\r\nreturn result;\r\n\r\nfunction riskDialog(title, subtitle, icon, content, footer) {\r\n    return `<section style=\"background:linear-gradient(145deg,#11151d 0%,#211d20 60%,#30251c 100%);color:#eee8df;border:1px solid #a7864c;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0005;\">\r\n        <header style=\"display:flex;align-items:center;gap:14px;padding:20px 20px 16px;border-bottom:1px solid #b58a4540;\">\r\n            <div style=\"display:grid;place-items:center;flex:0 0 46px;height:46px;border:1px solid #c29a58;border-radius:50%;background:#d9a55215;color:#e9c37d;font-size:23px;\"><i class=\"fas ${icon}\" aria-hidden=\"true\"></i></div>\r\n            <div><div style=\"font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c6a46d;\">Gunslinger / Risk</div>\r\n            <h2 style=\"margin:4px 0 3px;border:0;color:#f5dfb5;font-family:Georgia,serif;font-size:23px;line-height:1.15;\">${title}</h2>\r\n            <div style=\"font-size:12px;color:#c1b5a3;\">${subtitle}</div></div>\r\n        </header>\r\n        <div style=\"padding:18px 20px;line-height:1.6;font-size:14px;\">${content}</div>\r\n        <footer style=\"padding:11px 20px;background:#0004;border-top:1px solid #b58a4530;color:#d3b887;font-size:12px;line-height:1.5;\">${footer}</footer>\r\n    </section>`;\r\n}\r\n"
+        },
+        {
+          "name": "Maverick Spirit: toolCheck",
+          "type": "toolCheck",
+          "pass": "bonus",
+          "priority": 90,
+          "macro": "let ability = trigger.config?.ability ?? trigger.saveId ?? trigger.checkId\r\n    ?? trigger.actor.system.skills[trigger.skillId]?.ability\r\n    ?? trigger.actor.system.tools[trigger.tool]?.ability;\r\nif (![\"int\", \"wis\", \"cha\"].includes(ability)) return;\r\nif (trigger.config?.hookNames?.includes(\"deathSave\")) return;\r\nlet level = trigger.actor.classes.gunslinger?.system.levels ?? 0;\r\nlet die = Number(trigger.actor.system.scale?.gunslinger?.risk?.faces);\r\nif (!Number.isInteger(die) || die < 2) return;\r\nif (level < 2 || !trigger.roll || trigger.entity.system.uses.value < 1) return;\r\nlet turnKey = game.combat?.started ? `${game.combat.uuid}:${game.combat.round}:${game.combat.turn}` : null;\r\nif (turnKey && trigger.entity.flags[\"chris-premades\"]?.riskMaverickTurn === turnKey) return;\r\nlet dc = trigger.roll.options.target;\r\nlet knownDC = dc !== undefined && dc !== null && dc !== \"\" && Number.isFinite(Number(dc));\r\nif (knownDC && trigger.roll.total >= Number(dc)) return;\r\nlet userId = socketUtils.firstOwner(trigger.actor, true);\r\nlet prompt = riskDialog(\"Maverick Spirit\", \"One more chance to change the outcome.\", \"fa-dice-d20\",\r\n    `<div style=\"text-align:center;padding:12px;background:#0003;border:1px solid #b58a4540;border-radius:8px;\">\r\n        <div style=\"font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#c9b796;\">Your final roll total</div>\r\n        <div style=\"font-size:48px;font-weight:700;line-height:1.15;color:#f6d99c;\">${trigger.roll.total}</div>\r\n        <div style=\"font-size:12px;color:#ddd0bb;\">All applied modifiers included.<br><strong>Do not add your modifiers again.</strong></div>\r\n    </div>\r\n    <p style=\"margin:16px 0 0;\">${knownDC\r\n        ? \"This roll failed. Spend one Risk Die to add <strong>1d\" + die + \"</strong>, potentially turning it into a success.\"\r\n        : \"<strong style=\\\"color:#f4c879;\\\">No DC was supplied.</strong> Only spend a die if the GM has confirmed this roll failed. Add <strong>1d\" + die + \"</strong> to the total above.\"}</p>`,\r\n    `Cost: 1 Risk Die &nbsp; / &nbsp; Available: ${trigger.entity.system.uses.value}<br>Once per turn. The die is spent even if the roll still fails.`);\r\nlet choice = await dialogUtils.buttonDialog(\"Maverick Spirit\", prompt,\r\n    [[\"Spend Risk Die\", \"spend\"], [\"Keep Roll\", \"skip\"]], {userId});\r\nif (choice !== \"spend\" || trigger.entity.system.uses.value < 1) return;\r\nif (turnKey && trigger.entity.flags[\"chris-premades\"]?.riskMaverickTurn === turnKey) return;\r\nlet result = await rollUtils.addToRoll(trigger.roll, `1d${die}`);\r\nlet updates = {\"system.uses.spent\": trigger.entity.system.uses.spent + 1};\r\nif (turnKey) updates[\"flags.chris-premades.riskMaverickTurn\"] = turnKey;\r\nawait genericUtils.update(trigger.entity, updates);\r\nreturn result;\r\n\r\nfunction riskDialog(title, subtitle, icon, content, footer) {\r\n    return `<section style=\"background:linear-gradient(145deg,#11151d 0%,#211d20 60%,#30251c 100%);color:#eee8df;border:1px solid #a7864c;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0005;\">\r\n        <header style=\"display:flex;align-items:center;gap:14px;padding:20px 20px 16px;border-bottom:1px solid #b58a4540;\">\r\n            <div style=\"display:grid;place-items:center;flex:0 0 46px;height:46px;border:1px solid #c29a58;border-radius:50%;background:#d9a55215;color:#e9c37d;font-size:23px;\"><i class=\"fas ${icon}\" aria-hidden=\"true\"></i></div>\r\n            <div><div style=\"font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c6a46d;\">Gunslinger / Risk</div>\r\n            <h2 style=\"margin:4px 0 3px;border:0;color:#f5dfb5;font-family:Georgia,serif;font-size:23px;line-height:1.15;\">${title}</h2>\r\n            <div style=\"font-size:12px;color:#c1b5a3;\">${subtitle}</div></div>\r\n        </header>\r\n        <div style=\"padding:18px 20px;line-height:1.6;font-size:14px;\">${content}</div>\r\n        <footer style=\"padding:11px 20px;background:#0004;border-top:1px solid #b58a4530;color:#d3b887;font-size:12px;line-height:1.5;\">${footer}</footer>\r\n    </section>`;\r\n}\r\n"
+        }
+      ]
+    }
+  },
+  "folder": "e201bffcff541fc9",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "_id": "64m1J325HzLX2UIW",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!64m1J325HzLX2UIW"
+}

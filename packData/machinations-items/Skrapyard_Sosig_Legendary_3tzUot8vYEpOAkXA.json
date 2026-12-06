@@ -1,0 +1,116 @@
+{
+  "_id": "3tzUot8vYEpOAkXA",
+  "name": "Skrapyard Sosig (Legendary)",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "damageSkraSosLeg": {
+        "_id": "damageSkraSosLeg",
+        "type": "utility",
+        "name": "Share Meal",
+        "activation": {
+          "type": "minute",
+          "value": 10,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "duration": {
+          "value": "8",
+          "units": "hour",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "autoDestroy": true,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "skrapyard-sosig-legendary",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200000,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "food",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "skrapyardSosigLegendary",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmLegendarySkrapyardSosig"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "feyEggSpell": "Compendium.motos-meticulous-machinations.machinations-spells.Item.UqnHBQ0u0S01GTKF"
+    }
+  },
+  "img": "icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 400000,
+  "effects": [],
+  "_key": "!items!3tzUot8vYEpOAkXA"
+}

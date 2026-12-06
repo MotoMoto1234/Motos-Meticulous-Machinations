@@ -1,0 +1,150 @@
+{
+  "_id": "b3jntMKhGmgmYnht",
+  "name": "Dust of Deliciousness",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "a4b831eb23f9738c",
+      "type": "base",
+      "name": "Dulled Senses",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [
+        {
+          "key": "system.abilities.wis.check.roll.mode",
+          "value": "-1",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "system.abilities.wis.save.roll.mode",
+          "value": "-1",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_key": "!items.effects!b3jntMKhGmgmYnht.a4b831eb23f9738c"
+    }
+  ],
+  "system": {
+    "activities": {
+      "utilityDusOfDelI": {
+        "_id": "utilityDusOfDelI",
+        "name": "Eat Seasoned Food",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": 5,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "a4b831eb23f9738c",
+            "onSave": false
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "6",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "dust-of-deliciousness",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "dustOfDeliciousness",
+        "version": "1.0",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {}
+  },
+  "img": "icons/tools/laboratory/bowl-powder-red.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 3700000,
+  "_key": "!items!b3jntMKhGmgmYnht"
+}

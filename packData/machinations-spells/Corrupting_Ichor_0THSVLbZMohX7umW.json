@@ -1,0 +1,362 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "ichorSpellCast01": {
+        "type": "attack",
+        "_id": "ichorSpellCast01",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "viVRa733ciaWdrSO",
+            "level": {}
+          }
+        ],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "attack": {
+          "ability": "spellcasting",
+          "bonus": "",
+          "critical": {},
+          "flat": false,
+          "type": {
+            "value": "ranged",
+            "classification": "spell"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "number": 2,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "necrotic"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ],
+          "critical": {},
+          "includeBase": true
+        },
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "",
+        "otherActivityAsParentType": true,
+        "attackMode": "oneHanded",
+        "ammunition": "",
+        "otherActivityUuid": "",
+        "attackRollPerTarget": "default",
+        "fumbleThreshold": 1,
+        "name": "Corrupting Ichor"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "corrupting-ichor",
+    "source": {
+      "page": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "0",
+      "units": "perm"
+    },
+    "level": 1,
+    "materials": {
+      "value": "some phlegm",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "somatic",
+      "material"
+    ],
+    "range": {
+      "value": "60",
+      "units": "ft"
+    },
+    "school": "nec",
+    "target": {
+      "affects": {
+        "count": "1",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "prepared": 0
+  },
+  "effects": [
+    {
+      "name": "Corrupting Ichor",
+      "img": "icons/magic/acid/projectile-faceted-glob.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "viVRa733ciaWdrSO",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "healing",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.OverTime",
+          "mode": 5,
+          "value": "turn=start,damageRoll=(@spellLevel)d4,damageType=necrotic,saveMagic=true,allowIncapacitated=true,fastForwardDamage=true,autoRollDamage=true,killAnim=true,name=Corrupting Ichor - Ongoing",
+          "priority": 20
+        }
+      ],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "combat": null,
+        "seconds": 99999,
+        "rounds": 999,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "showIcon": true,
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "overtime": {
+            "permanent": true
+          }
+        },
+        "chris-premades": {
+          "info": {
+            "identifier": "corruptingIchorCoating"
+          },
+          "embeddedMacros": [
+            {
+              "name": "Explain Ichor and Add Action",
+              "type": "effect",
+              "pass": "created",
+              "priority": 50,
+              "macro": "let ichorIdentifier = \"corruptingIchorCoating\";\nlet ichorEffects = victim => actorUtils.getEffects(victim).filter(effect => !effect.disabled && !effect.isSuppressed && effect.flags[\"chris-premades\"]?.info?.identifier === ichorIdentifier);\nlet ichorEscape = value => foundry.utils.escapeHTML(String(value ?? \"\"));\nfunction ichorPanel(title, body) {\n    return `<style>\n    .application:has(.ichor-dialog){width:min(490px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.ichor-dialog) .window-content{overflow:auto;min-width:0}\n    .application:has(.ichor-dialog) :is(label,p,button,.form-group){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n    .application:has(.ichor-dialog) button.form-button{height:auto;min-height:42px;padding:9px}\n    </style><section class=\"ichor-dialog\" style=\"padding:20px;border:1px solid #8d9953;border-radius:14px;background:radial-gradient(ellipse at top right,#465131,#202621 60%,#111716);color:#e8edd9;line-height:1.55\">\n    <small style=\"letter-spacing:3px;color:#b6c977\">CORRUPTING ICHOR</small><h2 style=\"color:#d9e99a;border:0;margin:12px 0\">${title}</h2>${body}</section>`;\n}\nfunction ichorExplanation(effect) {\n    let value = effect.changes.find(change => change.key === \"flags.midi-qol.OverTime\")?.value ?? \"\";\n    let formula = value.match(/damageRoll=([^,\\n]+)/)?.[1] ?? \"the spell's ongoing\";\n    return `<p>The clinging ichor deals <strong>${ichorEscape(formula)} Necrotic damage at the start of each of your turns</strong>. Upcasting increases this damage for every turn the coating remains.</p>\n    <p><strong>Hit Points you regain are halved</strong> until the ichor is removed. Temporary Hit Points are unaffected.</p>\n    <p>Use <strong>your Action</strong> to wipe it off. No check or saving throw is required. Removing it stops future damage and restores normal healing; it does not undo damage already taken.</p>`;\n}\nlet ichorDialog = (victim, title, body, choices, options = {}) => {\n    const prompts = game.modules.get(\"motos-meticulous-machinations\")?.api?.prompts;\n    if (prompts) return prompts.buttons(prompts.promptSession(victim, options.valid), \"Corrupting Ichor - \" + title, ichorPanel(title, body), choices, options);\n    return dialogUtils.buttonDialog(\"Corrupting Ichor - \" + title, ichorPanel(title, body), choices, {userId: socketUtils.firstOwner(victim, true)});\n};\nlet ichorCannotAct = victim => victim.system.attributes.hp?.value === 0 || [\"incapacitated\", \"unconscious\", \"paralyzed\", \"stunned\", \"petrified\", \"dead\"].some(status => victim.statuses.has(status));\nasync function ichorRemove(victim) {\n    let effects = ichorEffects(victim);\n    if (!effects.length || ichorCannotAct(victim)) return;\n    if (game.combat?.started) await genericUtils.update(victim, {\"flags.midi-qol.actions.action\": true});\n    await genericUtils.deleteEmbeddedDocuments(victim, \"ActiveEffect\", effects.map(effect => effect.id));\n    await ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor: victim}),\n        content: `<p><strong>${ichorEscape(victim.name)}</strong> uses their Action to wipe off the Corrupting Ichor. Its ongoing damage and healing reduction end.</p>`});\n}\n\nlet ichorHelperData = {\"name\":\"Wipe Off Ichor\",\"type\":\"feat\",\"img\":\"icons/magic/acid/projectile-faceted-glob.webp\",\"effects\":[],\"system\":{\"description\":{\"value\":\"\",\"chat\":\"\"},\"type\":{\"value\":\"feat\"},\"activities\":{\"ichorWipeAction1\":{\"_id\":\"ichorWipeAction1\",\"name\":\"Wipe Off Ichor\",\"type\":\"utility\",\"activation\":{\"type\":\"action\",\"value\":1,\"override\":true},\"consumption\":{\"spellSlot\":false,\"targets\":[]},\"duration\":{\"units\":\"inst\",\"override\":true},\"range\":{\"units\":\"self\",\"override\":true},\"target\":{\"affects\":{\"type\":\"self\",\"choice\":false},\"template\":{},\"override\":true,\"prompt\":false},\"effects\":[],\"roll\":{\"prompt\":false,\"visible\":false},\"midiProperties\":{\"confirmTargets\":\"never\",\"otherActivityCompatible\":false}}}},\"flags\":{\"chris-premades\":{\"info\":{\"identifier\":\"wipeOffCorruptingIchor\",\"version\":\"1.1\"},\"embeddedMacros\":[{\"name\":\"Confirm Wiping Off Ichor\",\"type\":\"midi-item\",\"pass\":\"preItemRoll\",\"priority\":50,\"macro\":\"let ichorIdentifier = \\\"corruptingIchorCoating\\\";\\nlet ichorEffects = victim => actorUtils.getEffects(victim).filter(effect => !effect.disabled && !effect.isSuppressed && effect.flags[\\\"chris-premades\\\"]?.info?.identifier === ichorIdentifier);\\nlet ichorEscape = value => foundry.utils.escapeHTML(String(value ?? \\\"\\\"));\\nfunction ichorPanel(title, body) {\\n    return `<style>\\n    .application:has(.ichor-dialog){width:min(490px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.ichor-dialog) .window-content{overflow:auto;min-width:0}\\n    .application:has(.ichor-dialog) :is(label,p,button,.form-group){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\\n    .application:has(.ichor-dialog) button.form-button{height:auto;min-height:42px;padding:9px}\\n    </style><section class=\\\"ichor-dialog\\\" style=\\\"padding:20px;border:1px solid #8d9953;border-radius:14px;background:radial-gradient(ellipse at top right,#465131,#202621 60%,#111716);color:#e8edd9;line-height:1.55\\\">\\n    <small style=\\\"letter-spacing:3px;color:#b6c977\\\">CORRUPTING ICHOR</small><h2 style=\\\"color:#d9e99a;border:0;margin:12px 0\\\">${title}</h2>${body}</section>`;\\n}\\nfunction ichorExplanation(effect) {\\n    let value = effect.changes.find(change => change.key === \\\"flags.midi-qol.OverTime\\\")?.value ?? \\\"\\\";\\n    let formula = value.match(/damageRoll=([^,\\\\n]+)/)?.[1] ?? \\\"the spell's ongoing\\\";\\n    return `<p>The clinging ichor deals <strong>${ichorEscape(formula)} Necrotic damage at the start of each of your turns</strong>. Upcasting increases this damage for every turn the coating remains.</p>\\n    <p><strong>Hit Points you regain are halved</strong> until the ichor is removed. Temporary Hit Points are unaffected.</p>\\n    <p>Use <strong>your Action</strong> to wipe it off. No check or saving throw is required. Removing it stops future damage and restores normal healing; it does not undo damage already taken.</p>`;\\n}\\nlet ichorDialog = (victim, title, body, choices, options = {}) => {\\n    const prompts = game.modules.get(\\\"motos-meticulous-machinations\\\")?.api?.prompts;\\n    if (prompts) return prompts.buttons(prompts.promptSession(victim, options.valid), \\\"Corrupting Ichor - \\\" + title, ichorPanel(title, body), choices, options);\\n    return dialogUtils.buttonDialog(\\\"Corrupting Ichor - \\\" + title, ichorPanel(title, body), choices, {userId: socketUtils.firstOwner(victim, true)});\\n};\\nlet ichorCannotAct = victim => victim.system.attributes.hp?.value === 0 || [\\\"incapacitated\\\", \\\"unconscious\\\", \\\"paralyzed\\\", \\\"stunned\\\", \\\"petrified\\\", \\\"dead\\\"].some(status => victim.statuses.has(status));\\nasync function ichorRemove(victim) {\\n    let effects = ichorEffects(victim);\\n    if (!effects.length || ichorCannotAct(victim)) return;\\n    if (game.combat?.started) await genericUtils.update(victim, {\\\"flags.midi-qol.actions.action\\\": true});\\n    await genericUtils.deleteEmbeddedDocuments(victim, \\\"ActiveEffect\\\", effects.map(effect => effect.id));\\n    await ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor: victim}),\\n        content: `<p><strong>${ichorEscape(victim.name)}</strong> uses their Action to wipe off the Corrupting Ichor. Its ongoing damage and healing reduction end.</p>`});\\n}\\n\\nlet victim = workflow.actor;\\nif (!ichorEffects(victim).length) {\\n    ui.notifications.info(\\\"There is no Corrupting Ichor to wipe off.\\\");\\n    return true;\\n}\\nif (ichorCannotAct(victim)) {\\n    ui.notifications.warn(\\\"Your current condition prevents using an Action to wipe off the ichor.\\\");\\n    return true;\\n}\\nlet spent = !!victim.flags[\\\"midi-qol\\\"]?.actions?.action;\\nlet choice = await ichorDialog(victim, \\\"Wipe It Off\\\", \\\"<p>Use <strong>your Action</strong> to remove the ichor automatically, ending its ongoing damage and healing reduction.</p>\\\"\\n    + (spent ? \\\"<p><strong>Your Action is already marked as spent.</strong> Continue only if you have an additional Action available.</p>\\\" : \\\"<p>Confirm you can take this Action now. No roll is required.</p>\\\"),\\n    [[spent ? \\\"Use My Additional Action\\\" : \\\"Use My Action\\\", \\\"wipe\\\"], [\\\"Cancel\\\", \\\"cancel\\\"]]);\\nif (choice !== \\\"wipe\\\") return true;\\nif (workflow.aborted || !ichorEffects(victim).length || ichorCannotAct(victim) || (!spent && victim.flags[\\\"midi-qol\\\"]?.actions?.action)) return true;\\nworkflow.ichorRemovalApproved = true;\\n\"},{\"name\":\"Wipe Off Ichor\",\"type\":\"midi-item\",\"pass\":\"rollFinished\",\"priority\":50,\"macro\":\"let ichorIdentifier = \\\"corruptingIchorCoating\\\";\\nlet ichorEffects = victim => actorUtils.getEffects(victim).filter(effect => !effect.disabled && !effect.isSuppressed && effect.flags[\\\"chris-premades\\\"]?.info?.identifier === ichorIdentifier);\\nlet ichorEscape = value => foundry.utils.escapeHTML(String(value ?? \\\"\\\"));\\nfunction ichorPanel(title, body) {\\n    return `<style>\\n    .application:has(.ichor-dialog){width:min(490px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.ichor-dialog) .window-content{overflow:auto;min-width:0}\\n    .application:has(.ichor-dialog) :is(label,p,button,.form-group){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\\n    .application:has(.ichor-dialog) button.form-button{height:auto;min-height:42px;padding:9px}\\n    </style><section class=\\\"ichor-dialog\\\" style=\\\"padding:20px;border:1px solid #8d9953;border-radius:14px;background:radial-gradient(ellipse at top right,#465131,#202621 60%,#111716);color:#e8edd9;line-height:1.55\\\">\\n    <small style=\\\"letter-spacing:3px;color:#b6c977\\\">CORRUPTING ICHOR</small><h2 style=\\\"color:#d9e99a;border:0;margin:12px 0\\\">${title}</h2>${body}</section>`;\\n}\\nfunction ichorExplanation(effect) {\\n    let value = effect.changes.find(change => change.key === \\\"flags.midi-qol.OverTime\\\")?.value ?? \\\"\\\";\\n    let formula = value.match(/damageRoll=([^,\\\\n]+)/)?.[1] ?? \\\"the spell's ongoing\\\";\\n    return `<p>The clinging ichor deals <strong>${ichorEscape(formula)} Necrotic damage at the start of each of your turns</strong>. Upcasting increases this damage for every turn the coating remains.</p>\\n    <p><strong>Hit Points you regain are halved</strong> until the ichor is removed. Temporary Hit Points are unaffected.</p>\\n    <p>Use <strong>your Action</strong> to wipe it off. No check or saving throw is required. Removing it stops future damage and restores normal healing; it does not undo damage already taken.</p>`;\\n}\\nlet ichorDialog = (victim, title, body, buttons) => dialogUtils.buttonDialog(\\\"Corrupting Ichor - \\\" + title, ichorPanel(title, body), buttons, {userId: socketUtils.firstOwner(victim, true)});\\nlet ichorCannotAct = victim => victim.system.attributes.hp?.value === 0 || [\\\"incapacitated\\\", \\\"unconscious\\\", \\\"paralyzed\\\", \\\"stunned\\\", \\\"petrified\\\", \\\"dead\\\"].some(status => victim.statuses.has(status));\\nasync function ichorRemove(victim) {\\n    let effects = ichorEffects(victim);\\n    if (!effects.length || ichorCannotAct(victim)) return;\\n    if (game.combat?.started) await genericUtils.update(victim, {\\\"flags.midi-qol.actions.action\\\": true});\\n    await genericUtils.deleteEmbeddedDocuments(victim, \\\"ActiveEffect\\\", effects.map(effect => effect.id));\\n    await ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor: victim}),\\n        content: `<p><strong>${ichorEscape(victim.name)}</strong> uses their Action to wipe off the Corrupting Ichor. Its ongoing damage and healing reduction end.</p>`});\\n}\\n\\nif (workflow.aborted || !workflow.ichorRemovalApproved) return;\\nawait ichorRemove(workflow.actor);\\n\"}]}}};\nlet coating = trigger.entity;\nlet victim = coating.parent;\nif (!ichorEffects(victim).some(effect => effect.id === coating.id)) return;\nlet helper = foundry.utils.deepClone(ichorHelperData);\nhelper.flags[\"chris-premades\"].ichorEffectUuid = coating.uuid;\nawait itemUtils.createItems(victim, [helper], {parentEntity: coating});\nvoid ichorDialog(victim, \"It Clings to Your Flesh\", ichorExplanation(coating)\n    + \"<p>A temporary <strong>Wipe Off Ichor</strong> activity is available on your sheet. You will also receive an action offer after each turn-start damage roll.</p>\", [[\"Understood\", \"ok\"]], {notice: true}).catch(error => console.error(\"Corrupting Ichor notice\", error));\n"
+            },
+            {
+              "name": "Offer Wiping After Ichor Damage",
+              "type": "midi-actor",
+              "pass": "targetRollFinished",
+              "priority": 50,
+              "macro": "let ichorIdentifier = \"corruptingIchorCoating\";\nlet ichorEffects = victim => actorUtils.getEffects(victim).filter(effect => !effect.disabled && !effect.isSuppressed && effect.flags[\"chris-premades\"]?.info?.identifier === ichorIdentifier);\nlet ichorEscape = value => foundry.utils.escapeHTML(String(value ?? \"\"));\nfunction ichorPanel(title, body) {\n    return `<style>\n    .application:has(.ichor-dialog){width:min(490px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.ichor-dialog) .window-content{overflow:auto;min-width:0}\n    .application:has(.ichor-dialog) :is(label,p,button,.form-group){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n    .application:has(.ichor-dialog) button.form-button{height:auto;min-height:42px;padding:9px}\n    </style><section class=\"ichor-dialog\" style=\"padding:20px;border:1px solid #8d9953;border-radius:14px;background:radial-gradient(ellipse at top right,#465131,#202621 60%,#111716);color:#e8edd9;line-height:1.55\">\n    <small style=\"letter-spacing:3px;color:#b6c977\">CORRUPTING ICHOR</small><h2 style=\"color:#d9e99a;border:0;margin:12px 0\">${title}</h2>${body}</section>`;\n}\nfunction ichorExplanation(effect) {\n    let value = effect.changes.find(change => change.key === \"flags.midi-qol.OverTime\")?.value ?? \"\";\n    let formula = value.match(/damageRoll=([^,\\n]+)/)?.[1] ?? \"the spell's ongoing\";\n    return `<p>The clinging ichor deals <strong>${ichorEscape(formula)} Necrotic damage at the start of each of your turns</strong>. Upcasting increases this damage for every turn the coating remains.</p>\n    <p><strong>Hit Points you regain are halved</strong> until the ichor is removed. Temporary Hit Points are unaffected.</p>\n    <p>Use <strong>your Action</strong> to wipe it off. No check or saving throw is required. Removing it stops future damage and restores normal healing; it does not undo damage already taken.</p>`;\n}\nlet ichorDialog = (victim, title, body, choices, options = {}) => {\n    const prompts = game.modules.get(\"motos-meticulous-machinations\")?.api?.prompts;\n    if (prompts) return prompts.buttons(prompts.promptSession(victim, options.valid), \"Corrupting Ichor - \" + title, ichorPanel(title, body), choices, options);\n    return dialogUtils.buttonDialog(\"Corrupting Ichor - \" + title, ichorPanel(title, body), choices, {userId: socketUtils.firstOwner(victim, true)});\n};\nlet ichorCannotAct = victim => victim.system.attributes.hp?.value === 0 || [\"incapacitated\", \"unconscious\", \"paralyzed\", \"stunned\", \"petrified\", \"dead\"].some(status => victim.statuses.has(status));\nasync function ichorRemove(victim) {\n    let effects = ichorEffects(victim);\n    if (!effects.length || ichorCannotAct(victim)) return;\n    if (game.combat?.started) await genericUtils.update(victim, {\"flags.midi-qol.actions.action\": true});\n    await genericUtils.deleteEmbeddedDocuments(victim, \"ActiveEffect\", effects.map(effect => effect.id));\n    await ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor: victim}),\n        content: `<p><strong>${ichorEscape(victim.name)}</strong> uses their Action to wipe off the Corrupting Ichor. Its ongoing damage and healing reduction end.</p>`});\n}\n\nif (workflow.aborted || !workflow.workflowOptions?.isOverTime || workflow.item.name !== \"Corrupting Ichor - Ongoing\") return;\nlet coating = trigger.entity;\nlet victim = coating.parent;\nif (!ichorEffects(victim).some(effect => effect.id === coating.id)) return;\nif (coating.flags[\"chris-premades\"]?.ichorPromptWorkflow === workflow.id) return;\nawait genericUtils.update(coating, {\"flags.chris-premades.ichorPromptWorkflow\": workflow.id});\nlet combat = trigger.token?.combatant?.combat ?? game.combat;\nlet turn = combat?.started ? `${combat.uuid}:${combat.round}:${combat.turn}` : null;\nlet unavailable = ichorCannotAct(victim);\nlet spent = !!victim.flags[\"midi-qol\"]?.actions?.action;\nlet activeTurn = !combat?.started || combat.combatant?.actor?.uuid === victim.uuid;\nlet buttons = [[\"Keep My Action / Decide Later\", \"later\"]];\nif (!unavailable && !spent && activeTurn) buttons.unshift([\"Use My Action to Wipe It Off\", \"wipe\"]);\nlet note = unavailable ? \"Your current condition prevents taking an Action.\"\n    : spent ? \"Midi-QOL currently marks your Action as spent. Use the sheet activity if an additional Action becomes available.\"\n        : !activeTurn ? \"It is no longer your turn. Use the sheet activity when you can take an Action.\"\n            : \"Accepting spends your Action for this turn.\";\nif (unavailable || spent || !activeTurn) return;\nlet choice = await ichorDialog(victim, \"Scrape Away the Corruption\", ichorExplanation(coating)\n    + `<p><strong>The turn-start damage has already been rolled.</strong> ${note}</p>`, buttons, {valid: () => !workflow.aborted && ichorEffects(victim).some(effect => effect.id === coating.id) && (!turn || (combat.started && [combat.uuid, combat.round, combat.turn].join(\":\") === turn))});\nif (choice !== \"wipe\" || !ichorEffects(victim).length || ichorCannotAct(victim)) return;\nif (turn && (!combat.started || `${combat.uuid}:${combat.round}:${combat.turn}` !== turn)) return;\nif (victim.flags[\"midi-qol\"]?.actions?.action) return;\nawait ichorRemove(victim);\n"
+            }
+          ]
+        }
+      },
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!0THSVLbZMohX7umW.viVRa733ciaWdrSO"
+    }
+  ],
+  "name": "Corrupting Ichor",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "corruptingIchor",
+        "version": "1.3",
+        "rules": "legacy",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "corruptingIchorAttack": "ichorSpellCast01"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Ichor Projectile",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "projectileAnimation",
+          "label": "Ichor Projectile Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.eldritch_blast.dark_green",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "projectileAnimation": "jb2a.eldritch_blast.dark_green"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Ichor Projectile",
+          "type": "midi-item",
+          "pass": "attackRollComplete",
+          "priority": 50,
+          "macro": "if (!itemUtils.getConfig(workflow.item, \"playAnimation\") || !workflow.token) return;\nlet file = String(itemUtils.getConfig(workflow.item, \"projectileAnimation\") || \"jb2a.eldritch_blast.dark_green\").trim();\ntry {\n    if (file.startsWith(\"jb2a.\") && !Sequencer.Database.entryExists(file)) {\n        console.warn(\"Corrupting Ichor animation is unavailable:\", file);\n        return;\n    }\n    for (let target of workflow.targets) {\n        await new Sequence().effect().file(file).atLocation(workflow.token).stretchTo(target)\n            .missed(!workflow.hitTargets.has(target)).play();\n    }\n} catch (error) { console.warn(\"Corrupting Ichor animation\", error); }\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/acid/projectile-faceted-glob.webp",
+  "folder": "66d212b9e6a813e2",
+  "_id": "0THSVLbZMohX7umW",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!0THSVLbZMohX7umW"
+}

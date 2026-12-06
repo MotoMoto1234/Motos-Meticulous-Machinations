@@ -1,0 +1,134 @@
+{
+  "_id": "zD1ZX2Ibxf8Xpj6m",
+  "name": "Healing Gas",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "vh0hynJ7Vv1JPDny": {
+        "_id": "vh0hynJ7Vv1JPDny",
+        "name": "Toss",
+        "type": "heal",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "special": ""
+          },
+          "template": {
+            "type": "sphere",
+            "size": "5",
+            "units": "ft",
+            "count": "1"
+          }
+        },
+        "range": {
+          "value": 60,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [],
+        "healing": {
+          "custom": {
+            "enabled": true,
+            "formula": "1d4 + 1"
+          },
+          "types": [
+            "healing"
+          ]
+        },
+        "midiProperties": {
+          "autoTargetType": "any",
+          "autoTargetAction": "always",
+          "confirmTargets": "never"
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "healing-gas",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "healingGas",
+        "version": "1.2",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "healingGasToss": "vh0hynJ7Vv1JPDny"
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 11500000,
+  "_key": "!items!zD1ZX2Ibxf8Xpj6m"
+}

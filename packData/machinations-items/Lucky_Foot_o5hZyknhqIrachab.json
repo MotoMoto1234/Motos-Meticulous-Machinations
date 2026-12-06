@@ -1,0 +1,124 @@
+{
+  "_id": "o5hZyknhqIrachab",
+  "name": "Lucky Foot",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "utilityLuckyFoot": {
+        "_id": "utilityLuckyFoot",
+        "name": "Reroll a Natural 1 on a Check or Save",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "lucky-foot",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "luckyFoot",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonLuckyFoot"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Reroll a Natural 1 on a Check or Save",
+        "seconds": 0,
+        "action": "special",
+        "special": "luckyFoot",
+        "roll": "1d20",
+        "message": "For an off-sheet check or save, replace the original die and retain its modifiers.",
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/commodities/flowers/clover.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 150000,
+  "effects": [],
+  "_key": "!items!o5hZyknhqIrachab"
+}

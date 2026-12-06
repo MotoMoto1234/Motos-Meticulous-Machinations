@@ -1,0 +1,214 @@
+{
+  "_id": "xCKrxlBVsTQNADRc",
+  "name": "Scroll of Titan Summoning",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "cc54d1b3a8af3ad5": {
+        "_id": "cc54d1b3a8af3ad5",
+        "type": "summon",
+        "name": "Summon Titan",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "space"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "value": 1,
+          "units": "mi",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": [],
+        "profiles": [
+          {
+            "_id": "1c9b997d21ac42cc",
+            "name": "Tarrasque",
+            "count": "1",
+            "uuid": "Compendium.dnd5e.actors24.Actor.mmTarrasque00000"
+          },
+          {
+            "_id": "609a4ecb42c5aa32",
+            "name": "Kraken",
+            "count": "1",
+            "uuid": "Compendium.dnd5e.actors24.Actor.mmKraken00000000"
+          }
+        ],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        }
+      },
+      "5950c5135a6902db": {
+        "_id": "5950c5135a6902db",
+        "type": "utility",
+        "name": "Set Named Titan",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": []
+      },
+      "f1984d3740ecfbf7": {
+        "_id": "f1984d3740ecfbf7",
+        "type": "utility",
+        "name": "Read in Unsuitable Space (Wastes Scroll)",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "1",
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "scroll-of-titan-summoning",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "scroll",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "scrollOfTitanSummoning",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmLegendaryScrollOfTitanSummoning"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/sundries/scrolls/scroll-bound-gold.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 10340625,
+  "effects": [],
+  "_key": "!items!xCKrxlBVsTQNADRc"
+}

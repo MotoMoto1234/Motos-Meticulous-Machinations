@@ -1,0 +1,123 @@
+{
+  "_id": "NraPFz6kmCHZ6WDl",
+  "name": "Hideaway Vase",
+  "type": "container",
+  "effects": [
+    {
+      "_id": "99610dc813f71848",
+      "name": "Inside Hideaway Vase",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "img": "icons/containers/kitchenware/vase-clay-etched-brown.webp",
+      "duration": {},
+      "statuses": [
+        "blinded"
+      ],
+      "changes": [
+        {
+          "key": "system.attributes.movement.walk",
+          "mode": 5,
+          "value": "0",
+          "priority": 99
+        },
+        {
+          "key": "system.attributes.movement.fly",
+          "mode": 5,
+          "value": "0",
+          "priority": 99
+        },
+        {
+          "key": "system.attributes.movement.swim",
+          "mode": 5,
+          "value": "0",
+          "priority": 99
+        },
+        {
+          "key": "system.attributes.movement.climb",
+          "mode": 5,
+          "value": "0",
+          "priority": 99
+        },
+        {
+          "key": "system.attributes.movement.burrow",
+          "mode": 5,
+          "value": "0",
+          "priority": 99
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "multi"
+        }
+      },
+      "_key": "!items.effects!NraPFz6kmCHZ6WDl.99610dc813f71848"
+    }
+  ],
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "hideaway-vase",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 15,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "currency": {
+      "pp": 0,
+      "gp": 0,
+      "ep": 0,
+      "sp": 0,
+      "cp": 0
+    },
+    "capacity": {
+      "volume": {
+        "units": "cubicFoot"
+      },
+      "weight": {
+        "units": "lb"
+      }
+    },
+    "properties": [
+      "mgc"
+    ]
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "motos-meticulous-machinations": {
+      "hideawayVase": "99610dc813f71848"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "hideawayVase",
+        "version": "1.0",
+        "rules": "legacy"
+      }
+    }
+  },
+  "img": "icons/containers/kitchenware/vase-clay-etched-brown.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 15900000,
+  "_key": "!items!NraPFz6kmCHZ6WDl"
+}

@@ -1,0 +1,89 @@
+{
+  "_id": "9GUq7nSmFoerWnHd",
+  "name": "Winged Crossbow Bolts",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "20d0ca486d5921b5",
+      "type": "base",
+      "name": "Winged Ammunition",
+      "transfer": true,
+      "disabled": false,
+      "changes": [
+        {
+          "key": "flags.midi-qol.sharpShooter",
+          "mode": 0,
+          "value": "(typeof workflow !== \"undefined\" && workflow?.attackRoll ? workflow.ammunition : activity.ammunitionItem)?.flags?.[\"motos-meticulous-machinations\"]?.uncommonAmmo === \"winged\"",
+          "priority": 20
+        }
+      ],
+      "duration": {},
+      "statuses": [],
+      "flags": {},
+      "_key": "!items.effects!9GUq7nSmFoerWnHd.20d0ca486d5921b5"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "winged-crossbow-bolts",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": []
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "crossbowBolt"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "wingedCrossbowBolts",
+        "version": "1.1",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommonAmmo": "winged"
+    }
+  },
+  "img": "icons/weapons/ammunition/arrows-barbed-white.webp",
+  "folder": "08586d3454dacb8d",
+  "sort": -100000,
+  "_key": "!items!9GUq7nSmFoerWnHd"
+}

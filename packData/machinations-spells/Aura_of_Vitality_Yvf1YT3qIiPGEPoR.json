@@ -1,0 +1,437 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "6CwnELQaYAmzXkox": {
+        "type": "utility",
+        "_id": "6CwnELQaYAmzXkox",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "self"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "self",
+            "special": ""
+          },
+          "override": true,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "none",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "name": "Cast Aura of Vitality",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionReason": "",
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true
+      },
+      "AKDhT9uFmO6Zbwu2": {
+        "type": "heal",
+        "_id": "AKDhT9uFmO6Zbwu2",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "value": "1",
+              "target": "",
+              "scaling": {
+                "mode": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "range": {
+          "override": true,
+          "units": "ft",
+          "special": "",
+          "value": "30"
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "uses": {
+          "max": "10",
+          "spent": 10,
+          "recovery": []
+        },
+        "healing": {
+          "number": 2,
+          "denomination": 6,
+          "types": [
+            "healing"
+          ],
+          "custom": {
+            "enabled": false
+          },
+          "scaling": {
+            "number": 1,
+            "mode": ""
+          },
+          "bonus": ""
+        },
+        "useConditionText": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "none",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": true,
+          "magicDamage": true,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "name": "Heal — Manual Fallback",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionReason": "",
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "aura-of-vitality",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "level": 3,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "concentration"
+    ],
+    "range": {
+      "units": "self",
+      "special": ""
+    },
+    "school": "abj",
+    "target": {
+      "affects": {
+        "count": "",
+        "type": "",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "radius",
+        "size": "30",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "sourceClass": "",
+    "method": "spell",
+    "prepared": 0
+  },
+  "effects": [],
+  "name": "Aura of Vitality",
+  "flags": {
+    "tidy5e-sheet": {},
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "rollAttackPerTarget": "default",
+      "itemCondition": "",
+      "reactionCondition": "",
+      "otherCondition": "",
+      "effectCondition": ""
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true,
+      "autoFailFriendly": false,
+      "autoSaveFriendly": false,
+      "noConcentrationCheck": false,
+      "toggleEffect": false,
+      "ignoreTotalCover": false
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "auraOfVitalityCustom",
+        "version": "1.2.31",
+        "rules": "modern"
+      },
+      "activityIdentifiers": {
+        "auraOfVitality": "6CwnELQaYAmzXkox",
+        "auraOfVitalityHealing": "AKDhT9uFmO6Zbwu2"
+      },
+      "spellActivities": [
+        "auraOfVitalityHealing"
+      ],
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Healing Animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "healingAnimation",
+          "label": "Healing Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.healing_generic.03.burst.bluepurple",
+          "category": "animation"
+        },
+        {
+          "value": "animationOpacity",
+          "label": "Healing Animation Opacity (%)",
+          "type": "number",
+          "default": 70,
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "healingAnimation": "jb2a.healing_generic.03.burst.bluepurple",
+        "animationOpacity": 70
+      },
+      "embeddedMacros": [
+        {
+          "name": "Aura of Vitality Fallback Request",
+          "type": "midi-item",
+          "pass": "preTargeting",
+          "priority": 50,
+          "macro": "let vitalityRequestMacros = [{\"name\":\"Aura of Vitality Manual Healing\",\"type\":\"effect\",\"pass\":\"created\",\"priority\":50,\"macro\":\"let vitalityEscape = value => String(value).replace(/[&<>\\\"']/g, c => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\", \\\"\\\\\\\"\\\": \\\"&quot;\\\", \\\"'\\\": \\\"&#39;\\\"})[c]);\\nfunction vitalityPanel(title, body) {\\n    return `<style>\\n    .application:has(.vitality-dialog){width:min(520px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.vitality-dialog) .window-content{overflow-y:auto;min-width:0}\\n    .application:has(.vitality-dialog) label,.application:has(.vitality-dialog) .form-group{min-width:0;white-space:normal;overflow-wrap:anywhere}\\n    .application:has(.vitality-dialog) .form-button{white-space:normal;height:auto;min-height:42px}\\n    .application:has(.vitality-dialog) img{max-width:42px;max-height:42px;object-fit:contain}\\n    .application:has(.vitality-dialog) input[type=\\\"radio\\\"]{appearance:none!important;-webkit-appearance:none!important;width:18px;height:18px;min-width:18px;border:2px solid #b8c88f;border-radius:50%;background:transparent;box-shadow:none}\\n    .application:has(.vitality-dialog) input[type=\\\"radio\\\"]::before,.application:has(.vitality-dialog) input[type=\\\"radio\\\"]::after{content:none!important}\\n    .application:has(.vitality-dialog) input[type=\\\"radio\\\"]:checked{background:radial-gradient(circle,#e8dfa2 0 42%,transparent 46%)}\\n    </style><section class=\\\"vitality-dialog\\\" style=\\\"padding:18px;margin-bottom:12px;border:1px solid #c8cb93;border-radius:14px;background:radial-gradient(ellipse at top right,#4b6042,#20382d 55%,#15221e);color:#f0f2e2;line-height:1.55\\\">\\n    <div style=\\\"font-size:11px;letter-spacing:3px;color:#dbdda5\\\">AURA OF VITALITY · LIFE'S RADIANCE</div>\\n    <h2 style=\\\"border:0;color:#fff0b9;margin:12px 0\\\"><i class=\\\"fas fa-heart-pulse\\\"></i> ${title}</h2>${body}</section>`;\\n}\\n\\nlet vitalityHealId = \\\"AKDhT9uFmO6Zbwu2\\\";\\nfunction vitalityState(spell) {\\n    return spell.flags[\\\"chris-premades\\\"]?.vitality;\\n}\\nfunction vitalityRemaining(spell) {\\n    let uses = spell.system.activities.get(vitalityHealId)?.uses;\\n    return Math.max(0, Math.floor(Number(uses?.max || 10) - Number(uses?.spent || 0)));\\n}\\nfunction vitalityTurn(token) {\\n    let combat = token?.combatant?.combat;\\n    return combat?.started ? [combat.id, combat.round, combat.turn].join(\\\":\\\") : null;\\n}\\nasync function vitalityActive(spell) {\\n    let state = vitalityState(spell);\\n    if (!state || state.ended || game.time.worldTime >= state.expiresAt) return false;\\n    return !!(await fromUuid(state.concentrationUuid))?.active && !!(await fromUuid(state.effectUuid))?.active;\\n}\\nasync function vitalityLock(spell, callback) {\\n    if (!socketUtils.isTheGM() || !spell?.actor) return;\\n    let queues = globalThis[Symbol.for(\\\"world.auraOfVitalityQueues\\\")] ??= new Map();\\n    let previous = queues.get(spell.uuid) ?? Promise.resolve();\\n    let release;\\n    let current = new Promise(resolve => {release = resolve;});\\n    queues.set(spell.uuid, current);\\n    await previous;\\n    try {return await callback();}\\n    finally {\\n        release();\\n        if (queues.get(spell.uuid) === current) queues.delete(spell.uuid);\\n    }\\n}\\nfunction vitalityToken(spell, preferred) {\\n    if (preferred?.actor?.uuid === spell.actor.uuid && preferred.document.parent.id === canvas.scene?.id) return preferred;\\n    let token = actorUtils.getFirstToken(spell.actor);\\n    return token?.document.parent.id === canvas.scene?.id ? token : null;\\n}\\nasync function vitalityHeal(spell, source, mode, session) {\\n    let remaining = vitalityRemaining(spell);\\n    if (!remaining || vitalityState(spell)?.session !== session) return false;\\n    if (mode === \\\"automatic\\\" && !await vitalityActive(spell)) return false;\\n    let owner = socketUtils.firstOwner(spell.actor, true);\\n    source = vitalityToken(spell, source);\\n    if (!source) {\\n        await dialogUtils.buttonDialog(\\\"Aura of Vitality \\\\u2014 Place the Caster\\\", vitalityPanel(\\\"A Place for the Light\\\", \\\"<p>The caster needs a token on the GM's current scene to choose creatures within 30 feet. The remaining healing has not been spent.</p><p>Use <strong>Heal \\\\u2014 Manual Fallback</strong> after returning to the right scene.</p>\\\"), [[\\\"Understood\\\", true]], {userId: owner});\\n        return false;\\n    }\\n    let candidates = tokenUtils.findNearby(source, 30, \\\"ally\\\", {includeToken: true, includeIncapacitated: true});\\n    if (!candidates.length) return false;\\n    let selection = await dialogUtils.selectTargetDialog(\\\"Aura of Vitality \\\\u2014 Choose a Creature\\\",\\n        vitalityPanel(\\\"Let Life Flow\\\", `<p>Choose one allied creature within your <strong>30-foot aura</strong> to regain <strong>2d6 Hit Points</strong>.</p><p><strong>${remaining} healing use${remaining === 1 ? \\\"\\\" : \\\"s\\\"} remain.</strong> This spends one use. Closing this dialog spends nothing.</p>`), candidates,\\n        {type: \\\"one\\\", skipDeadAndUnconscious: false, displayDistance: true, coverToken: source, userId: owner});\\n    let target = selection?.[0];\\n    if (!target || vitalityState(spell)?.session !== session || !vitalityRemaining(spell)) return false;\\n    if (mode === \\\"automatic\\\" && !await vitalityActive(spell)) return false;\\n    let fresh = tokenUtils.findNearby(source, 30, \\\"ally\\\", {includeToken: true, includeIncapacitated: true});\\n    if (!fresh.some(t => t.document.uuid === target.document.uuid)) {\\n        ui.notifications.warn(\\\"Aura of Vitality: that creature is no longer an ally within 30 feet. No healing use was spent.\\\");\\n        return false;\\n    }\\n    let activity = spell.system.activities.get(vitalityHealId);\\n    let spentBefore = Number(activity.uses.spent || 0);\\n    let result;\\n    try {\\n        result = await workflowUtils.syntheticActivityRoll(activity, [target], {\\n            userId: game.user.id, consumeResources: true, consumeUsage: true,\\n            options: {workflowOptions: {vitalityInternal: true, vitalitySession: session, targetConfirmation: \\\"none\\\"}}\\n        });\\n    } catch (error) {\\n        console.error(\\\"Aura of Vitality healing\\\", error);\\n        ui.notifications.error(\\\"Aura of Vitality healing failed. Check chat and the healing-use counter before trying the fallback again.\\\");\\n        return false;\\n    }\\n    if (vitalityState(spell)?.session !== session) return false;\\n    if (!result || result.aborted) {\\n        if (Number(spell.system.activities.get(vitalityHealId).uses.spent) === spentBefore + 1) {\\n            await genericUtils.update(spell, {[`system.activities.${vitalityHealId}.uses.spent`]: spentBefore});\\n        }\\n        return false;\\n    }\\n    let spentAfter = Number(spell.system.activities.get(vitalityHealId).uses.spent || 0);\\n    if (spentAfter === spentBefore) await genericUtils.update(spell, {[`system.activities.${vitalityHealId}.uses.spent`]: spentBefore + 1});\\n    await genericUtils.update(spell, {\\\"flags.chris-premades.vitality.lastHealedTurn\\\": vitalityTurn(source)});\\n    return true;\\n}\\nasync function vitalityOffer(spell, token, turn, session) {\\n    await vitalityLock(spell, async () => {\\n        let state = vitalityState(spell);\\n        if (state?.session !== session || !await vitalityActive(spell) || !vitalityRemaining(spell)) return;\\n        if (turn && (state.lastOfferedTurn === turn || state.lastHealedTurn === turn)) return;\\n        if (turn) await genericUtils.update(spell, {\\\"flags.chris-premades.vitality.lastOfferedTurn\\\": turn});\\n        await vitalityHeal(spell, token, \\\"automatic\\\", session);\\n    });\\n}\\nasync function vitalityCombatEnd(spell, token) {\\n    await vitalityLock(spell, async () => {\\n        let state = vitalityState(spell);\\n        if (!state || !state.combatId || game.combats.has(state.combatId) || state.combatReminder || !vitalityRemaining(spell)) return;\\n        if (state.ended && state.ended !== \\\"combat\\\") return;\\n        if (game.time.worldTime >= state.expiresAt) return;\\n        let concentration = await fromUuid(state.concentrationUuid);\\n        if (concentration && !concentration.active) return;\\n        let session = state.session;\\n        await genericUtils.update(spell, {\\\"flags.chris-premades.vitality.combatReminder\\\": true});\\n        let owner = socketUtils.firstOwner(spell.actor, true);\\n        while (vitalityState(spell)?.session === session && vitalityRemaining(spell)) {\\n            let remaining = vitalityRemaining(spell);\\n            let choice = await dialogUtils.buttonDialog(\\\"Aura of Vitality \\\\u2014 Combat Has Ended\\\",\\n                vitalityPanel(\\\"Healing Still in Your Hands\\\", `<p>Combat has ended. <strong>${vitalityEscape(spell.actor.name)}</strong> had <strong>${remaining} healing use${remaining === 1 ? \\\"\\\" : \\\"s\\\"} left</strong> \\\\u2014 each restores <strong>2d6 Hit Points</strong> to one creature within 30 feet.</p><p>Times Up may have removed the aura as combat ended. You can resolve the remaining healing here, choosing each recipient yourself, or use the visible <strong>Heal \\\\u2014 Manual Fallback</strong> activity later.</p><p>Nothing is distributed automatically. Each click below spends only one use after you choose a creature.</p>`),\\n                [[\\\"Heal a Creature (1 Use)\\\", \\\"heal\\\"], [\\\"I'll Use the Fallback Later\\\", \\\"later\\\"]], {userId: owner});\\n            if (choice !== \\\"heal\\\" || vitalityState(spell)?.session !== session) return;\\n            if (!await vitalityHeal(spell, token, \\\"remaining\\\", session)) return;\\n        }\\n    });\\n}\\n\\nlet request = trigger.entity.flags[\\\"chris-premades\\\"].vitalityRequest;\\ntry {\\n    let spell = await fromUuid(request.spellUuid);\\n    if (!spell?.actor) return;\\n    let source = (await fromUuid(request.tokenUuid))?.object;\\n    await vitalityLock(spell, async () => {\\n        if (!vitalityRemaining(spell)) {\\n            await dialogUtils.buttonDialog(\\\"Aura of Vitality \\\\u2014 No Uses Left\\\", vitalityPanel(\\\"The Light Is Spent\\\", \\\"<p>No healing uses remain. Casting Aura of Vitality resets its ten-use pool. If the counter needs correcting, edit the Heal activity's spent uses before trying again.</p>\\\"), [[\\\"Understood\\\", true]], {userId: socketUtils.firstOwner(spell.actor, true)});\\n            return;\\n        }\\n        let state = vitalityState(spell);\\n        if (!state) {\\n            await genericUtils.update(spell, {\\\"flags.chris-premades.vitality\\\": {session: foundry.utils.randomID(), ended: \\\"manual\\\", expiresAt: 0}});\\n            state = vitalityState(spell);\\n        }\\n        if (!await vitalityActive(spell) && !state.combatReminder) {\\n            let proceed = await dialogUtils.buttonDialog(\\\"Aura of Vitality \\\\u2014 Manual Correction\\\", vitalityPanel(\\\"Resolve a Missed Healing\\\", \\\"<p>There is no active aura or combat-end reminder for this cast. This fallback is for a missed healing or a GM-approved correction; ordinary concentration loss grants no extra healing.</p><p>Continue with one remaining use?</p>\\\"), [[\\\"Use Manual Fallback\\\", true], [\\\"Cancel\\\", false]], {userId: socketUtils.firstOwner(spell.actor, true)});\\n            if (!proceed) return;\\n        }\\n        await vitalityHeal(spell, source, \\\"manual\\\", state.session);\\n    });\\n} finally {\\n    if (trigger.entity.parent.effects.has(trigger.entity.id)) await genericUtils.remove(trigger.entity);\\n}\\n\"}];\nif (activity.id !== \"AKDhT9uFmO6Zbwu2\") return;\nif (config.midiOptions?.workflowOptions?.vitalityInternal) {\n    dialog.configure = false;\n    return;\n}\nif (!token) {\n    ui.notifications.warn(\"Place the caster's token on the scene before using Aura of Vitality's healing fallback.\");\n    return true;\n}\nawait effectUtils.createEffect(actor, {\n    name: \"Aura of Vitality \\u2014 Healing Request\", img: activity.item.img, description: \"\",\n    flags: {\"chris-premades\": {vitalityRequest: {spellUuid: activity.item.uuid, tokenUuid: token.document.uuid}, embeddedMacros: vitalityRequestMacros}}\n});\nreturn true;\n"
+        },
+        {
+          "name": "Aura of Vitality Casting and Animation",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let vitalityEscape = value => String(value).replace(/[&<>\"']/g, c => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", \"\\\"\": \"&quot;\", \"'\": \"&#39;\"})[c]);\nfunction vitalityPanel(title, body) {\n    return `<style>\n    .application:has(.vitality-dialog){width:min(520px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.vitality-dialog) .window-content{overflow-y:auto;min-width:0}\n    .application:has(.vitality-dialog) label,.application:has(.vitality-dialog) .form-group{min-width:0;white-space:normal;overflow-wrap:anywhere}\n    .application:has(.vitality-dialog) .form-button{white-space:normal;height:auto;min-height:42px}\n    .application:has(.vitality-dialog) img{max-width:42px;max-height:42px;object-fit:contain}\n    .application:has(.vitality-dialog) input[type=\"radio\"]{appearance:none!important;-webkit-appearance:none!important;width:18px;height:18px;min-width:18px;border:2px solid #b8c88f;border-radius:50%;background:transparent;box-shadow:none}\n    .application:has(.vitality-dialog) input[type=\"radio\"]::before,.application:has(.vitality-dialog) input[type=\"radio\"]::after{content:none!important}\n    .application:has(.vitality-dialog) input[type=\"radio\"]:checked{background:radial-gradient(circle,#e8dfa2 0 42%,transparent 46%)}\n    </style><section class=\"vitality-dialog\" style=\"padding:18px;margin-bottom:12px;border:1px solid #c8cb93;border-radius:14px;background:radial-gradient(ellipse at top right,#4b6042,#20382d 55%,#15221e);color:#f0f2e2;line-height:1.55\">\n    <div style=\"font-size:11px;letter-spacing:3px;color:#dbdda5\">AURA OF VITALITY · LIFE'S RADIANCE</div>\n    <h2 style=\"border:0;color:#fff0b9;margin:12px 0\"><i class=\"fas fa-heart-pulse\"></i> ${title}</h2>${body}</section>`;\n}\n\nlet vitalityHealId = \"AKDhT9uFmO6Zbwu2\";\nfunction vitalityState(spell) {\n    return spell.flags[\"chris-premades\"]?.vitality;\n}\nfunction vitalityRemaining(spell) {\n    let uses = spell.system.activities.get(vitalityHealId)?.uses;\n    return Math.max(0, Math.floor(Number(uses?.max || 10) - Number(uses?.spent || 0)));\n}\nfunction vitalityTurn(token) {\n    let combat = token?.combatant?.combat;\n    return combat?.started ? [combat.id, combat.round, combat.turn].join(\":\") : null;\n}\nasync function vitalityActive(spell) {\n    let state = vitalityState(spell);\n    if (!state || state.ended || game.time.worldTime >= state.expiresAt) return false;\n    return !!(await fromUuid(state.concentrationUuid))?.active && !!(await fromUuid(state.effectUuid))?.active;\n}\nasync function vitalityLock(spell, callback) {\n    if (!socketUtils.isTheGM() || !spell?.actor) return;\n    let queues = globalThis[Symbol.for(\"world.auraOfVitalityQueues\")] ??= new Map();\n    let previous = queues.get(spell.uuid) ?? Promise.resolve();\n    let release;\n    let current = new Promise(resolve => {release = resolve;});\n    queues.set(spell.uuid, current);\n    await previous;\n    try {return await callback();}\n    finally {\n        release();\n        if (queues.get(spell.uuid) === current) queues.delete(spell.uuid);\n    }\n}\nfunction vitalityToken(spell, preferred) {\n    if (preferred?.actor?.uuid === spell.actor.uuid && preferred.document.parent.id === canvas.scene?.id) return preferred;\n    let token = actorUtils.getFirstToken(spell.actor);\n    return token?.document.parent.id === canvas.scene?.id ? token : null;\n}\nasync function vitalityHeal(spell, source, mode, session) {\n    let remaining = vitalityRemaining(spell);\n    if (!remaining || vitalityState(spell)?.session !== session) return false;\n    if (mode === \"automatic\" && !await vitalityActive(spell)) return false;\n    let owner = socketUtils.firstOwner(spell.actor, true);\n    source = vitalityToken(spell, source);\n    if (!source) {\n        await dialogUtils.buttonDialog(\"Aura of Vitality \\u2014 Place the Caster\", vitalityPanel(\"A Place for the Light\", \"<p>The caster needs a token on the GM's current scene to choose creatures within 30 feet. The remaining healing has not been spent.</p><p>Use <strong>Heal \\u2014 Manual Fallback</strong> after returning to the right scene.</p>\"), [[\"Understood\", true]], {userId: owner});\n        return false;\n    }\n    let candidates = tokenUtils.findNearby(source, 30, \"ally\", {includeToken: true, includeIncapacitated: true});\n    if (!candidates.length) return false;\n    let selection = await dialogUtils.selectTargetDialog(\"Aura of Vitality \\u2014 Choose a Creature\",\n        vitalityPanel(\"Let Life Flow\", `<p>Choose one allied creature within your <strong>30-foot aura</strong> to regain <strong>2d6 Hit Points</strong>.</p><p><strong>${remaining} healing use${remaining === 1 ? \"\" : \"s\"} remain.</strong> This spends one use. Closing this dialog spends nothing.</p>`), candidates,\n        {type: \"one\", skipDeadAndUnconscious: false, displayDistance: true, coverToken: source, userId: owner});\n    let target = selection?.[0];\n    if (!target || vitalityState(spell)?.session !== session || !vitalityRemaining(spell)) return false;\n    if (mode === \"automatic\" && !await vitalityActive(spell)) return false;\n    let fresh = tokenUtils.findNearby(source, 30, \"ally\", {includeToken: true, includeIncapacitated: true});\n    if (!fresh.some(t => t.document.uuid === target.document.uuid)) {\n        ui.notifications.warn(\"Aura of Vitality: that creature is no longer an ally within 30 feet. No healing use was spent.\");\n        return false;\n    }\n    let activity = spell.system.activities.get(vitalityHealId);\n    let spentBefore = Number(activity.uses.spent || 0);\n    let result;\n    try {\n        result = await workflowUtils.syntheticActivityRoll(activity, [target], {\n            userId: game.user.id, consumeResources: true, consumeUsage: true,\n            options: {workflowOptions: {vitalityInternal: true, vitalitySession: session, targetConfirmation: \"none\"}}\n        });\n    } catch (error) {\n        console.error(\"Aura of Vitality healing\", error);\n        ui.notifications.error(\"Aura of Vitality healing failed. Check chat and the healing-use counter before trying the fallback again.\");\n        return false;\n    }\n    if (vitalityState(spell)?.session !== session) return false;\n    if (!result || result.aborted) {\n        if (Number(spell.system.activities.get(vitalityHealId).uses.spent) === spentBefore + 1) {\n            await genericUtils.update(spell, {[`system.activities.${vitalityHealId}.uses.spent`]: spentBefore});\n        }\n        return false;\n    }\n    let spentAfter = Number(spell.system.activities.get(vitalityHealId).uses.spent || 0);\n    if (spentAfter === spentBefore) await genericUtils.update(spell, {[`system.activities.${vitalityHealId}.uses.spent`]: spentBefore + 1});\n    await genericUtils.update(spell, {\"flags.chris-premades.vitality.lastHealedTurn\": vitalityTurn(source)});\n    return true;\n}\nasync function vitalityOffer(spell, token, turn, session) {\n    await vitalityLock(spell, async () => {\n        let state = vitalityState(spell);\n        if (state?.session !== session || !await vitalityActive(spell) || !vitalityRemaining(spell)) return;\n        if (turn && (state.lastOfferedTurn === turn || state.lastHealedTurn === turn)) return;\n        if (turn) await genericUtils.update(spell, {\"flags.chris-premades.vitality.lastOfferedTurn\": turn});\n        await vitalityHeal(spell, token, \"automatic\", session);\n    });\n}\nasync function vitalityCombatEnd(spell, token) {\n    await vitalityLock(spell, async () => {\n        let state = vitalityState(spell);\n        if (!state || !state.combatId || game.combats.has(state.combatId) || state.combatReminder || !vitalityRemaining(spell)) return;\n        if (state.ended && state.ended !== \"combat\") return;\n        if (game.time.worldTime >= state.expiresAt) return;\n        let concentration = await fromUuid(state.concentrationUuid);\n        if (concentration && !concentration.active) return;\n        let session = state.session;\n        await genericUtils.update(spell, {\"flags.chris-premades.vitality.combatReminder\": true});\n        let owner = socketUtils.firstOwner(spell.actor, true);\n        while (vitalityState(spell)?.session === session && vitalityRemaining(spell)) {\n            let remaining = vitalityRemaining(spell);\n            let choice = await dialogUtils.buttonDialog(\"Aura of Vitality \\u2014 Combat Has Ended\",\n                vitalityPanel(\"Healing Still in Your Hands\", `<p>Combat has ended. <strong>${vitalityEscape(spell.actor.name)}</strong> had <strong>${remaining} healing use${remaining === 1 ? \"\" : \"s\"} left</strong> \\u2014 each restores <strong>2d6 Hit Points</strong> to one creature within 30 feet.</p><p>Times Up may have removed the aura as combat ended. You can resolve the remaining healing here, choosing each recipient yourself, or use the visible <strong>Heal \\u2014 Manual Fallback</strong> activity later.</p><p>Nothing is distributed automatically. Each click below spends only one use after you choose a creature.</p>`),\n                [[\"Heal a Creature (1 Use)\", \"heal\"], [\"I'll Use the Fallback Later\", \"later\"]], {userId: owner});\n            if (choice !== \"heal\" || vitalityState(spell)?.session !== session) return;\n            if (!await vitalityHeal(spell, token, \"remaining\", session)) return;\n        }\n    });\n}\n\nasync function vitalityAnimation(spell, targets) {\n    if (!itemUtils.getConfig(spell, \"playAnimation\") || !animationUtils.sequencerCheck()) return;\n    let file = String(itemUtils.getConfig(spell, \"healingAnimation\") || \"jb2a.healing_generic.03.burst.bluepurple\").trim();\n    let opacity = Number(itemUtils.getConfig(spell, \"animationOpacity\") ?? 70);\n    opacity = Math.max(0, Math.min(100, Number.isFinite(opacity) ? opacity : 70)) / 100;\n    if (!opacity) return;\n    if (file.startsWith(\"jb2a.\") && !Sequencer.Database.entryExists(file)) {\n        ui.notifications.warn(\"Aura of Vitality healed normally, but its animation key was not found. Change it in the CPR Medkit configuration.\");\n        return;\n    }\n    try {\n        for (let target of targets) {\n            await new Sequence().effect().file(file).atLocation(target).scaleToObject(1.7).opacity(opacity).play();\n        }\n    } catch (error) {\n        console.error(\"Aura of Vitality animation\", error);\n    }\n}\n\nlet vitalityControllerMacros = [{\"name\":\"Aura of Vitality Initial Healing\",\"type\":\"effect\",\"pass\":\"created\",\"priority\":50,\"macro\":\"let vitalityEscape = value => String(value).replace(/[&<>\\\"']/g, c => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\", \\\"\\\\\\\"\\\": \\\"&quot;\\\", \\\"'\\\": \\\"&#39;\\\"})[c]);\\nfunction vitalityPanel(title, body) {\\n    return `<style>\\n    .application:has(.vitality-dialog){width:min(520px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.vitality-dialog) .window-content{overflow-y:auto;min-width:0}\\n    .application:has(.vitality-dialog) label,.application:has(.vitality-dialog) .form-group{min-width:0;white-space:normal;overflow-wrap:anywhere}\\n    .application:has(.vitality-dialog) .form-button{white-space:normal;height:auto;min-height:42px}\\n    .application:has(.vitality-dialog) img{max-width:42px;max-height:42px;object-fit:contain}\\n    .application:has(.vitality-dialog) input[type=\\\"radio\\\"]{appearance:none!important;-webkit-appearance:none!important;width:18px;height:18px;min-width:18px;border:2px solid #b8c88f;border-radius:50%;background:transparent;box-shadow:none}\\n    .application:has(.vitality-dialog) input[type=\\\"radio\\\"]::before,.application:has(.vitality-dialog) input[type=\\\"radio\\\"]::after{content:none!important}\\n    .application:has(.vitality-dialog) input[type=\\\"radio\\\"]:checked{background:radial-gradient(circle,#e8dfa2 0 42%,transparent 46%)}\\n    </style><section class=\\\"vitality-dialog\\\" style=\\\"padding:18px;margin-bottom:12px;border:1px solid #c8cb93;border-radius:14px;background:radial-gradient(ellipse at top right,#4b6042,#20382d 55%,#15221e);color:#f0f2e2;line-height:1.55\\\">\\n    <div style=\\\"font-size:11px;letter-spacing:3px;color:#dbdda5\\\">AURA OF VITALITY · LIFE'S RADIANCE</div>\\n    <h2 style=\\\"border:0;color:#fff0b9;margin:12px 0\\\"><i class=\\\"fas fa-heart-pulse\\\"></i> ${title}</h2>${body}</section>`;\\n}\\n\\nlet vitalityHealId = \\\"AKDhT9uFmO6Zbwu2\\\";\\nfunction vitalityState(spell) {\\n    return spell.flags[\\\"chris-premades\\\"]?.vitality;\\n}\\nfunction vitalityRemaining(spell) {\\n    let uses = spell.system.activities.get(vitalityHealId)?.uses;\\n    return Math.max(0, Math.floor(Number(uses?.max || 10) - Number(uses?.spent || 0)));\\n}\\nfunction vitalityTurn(token) {\\n    let combat = token?.combatant?.combat;\\n    return combat?.started ? [combat.id, combat.round, combat.turn].join(\\\":\\\") : null;\\n}\\nasync function vitalityActive(spell) {\\n    let state = vitalityState(spell);\\n    if (!state || state.ended || game.time.worldTime >= state.expiresAt) return false;\\n    return !!(await fromUuid(state.concentrationUuid))?.active && !!(await fromUuid(state.effectUuid))?.active;\\n}\\nasync function vitalityLock(spell, callback) {\\n    if (!socketUtils.isTheGM() || !spell?.actor) return;\\n    let queues = globalThis[Symbol.for(\\\"world.auraOfVitalityQueues\\\")] ??= new Map();\\n    let previous = queues.get(spell.uuid) ?? Promise.resolve();\\n    let release;\\n    let current = new Promise(resolve => {release = resolve;});\\n    queues.set(spell.uuid, current);\\n    await previous;\\n    try {return await callback();}\\n    finally {\\n        release();\\n        if (queues.get(spell.uuid) === current) queues.delete(spell.uuid);\\n    }\\n}\\nfunction vitalityToken(spell, preferred) {\\n    if (preferred?.actor?.uuid === spell.actor.uuid && preferred.document.parent.id === canvas.scene?.id) return preferred;\\n    let token = actorUtils.getFirstToken(spell.actor);\\n    return token?.document.parent.id === canvas.scene?.id ? token : null;\\n}\\nasync function vitalityHeal(spell, source, mode, session) {\\n    let remaining = vitalityRemaining(spell);\\n    if (!remaining || vitalityState(spell)?.session !== session) return false;\\n    if (mode === \\\"automatic\\\" && !await vitalityActive(spell)) return false;\\n    let owner = socketUtils.firstOwner(spell.actor, true);\\n    source = vitalityToken(spell, source);\\n    if (!source) {\\n        await dialogUtils.buttonDialog(\\\"Aura of Vitality \\\\u2014 Place the Caster\\\", vitalityPanel(\\\"A Place for the Light\\\", \\\"<p>The caster needs a token on the GM's current scene to choose creatures within 30 feet. The remaining healing has not been spent.</p><p>Use <strong>Heal \\\\u2014 Manual Fallback</strong> after returning to the right scene.</p>\\\"), [[\\\"Understood\\\", true]], {userId: owner});\\n        return false;\\n    }\\n    let candidates = tokenUtils.findNearby(source, 30, \\\"ally\\\", {includeToken: true, includeIncapacitated: true});\\n    if (!candidates.length) return false;\\n    let selection = await dialogUtils.selectTargetDialog(\\\"Aura of Vitality \\\\u2014 Choose a Creature\\\",\\n        vitalityPanel(\\\"Let Life Flow\\\", `<p>Choose one allied creature within your <strong>30-foot aura</strong> to regain <strong>2d6 Hit Points</strong>.</p><p><strong>${remaining} healing use${remaining === 1 ? \\\"\\\" : \\\"s\\\"} remain.</strong> This spends one use. Closing this dialog spends nothing.</p>`), candidates,\\n        {type: \\\"one\\\", skipDeadAndUnconscious: false, displayDistance: true, coverToken: source, userId: owner});\\n    let target = selection?.[0];\\n    if (!target || vitalityState(spell)?.session !== session || !vitalityRemaining(spell)) return false;\\n    if (mode === \\\"automatic\\\" && !await vitalityActive(spell)) return false;\\n    let fresh = tokenUtils.findNearby(source, 30, \\\"ally\\\", {includeToken: true, includeIncapacitated: true});\\n    if (!fresh.some(t => t.document.uuid === target.document.uuid)) {\\n        ui.notifications.warn(\\\"Aura of Vitality: that creature is no longer an ally within 30 feet. No healing use was spent.\\\");\\n        return false;\\n    }\\n    let activity = spell.system.activities.get(vitalityHealId);\\n    let spentBefore = Number(activity.uses.spent || 0);\\n    let result;\\n    try {\\n        result = await workflowUtils.syntheticActivityRoll(activity, [target], {\\n            userId: game.user.id, consumeResources: true, consumeUsage: true,\\n            options: {workflowOptions: {vitalityInternal: true, vitalitySession: session, targetConfirmation: \\\"none\\\"}}\\n        });\\n    } catch (error) {\\n        console.error(\\\"Aura of Vitality healing\\\", error);\\n        ui.notifications.error(\\\"Aura of Vitality healing failed. Check chat and the healing-use counter before trying the fallback again.\\\");\\n        return false;\\n    }\\n    if (vitalityState(spell)?.session !== session) return false;\\n    if (!result || result.aborted) {\\n        if (Number(spell.system.activities.get(vitalityHealId).uses.spent) === spentBefore + 1) {\\n            await genericUtils.update(spell, {[`system.activities.${vitalityHealId}.uses.spent`]: spentBefore});\\n        }\\n        return false;\\n    }\\n    let spentAfter = Number(spell.system.activities.get(vitalityHealId).uses.spent || 0);\\n    if (spentAfter === spentBefore) await genericUtils.update(spell, {[`system.activities.${vitalityHealId}.uses.spent`]: spentBefore + 1});\\n    await genericUtils.update(spell, {\\\"flags.chris-premades.vitality.lastHealedTurn\\\": vitalityTurn(source)});\\n    return true;\\n}\\nasync function vitalityOffer(spell, token, turn, session) {\\n    await vitalityLock(spell, async () => {\\n        let state = vitalityState(spell);\\n        if (state?.session !== session || !await vitalityActive(spell) || !vitalityRemaining(spell)) return;\\n        if (turn && (state.lastOfferedTurn === turn || state.lastHealedTurn === turn)) return;\\n        if (turn) await genericUtils.update(spell, {\\\"flags.chris-premades.vitality.lastOfferedTurn\\\": turn});\\n        await vitalityHeal(spell, token, \\\"automatic\\\", session);\\n    });\\n}\\nasync function vitalityCombatEnd(spell, token) {\\n    await vitalityLock(spell, async () => {\\n        let state = vitalityState(spell);\\n        if (!state || !state.combatId || game.combats.has(state.combatId) || state.combatReminder || !vitalityRemaining(spell)) return;\\n        if (state.ended && state.ended !== \\\"combat\\\") return;\\n        if (game.time.worldTime >= state.expiresAt) return;\\n        let concentration = await fromUuid(state.concentrationUuid);\\n        if (concentration && !concentration.active) return;\\n        let session = state.session;\\n        await genericUtils.update(spell, {\\\"flags.chris-premades.vitality.combatReminder\\\": true});\\n        let owner = socketUtils.firstOwner(spell.actor, true);\\n        while (vitalityState(spell)?.session === session && vitalityRemaining(spell)) {\\n            let remaining = vitalityRemaining(spell);\\n            let choice = await dialogUtils.buttonDialog(\\\"Aura of Vitality \\\\u2014 Combat Has Ended\\\",\\n                vitalityPanel(\\\"Healing Still in Your Hands\\\", `<p>Combat has ended. <strong>${vitalityEscape(spell.actor.name)}</strong> had <strong>${remaining} healing use${remaining === 1 ? \\\"\\\" : \\\"s\\\"} left</strong> \\\\u2014 each restores <strong>2d6 Hit Points</strong> to one creature within 30 feet.</p><p>Times Up may have removed the aura as combat ended. You can resolve the remaining healing here, choosing each recipient yourself, or use the visible <strong>Heal \\\\u2014 Manual Fallback</strong> activity later.</p><p>Nothing is distributed automatically. Each click below spends only one use after you choose a creature.</p>`),\\n                [[\\\"Heal a Creature (1 Use)\\\", \\\"heal\\\"], [\\\"I'll Use the Fallback Later\\\", \\\"later\\\"]], {userId: owner});\\n            if (choice !== \\\"heal\\\" || vitalityState(spell)?.session !== session) return;\\n            if (!await vitalityHeal(spell, token, \\\"remaining\\\", session)) return;\\n        }\\n    });\\n}\\n\\n\\nlet data = trigger.entity.flags[\\\"chris-premades\\\"].vitalityController;\\nlet spell = await fromUuid(data.spellUuid);\\nif (spell) await vitalityOffer(spell, trigger.token, vitalityTurn(trigger.token), data.session);\"},{\"name\":\"Aura of Vitality Ends Silently\",\"type\":\"effect\",\"pass\":\"deleted\",\"priority\":50,\"macro\":\"let vitalityEscape = value => String(value).replace(/[&<>\\\"']/g, c => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\", \\\"\\\\\\\"\\\": \\\"&quot;\\\", \\\"'\\\": \\\"&#39;\\\"})[c]);\\nfunction vitalityPanel(title, body) {\\n    return `<style>\\n    .application:has(.vitality-dialog){width:min(520px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\\n    .application:has(.vitality-dialog) .window-content{overflow-y:auto;min-width:0}\\n    .application:has(.vitality-dialog) label,.application:has(.vitality-dialog) .form-group{min-width:0;white-space:normal;overflow-wrap:anywhere}\\n    .application:has(.vitality-dialog) .form-button{white-space:normal;height:auto;min-height:42px}\\n    .application:has(.vitality-dialog) img{max-width:42px;max-height:42px;object-fit:contain}\\n    .application:has(.vitality-dialog) input[type=\\\"radio\\\"]{appearance:none!important;-webkit-appearance:none!important;width:18px;height:18px;min-width:18px;border:2px solid #b8c88f;border-radius:50%;background:transparent;box-shadow:none}\\n    .application:has(.vitality-dialog) input[type=\\\"radio\\\"]::before,.application:has(.vitality-dialog) input[type=\\\"radio\\\"]::after{content:none!important}\\n    .application:has(.vitality-dialog) input[type=\\\"radio\\\"]:checked{background:radial-gradient(circle,#e8dfa2 0 42%,transparent 46%)}\\n    </style><section class=\\\"vitality-dialog\\\" style=\\\"padding:18px;margin-bottom:12px;border:1px solid #c8cb93;border-radius:14px;background:radial-gradient(ellipse at top right,#4b6042,#20382d 55%,#15221e);color:#f0f2e2;line-height:1.55\\\">\\n    <div style=\\\"font-size:11px;letter-spacing:3px;color:#dbdda5\\\">AURA OF VITALITY · LIFE'S RADIANCE</div>\\n    <h2 style=\\\"border:0;color:#fff0b9;margin:12px 0\\\"><i class=\\\"fas fa-heart-pulse\\\"></i> ${title}</h2>${body}</section>`;\\n}\\n\\nlet vitalityHealId = \\\"AKDhT9uFmO6Zbwu2\\\";\\nfunction vitalityState(spell) {\\n    return spell.flags[\\\"chris-premades\\\"]?.vitality;\\n}\\nfunction vitalityRemaining(spell) {\\n    let uses = spell.system.activities.get(vitalityHealId)?.uses;\\n    return Math.max(0, Math.floor(Number(uses?.max || 10) - Number(uses?.spent || 0)));\\n}\\nfunction vitalityTurn(token) {\\n    let combat = token?.combatant?.combat;\\n    return combat?.started ? [combat.id, combat.round, combat.turn].join(\\\":\\\") : null;\\n}\\nasync function vitalityActive(spell) {\\n    let state = vitalityState(spell);\\n    if (!state || state.ended || game.time.worldTime >= state.expiresAt) return false;\\n    return !!(await fromUuid(state.concentrationUuid))?.active && !!(await fromUuid(state.effectUuid))?.active;\\n}\\nasync function vitalityLock(spell, callback) {\\n    if (!socketUtils.isTheGM() || !spell?.actor) return;\\n    let queues = globalThis[Symbol.for(\\\"world.auraOfVitalityQueues\\\")] ??= new Map();\\n    let previous = queues.get(spell.uuid) ?? Promise.resolve();\\n    let release;\\n    let current = new Promise(resolve => {release = resolve;});\\n    queues.set(spell.uuid, current);\\n    await previous;\\n    try {return await callback();}\\n    finally {\\n        release();\\n        if (queues.get(spell.uuid) === current) queues.delete(spell.uuid);\\n    }\\n}\\nfunction vitalityToken(spell, preferred) {\\n    if (preferred?.actor?.uuid === spell.actor.uuid && preferred.document.parent.id === canvas.scene?.id) return preferred;\\n    let token = actorUtils.getFirstToken(spell.actor);\\n    return token?.document.parent.id === canvas.scene?.id ? token : null;\\n}\\nasync function vitalityHeal(spell, source, mode, session) {\\n    let remaining = vitalityRemaining(spell);\\n    if (!remaining || vitalityState(spell)?.session !== session) return false;\\n    if (mode === \\\"automatic\\\" && !await vitalityActive(spell)) return false;\\n    let owner = socketUtils.firstOwner(spell.actor, true);\\n    source = vitalityToken(spell, source);\\n    if (!source) {\\n        await dialogUtils.buttonDialog(\\\"Aura of Vitality \\\\u2014 Place the Caster\\\", vitalityPanel(\\\"A Place for the Light\\\", \\\"<p>The caster needs a token on the GM's current scene to choose creatures within 30 feet. The remaining healing has not been spent.</p><p>Use <strong>Heal \\\\u2014 Manual Fallback</strong> after returning to the right scene.</p>\\\"), [[\\\"Understood\\\", true]], {userId: owner});\\n        return false;\\n    }\\n    let candidates = tokenUtils.findNearby(source, 30, \\\"ally\\\", {includeToken: true, includeIncapacitated: true});\\n    if (!candidates.length) return false;\\n    let selection = await dialogUtils.selectTargetDialog(\\\"Aura of Vitality \\\\u2014 Choose a Creature\\\",\\n        vitalityPanel(\\\"Let Life Flow\\\", `<p>Choose one allied creature within your <strong>30-foot aura</strong> to regain <strong>2d6 Hit Points</strong>.</p><p><strong>${remaining} healing use${remaining === 1 ? \\\"\\\" : \\\"s\\\"} remain.</strong> This spends one use. Closing this dialog spends nothing.</p>`), candidates,\\n        {type: \\\"one\\\", skipDeadAndUnconscious: false, displayDistance: true, coverToken: source, userId: owner});\\n    let target = selection?.[0];\\n    if (!target || vitalityState(spell)?.session !== session || !vitalityRemaining(spell)) return false;\\n    if (mode === \\\"automatic\\\" && !await vitalityActive(spell)) return false;\\n    let fresh = tokenUtils.findNearby(source, 30, \\\"ally\\\", {includeToken: true, includeIncapacitated: true});\\n    if (!fresh.some(t => t.document.uuid === target.document.uuid)) {\\n        ui.notifications.warn(\\\"Aura of Vitality: that creature is no longer an ally within 30 feet. No healing use was spent.\\\");\\n        return false;\\n    }\\n    let activity = spell.system.activities.get(vitalityHealId);\\n    let spentBefore = Number(activity.uses.spent || 0);\\n    let result;\\n    try {\\n        result = await workflowUtils.syntheticActivityRoll(activity, [target], {\\n            userId: game.user.id, consumeResources: true, consumeUsage: true,\\n            options: {workflowOptions: {vitalityInternal: true, vitalitySession: session, targetConfirmation: \\\"none\\\"}}\\n        });\\n    } catch (error) {\\n        console.error(\\\"Aura of Vitality healing\\\", error);\\n        ui.notifications.error(\\\"Aura of Vitality healing failed. Check chat and the healing-use counter before trying the fallback again.\\\");\\n        return false;\\n    }\\n    if (vitalityState(spell)?.session !== session) return false;\\n    if (!result || result.aborted) {\\n        if (Number(spell.system.activities.get(vitalityHealId).uses.spent) === spentBefore + 1) {\\n            await genericUtils.update(spell, {[`system.activities.${vitalityHealId}.uses.spent`]: spentBefore});\\n        }\\n        return false;\\n    }\\n    let spentAfter = Number(spell.system.activities.get(vitalityHealId).uses.spent || 0);\\n    if (spentAfter === spentBefore) await genericUtils.update(spell, {[`system.activities.${vitalityHealId}.uses.spent`]: spentBefore + 1});\\n    await genericUtils.update(spell, {\\\"flags.chris-premades.vitality.lastHealedTurn\\\": vitalityTurn(source)});\\n    return true;\\n}\\nasync function vitalityOffer(spell, token, turn, session) {\\n    await vitalityLock(spell, async () => {\\n        let state = vitalityState(spell);\\n        if (state?.session !== session || !await vitalityActive(spell) || !vitalityRemaining(spell)) return;\\n        if (turn && (state.lastOfferedTurn === turn || state.lastHealedTurn === turn)) return;\\n        if (turn) await genericUtils.update(spell, {\\\"flags.chris-premades.vitality.lastOfferedTurn\\\": turn});\\n        await vitalityHeal(spell, token, \\\"automatic\\\", session);\\n    });\\n}\\nasync function vitalityCombatEnd(spell, token) {\\n    await vitalityLock(spell, async () => {\\n        let state = vitalityState(spell);\\n        if (!state || !state.combatId || game.combats.has(state.combatId) || state.combatReminder || !vitalityRemaining(spell)) return;\\n        if (state.ended && state.ended !== \\\"combat\\\") return;\\n        if (game.time.worldTime >= state.expiresAt) return;\\n        let concentration = await fromUuid(state.concentrationUuid);\\n        if (concentration && !concentration.active) return;\\n        let session = state.session;\\n        await genericUtils.update(spell, {\\\"flags.chris-premades.vitality.combatReminder\\\": true});\\n        let owner = socketUtils.firstOwner(spell.actor, true);\\n        while (vitalityState(spell)?.session === session && vitalityRemaining(spell)) {\\n            let remaining = vitalityRemaining(spell);\\n            let choice = await dialogUtils.buttonDialog(\\\"Aura of Vitality \\\\u2014 Combat Has Ended\\\",\\n                vitalityPanel(\\\"Healing Still in Your Hands\\\", `<p>Combat has ended. <strong>${vitalityEscape(spell.actor.name)}</strong> had <strong>${remaining} healing use${remaining === 1 ? \\\"\\\" : \\\"s\\\"} left</strong> \\\\u2014 each restores <strong>2d6 Hit Points</strong> to one creature within 30 feet.</p><p>Times Up may have removed the aura as combat ended. You can resolve the remaining healing here, choosing each recipient yourself, or use the visible <strong>Heal \\\\u2014 Manual Fallback</strong> activity later.</p><p>Nothing is distributed automatically. Each click below spends only one use after you choose a creature.</p>`),\\n                [[\\\"Heal a Creature (1 Use)\\\", \\\"heal\\\"], [\\\"I'll Use the Fallback Later\\\", \\\"later\\\"]], {userId: owner});\\n            if (choice !== \\\"heal\\\" || vitalityState(spell)?.session !== session) return;\\n            if (!await vitalityHeal(spell, token, \\\"remaining\\\", session)) return;\\n        }\\n    });\\n}\\n\\nlet data = trigger.entity.flags[\\\"chris-premades\\\"].vitalityController;\\nlet spell = await fromUuid(data.spellUuid);\\nif (!spell || vitalityState(spell)?.session !== data.session) return;\\nlet state = vitalityState(spell);\\nlet reason = trigger.options?.[\\\"expiry-reason\\\"];\\nlet combatCleanup = [\\\"times-up:expired:combat-end\\\", \\\"times-up:expired:combat-end-rounds\\\", \\\"combat-end\\\"].includes(reason)\\n    || (!!state.combatId && !game.combats.has(state.combatId));\\nif (!state.ended) await genericUtils.update(spell, {\\\"flags.chris-premades.vitality.ended\\\": combatCleanup ? \\\"combat\\\" : \\\"other\\\"});\\n\"}];\nif (workflow.aborted) return;\nif (workflow.activity.id === \"AKDhT9uFmO6Zbwu2\") {\n    await vitalityAnimation(workflow.item, workflow.targets);\n    return;\n}\nif (workflow.activity.id !== \"6CwnELQaYAmzXkox\" || workflow.vitalityCreated) return;\nworkflow.vitalityCreated = true;\nlet concentration = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);\nif (!concentration) {\n    ui.notifications.warn(\"Aura of Vitality needs its Concentrating effect. Check Midi-QOL concentration automation.\");\n    return;\n}\nlet previous = vitalityState(workflow.item);\nlet session = foundry.utils.randomID();\nlet effectId = foundry.utils.randomID();\nlet duration = itemUtils.convertDuration(workflow.item);\nlet seconds = Number(duration.seconds) || 60;\nawait genericUtils.update(workflow.item, {\n    [`system.activities.${vitalityHealId}.uses.spent`]: 0,\n    \"flags.chris-premades.vitality\": {\n        session, concentrationUuid: concentration.uuid, effectUuid: workflow.actor.uuid + \".ActiveEffect.\" + effectId,\n        expiresAt: game.time.worldTime + seconds, combatId: workflow.token?.combatant?.combat.id ?? null,\n        lastOfferedTurn: null, lastHealedTurn: null, combatReminder: false, ended: null\n    }\n});\nif (previous?.effectUuid) {\n    let old = await fromUuid(previous.effectUuid);\n    if (old) await genericUtils.remove(old);\n}\nawait effectUtils.createEffect(workflow.actor, {\n    _id: effectId, name: \"Aura of Vitality\", img: workflow.item.img, description: \"\", origin: workflow.item.uuid,\n    duration, flags: {\"chris-premades\": {vitalityController: {spellUuid: workflow.item.uuid, session}, embeddedMacros: vitalityControllerMacros}}\n}, {parentEntity: concentration, keepId: true});\n"
+        },
+        {
+          "name": "Aura of Vitality Turn Healing",
+          "type": "combat",
+          "pass": "turnStart",
+          "priority": 50,
+          "macro": "let vitalityEscape = value => String(value).replace(/[&<>\"']/g, c => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", \"\\\"\": \"&quot;\", \"'\": \"&#39;\"})[c]);\nfunction vitalityPanel(title, body) {\n    return `<style>\n    .application:has(.vitality-dialog){width:min(520px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.vitality-dialog) .window-content{overflow-y:auto;min-width:0}\n    .application:has(.vitality-dialog) label,.application:has(.vitality-dialog) .form-group{min-width:0;white-space:normal;overflow-wrap:anywhere}\n    .application:has(.vitality-dialog) .form-button{white-space:normal;height:auto;min-height:42px}\n    .application:has(.vitality-dialog) img{max-width:42px;max-height:42px;object-fit:contain}\n    .application:has(.vitality-dialog) input[type=\"radio\"]{appearance:none!important;-webkit-appearance:none!important;width:18px;height:18px;min-width:18px;border:2px solid #b8c88f;border-radius:50%;background:transparent;box-shadow:none}\n    .application:has(.vitality-dialog) input[type=\"radio\"]::before,.application:has(.vitality-dialog) input[type=\"radio\"]::after{content:none!important}\n    .application:has(.vitality-dialog) input[type=\"radio\"]:checked{background:radial-gradient(circle,#e8dfa2 0 42%,transparent 46%)}\n    </style><section class=\"vitality-dialog\" style=\"padding:18px;margin-bottom:12px;border:1px solid #c8cb93;border-radius:14px;background:radial-gradient(ellipse at top right,#4b6042,#20382d 55%,#15221e);color:#f0f2e2;line-height:1.55\">\n    <div style=\"font-size:11px;letter-spacing:3px;color:#dbdda5\">AURA OF VITALITY · LIFE'S RADIANCE</div>\n    <h2 style=\"border:0;color:#fff0b9;margin:12px 0\"><i class=\"fas fa-heart-pulse\"></i> ${title}</h2>${body}</section>`;\n}\n\nlet vitalityHealId = \"AKDhT9uFmO6Zbwu2\";\nfunction vitalityState(spell) {\n    return spell.flags[\"chris-premades\"]?.vitality;\n}\nfunction vitalityRemaining(spell) {\n    let uses = spell.system.activities.get(vitalityHealId)?.uses;\n    return Math.max(0, Math.floor(Number(uses?.max || 10) - Number(uses?.spent || 0)));\n}\nfunction vitalityTurn(token) {\n    let combat = token?.combatant?.combat;\n    return combat?.started ? [combat.id, combat.round, combat.turn].join(\":\") : null;\n}\nasync function vitalityActive(spell) {\n    let state = vitalityState(spell);\n    if (!state || state.ended || game.time.worldTime >= state.expiresAt) return false;\n    return !!(await fromUuid(state.concentrationUuid))?.active && !!(await fromUuid(state.effectUuid))?.active;\n}\nasync function vitalityLock(spell, callback) {\n    if (!socketUtils.isTheGM() || !spell?.actor) return;\n    let queues = globalThis[Symbol.for(\"world.auraOfVitalityQueues\")] ??= new Map();\n    let previous = queues.get(spell.uuid) ?? Promise.resolve();\n    let release;\n    let current = new Promise(resolve => {release = resolve;});\n    queues.set(spell.uuid, current);\n    await previous;\n    try {return await callback();}\n    finally {\n        release();\n        if (queues.get(spell.uuid) === current) queues.delete(spell.uuid);\n    }\n}\nfunction vitalityToken(spell, preferred) {\n    if (preferred?.actor?.uuid === spell.actor.uuid && preferred.document.parent.id === canvas.scene?.id) return preferred;\n    let token = actorUtils.getFirstToken(spell.actor);\n    return token?.document.parent.id === canvas.scene?.id ? token : null;\n}\nasync function vitalityHeal(spell, source, mode, session) {\n    let remaining = vitalityRemaining(spell);\n    if (!remaining || vitalityState(spell)?.session !== session) return false;\n    if (mode === \"automatic\" && !await vitalityActive(spell)) return false;\n    let owner = socketUtils.firstOwner(spell.actor, true);\n    source = vitalityToken(spell, source);\n    if (!source) {\n        await dialogUtils.buttonDialog(\"Aura of Vitality \\u2014 Place the Caster\", vitalityPanel(\"A Place for the Light\", \"<p>The caster needs a token on the GM's current scene to choose creatures within 30 feet. The remaining healing has not been spent.</p><p>Use <strong>Heal \\u2014 Manual Fallback</strong> after returning to the right scene.</p>\"), [[\"Understood\", true]], {userId: owner});\n        return false;\n    }\n    let candidates = tokenUtils.findNearby(source, 30, \"ally\", {includeToken: true, includeIncapacitated: true});\n    if (!candidates.length) return false;\n    let selection = await dialogUtils.selectTargetDialog(\"Aura of Vitality \\u2014 Choose a Creature\",\n        vitalityPanel(\"Let Life Flow\", `<p>Choose one allied creature within your <strong>30-foot aura</strong> to regain <strong>2d6 Hit Points</strong>.</p><p><strong>${remaining} healing use${remaining === 1 ? \"\" : \"s\"} remain.</strong> This spends one use. Closing this dialog spends nothing.</p>`), candidates,\n        {type: \"one\", skipDeadAndUnconscious: false, displayDistance: true, coverToken: source, userId: owner});\n    let target = selection?.[0];\n    if (!target || vitalityState(spell)?.session !== session || !vitalityRemaining(spell)) return false;\n    if (mode === \"automatic\" && !await vitalityActive(spell)) return false;\n    let fresh = tokenUtils.findNearby(source, 30, \"ally\", {includeToken: true, includeIncapacitated: true});\n    if (!fresh.some(t => t.document.uuid === target.document.uuid)) {\n        ui.notifications.warn(\"Aura of Vitality: that creature is no longer an ally within 30 feet. No healing use was spent.\");\n        return false;\n    }\n    let activity = spell.system.activities.get(vitalityHealId);\n    let spentBefore = Number(activity.uses.spent || 0);\n    let result;\n    try {\n        result = await workflowUtils.syntheticActivityRoll(activity, [target], {\n            userId: game.user.id, consumeResources: true, consumeUsage: true,\n            options: {workflowOptions: {vitalityInternal: true, vitalitySession: session, targetConfirmation: \"none\"}}\n        });\n    } catch (error) {\n        console.error(\"Aura of Vitality healing\", error);\n        ui.notifications.error(\"Aura of Vitality healing failed. Check chat and the healing-use counter before trying the fallback again.\");\n        return false;\n    }\n    if (vitalityState(spell)?.session !== session) return false;\n    if (!result || result.aborted) {\n        if (Number(spell.system.activities.get(vitalityHealId).uses.spent) === spentBefore + 1) {\n            await genericUtils.update(spell, {[`system.activities.${vitalityHealId}.uses.spent`]: spentBefore});\n        }\n        return false;\n    }\n    let spentAfter = Number(spell.system.activities.get(vitalityHealId).uses.spent || 0);\n    if (spentAfter === spentBefore) await genericUtils.update(spell, {[`system.activities.${vitalityHealId}.uses.spent`]: spentBefore + 1});\n    await genericUtils.update(spell, {\"flags.chris-premades.vitality.lastHealedTurn\": vitalityTurn(source)});\n    return true;\n}\nasync function vitalityOffer(spell, token, turn, session) {\n    await vitalityLock(spell, async () => {\n        let state = vitalityState(spell);\n        if (state?.session !== session || !await vitalityActive(spell) || !vitalityRemaining(spell)) return;\n        if (turn && (state.lastOfferedTurn === turn || state.lastHealedTurn === turn)) return;\n        if (turn) await genericUtils.update(spell, {\"flags.chris-premades.vitality.lastOfferedTurn\": turn});\n        await vitalityHeal(spell, token, \"automatic\", session);\n    });\n}\nasync function vitalityCombatEnd(spell, token) {\n    await vitalityLock(spell, async () => {\n        let state = vitalityState(spell);\n        if (!state || !state.combatId || game.combats.has(state.combatId) || state.combatReminder || !vitalityRemaining(spell)) return;\n        if (state.ended && state.ended !== \"combat\") return;\n        if (game.time.worldTime >= state.expiresAt) return;\n        let concentration = await fromUuid(state.concentrationUuid);\n        if (concentration && !concentration.active) return;\n        let session = state.session;\n        await genericUtils.update(spell, {\"flags.chris-premades.vitality.combatReminder\": true});\n        let owner = socketUtils.firstOwner(spell.actor, true);\n        while (vitalityState(spell)?.session === session && vitalityRemaining(spell)) {\n            let remaining = vitalityRemaining(spell);\n            let choice = await dialogUtils.buttonDialog(\"Aura of Vitality \\u2014 Combat Has Ended\",\n                vitalityPanel(\"Healing Still in Your Hands\", `<p>Combat has ended. <strong>${vitalityEscape(spell.actor.name)}</strong> had <strong>${remaining} healing use${remaining === 1 ? \"\" : \"s\"} left</strong> \\u2014 each restores <strong>2d6 Hit Points</strong> to one creature within 30 feet.</p><p>Times Up may have removed the aura as combat ended. You can resolve the remaining healing here, choosing each recipient yourself, or use the visible <strong>Heal \\u2014 Manual Fallback</strong> activity later.</p><p>Nothing is distributed automatically. Each click below spends only one use after you choose a creature.</p>`),\n                [[\"Heal a Creature (1 Use)\", \"heal\"], [\"I'll Use the Fallback Later\", \"later\"]], {userId: owner});\n            if (choice !== \"heal\" || vitalityState(spell)?.session !== session) return;\n            if (!await vitalityHeal(spell, token, \"remaining\", session)) return;\n        }\n    });\n}\n\nlet spell = trigger.entity;\nlet state = vitalityState(spell);\nif (!state || !trigger.token || !await vitalityActive(spell)) return;\nlet combat = trigger.token.combatant?.combat;\nif (combat && state.combatId !== combat.id) await genericUtils.update(spell, {\"flags.chris-premades.vitality.combatId\": combat.id, \"flags.chris-premades.vitality.combatReminder\": false});\nawait vitalityOffer(spell, trigger.token, vitalityTurn(trigger.token), state.session);\n"
+        },
+        {
+          "name": "Aura of Vitality Combat Reminder",
+          "type": "combat",
+          "pass": "combatEnd",
+          "priority": 50,
+          "macro": "let vitalityEscape = value => String(value).replace(/[&<>\"']/g, c => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", \"\\\"\": \"&quot;\", \"'\": \"&#39;\"})[c]);\nfunction vitalityPanel(title, body) {\n    return `<style>\n    .application:has(.vitality-dialog){width:min(520px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.vitality-dialog) .window-content{overflow-y:auto;min-width:0}\n    .application:has(.vitality-dialog) label,.application:has(.vitality-dialog) .form-group{min-width:0;white-space:normal;overflow-wrap:anywhere}\n    .application:has(.vitality-dialog) .form-button{white-space:normal;height:auto;min-height:42px}\n    .application:has(.vitality-dialog) img{max-width:42px;max-height:42px;object-fit:contain}\n    .application:has(.vitality-dialog) input[type=\"radio\"]{appearance:none!important;-webkit-appearance:none!important;width:18px;height:18px;min-width:18px;border:2px solid #b8c88f;border-radius:50%;background:transparent;box-shadow:none}\n    .application:has(.vitality-dialog) input[type=\"radio\"]::before,.application:has(.vitality-dialog) input[type=\"radio\"]::after{content:none!important}\n    .application:has(.vitality-dialog) input[type=\"radio\"]:checked{background:radial-gradient(circle,#e8dfa2 0 42%,transparent 46%)}\n    </style><section class=\"vitality-dialog\" style=\"padding:18px;margin-bottom:12px;border:1px solid #c8cb93;border-radius:14px;background:radial-gradient(ellipse at top right,#4b6042,#20382d 55%,#15221e);color:#f0f2e2;line-height:1.55\">\n    <div style=\"font-size:11px;letter-spacing:3px;color:#dbdda5\">AURA OF VITALITY · LIFE'S RADIANCE</div>\n    <h2 style=\"border:0;color:#fff0b9;margin:12px 0\"><i class=\"fas fa-heart-pulse\"></i> ${title}</h2>${body}</section>`;\n}\n\nlet vitalityHealId = \"AKDhT9uFmO6Zbwu2\";\nfunction vitalityState(spell) {\n    return spell.flags[\"chris-premades\"]?.vitality;\n}\nfunction vitalityRemaining(spell) {\n    let uses = spell.system.activities.get(vitalityHealId)?.uses;\n    return Math.max(0, Math.floor(Number(uses?.max || 10) - Number(uses?.spent || 0)));\n}\nfunction vitalityTurn(token) {\n    let combat = token?.combatant?.combat;\n    return combat?.started ? [combat.id, combat.round, combat.turn].join(\":\") : null;\n}\nasync function vitalityActive(spell) {\n    let state = vitalityState(spell);\n    if (!state || state.ended || game.time.worldTime >= state.expiresAt) return false;\n    return !!(await fromUuid(state.concentrationUuid))?.active && !!(await fromUuid(state.effectUuid))?.active;\n}\nasync function vitalityLock(spell, callback) {\n    if (!socketUtils.isTheGM() || !spell?.actor) return;\n    let queues = globalThis[Symbol.for(\"world.auraOfVitalityQueues\")] ??= new Map();\n    let previous = queues.get(spell.uuid) ?? Promise.resolve();\n    let release;\n    let current = new Promise(resolve => {release = resolve;});\n    queues.set(spell.uuid, current);\n    await previous;\n    try {return await callback();}\n    finally {\n        release();\n        if (queues.get(spell.uuid) === current) queues.delete(spell.uuid);\n    }\n}\nfunction vitalityToken(spell, preferred) {\n    if (preferred?.actor?.uuid === spell.actor.uuid && preferred.document.parent.id === canvas.scene?.id) return preferred;\n    let token = actorUtils.getFirstToken(spell.actor);\n    return token?.document.parent.id === canvas.scene?.id ? token : null;\n}\nasync function vitalityHeal(spell, source, mode, session) {\n    let remaining = vitalityRemaining(spell);\n    if (!remaining || vitalityState(spell)?.session !== session) return false;\n    if (mode === \"automatic\" && !await vitalityActive(spell)) return false;\n    let owner = socketUtils.firstOwner(spell.actor, true);\n    source = vitalityToken(spell, source);\n    if (!source) {\n        await dialogUtils.buttonDialog(\"Aura of Vitality \\u2014 Place the Caster\", vitalityPanel(\"A Place for the Light\", \"<p>The caster needs a token on the GM's current scene to choose creatures within 30 feet. The remaining healing has not been spent.</p><p>Use <strong>Heal \\u2014 Manual Fallback</strong> after returning to the right scene.</p>\"), [[\"Understood\", true]], {userId: owner});\n        return false;\n    }\n    let candidates = tokenUtils.findNearby(source, 30, \"ally\", {includeToken: true, includeIncapacitated: true});\n    if (!candidates.length) return false;\n    let selection = await dialogUtils.selectTargetDialog(\"Aura of Vitality \\u2014 Choose a Creature\",\n        vitalityPanel(\"Let Life Flow\", `<p>Choose one allied creature within your <strong>30-foot aura</strong> to regain <strong>2d6 Hit Points</strong>.</p><p><strong>${remaining} healing use${remaining === 1 ? \"\" : \"s\"} remain.</strong> This spends one use. Closing this dialog spends nothing.</p>`), candidates,\n        {type: \"one\", skipDeadAndUnconscious: false, displayDistance: true, coverToken: source, userId: owner});\n    let target = selection?.[0];\n    if (!target || vitalityState(spell)?.session !== session || !vitalityRemaining(spell)) return false;\n    if (mode === \"automatic\" && !await vitalityActive(spell)) return false;\n    let fresh = tokenUtils.findNearby(source, 30, \"ally\", {includeToken: true, includeIncapacitated: true});\n    if (!fresh.some(t => t.document.uuid === target.document.uuid)) {\n        ui.notifications.warn(\"Aura of Vitality: that creature is no longer an ally within 30 feet. No healing use was spent.\");\n        return false;\n    }\n    let activity = spell.system.activities.get(vitalityHealId);\n    let spentBefore = Number(activity.uses.spent || 0);\n    let result;\n    try {\n        result = await workflowUtils.syntheticActivityRoll(activity, [target], {\n            userId: game.user.id, consumeResources: true, consumeUsage: true,\n            options: {workflowOptions: {vitalityInternal: true, vitalitySession: session, targetConfirmation: \"none\"}}\n        });\n    } catch (error) {\n        console.error(\"Aura of Vitality healing\", error);\n        ui.notifications.error(\"Aura of Vitality healing failed. Check chat and the healing-use counter before trying the fallback again.\");\n        return false;\n    }\n    if (vitalityState(spell)?.session !== session) return false;\n    if (!result || result.aborted) {\n        if (Number(spell.system.activities.get(vitalityHealId).uses.spent) === spentBefore + 1) {\n            await genericUtils.update(spell, {[`system.activities.${vitalityHealId}.uses.spent`]: spentBefore});\n        }\n        return false;\n    }\n    let spentAfter = Number(spell.system.activities.get(vitalityHealId).uses.spent || 0);\n    if (spentAfter === spentBefore) await genericUtils.update(spell, {[`system.activities.${vitalityHealId}.uses.spent`]: spentBefore + 1});\n    await genericUtils.update(spell, {\"flags.chris-premades.vitality.lastHealedTurn\": vitalityTurn(source)});\n    return true;\n}\nasync function vitalityOffer(spell, token, turn, session) {\n    await vitalityLock(spell, async () => {\n        let state = vitalityState(spell);\n        if (state?.session !== session || !await vitalityActive(spell) || !vitalityRemaining(spell)) return;\n        if (turn && (state.lastOfferedTurn === turn || state.lastHealedTurn === turn)) return;\n        if (turn) await genericUtils.update(spell, {\"flags.chris-premades.vitality.lastOfferedTurn\": turn});\n        await vitalityHeal(spell, token, \"automatic\", session);\n    });\n}\nasync function vitalityCombatEnd(spell, token) {\n    await vitalityLock(spell, async () => {\n        let state = vitalityState(spell);\n        if (!state || !state.combatId || game.combats.has(state.combatId) || state.combatReminder || !vitalityRemaining(spell)) return;\n        if (state.ended && state.ended !== \"combat\") return;\n        if (game.time.worldTime >= state.expiresAt) return;\n        let concentration = await fromUuid(state.concentrationUuid);\n        if (concentration && !concentration.active) return;\n        let session = state.session;\n        await genericUtils.update(spell, {\"flags.chris-premades.vitality.combatReminder\": true});\n        let owner = socketUtils.firstOwner(spell.actor, true);\n        while (vitalityState(spell)?.session === session && vitalityRemaining(spell)) {\n            let remaining = vitalityRemaining(spell);\n            let choice = await dialogUtils.buttonDialog(\"Aura of Vitality \\u2014 Combat Has Ended\",\n                vitalityPanel(\"Healing Still in Your Hands\", `<p>Combat has ended. <strong>${vitalityEscape(spell.actor.name)}</strong> had <strong>${remaining} healing use${remaining === 1 ? \"\" : \"s\"} left</strong> \\u2014 each restores <strong>2d6 Hit Points</strong> to one creature within 30 feet.</p><p>Times Up may have removed the aura as combat ended. You can resolve the remaining healing here, choosing each recipient yourself, or use the visible <strong>Heal \\u2014 Manual Fallback</strong> activity later.</p><p>Nothing is distributed automatically. Each click below spends only one use after you choose a creature.</p>`),\n                [[\"Heal a Creature (1 Use)\", \"heal\"], [\"I'll Use the Fallback Later\", \"later\"]], {userId: owner});\n            if (choice !== \"heal\" || vitalityState(spell)?.session !== session) return;\n            if (!await vitalityHeal(spell, token, \"remaining\", session)) return;\n        }\n    });\n}\n\nawait vitalityCombatEnd(trigger.entity, trigger.token);"
+        },
+        {
+          "name": "Aura of Vitality Joined Combat",
+          "type": "combat",
+          "pass": "combatStart",
+          "priority": 50,
+          "macro": "let vitalityEscape = value => String(value).replace(/[&<>\"']/g, c => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", \"\\\"\": \"&quot;\", \"'\": \"&#39;\"})[c]);\nfunction vitalityPanel(title, body) {\n    return `<style>\n    .application:has(.vitality-dialog){width:min(520px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.vitality-dialog) .window-content{overflow-y:auto;min-width:0}\n    .application:has(.vitality-dialog) label,.application:has(.vitality-dialog) .form-group{min-width:0;white-space:normal;overflow-wrap:anywhere}\n    .application:has(.vitality-dialog) .form-button{white-space:normal;height:auto;min-height:42px}\n    .application:has(.vitality-dialog) img{max-width:42px;max-height:42px;object-fit:contain}\n    .application:has(.vitality-dialog) input[type=\"radio\"]{appearance:none!important;-webkit-appearance:none!important;width:18px;height:18px;min-width:18px;border:2px solid #b8c88f;border-radius:50%;background:transparent;box-shadow:none}\n    .application:has(.vitality-dialog) input[type=\"radio\"]::before,.application:has(.vitality-dialog) input[type=\"radio\"]::after{content:none!important}\n    .application:has(.vitality-dialog) input[type=\"radio\"]:checked{background:radial-gradient(circle,#e8dfa2 0 42%,transparent 46%)}\n    </style><section class=\"vitality-dialog\" style=\"padding:18px;margin-bottom:12px;border:1px solid #c8cb93;border-radius:14px;background:radial-gradient(ellipse at top right,#4b6042,#20382d 55%,#15221e);color:#f0f2e2;line-height:1.55\">\n    <div style=\"font-size:11px;letter-spacing:3px;color:#dbdda5\">AURA OF VITALITY · LIFE'S RADIANCE</div>\n    <h2 style=\"border:0;color:#fff0b9;margin:12px 0\"><i class=\"fas fa-heart-pulse\"></i> ${title}</h2>${body}</section>`;\n}\n\nlet vitalityHealId = \"AKDhT9uFmO6Zbwu2\";\nfunction vitalityState(spell) {\n    return spell.flags[\"chris-premades\"]?.vitality;\n}\nfunction vitalityRemaining(spell) {\n    let uses = spell.system.activities.get(vitalityHealId)?.uses;\n    return Math.max(0, Math.floor(Number(uses?.max || 10) - Number(uses?.spent || 0)));\n}\nfunction vitalityTurn(token) {\n    let combat = token?.combatant?.combat;\n    return combat?.started ? [combat.id, combat.round, combat.turn].join(\":\") : null;\n}\nasync function vitalityActive(spell) {\n    let state = vitalityState(spell);\n    if (!state || state.ended || game.time.worldTime >= state.expiresAt) return false;\n    return !!(await fromUuid(state.concentrationUuid))?.active && !!(await fromUuid(state.effectUuid))?.active;\n}\nasync function vitalityLock(spell, callback) {\n    if (!socketUtils.isTheGM() || !spell?.actor) return;\n    let queues = globalThis[Symbol.for(\"world.auraOfVitalityQueues\")] ??= new Map();\n    let previous = queues.get(spell.uuid) ?? Promise.resolve();\n    let release;\n    let current = new Promise(resolve => {release = resolve;});\n    queues.set(spell.uuid, current);\n    await previous;\n    try {return await callback();}\n    finally {\n        release();\n        if (queues.get(spell.uuid) === current) queues.delete(spell.uuid);\n    }\n}\nfunction vitalityToken(spell, preferred) {\n    if (preferred?.actor?.uuid === spell.actor.uuid && preferred.document.parent.id === canvas.scene?.id) return preferred;\n    let token = actorUtils.getFirstToken(spell.actor);\n    return token?.document.parent.id === canvas.scene?.id ? token : null;\n}\nasync function vitalityHeal(spell, source, mode, session) {\n    let remaining = vitalityRemaining(spell);\n    if (!remaining || vitalityState(spell)?.session !== session) return false;\n    if (mode === \"automatic\" && !await vitalityActive(spell)) return false;\n    let owner = socketUtils.firstOwner(spell.actor, true);\n    source = vitalityToken(spell, source);\n    if (!source) {\n        await dialogUtils.buttonDialog(\"Aura of Vitality \\u2014 Place the Caster\", vitalityPanel(\"A Place for the Light\", \"<p>The caster needs a token on the GM's current scene to choose creatures within 30 feet. The remaining healing has not been spent.</p><p>Use <strong>Heal \\u2014 Manual Fallback</strong> after returning to the right scene.</p>\"), [[\"Understood\", true]], {userId: owner});\n        return false;\n    }\n    let candidates = tokenUtils.findNearby(source, 30, \"ally\", {includeToken: true, includeIncapacitated: true});\n    if (!candidates.length) return false;\n    let selection = await dialogUtils.selectTargetDialog(\"Aura of Vitality \\u2014 Choose a Creature\",\n        vitalityPanel(\"Let Life Flow\", `<p>Choose one allied creature within your <strong>30-foot aura</strong> to regain <strong>2d6 Hit Points</strong>.</p><p><strong>${remaining} healing use${remaining === 1 ? \"\" : \"s\"} remain.</strong> This spends one use. Closing this dialog spends nothing.</p>`), candidates,\n        {type: \"one\", skipDeadAndUnconscious: false, displayDistance: true, coverToken: source, userId: owner});\n    let target = selection?.[0];\n    if (!target || vitalityState(spell)?.session !== session || !vitalityRemaining(spell)) return false;\n    if (mode === \"automatic\" && !await vitalityActive(spell)) return false;\n    let fresh = tokenUtils.findNearby(source, 30, \"ally\", {includeToken: true, includeIncapacitated: true});\n    if (!fresh.some(t => t.document.uuid === target.document.uuid)) {\n        ui.notifications.warn(\"Aura of Vitality: that creature is no longer an ally within 30 feet. No healing use was spent.\");\n        return false;\n    }\n    let activity = spell.system.activities.get(vitalityHealId);\n    let spentBefore = Number(activity.uses.spent || 0);\n    let result;\n    try {\n        result = await workflowUtils.syntheticActivityRoll(activity, [target], {\n            userId: game.user.id, consumeResources: true, consumeUsage: true,\n            options: {workflowOptions: {vitalityInternal: true, vitalitySession: session, targetConfirmation: \"none\"}}\n        });\n    } catch (error) {\n        console.error(\"Aura of Vitality healing\", error);\n        ui.notifications.error(\"Aura of Vitality healing failed. Check chat and the healing-use counter before trying the fallback again.\");\n        return false;\n    }\n    if (vitalityState(spell)?.session !== session) return false;\n    if (!result || result.aborted) {\n        if (Number(spell.system.activities.get(vitalityHealId).uses.spent) === spentBefore + 1) {\n            await genericUtils.update(spell, {[`system.activities.${vitalityHealId}.uses.spent`]: spentBefore});\n        }\n        return false;\n    }\n    let spentAfter = Number(spell.system.activities.get(vitalityHealId).uses.spent || 0);\n    if (spentAfter === spentBefore) await genericUtils.update(spell, {[`system.activities.${vitalityHealId}.uses.spent`]: spentBefore + 1});\n    await genericUtils.update(spell, {\"flags.chris-premades.vitality.lastHealedTurn\": vitalityTurn(source)});\n    return true;\n}\nasync function vitalityOffer(spell, token, turn, session) {\n    await vitalityLock(spell, async () => {\n        let state = vitalityState(spell);\n        if (state?.session !== session || !await vitalityActive(spell) || !vitalityRemaining(spell)) return;\n        if (turn && (state.lastOfferedTurn === turn || state.lastHealedTurn === turn)) return;\n        if (turn) await genericUtils.update(spell, {\"flags.chris-premades.vitality.lastOfferedTurn\": turn});\n        await vitalityHeal(spell, token, \"automatic\", session);\n    });\n}\nasync function vitalityCombatEnd(spell, token) {\n    await vitalityLock(spell, async () => {\n        let state = vitalityState(spell);\n        if (!state || !state.combatId || game.combats.has(state.combatId) || state.combatReminder || !vitalityRemaining(spell)) return;\n        if (state.ended && state.ended !== \"combat\") return;\n        if (game.time.worldTime >= state.expiresAt) return;\n        let concentration = await fromUuid(state.concentrationUuid);\n        if (concentration && !concentration.active) return;\n        let session = state.session;\n        await genericUtils.update(spell, {\"flags.chris-premades.vitality.combatReminder\": true});\n        let owner = socketUtils.firstOwner(spell.actor, true);\n        while (vitalityState(spell)?.session === session && vitalityRemaining(spell)) {\n            let remaining = vitalityRemaining(spell);\n            let choice = await dialogUtils.buttonDialog(\"Aura of Vitality \\u2014 Combat Has Ended\",\n                vitalityPanel(\"Healing Still in Your Hands\", `<p>Combat has ended. <strong>${vitalityEscape(spell.actor.name)}</strong> had <strong>${remaining} healing use${remaining === 1 ? \"\" : \"s\"} left</strong> \\u2014 each restores <strong>2d6 Hit Points</strong> to one creature within 30 feet.</p><p>Times Up may have removed the aura as combat ended. You can resolve the remaining healing here, choosing each recipient yourself, or use the visible <strong>Heal \\u2014 Manual Fallback</strong> activity later.</p><p>Nothing is distributed automatically. Each click below spends only one use after you choose a creature.</p>`),\n                [[\"Heal a Creature (1 Use)\", \"heal\"], [\"I'll Use the Fallback Later\", \"later\"]], {userId: owner});\n            if (choice !== \"heal\" || vitalityState(spell)?.session !== session) return;\n            if (!await vitalityHeal(spell, token, \"remaining\", session)) return;\n        }\n    });\n}\n\n\nlet state = vitalityState(trigger.entity);\nlet combat = trigger.token?.combatant?.combat;\nif (state && combat && await vitalityActive(trigger.entity)) await genericUtils.update(trigger.entity, {\"flags.chris-premades.vitality.combatId\": combat.id, \"flags.chris-premades.vitality.combatReminder\": false});"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/life/cross-area-circle-green-white.webp",
+  "folder": "7699ff42ee76ebf4",
+  "_id": "Yvf1YT3qIiPGEPoR",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!Yvf1YT3qIiPGEPoR"
+}

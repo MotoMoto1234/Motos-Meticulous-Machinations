@@ -1,0 +1,17 @@
+{
+  "_id": "MMMWeapons000001",
+  "name": "Weapons",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 0,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!MMMWeapons000001"
+}

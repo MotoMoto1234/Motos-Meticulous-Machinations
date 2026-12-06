@@ -39,12 +39,19 @@ Start with **Enable roll automation support** in Midi-QOL’s main settings. It 
 | Workflow | **Add damage buttons to chat message** | Set to **None** to suppress the extra damage application buttons on Midi roll messages. |
 | Workflow | **Auto apply item effects** | Set to **Apply effects do not show button**. Midi applies the effects and hides the D&D 5e effect tray on its item cards. |
 | Mechanics | **Wait for damage application** | Enable it so follow-up automation sees the applied HP changes. |
-| Concentration | **Force a concentration save when damage taken** | Set to **Roll Concentration Item**. |
+| Mechanics | **Activation Cost Automation** | Select **Auto trigger self targeted activities**. MMM requires this for Meditative Trance’s equipped-potion reminder. Midi reads the activations from the short-rest chat result. |
+| Concentration | **Force a concentration save when damage taken** | **Roll Concentration Item** (required by MMM). |
 | Misc | **Display Confirm Roll Button** and **Autocomplete workflow if required** | Use **No confirmation** and enable autocomplete for the workflow CPR expects. |
 
 **Auto target on template draw** is a table preference. **Walls Block** works for ordinary templates when walls should block targeting. Avoid the **Ignore Incapacitated/Dead** variants for workflows that should include downed creatures, such as Resuscitation Bomb. Some activities also set their own targeting.
 
 Keep D&D 5e’s concentration tracking active by leaving **Disable concentration tracking** unchecked. **Check PLAYER reactions** and **Check NPC/GM reactions** control Midi’s built-in reaction prompts. Machinations features with their own prompts, such as Noble Sacrifice, use their own trigger and prompt routing.
+
+## Can the GM decide when to end Concentration?
+
+Enable **Review Concentration Loss** in **Configure Settings → Moto’s Meticulous Machinations**. In Midi-QOL’s **Workflow Settings → Concentration**, use **Roll Concentration Item** and turn off **Remove concentration on failed concentration save**, **Remove concentration when incapacitated status applied**, or both. Each unchecked option lets MMM ask the active GM about that event. Leave an option checked to keep Midi’s automatic behavior for it.
+
+The GM can choose **End Concentration** or **Keep Concentrating**. Closing the dialog keeps Concentration. These prompts stay open until the GM answers or closes them, and play can continue while they are open. Midi’s separate **Remove concentration when effects removed** setting still controls cleanup when a spell’s effects or templates are removed.
 
 ## Which other CPR settings matter?
 
@@ -53,6 +60,38 @@ Keep D&D 5e’s concentration tracking active by leaving **Disable concentration
 - For animations, enable **Sequencer** and the JB2A pack that supplies the chosen effect. Open the item’s Medkit **Configuration** tab to check its animation toggle and asset path where available. **Enable CPR Animations** controls CPR’s own optional visuals.
 - **Exploding Heals** is a CPR house rule for all healing rolls. Enable it if your table wants dice to explode, including the dice-based Heal variant.
 - **Display Development Tools**, **Enable Embedded Macros Editing**, and **3rd Party Content** can stay at your usual settings. Selecting Machinations under **Additional Compendiums** makes its packs available to the Medkit.
+
+## How do I switch to MMM Counterspell?
+
+1. Open the **2024 Counterspell** spell on each caster’s sheet. Apply the **Machinations Spells** automation in its CPR Medkit.
+2. If Gambit’s Premades is enabled, turn off its **Enable Counterspell** setting. MMM defers while Gambit’s Counterspell automation is enabled.
+3. In Midi-QOL, enable **Auto check Saves** and set **Enforce Reactions** to track the characters and NPCs who can use Counterspell.
+
+MMM offers Counterspell in active combat when a creature of opposing disposition visibly casts a spell within 60 feet. An accepted cast spends its Reaction and uses the selected spell slot, Pact Magic slot, or innate use. Counterspells can themselves be countered. The interrupted spell’s actual slot is refunded when it was cast with one.
+
+**Counterspell (Manual Save)** rolls against the selected target. If you use it instead of the automatic prompt, adjudicate the interruption of the original action at the table.
+
+Enable **Free Counterspell Against Spell Attacks** in MMM’s world settings to cover spell attacks from weapons and features. Free offers require opposing Friendly and Hostile tokens. The attempt skips spell-slot consumption and spends the Reaction when it stops the attack. Limited innate uses still apply. The setting starts off.
+
+## Can numbered NPC recharges reset at the start of combat?
+
+Enable **Refill NPC Recharges at Combat Start** in MMM’s world settings. Starting combat silently refills spent item and activity uses that have a numbered recharge, such as **Recharge 5–6**, on participating NPCs. Rest, daily, and other use recovery still follow their normal rules.
+
+Enable **Automatically Roll PC Recharges** to give player characters the same turn-start recharge rolls as NPCs. This follows D&D 5e’s **Configure Combat → NPCs → Recharge Abilities** setting, including silent mode. Both MMM options default to off.
+
+## How do I show pending Vex targets?
+
+Open **Configure Settings → Moto’s Meticulous Machinations → Configure Weapon Masteries**. CPR’s weapon mastery automation must be enabled for the attacker.
+
+- **Paired tinted icons** is the default. The attacker and target get matching reticles. The effect names show who has Vex against whom.
+- **Private pulse and marker** requires Sequencer. The attacking player sees a short pulse over a visible target and a steady reticle while controlling the attacker’s token. A GM sees this visual for Vex attacks they make with GM-controlled creatures. If Sequencer is disabled, this mode uses paired icons.
+- **CPR default** uses CPR’s usual display.
+
+The setting applies to new Vexes. CPR continues to grant, spend, and expire the pending advantage.
+
+## How does Severed Reaction track the extra Reaction?
+
+Drinking the potion adds **Boon: Severed Reaction** to the recipient’s sheet. In **Midi-QOL → Workflow Settings → Reactions**, set **Enforce Reactions** to an option that tracks the affected actors. **Record Attacks of Opportunity** also needs to track them if weapon attacks made off-turn should count as Reactions. Times Up resets the allowance at the start of the next combat round. On the second recorded use, MMM subtracts half the actor’s level, rounded down, from current HP. A legacy **Boon: Severed Reaction** that sets the same Midi allowance works with the HP automation.
 
 ## Should I turn off Midi-QOL’s automatic 0 HP status?
 

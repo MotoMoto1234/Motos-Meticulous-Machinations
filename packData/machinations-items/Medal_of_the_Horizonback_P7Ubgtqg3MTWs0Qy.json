@@ -1,0 +1,143 @@
+{
+  "_id": "P7Ubgtqg3MTWs0Qy",
+  "name": "Medal of the Horizonback",
+  "type": "equipment",
+  "effects": [
+    {
+      "_id": "jd8Wipyf3BOVr8a0",
+      "name": "Medal of the Horizonback",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {},
+      "changes": [
+        {
+          "key": "system.attributes.ac.bonus",
+          "value": "5",
+          "mode": 2,
+          "priority": 18
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly",
+          "specialDuration": [
+            "turnStart"
+          ]
+        }
+      },
+      "_key": "!items.effects!P7Ubgtqg3MTWs0Qy.jd8Wipyf3BOVr8a0"
+    }
+  ],
+  "system": {
+    "activities": {
+      "utilityMedOfThHo": {
+        "_id": "utilityMedOfThHo",
+        "name": "Raise AC against Visible Attacker",
+        "type": "utility",
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "round",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "jd8Wipyf3BOVr8a0"
+          }
+        ],
+        "useConditionText": "reaction === \"isHit\" && !!targetUuid && !!tokenUuid && canSee(targetUuid,tokenUuid,{forceVision:true})"
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "medal-of-the-horizonback",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": "",
+      "name": "Unidentified Equipment"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": true,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "medalOfTheHorizonback",
+        "version": "1.2",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "horizonbackActivity": "utilityMedOfThHo"
+    }
+  },
+  "img": "icons/creatures/reptiles/turtle-shell-glowing-green.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 11100000,
+  "_key": "!items!P7Ubgtqg3MTWs0Qy"
+}

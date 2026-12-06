@@ -1,0 +1,205 @@
+{
+  "name": "Thunderous Toot",
+  "type": "feat",
+  "_id": "mmmThundToot0001",
+  "img": "icons/magic/air/fog-gas-smoke-swirling-yellow.webp",
+  "folder": "7ba4da05e5a073b9",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>The steed gives an innocent whicker, flops dramatically to one side, then lets loose a blast so loud its soul nearly leaves its body.</p><p>As an Action, the steed releases a shock wave in a 15-foot Cone originating from it. Each other creature in the Cone makes a Constitution saving throw (DC 8 + the steed’s Proficiency Bonus + its Constitution modifier). On a failed save, a creature takes 2d6 Thunder damage and has the Prone condition. On a successful save, it takes half as much damage and stays on its feet.</p><p>The steed can use this action once, and it regains the expended use when it finishes a Long Rest.</p>",
+      "chat": ""
+    },
+    "identifier": "thunderous-toot",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "properties": [],
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "activities": {
+      "mmmThundTootAct1": {
+        "_id": "mmmThundTootAct1",
+        "type": "save",
+        "name": "Thunderous Toot",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1"
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": "The steed flops onto its side, lets rip, and gets up as though nothing happened."
+        },
+        "duration": {
+          "units": "spec",
+          "special": "Prone until the affected creature stands up",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "override": true,
+          "units": "self"
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "choice": false,
+            "special": "-self"
+          },
+          "template": {
+            "type": "cone",
+            "units": "ft",
+            "size": "15",
+            "contiguous": false
+          }
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "con",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "number": 2,
+              "denomination": 6,
+              "types": [
+                "thunder"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "mode": "",
+                "number": 1
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "mmmTootProne0001",
+            "onSave": false
+          }
+        ],
+        "midiProperties": {
+          "identifier": "thunderousToot",
+          "otherActivityCompatible": false
+        }
+      }
+    }
+  },
+  "effects": [
+    {
+      "_id": "mmmTootProne0001",
+      "name": "Prone",
+      "img": "systems/dnd5e/icons/svg/statuses/prone.svg",
+      "type": "base",
+      "description": "",
+      "transfer": false,
+      "disabled": false,
+      "changes": [],
+      "statuses": [
+        "prone"
+      ],
+      "duration": {},
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        }
+      },
+      "_key": "!items.effects!mmmThundToot0001.mmmTootProne0001"
+    }
+  ],
+  "flags": {
+    "midi-qol": {
+      "forceCEOff": true
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "thunderousToot",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "value": "playSound",
+          "label": "Play the blast sound",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "soundFile",
+          "label": "Blast sound file path",
+          "type": "text",
+          "default": "",
+          "category": "animation"
+        },
+        {
+          "value": "playAnimation",
+          "label": "Play the JB2A smoke puff",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "animation",
+          "label": "Smoke animation key or file path",
+          "type": "text",
+          "default": "jb2a.smoke.ring.01.white",
+          "category": "animation"
+        }
+      ],
+      "embeddedMacros": [
+        {
+          "name": "Play the Blast Sound and Smoke",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "if (workflow.aborted || workflow.mmmThunderousTootPlayed || !workflow.token) return;\nworkflow.mmmThunderousTootPlayed = true;\n\nconst source = workflow.token;\nconst item = workflow.item;\nconst {itemUtils} = chrisPremades.utils;\nconst getConfig = key => itemUtils.getConfig(item, key);\n\nasync function playSound() {\n    const src = String(getConfig(\"soundFile\") ?? \"\").trim();\n    if (getConfig(\"playSound\") === false || !src) return;\n    const sceneId = source.document.parent?.id;\n    const recipients = game.users.filter(user => user.active && user.id !== game.user.id &&\n        sceneId && user.viewedScene === sceneId).map(user => user.id);\n    await foundry.audio.AudioHelper.play({src, volume: 0.65}, recipients.length ? {recipients} : false);\n}\n\nasync function playSmoke() {\n    if (getConfig(\"playAnimation\") === false || !globalThis.Sequence) return;\n    const asset = String(getConfig(\"animation\") ?? \"jb2a.smoke.ring.01.white\").trim();\n    if (!asset || (asset.startsWith(\"jb2a.\") && !globalThis.Sequencer?.Database?.entryExists(asset))) return;\n    await new Sequence().effect().file(asset).atLocation(source).scaleToObject(1.65).play();\n}\n\nfor (const result of await Promise.allSettled([playSound(), playSmoke()])) {\n    if (result.status === \"rejected\") console.warn(\"Thunderous Toot | Optional audiovisual effect failed\", result.reason);\n}"
+        }
+      ]
+    }
+  },
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!mmmThundToot0001"
+}

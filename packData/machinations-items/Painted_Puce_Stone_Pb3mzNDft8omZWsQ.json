@@ -1,0 +1,159 @@
+{
+  "_id": "Pb3mzNDft8omZWsQ",
+  "name": "Painted Puce Stone",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "utilityPaiPucSto": {
+        "_id": "utilityPaiPucSto",
+        "name": "Activate Puce Stone",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "002e94ff1950a6c2"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "painted-puce-stone",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "paintedPuceStone",
+        "version": "1.3",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonPaintedPuceStone"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "paintedStone": "puce"
+    }
+  },
+  "img": "icons/commodities/gems/gem-rough-rose-red.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 76200000,
+  "effects": [
+    {
+      "_id": "002e94ff1950a6c2",
+      "name": "Painted Puce Stone",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [
+        {
+          "key": "system.bonuses.mwak.damage",
+          "value": "2 * @prof[fire]",
+          "mode": 2,
+          "priority": 20
+        },
+        {
+          "key": "system.bonuses.rwak.damage",
+          "value": "2 * @prof[fire]",
+          "mode": 2,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "uncommonKind": "paintedStone",
+          "stone": "puce"
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_key": "!items.effects!Pb3mzNDft8omZWsQ.002e94ff1950a6c2"
+    }
+  ],
+  "_key": "!items!Pb3mzNDft8omZWsQ"
+}

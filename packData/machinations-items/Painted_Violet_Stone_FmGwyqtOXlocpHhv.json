@@ -1,0 +1,160 @@
+{
+  "_id": "FmGwyqtOXlocpHhv",
+  "name": "Painted Violet Stone",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "utilityPaiVioSto": {
+        "_id": "utilityPaiVioSto",
+        "name": "Activate Violet Stone",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": 30,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "c90d839642a948f2"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "painted-violet-stone",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "paintedVioletStone",
+        "version": "1.2",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonPaintedVioletStone"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "paintedStone": "violet"
+    }
+  },
+  "img": "icons/commodities/gems/gem-rough-oval-purple.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 48000000,
+  "effects": [
+    {
+      "_id": "c90d839642a948f2",
+      "name": "Painted Violet Stone",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [
+        {
+          "key": "system.traits.ci.value",
+          "value": "frightened",
+          "mode": 2,
+          "priority": 20
+        },
+        {
+          "key": "system.traits.ci.value",
+          "value": "charmed",
+          "mode": 2,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "uncommonKind": "paintedStone",
+          "stone": "violet"
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_key": "!items.effects!FmGwyqtOXlocpHhv.c90d839642a948f2"
+    }
+  ],
+  "_key": "!items!FmGwyqtOXlocpHhv"
+}

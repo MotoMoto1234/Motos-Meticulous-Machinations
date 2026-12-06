@@ -1,0 +1,686 @@
+{
+  "name": "Martial Form",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {
+      "livingAdopt00001": {
+        "_id": "livingAdopt00001",
+        "name": "Adopt Martial Form",
+        "type": "utility",
+        "description": {},
+        "activation": {
+          "type": "special",
+          "value": 0,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {},
+        "midiProperties": {
+          "confirmTargets": "never",
+          "autoCEEffects": "none",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false
+        },
+        "sort": 0,
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true
+      },
+      "livingEndForm001": {
+        "_id": "livingEndForm001",
+        "name": "End Martial Form",
+        "type": "utility",
+        "description": {},
+        "activation": {
+          "type": "special",
+          "value": 0,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {},
+        "midiProperties": {
+          "confirmTargets": "never",
+          "autoCEEffects": "none",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false
+        },
+        "sort": 0,
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true
+      },
+      "livingPush000001": {
+        "_id": "livingPush000001",
+        "name": "Forged Heart — Flurry Push",
+        "type": "save",
+        "description": {},
+        "activation": {
+          "type": "special",
+          "value": 0,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": true,
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {},
+        "midiProperties": {
+          "confirmTargets": "never",
+          "autoCEEffects": "none",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false
+        },
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "wis",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": [],
+          "critical": {
+            "allow": false
+          }
+        },
+        "sort": 0,
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
+      },
+      "livingFear000001": {
+        "_id": "livingFear000001",
+        "name": "Nightmare Shroud — Deflect Fear",
+        "type": "save",
+        "description": {},
+        "activation": {
+          "type": "special",
+          "value": 0,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": true,
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {},
+        "midiProperties": {
+          "confirmTargets": "never",
+          "autoCEEffects": "none",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "wis",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": [],
+          "critical": {
+            "allow": false
+          }
+        },
+        "sort": 0,
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
+      },
+      "livingTempHP0001": {
+        "_id": "livingTempHP0001",
+        "name": "Weretouched — Temporary HP",
+        "type": "heal",
+        "description": {},
+        "activation": {
+          "type": "special",
+          "value": 0,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {},
+        "midiProperties": {
+          "confirmTargets": "never",
+          "autoCEEffects": "none",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false
+        },
+        "healing": {
+          "number": 0,
+          "denomination": 0,
+          "types": [
+            "temphp"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "@scale.monk.martial-arts + @classes.monk.levels"
+          },
+          "scaling": {
+            "mode": "",
+            "number": 1
+          }
+        },
+        "sort": 0,
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "martial-form",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "martialForm",
+        "version": "1.1"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Offer Martial Form at Turn Start",
+          "type": "combat",
+          "pass": "turnStart",
+          "priority": 50,
+          "macro": "let livingEscape = value => String(value ?? \"\").replace(/[&<>]/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\"})[character]);\nlet livingPanel = (title, body) => `<style>.application:has(.living-weapon-dialog){width:min(530px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh !important}.application:has(.living-weapon-dialog) .window-content{overflow-y:auto;min-width:0}.application:has(.living-weapon-dialog) .form-button{height:auto !important;min-height:44px;white-space:normal}.application:has(.living-weapon-dialog) .button-text,.application:has(.living-weapon-dialog) .label-text{min-width:0;white-space:normal;overflow-wrap:anywhere}</style><section class=\"living-weapon-dialog\" style=\"padding:20px;border:1px solid #c3a46d;border-radius:14px;background:linear-gradient(140deg,#132e32,#202537,#382924);color:#f0e8d8;line-height:1.6;overflow-wrap:anywhere\"><div style=\"font-size:10px;letter-spacing:3px;color:#8ed7c8\">BREATH &bull; FOCUS &bull; TRANSFORMATION</div><h2 style=\"border:0;color:#e7bd76\"><i class=\"fas fa-hand-fist\"></i> ${title}</h2>${body}</section>`;\n\nif (!game.combat?.started || !trigger.token || !combatUtils.isOwnTurn(trigger.token) || tokenUtils.checkIncapacitated(trigger.token)) return;\nlet focus = itemUtils.getItemByIdentifier(trigger.entity.actor, \"monksFocus\");\nif (!(focus?.system.uses.value > 0)) return;\nlet owner = socketUtils.firstOwner(trigger.entity.actor);\nif (!owner?.active) return;\nlet activity = trigger.entity.system.activities.get(\"livingAdopt00001\");\nif (!activity) return;\nlet turn = `${game.combat.uuid}:${game.combat.round}:${game.combat.turn}`;\nif (trigger.entity.flags[\"chris-premades\"]?.livingWeaponOfferTurn === turn) return;\nawait genericUtils.update(trigger.entity, {\"flags.chris-premades.livingWeaponOfferTurn\": turn});\nlet active = trigger.entity.actor.effects.find(effect => effect.active && effect.flags[\"chris-premades\"]?.info?.identifier === \"livingWeaponMartialForm\" && effect.flags[\"chris-premades\"].livingWeapon.expiresAt > game.time.worldTime);\nlet current = active ? `<p>Current form: <strong>${livingEscape(active.name)}</strong>. Keeping it costs nothing; choosing a replacement costs <strong>1 Focus Point</strong>.</p>` : \"<p>You have no active Martial Form.</p>\";\nlet use = await dialogUtils.confirm(\"Martial Form — Your Turn\", livingPanel(\"Awaken the Living Weapon\", `<p>At the start of your turn, you can spend <strong>1 Focus Point</strong> to adopt a Martial Form for <strong>10 minutes</strong>.</p>${current}<p>Focus Points remaining: <strong>${focus.system.uses.value}</strong>.</p><p>Open the form chooser? Declining or cancelling the chooser spends nothing.</p>`), {userId: owner.id});\nif (!use || !game.combat?.started || turn !== `${game.combat.uuid}:${game.combat.round}:${game.combat.turn}` || !combatUtils.isOwnTurn(trigger.token) || tokenUtils.checkIncapacitated(trigger.token) || !(focus.system.uses.value > 0)) return;\nawait workflowUtils.syntheticActivityRoll(activity, [trigger.token], {userId: owner.id});\n"
+        },
+        {
+          "name": "Check Active Martial Form",
+          "type": "midi-item",
+          "pass": "preItemRoll",
+          "priority": 1,
+          "macro": "let required = {livingPush000001: \"forgedHeart\", livingFear000001: \"nightmareShroud\", livingTempHP0001: \"weretouched\"}[workflow.activity.id];\nif (!required) return;\nlet active = workflow.actor.effects.find(effect => effect.active && effect.flags[\"chris-premades\"]?.info?.identifier === \"livingWeaponMartialForm\" && effect.flags[\"chris-premades\"].livingWeapon.form === required && effect.flags[\"chris-premades\"].livingWeapon.expiresAt > game.time.worldTime);\nif (!active) { ui.notifications.warn(\"This activity requires the corresponding active Martial Form.\"); workflow.aborted = true; }"
+        },
+        {
+          "name": "Choose Martial Form",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let livingFormEffect = {\"name\":\"Martial Form\",\"type\":\"base\",\"description\":\"\",\"changes\":[],\"statuses\":[],\"transfer\":false,\"disabled\":false,\"duration\":{\"seconds\":600},\"flags\":{\"dae\":{\"showIcon\":true},\"chris-premades\":{\"specialDuration\":[\"incapacitated\",\"dead\",\"stunned\",\"paralyzed\",\"unconscious\",\"petrified\"],\"embeddedMacros\":[{\"name\":\"Forged Heart Unarmed Hits\",\"type\":\"midi-actor\",\"pass\":\"attackRollComplete\",\"priority\":300,\"macro\":\"if (!trigger.entity.active || game.time.worldTime >= trigger.entity.flags[\\\"chris-premades\\\"].livingWeapon.expiresAt || workflow.aborted) return;\\nif (trigger.entity.flags[\\\"chris-premades\\\"].livingWeapon.form !== \\\"forgedHeart\\\") return;\\nif (workflow.activity.attack?.type?.classification !== \\\"unarmed\\\" && !constants.unarmedAttacks.includes(genericUtils.getIdentifier(workflow.item))) return;\\nif (!workflowUtils.isAttackType(workflow, \\\"attack\\\") || !workflow.hitTargets.size) return;\\nlet objects = Array.from(workflow.hitTargets).filter(target => target.actor?.system.details?.type?.value === \\\"object\\\");\\nif (objects.length === workflow.hitTargets.size) workflow.isCritical = true;\\nelse if (objects.length) ui.notifications.warn(\\\"Forged Heart: resolve the object hit separately as a Critical Hit; this attack also hit a creature.\\\");\\nlet focus = itemUtils.getItemByIdentifier(workflow.actor, \\\"monksFocus\\\");\\nworkflow.livingWeaponFlurry = !!focus && workflow.item.effects.some(effect => effect.origin === focus.uuid && effect.type === \\\"enchantment\\\" && !effect.disabled);\\n\"},{\"name\":\"Traveler's Blade Flurry Reach\",\"type\":\"midi-actor\",\"pass\":\"rollFinished\",\"priority\":45,\"macro\":\"let livingEscape = value => String(value ?? \\\"\\\").replace(/[&<>]/g, character => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\"})[character]);\\nlet livingPanel = (title, body) => `<style>.application:has(.living-weapon-dialog){width:min(530px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh !important}.application:has(.living-weapon-dialog) .window-content{overflow-y:auto;min-width:0}.application:has(.living-weapon-dialog) .form-button{height:auto !important;min-height:44px;white-space:normal}.application:has(.living-weapon-dialog) .button-text,.application:has(.living-weapon-dialog) .label-text{min-width:0;white-space:normal;overflow-wrap:anywhere}</style><section class=\\\"living-weapon-dialog\\\" style=\\\"padding:20px;border:1px solid #c3a46d;border-radius:14px;background:linear-gradient(140deg,#132e32,#202537,#382924);color:#f0e8d8;line-height:1.6;overflow-wrap:anywhere\\\"><div style=\\\"font-size:10px;letter-spacing:3px;color:#8ed7c8\\\">BREATH &bull; FOCUS &bull; TRANSFORMATION</div><h2 style=\\\"border:0;color:#e7bd76\\\"><i class=\\\"fas fa-hand-fist\\\"></i> ${title}</h2>${body}</section>`;\\n\\nif (workflow.aborted || !trigger.entity.active || trigger.entity.flags[\\\"chris-premades\\\"].livingWeapon.form !== \\\"travelersBlade\\\") return;\\nif (game.time.worldTime >= trigger.entity.flags[\\\"chris-premades\\\"].livingWeapon.expiresAt) return;\\nif (genericUtils.getIdentifier(workflow.item) !== \\\"monksFocus\\\" || activityUtils.getIdentifier(workflow.activity) !== \\\"flurryOfBlows\\\") return;\\nif (!itemUtils.getConfig(workflow.item, \\\"promptForTargets\\\")) return;\\nlet unarmed = itemUtils.getItemByIdentifier(workflow.actor, \\\"monkUnarmedStrike\\\") ?? itemUtils.getItemByIdentifier(workflow.actor, \\\"unarmedStrike\\\");\\nif (!unarmed) return;\\nlet owner = socketUtils.firstOwner(workflow.actor);\\nif (!owner?.active) return true;\\nlet heightened = itemUtils.getItemByIdentifier(workflow.actor, \\\"heightenedFocus\\\");\\nlet attacks = Number(itemUtils.getConfig(workflow.item, \\\"attacks\\\") ?? 2) + Number(heightened ? itemUtils.getConfig(heightened, \\\"attacks\\\") ?? 1 : 0);\\nlet target = Array.from(workflow.targets)[0];\\nfor (let index = 0; index < attacks; index++) {\\n    let range = Number(unarmed.system.range?.reach) || 15;\\n    if (target && (tokenUtils.getDistance(workflow.token, target, {wallsBlock: true}) < 0 || tokenUtils.getDistance(workflow.token, target, {wallsBlock: true}) > range)) target = null;\\n    if (!target) {\\n        let nearby = tokenUtils.findNearby(workflow.token, range, \\\"enemy\\\", {includeIncapacitated: true});\\n        if (!nearby.length) break;\\n        if (nearby.length === 1) target = nearby[0];\\n        else {\\n            let picked = await dialogUtils.selectDocumentDialog(\\\"Traveler’s Blade — Flurry of Blows\\\", livingPanel(\\\"Beyond Arm’s Reach\\\", `<p>Choose a target for strike <strong>${index + 1} of ${attacks}</strong>. Your Unarmed Strike reach is <strong>${range} feet</strong>.</p>`), nearby.map(token => ({id: token.id, name: token.name, img: token.document.texture.src})), {userId: owner.id});\\n            target = nearby.find(token => token.id === picked?.id);\\n            if (!target) break;\\n        }\\n    }\\n    await workflowUtils.specialItemUse(unarmed, [target], workflow.item);\\n    target = null;\\n}\\nreturn true;\\n\"},{\"name\":\"Extend New Weapon Reach\",\"type\":\"item\",\"pass\":\"actorCreated\",\"priority\":50,\"macro\":\"if (!trigger.entity.active || trigger.entity.flags[\\\"chris-premades\\\"].livingWeapon.form !== \\\"travelersBlade\\\") return;\\nif (game.time.worldTime >= trigger.entity.flags[\\\"chris-premades\\\"].livingWeapon.expiresAt) return;\\nif ((trigger.item.type !== \\\"weapon\\\" && !constants.unarmedAttacks.includes(genericUtils.getIdentifier(trigger.item))) || !trigger.item.system.range) return;\\nif (trigger.item.effects.some(effect => effect.flags[\\\"chris-premades\\\"]?.info?.identifier === \\\"livingWeaponReach\\\")) return;\\nawait itemUtils.enchantItem(trigger.item, {name: \\\"Traveler’s Blade — Reach\\\", img: trigger.entity.img, description: \\\"\\\", origin: trigger.entity.origin, changes: [{key: \\\"system.range.reach\\\", mode: 5, value: String((Number(trigger.item.system.range.reach) || 5) + 10), priority: 30}]}, {parentEntity: trigger.entity, identifier: \\\"livingWeaponReach\\\"});\\n\"},{\"name\":\"Remember Deflected Attacker\",\"type\":\"midi-actor\",\"pass\":\"targetApplyDamage\",\"priority\":99,\"macro\":\"if (!trigger.entity.active || trigger.entity.flags[\\\"chris-premades\\\"].livingWeapon.form !== \\\"nightmareShroud\\\") return;\\nif (game.time.worldTime >= trigger.entity.flags[\\\"chris-premades\\\"].livingWeapon.expiresAt || !workflow.token) return;\\nawait genericUtils.update(trigger.entity, {\\\"flags.chris-premades.livingWeapon.attacker\\\": workflow.token.document.uuid, \\\"flags.chris-premades.livingWeapon.attackWorkflow\\\": workflow.id});\\n\"},{\"name\":\"Clear Deflected Attacker\",\"type\":\"midi-actor\",\"pass\":\"targetApplyDamage\",\"priority\":101,\"macro\":\"if (trigger.entity.flags[\\\"chris-premades\\\"]?.livingWeapon?.attackWorkflow !== workflow.id) return;\\nawait genericUtils.update(trigger.entity, {\\\"flags.chris-premades.livingWeapon.-=attacker\\\": null, \\\"flags.chris-premades.livingWeapon.-=attackWorkflow\\\": null});\\n\"},{\"name\":\"Remember Weretouched Defeats\",\"type\":\"midi-actor\",\"pass\":\"applyDamage\",\"priority\":1000,\"macro\":\"if (workflow.aborted || !trigger.entity.active || trigger.entity.flags[\\\"chris-premades\\\"].livingWeapon.form !== \\\"weretouched\\\") return;\\nif (game.time.worldTime >= trigger.entity.flags[\\\"chris-premades\\\"].livingWeapon.expiresAt || !(ditem.oldHP > 0 && ditem.newHP === 0)) return;\\nlet target = (await fromUuid(ditem.tokenUuid))?.object;\\nif (!target || !workflow.token || target.document.disposition * workflow.token.document.disposition !== -1) return;\\nlet distance = tokenUtils.getDistance(workflow.token, target, {wallsBlock: false});\\nif (distance < 0 || distance > 5) return;\\nworkflow.livingWeaponDrops ??= new Set();\\nworkflow.livingWeaponDrops.add(target.document.uuid);\\n\"},{\"name\":\"Resolve Martial Form\",\"type\":\"midi-actor\",\"pass\":\"rollFinished\",\"priority\":350,\"macro\":\"if (workflow.aborted || !trigger.entity.active) return;\\nlet form = trigger.entity.flags[\\\"chris-premades\\\"].livingWeapon;\\nif (game.time.worldTime >= form.expiresAt) return;\\nlet source = await effectUtils.getOriginItem(trigger.entity);\\nif (!source) return;\\nlet owner = socketUtils.firstOwner(workflow.actor);\\nif (!owner?.active) return;\\nif (form.form === \\\"forgedHeart\\\" && workflow.livingWeaponFlurry) {\\n    let activity = source.system.activities.get(\\\"livingPush000001\\\");\\n    for (let target of workflow.hitTargets) {\\n        if (target.actor?.system.details?.type?.value === \\\"object\\\") continue;\\n        await workflowUtils.syntheticActivityRoll(activity, [target], {userId: owner.id});\\n    }\\n}\\nif (form.form === \\\"nightmareShroud\\\" && genericUtils.getIdentifier(workflow.item) === \\\"deflectAttacks\\\" && activityUtils.getIdentifier(workflow.activity) === \\\"use\\\" && form.attacker) {\\n    let target = (await fromUuid(form.attacker))?.object;\\n    if (target) await workflowUtils.syntheticActivityRoll(source.system.activities.get(\\\"livingFear000001\\\"), [target], {userId: owner.id});\\n}\\nif (form.form === \\\"weretouched\\\" && workflow.livingWeaponDrops?.size) {\\n    let drops = workflow.livingWeaponDrops.size;\\n    delete workflow.livingWeaponDrops;\\n    for (let i = 0; i < drops; i++) await workflowUtils.syntheticActivityRoll(source.system.activities.get(\\\"livingTempHP0001\\\"), [workflow.token], {userId: owner.id});\\n}\\n\"},{\"name\":\"Check Martial Form\",\"type\":\"combat\",\"pass\":\"everyTurn\",\"priority\":50,\"macro\":\"if (!trigger.entity.active) return;\\nlet token = actorUtils.getFirstToken(trigger.entity.parent);\\nif (token && tokenUtils.checkIncapacitated(token)) await genericUtils.remove(trigger.entity);\\n\"}]}}};\nlet livingEscape = value => String(value ?? \"\").replace(/[&<>]/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\"})[character]);\nlet livingPanel = (title, body) => `<style>.application:has(.living-weapon-dialog){width:min(530px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh !important}.application:has(.living-weapon-dialog) .window-content{overflow-y:auto;min-width:0}.application:has(.living-weapon-dialog) .form-button{height:auto !important;min-height:44px;white-space:normal}.application:has(.living-weapon-dialog) .button-text,.application:has(.living-weapon-dialog) .label-text{min-width:0;white-space:normal;overflow-wrap:anywhere}</style><section class=\"living-weapon-dialog\" style=\"padding:20px;border:1px solid #c3a46d;border-radius:14px;background:linear-gradient(140deg,#132e32,#202537,#382924);color:#f0e8d8;line-height:1.6;overflow-wrap:anywhere\"><div style=\"font-size:10px;letter-spacing:3px;color:#8ed7c8\">BREATH &bull; FOCUS &bull; TRANSFORMATION</div><h2 style=\"border:0;color:#e7bd76\"><i class=\"fas fa-hand-fist\"></i> ${title}</h2>${body}</section>`;\n\nif (workflow.aborted) return;\nlet active = workflow.actor.effects.find(effect => effect.flags[\"chris-premades\"]?.info?.identifier === \"livingWeaponMartialForm\");\nif (workflow.activity.id === \"livingEndForm001\") {\n    if (active) await genericUtils.remove(active);\n    return;\n}\nif (workflow.activity.id !== \"livingAdopt00001\") return;\nif (!workflow.token || tokenUtils.checkIncapacitated(workflow.token)) return ui.notifications.warn(\"You cannot adopt Martial Form while Incapacitated.\");\nif (game.combat?.started && !combatUtils.isOwnTurn(workflow.token)) return ui.notifications.warn(\"Adopt Martial Form at the start of your turn.\");\nlet focus = itemUtils.getItemByIdentifier(workflow.actor, \"monksFocus\");\nif (!focus?.system.uses.value) return ui.notifications.warn(\"Martial Form requires 1 available Focus Point on CPR's Monk's Focus feature.\");\nlet owner = socketUtils.firstOwner(workflow.actor);\nif (!owner?.active) return;\nlet form = await dialogUtils.buttonDialog(\"Martial Form\", livingPanel(\"Shape the Living Weapon\", \"<p>At the <strong>start of your turn</strong>, spend <strong>1 Focus Point</strong> to adopt a form for <strong>10 minutes</strong>. Replacing a form also costs 1 Focus Point.</p><p><strong>Forged Heart:</strong> critical Unarmed Strike hits against objects; Flurry hits can push creatures.</p><p><strong>Nightmare Shroud:</strong> frighten your attacker when you use Deflect Attacks.</p><p><strong>Traveler’s Blade:</strong> increase your reach by 10 feet.</p><p><strong>Weretouched:</strong> gain temporary HP when you reduce a nearby enemy to 0 HP.</p>\"), [[\"Forged Heart\", \"forgedHeart\"], [\"Nightmare Shroud\", \"nightmareShroud\"], [\"Traveler’s Blade\", \"travelersBlade\"], [\"Weretouched\", \"weretouched\"], [\"Cancel\", \"cancel\"]], {userId: owner.id});\nlet names = {forgedHeart: \"Forged Heart\", nightmareShroud: \"Nightmare Shroud\", travelersBlade: \"Traveler’s Blade\", weretouched: \"Weretouched\"};\nif (!names[form] || workflow.aborted || !focus.system.uses.value || tokenUtils.checkIncapacitated(workflow.token)) return;\nif (game.combat?.started && !combatUtils.isOwnTurn(workflow.token)) return;\nlet data = foundry.utils.deepClone(livingFormEffect);\ndata.name = \"Martial Form — \" + names[form];\ndata.img = workflow.item.img;\ndata.origin = workflow.item.uuid;\ndata.flags[\"chris-premades\"].livingWeapon = {form, expiresAt: game.time.worldTime + 600};\nlet spent = Number(focus.system.uses.spent ?? 0);\nawait genericUtils.update(focus, {\"system.uses.spent\": spent + 1});\nlet effect;\ntry {\n    if (active) await genericUtils.remove(active);\n    effect = await effectUtils.createEffect(workflow.actor, data, {identifier: \"livingWeaponMartialForm\", parentEntity: workflow.item});\n    if (!effect) throw new Error(\"Martial Form effect was not created.\");\n} catch (error) {\n    await genericUtils.update(focus, {\"system.uses.spent\": spent});\n    throw error;\n}\nif (form === \"travelersBlade\") {\n    for (let weapon of workflow.actor.items.filter(item => item.type === \"weapon\" || constants.unarmedAttacks.includes(genericUtils.getIdentifier(item)))) {\n        if (!weapon.system.range) continue;\n        await itemUtils.enchantItem(weapon, {name: \"Traveler’s Blade — Reach\", img: workflow.item.img, origin: workflow.item.uuid, description: \"\", changes: [{key: \"system.range.reach\", mode: 5, value: String((Number(weapon.system.range.reach) || 5) + 10), priority: 30}]}, {parentEntity: effect, identifier: \"livingWeaponReach\"});\n    }\n}\n"
+        },
+        {
+          "name": "Resolve Martial Form Saves",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 60,
+          "macro": "let livingFearEffect = {\"name\":\"Nightmare Shroud — Frightened\",\"type\":\"base\",\"description\":\"\",\"changes\":[],\"statuses\":[\"frightened\"],\"transfer\":false,\"disabled\":false,\"duration\":{},\"flags\":{\"dae\":{\"showIcon\":true},\"chris-premades\":{\"embeddedMacros\":[]}}};\nlet livingEscape = value => String(value ?? \"\").replace(/[&<>]/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\"})[character]);\nlet livingPanel = (title, body) => `<style>.application:has(.living-weapon-dialog){width:min(530px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh !important}.application:has(.living-weapon-dialog) .window-content{overflow-y:auto;min-width:0}.application:has(.living-weapon-dialog) .form-button{height:auto !important;min-height:44px;white-space:normal}.application:has(.living-weapon-dialog) .button-text,.application:has(.living-weapon-dialog) .label-text{min-width:0;white-space:normal;overflow-wrap:anywhere}</style><section class=\"living-weapon-dialog\" style=\"padding:20px;border:1px solid #c3a46d;border-radius:14px;background:linear-gradient(140deg,#132e32,#202537,#382924);color:#f0e8d8;line-height:1.6;overflow-wrap:anywhere\"><div style=\"font-size:10px;letter-spacing:3px;color:#8ed7c8\">BREATH &bull; FOCUS &bull; TRANSFORMATION</div><h2 style=\"border:0;color:#e7bd76\"><i class=\"fas fa-hand-fist\"></i> ${title}</h2>${body}</section>`;\n\nif (workflow.aborted) return;\nif (workflow.activity.id === \"livingPush000001\") {\n    let owner = socketUtils.firstOwner(workflow.actor);\n    if (!owner?.active) return;\n    for (let target of workflow.failedSaves) {\n        let distance = await dialogUtils.buttonDialog(\"Forged Heart\", livingPanel(\"The Unyielding Impact\", `<p><strong>${livingEscape(target.name)}</strong> failed the Strength save. Push the creature directly away from you, up to <strong>15 feet</strong>.</p>`), [[\"15 feet\", \"15\"], [\"10 feet\", \"10\"], [\"5 feet\", \"5\"], [\"Do not push\", \"0\"]], {userId: owner.id});\n        if (Number(distance) > 0) await tokenUtils.pushToken(workflow.token, target, Number(distance));\n    }\n}\nif (workflow.activity.id === \"livingFear000001\") {\n    for (let target of workflow.failedSaves) {\n        if (target.actor.system.traits.ci.value.has(\"frightened\")) continue;\n        let data = foundry.utils.deepClone(livingFearEffect);\n        data.img = workflow.item.img;\n        data.origin = workflow.item.uuid;\n        let combat = target.combatant?.combat ?? game.combat;\n        let tracked = combat?.started && combat.combatants.some(entry => entry.actor?.uuid === target.actor.uuid);\n        data.duration = tracked\n            ? {startRound: combat.round, startTurn: combat.turn, combat: combat.id}\n            : {seconds: 6, startTime: game.time.worldTime};\n        data.flags.dae.specialDuration = tracked ? [\"turnEnd\", \"combatEnd\"] : [];\n        let previous = target.actor.effects.filter(effect => effect.flags[\"chris-premades\"]?.info?.identifier === \"livingWeaponFrightened\" && effect.origin === workflow.item.uuid);\n        let created = await effectUtils.createEffect(target.actor, data, {identifier: \"livingWeaponFrightened\"});\n        if (created) for (let effect of previous) await genericUtils.remove(effect);\n    }\n}\n"
+        }
+      ]
+    }
+  },
+  "folder": "f29a251174f58f41",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "_id": "fkHJBO9XQqHDzMPQ",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!fkHJBO9XQqHDzMPQ"
+}

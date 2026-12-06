@@ -1,0 +1,207 @@
+{
+  "name": "Fear Aura",
+  "type": "feat",
+  "system": {
+    "activities": {
+      "saveFeaAuspecial": {
+        "type": "save",
+        "_id": "saveFeaAuspecial",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {},
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "value": "10",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "onSave": "none",
+          "parts": []
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "cha",
+            "formula": ""
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "none",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "none"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "Fear Aura Save"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "<p><span><em><strong>Fear Aura.</strong></em> A creature that starts its turn within 10 feet of [[lookup @name]] must succeed on a [[/save wis dc=@abilities.cha.dc format=long]] or have the &amp;Reference[Frightened] condition until the start of its next turn. On a successful save, the creature is immune to this aura for 24 hours.</span></p>",
+      "chat": ""
+    },
+    "identifier": "fear-aura",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "midiProperties": {
+      "saveDamage": "halfdam",
+      "fulldam": true,
+      "confirmTargets": "default"
+    },
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "forceCEOff": true
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "fearAura",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "activityIdentifiers": {
+        "fearAuraSave": "saveFeaAuspecial"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Fear Aura: Start Turn",
+          "type": "combat",
+          "pass": "turnStartNear",
+          "priority": 50,
+          "distance": 10,
+          "macro": "let {target} = trigger;\nlet recipient = target?.actor;\nlet combat = target?.combatant?.combat ?? game.combat;\nif (!recipient || !combat?.started || recipient.statuses.has(\"dead\")) return;\nif (actorUtils.checkTrait(recipient, \"ci\", \"frightened\")) return;\nif (trigger.currentRound < trigger.previousRound ||\n    (trigger.currentRound === trigger.previousRound && trigger.currentTurn <= trigger.previousTurn)) return;\n\nlet cpr = \"chris-premades\";\nlet seen = new Set();\nlet distanceOptions = {wallsBlock: true, checkCover: genericUtils.getCPRSetting(\"movementPerformance\") === 3};\nlet rolledFor = (collection, token) => Array.from(collection ?? []).some(entry =>\n    entry === token || entry === token.document.uuid || (entry?.document?.uuid ?? entry?.uuid) === token.document.uuid\n);\n\n// CPR coalesces combat triggers by item name, so collect other nearby copies from this scene.\nfor (let document of target.document.parent.tokens) {\n    let source = document.object;\n    let actor = source?.actor;\n    if (!actor || actor.uuid === recipient.uuid || actor.statuses.has(\"dead\") || seen.has(actor.uuid)) continue;\n    let aura = actor.items.find(item => item.flags[cpr]?.info?.identifier === \"fearAura\");\n    if (!aura) continue;\n    let save = aura.system.activities.get(aura.flags[cpr].activityIdentifiers?.fearAuraSave);\n    if (!save || save.type !== \"save\") continue;\n    let range = Number(save.range.value);\n    let distance = tokenUtils.getDistance(target, source, distanceOptions);\n    if (!Number.isFinite(distance) || distance < 0 || !Number.isFinite(range) || range <= 0 || distance > range) continue;\n    seen.add(actor.uuid);\n\n    let immune = recipient.effects.some(effect => {\n        if (effect.disabled || effect.isSuppressed) return false;\n        let state = effect.flags[cpr]?.automataFearAura;\n        return state?.immuneUntil > game.time.worldTime &&\n            (state.sourceActorUuid === actor.uuid || state.sourceUuid === document.uuid);\n    });\n    if (immune) continue;\n\n    let result = await workflowUtils.syntheticActivityRoll(save, [target]);\n    if (!result || result.aborted) continue;\n    let succeeded = rolledFor(result.saves, target);\n    let failed = rolledFor(result.failedSaves, target);\n    if (!succeeded && !failed) continue;\n    if (!succeeded && actorUtils.checkTrait(recipient, \"ci\", \"frightened\")) continue;\n\n    let now = game.time.worldTime;\n    let state = {sourceActorUuid: actor.uuid, sourceUuid: document.uuid};\n    if (succeeded) state.immuneUntil = now + 86400;\n    await effectUtils.createEffect(recipient, {\n        name: `${aura.name}: ${succeeded ? \"Immune\" : \"Frightened\"} (${source.name})`,\n        img: aura.img,\n        origin: aura.uuid,\n        transfer: false,\n        statuses: succeeded ? [] : [\"frightened\"],\n        duration: succeeded ? {seconds: 86400, startTime: now}\n            : {startRound: trigger.currentRound, startTurn: trigger.currentTurn, combat: combat.id},\n        flags: {\n            dae: {stackable: \"multi\", showIcon: true, specialDuration: succeeded ? [] : [\"turnStart\", \"combatEnd\"]},\n            [cpr]: {automataFearAura: state}\n        }\n    });\n}\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/control/fear-fright-monster-purple-blue.webp",
+  "folder": "63798fca5b07ef98",
+  "_id": "051f4720c00ce649",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!051f4720c00ce649"
+}

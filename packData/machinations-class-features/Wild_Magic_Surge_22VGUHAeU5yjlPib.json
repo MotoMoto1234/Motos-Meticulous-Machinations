@@ -1,0 +1,459 @@
+{
+  "name": "Wild Magic Surge",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {
+      "mmmWildCheck0001": {
+        "_id": "mmmWildCheck0001",
+        "name": "Check for a Wild Magic Surge",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": true,
+          "value": 1
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "formula": "",
+          "prompt": false,
+          "visible": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "identifier": "check",
+          "confirmTargets": "never"
+        }
+      },
+      "mmmWildTable0001": {
+        "_id": "mmmWildTable0001",
+        "name": "Roll the Wild Magic Surge Table",
+        "type": "utility",
+        "sort": 1000,
+        "activation": {
+          "type": "special",
+          "override": true,
+          "value": 1
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "formula": "",
+          "prompt": false,
+          "visible": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "identifier": "roll",
+          "confirmTargets": "never"
+        }
+      },
+      "mmmWildEntry0001": {
+        "_id": "mmmWildEntry0001",
+        "name": "Resolve a Surge Result",
+        "type": "utility",
+        "sort": 2000,
+        "activation": {
+          "type": "special",
+          "override": true,
+          "value": 1
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "formula": "",
+          "prompt": false,
+          "visible": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "identifier": "resolve",
+          "confirmTargets": "never"
+        }
+      },
+      "mmmWildStep00001": {
+        "_id": "mmmWildStep00001",
+        "name": "Surge Teleport (20 ft.)",
+        "type": "utility",
+        "sort": 3000,
+        "activation": {
+          "type": "bonus",
+          "override": true,
+          "value": 1
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "formula": "",
+          "prompt": false,
+          "visible": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "identifier": "teleport",
+          "confirmTargets": "never"
+        }
+      },
+      "mmmWildFire00001": {
+        "_id": "mmmWildFire00001",
+        "name": "Ignite a Touched Object",
+        "type": "utility",
+        "sort": 4000,
+        "activation": {
+          "type": "special",
+          "override": true,
+          "value": 1
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "formula": "",
+          "prompt": false,
+          "visible": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "identifier": "ignite",
+          "confirmTargets": "never"
+        }
+      },
+      "mmmWildCat000001": {
+        "_id": "mmmWildCat000001",
+        "name": "Feline Agility",
+        "type": "utility",
+        "sort": 5000,
+        "activation": {
+          "type": "special",
+          "override": true,
+          "value": 1
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "formula": "",
+          "prompt": false,
+          "visible": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "identifier": "agility",
+          "confirmTargets": "never"
+        }
+      },
+      "mmmWildSneeze001": {
+        "_id": "mmmWildSneeze001",
+        "name": "Sneeze Off the Feather Beard",
+        "type": "utility",
+        "sort": 6000,
+        "activation": {
+          "type": "special",
+          "override": true,
+          "value": 1
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "formula": "",
+          "prompt": false,
+          "visible": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "identifier": "sneeze",
+          "confirmTargets": "never"
+        }
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "wild-magic-surge",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "motos-meticulous-machinations": {
+      "wildMagic": "surge"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "wildMagicSurge",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "value": "extended",
+          "label": "Extended Surge Table (101–112)",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "automaticCheck",
+          "label": "Offer optional surge checks after spells",
+          "type": "checkbox",
+          "default": true,
+          "category": "mechanics"
+        },
+        {
+          "value": "creaturePack",
+          "label": "Compendium Pack ID for Surge Summons",
+          "type": "text",
+          "default": "",
+          "category": "mechanics"
+        },
+        {
+          "value": "spellPack",
+          "label": "Compendium Pack ID for Random Surge Spells",
+          "type": "text",
+          "default": "",
+          "category": "mechanics"
+        },
+        {
+          "value": "playAnimation",
+          "label": "Play Surge Animations",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "impactAnimation",
+          "label": "Surge Impact Key or Filepath",
+          "type": "text",
+          "default": "jb2a.impact.009.purple",
+          "category": "animation"
+        },
+        {
+          "value": "plantArt",
+          "label": "Potted Plant Token Art",
+          "type": "text",
+          "default": "",
+          "category": "animation"
+        },
+        {
+          "value": "tabaxiArt",
+          "label": "Tabaxi Token Art",
+          "type": "text",
+          "default": "",
+          "category": "animation"
+        },
+        {
+          "value": "blueSkinArt",
+          "label": "Blue Skin Token Art",
+          "type": "text",
+          "default": "",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "extended": false,
+        "automaticCheck": true,
+        "creaturePack": "",
+        "spellPack": "",
+        "playAnimation": true,
+        "impactAnimation": "jb2a.impact.009.purple",
+        "plantArt": "",
+        "tabaxiArt": "",
+        "blueSkinArt": ""
+      }
+    }
+  },
+  "img": "icons/magic/lightning/bolts-forked-large-magenta.webp",
+  "folder": "ffc18dcf4024c6ee",
+  "_id": "22VGUHAeU5yjlPib",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!22VGUHAeU5yjlPib"
+}

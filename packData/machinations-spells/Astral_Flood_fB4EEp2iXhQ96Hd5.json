@@ -1,0 +1,597 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "saveAstralFloodI": {
+        "type": "save",
+        "_id": "saveAstralFloodI",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "count": "",
+            "type": "creature",
+            "choice": false,
+            "special": "-self"
+          },
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "cone",
+            "size": "30",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "number": 4,
+              "denomination": 10,
+              "bonus": "",
+              "types": [
+                "cold"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ],
+          "onSave": "none"
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "formula": "",
+            "calculation": "spellcasting"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "displayActivityName": true,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": true,
+          "magicDamage": true,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "Cold Flood"
+      },
+      "saveAstrFloodRad": {
+        "type": "save",
+        "_id": "saveAstrFloodRad",
+        "sort": 100000,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "count": "",
+            "type": "creature",
+            "choice": false,
+            "special": "-self"
+          },
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "cone",
+            "size": "30",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "number": 4,
+              "denomination": 10,
+              "bonus": "",
+              "types": [
+                "radiant"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ],
+          "onSave": "none"
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "formula": "",
+            "calculation": "spellcasting"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "displayActivityName": true,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": true,
+          "magicDamage": true,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "Radiant Flood"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "astral-flood",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": "inst"
+    },
+    "level": 3,
+    "materials": {
+      "value": "a mixture of water and powdered silver",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "method": "spell",
+    "prepared": 0,
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "range": {
+      "units": "self"
+    },
+    "school": "evo",
+    "target": {
+      "affects": {
+        "count": "",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "cone",
+        "size": "30",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    }
+  },
+  "effects": [
+    {
+      "_id": "astrFloodChill01",
+      "name": "Astral Flood - Astral Chill",
+      "img": "icons/magic/water/orb-water-bubbles-blue.webp",
+      "description": "",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "changes": [
+        {
+          "key": "flags.midi-qol.disadvantage.all",
+          "mode": 0,
+          "value": "1",
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.init.roll.mode",
+          "mode": 2,
+          "value": "-1",
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "showIcon": true,
+          "stackable": "multi"
+        },
+        "chris-premades": {
+          "embeddedMacros": [
+            {
+              "name": "Consume the Chill After the D20 Test",
+              "type": "d20",
+              "pass": "postEvaluation",
+              "priority": 5,
+              "macro": "let test = trigger.roll;\nlet effect = trigger.entity;\nif (!(test instanceof CONFIG.Dice.D20Roll) || !test.evaluated || !Number.isFinite(test.total) || !test.d20?.results?.length) return;\nif (effect.parent.effects.has(effect.id)) await genericUtils.remove(effect);\n\n"
+            },
+            {
+              "name": "Consume the Chill After a Midi Attack",
+              "type": "midi-actor",
+              "pass": "postAttackRoll",
+              "priority": 5,
+              "macro": "let test = workflow.attackRoll;\nlet effect = trigger.entity;\nif (!(test instanceof CONFIG.Dice.D20Roll) || !test.evaluated || !Number.isFinite(test.total) || !test.d20?.results?.length) return;\nif (effect.parent.effects.has(effect.id)) await genericUtils.remove(effect);\n\n"
+            },
+            {
+              "name": "Consume the Chill After a Completed Roll",
+              "type": "check",
+              "pass": "post",
+              "priority": 5,
+              "macro": "let test = trigger.roll;\nlet effect = trigger.entity;\nif (!(test instanceof CONFIG.Dice.D20Roll) || !test.evaluated || !Number.isFinite(test.total) || !test.d20?.results?.length) return;\nif (effect.parent.effects.has(effect.id)) await genericUtils.remove(effect);\n\n"
+            },
+            {
+              "name": "Consume the Chill After a Completed Roll",
+              "type": "skill",
+              "pass": "post",
+              "priority": 5,
+              "macro": "let test = trigger.roll;\nlet effect = trigger.entity;\nif (!(test instanceof CONFIG.Dice.D20Roll) || !test.evaluated || !Number.isFinite(test.total) || !test.d20?.results?.length) return;\nif (effect.parent.effects.has(effect.id)) await genericUtils.remove(effect);\n\n"
+            },
+            {
+              "name": "Consume the Chill After a Completed Roll",
+              "type": "toolCheck",
+              "pass": "post",
+              "priority": 5,
+              "macro": "let test = trigger.roll;\nlet effect = trigger.entity;\nif (!(test instanceof CONFIG.Dice.D20Roll) || !test.evaluated || !Number.isFinite(test.total) || !test.d20?.results?.length) return;\nif (effect.parent.effects.has(effect.id)) await genericUtils.remove(effect);\n\n"
+            },
+            {
+              "name": "Consume the Chill After a Completed Roll",
+              "type": "save",
+              "pass": "post",
+              "priority": 5,
+              "macro": "let test = trigger.roll;\nlet effect = trigger.entity;\nif (!(test instanceof CONFIG.Dice.D20Roll) || !test.evaluated || !Number.isFinite(test.total) || !test.d20?.results?.length) return;\nif (effect.parent.effects.has(effect.id)) await genericUtils.remove(effect);\n\n"
+            }
+          ]
+        }
+      },
+      "system": {},
+      "duration": {
+        "startTime": null,
+        "combat": null
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!fB4EEp2iXhQ96Hd5.astrFloodChill01"
+    },
+    {
+      "_id": "astrFloodGlare01",
+      "name": "Astral Flood - Astral Glare",
+      "img": "icons/magic/water/orb-water-bubbles-blue.webp",
+      "description": "",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "changes": [],
+      "flags": {
+        "dae": {
+          "showIcon": true,
+          "stackable": "multi"
+        },
+        "chris-premades": {
+          "embeddedMacros": [
+            {
+              "name": "Restore Token Vision",
+              "type": "effect",
+              "pass": "deleted",
+              "priority": 50,
+              "macro": "let astralVisionPath = \"flags.chris-premades.astralFloodVision\";\n\nfunction astralVisionRange(scene) {\n    let units = scene.grid.units.trim().toLowerCase();\n    return [\"m\", \"meter\", \"meters\", \"metre\", \"metres\"].includes(units) ? 4.57 : 15;\n}\n\nasync function capAstralVision(tokenDoc, effect) {\n    let old = tokenDoc.flags[\"chris-premades\"]?.astralFloodVision;\n    if (old) {\n        await genericUtils.update(tokenDoc, {[astralVisionPath]: {...old, owner: effect.uuid}});\n        return;\n    }\n    let max = astralVisionRange(tokenDoc.parent);\n    let source = tokenDoc.toObject();\n    let rawModes = source.detectionModes ?? [];\n    let capped = [];\n    let sightType = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.SIGHT;\n    let modes = rawModes.map(mode => {\n        let visual = mode.id === \"lightPerception\" || mode.id === \"basicSight\" || CONFIG.Canvas.detectionModes[mode.id]?.type === sightType;\n        if (!mode.enabled || !visual || (Number.isFinite(mode.range) && mode.range <= max)) return mode;\n        capped.push({id: mode.id, original: mode});\n        return {...mode, range: max};\n    });\n    if (source.sight.enabled && !modes.some(mode => mode.id === \"lightPerception\")) {\n        capped.push({id: \"lightPerception\", original: null});\n        modes.push({id: \"lightPerception\", enabled: true, range: max});\n    }\n    let changedRange = source.sight.range > max;\n    if (!capped.length && !changedRange) return;\n    let lease = {owner: effect.uuid, max, changedRange, originalRange: source.sight.range, capped};\n    let update = {[astralVisionPath]: lease};\n    if (changedRange) update[\"sight.range\"] = max;\n    if (capped.length) update.detectionModes = modes;\n    await genericUtils.update(tokenDoc, update);\n}\n\nasync function restoreAstralVision(tokenDoc, effectUuid) {\n    let lease = tokenDoc.flags[\"chris-premades\"]?.astralFloodVision;\n    if (lease?.owner !== effectUuid) return;\n    let source = tokenDoc.toObject();\n    let update = {\"flags.chris-premades.-=astralFloodVision\": null};\n    if (lease.changedRange && source.sight.range === lease.max) update[\"sight.range\"] = lease.originalRange;\n    if (lease.capped.length) {\n        update.detectionModes = source.detectionModes.flatMap(mode => {\n            let entry = lease.capped.find(record => record.id === mode.id);\n            if (!entry || mode.range !== lease.max) return [mode];\n            if (entry.original) return [{...mode, range: entry.original.range}];\n            return mode.enabled ? [] : [mode];\n        });\n    }\n    await genericUtils.update(tokenDoc, update);\n}\n\nlet effect = trigger.target;\nlet tokenDoc = fromUuidSync(effect.flags[\"chris-premades\"]?.astralFlood?.tokenUuid);\nif (tokenDoc) await restoreAstralVision(tokenDoc, effect.uuid);\n\n"
+            },
+            {
+              "name": "Disadvantage When Attacking Beyond Sight",
+              "type": "midi-actor",
+              "pass": "preAttackRollConfig",
+              "priority": 50,
+              "macro": "let radiantDefender = false;\nlet astralVisionPath = \"flags.chris-premades.astralFloodVision\";\n\nfunction astralVisionRange(scene) {\n    let units = scene.grid.units.trim().toLowerCase();\n    return [\"m\", \"meter\", \"meters\", \"metre\", \"metres\"].includes(units) ? 4.57 : 15;\n}\n\nasync function capAstralVision(tokenDoc, effect) {\n    let old = tokenDoc.flags[\"chris-premades\"]?.astralFloodVision;\n    if (old) {\n        await genericUtils.update(tokenDoc, {[astralVisionPath]: {...old, owner: effect.uuid}});\n        return;\n    }\n    let max = astralVisionRange(tokenDoc.parent);\n    let source = tokenDoc.toObject();\n    let rawModes = source.detectionModes ?? [];\n    let capped = [];\n    let sightType = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.SIGHT;\n    let modes = rawModes.map(mode => {\n        let visual = mode.id === \"lightPerception\" || mode.id === \"basicSight\" || CONFIG.Canvas.detectionModes[mode.id]?.type === sightType;\n        if (!mode.enabled || !visual || (Number.isFinite(mode.range) && mode.range <= max)) return mode;\n        capped.push({id: mode.id, original: mode});\n        return {...mode, range: max};\n    });\n    if (source.sight.enabled && !modes.some(mode => mode.id === \"lightPerception\")) {\n        capped.push({id: \"lightPerception\", original: null});\n        modes.push({id: \"lightPerception\", enabled: true, range: max});\n    }\n    let changedRange = source.sight.range > max;\n    if (!capped.length && !changedRange) return;\n    let lease = {owner: effect.uuid, max, changedRange, originalRange: source.sight.range, capped};\n    let update = {[astralVisionPath]: lease};\n    if (changedRange) update[\"sight.range\"] = max;\n    if (capped.length) update.detectionModes = modes;\n    await genericUtils.update(tokenDoc, update);\n}\n\nasync function restoreAstralVision(tokenDoc, effectUuid) {\n    let lease = tokenDoc.flags[\"chris-premades\"]?.astralFloodVision;\n    if (lease?.owner !== effectUuid) return;\n    let source = tokenDoc.toObject();\n    let update = {\"flags.chris-premades.-=astralFloodVision\": null};\n    if (lease.changedRange && source.sight.range === lease.max) update[\"sight.range\"] = lease.originalRange;\n    if (lease.capped.length) {\n        update.detectionModes = source.detectionModes.flatMap(mode => {\n            let entry = lease.capped.find(record => record.id === mode.id);\n            if (!entry || mode.range !== lease.max) return [mode];\n            if (entry.original) return [{...mode, range: entry.original.range}];\n            return mode.enabled ? [] : [mode];\n        });\n    }\n    await genericUtils.update(tokenDoc, update);\n}\n\nlet firstTarget = workflow.targets.first();\nif (!workflow.token || !firstTarget || (radiantDefender && trigger.token !== firstTarget)) return;\nlet affected = radiantDefender ? firstTarget : workflow.token;\nlet opponent = radiantDefender ? workflow.token : firstTarget;\nlet max = astralVisionRange(affected.document.parent);\nif (!(tokenUtils.getDistance(affected, opponent, {wallsBlock: false}) > max)) return;\nif (MidiQOL.canSenseModes(affected, opponent, [\"blindsight\"]).length) return;\nlet tracker = workflow.attackRollModifierTracker;\nlet modifiers = radiantDefender ? tracker.advantage : tracker.disadvantage;\nmodifiers.add(\"astral-flood-radiant\", \"Astral Flood (beyond 15 ft.)\");\n\n"
+            },
+            {
+              "name": "Advantage for Attackers Beyond Sight",
+              "type": "midi-actor",
+              "pass": "targetPreAttackRollConfig",
+              "priority": 50,
+              "macro": "let radiantDefender = true;\nlet astralVisionPath = \"flags.chris-premades.astralFloodVision\";\n\nfunction astralVisionRange(scene) {\n    let units = scene.grid.units.trim().toLowerCase();\n    return [\"m\", \"meter\", \"meters\", \"metre\", \"metres\"].includes(units) ? 4.57 : 15;\n}\n\nasync function capAstralVision(tokenDoc, effect) {\n    let old = tokenDoc.flags[\"chris-premades\"]?.astralFloodVision;\n    if (old) {\n        await genericUtils.update(tokenDoc, {[astralVisionPath]: {...old, owner: effect.uuid}});\n        return;\n    }\n    let max = astralVisionRange(tokenDoc.parent);\n    let source = tokenDoc.toObject();\n    let rawModes = source.detectionModes ?? [];\n    let capped = [];\n    let sightType = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.SIGHT;\n    let modes = rawModes.map(mode => {\n        let visual = mode.id === \"lightPerception\" || mode.id === \"basicSight\" || CONFIG.Canvas.detectionModes[mode.id]?.type === sightType;\n        if (!mode.enabled || !visual || (Number.isFinite(mode.range) && mode.range <= max)) return mode;\n        capped.push({id: mode.id, original: mode});\n        return {...mode, range: max};\n    });\n    if (source.sight.enabled && !modes.some(mode => mode.id === \"lightPerception\")) {\n        capped.push({id: \"lightPerception\", original: null});\n        modes.push({id: \"lightPerception\", enabled: true, range: max});\n    }\n    let changedRange = source.sight.range > max;\n    if (!capped.length && !changedRange) return;\n    let lease = {owner: effect.uuid, max, changedRange, originalRange: source.sight.range, capped};\n    let update = {[astralVisionPath]: lease};\n    if (changedRange) update[\"sight.range\"] = max;\n    if (capped.length) update.detectionModes = modes;\n    await genericUtils.update(tokenDoc, update);\n}\n\nasync function restoreAstralVision(tokenDoc, effectUuid) {\n    let lease = tokenDoc.flags[\"chris-premades\"]?.astralFloodVision;\n    if (lease?.owner !== effectUuid) return;\n    let source = tokenDoc.toObject();\n    let update = {\"flags.chris-premades.-=astralFloodVision\": null};\n    if (lease.changedRange && source.sight.range === lease.max) update[\"sight.range\"] = lease.originalRange;\n    if (lease.capped.length) {\n        update.detectionModes = source.detectionModes.flatMap(mode => {\n            let entry = lease.capped.find(record => record.id === mode.id);\n            if (!entry || mode.range !== lease.max) return [mode];\n            if (entry.original) return [{...mode, range: entry.original.range}];\n            return mode.enabled ? [] : [mode];\n        });\n    }\n    await genericUtils.update(tokenDoc, update);\n}\n\nlet firstTarget = workflow.targets.first();\nif (!workflow.token || !firstTarget || (radiantDefender && trigger.token !== firstTarget)) return;\nlet affected = radiantDefender ? firstTarget : workflow.token;\nlet opponent = radiantDefender ? workflow.token : firstTarget;\nlet max = astralVisionRange(affected.document.parent);\nif (!(tokenUtils.getDistance(affected, opponent, {wallsBlock: false}) > max)) return;\nif (MidiQOL.canSenseModes(affected, opponent, [\"blindsight\"]).length) return;\nlet tracker = workflow.attackRollModifierTracker;\nlet modifiers = radiantDefender ? tracker.advantage : tracker.disadvantage;\nmodifiers.add(\"astral-flood-radiant\", \"Astral Flood (beyond 15 ft.)\");\n\n"
+            }
+          ]
+        }
+      },
+      "system": {},
+      "duration": {
+        "startTime": null,
+        "combat": null
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!fB4EEp2iXhQ96Hd5.astrFloodGlare01"
+    }
+  ],
+  "name": "Astral Flood",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "astralFlood",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "astralFloodCold": "saveAstralFloodI",
+        "astralFloodRadiant": "saveAstrFloodRad"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Astral Flood Animations",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "coldCone",
+          "label": "Cold Cone Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.breath_weapons.cold.cone.blue",
+          "category": "animation"
+        },
+        {
+          "value": "radiantCone",
+          "label": "Radiant Cone Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.breath_weapons.fire.cone.orange.01",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "coldCone": "jb2a.breath_weapons.cold.cone.blue",
+        "radiantCone": "jb2a.breath_weapons.fire.cone.orange.01"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Animate the Chosen Cone",
+          "type": "midi-item",
+          "pass": "preambleComplete",
+          "priority": 50,
+          "macro": "let template = workflow.template;\nlet spell = workflow.item;\nif (!template || !itemUtils.getConfig(spell, \"playAnimation\")) return;\nlet radiant = workflow.activity.id === spell.flags[\"chris-premades\"].activityIdentifiers.astralFloodRadiant;\nlet file = String(itemUtils.getConfig(spell, radiant ? \"radiantCone\" : \"coldCone\") ?? \"\").trim();\nif (!file) return;\nlet scene = template.parent;\nlet angle = Math.toRadians(template.direction);\nlet length = template.distance / scene.grid.distance * scene.grid.size;\nlet origin = {x: template.x, y: template.y, elevation: template.elevation};\nlet end = {x: origin.x + Math.cos(angle) * length, y: origin.y + Math.sin(angle) * length, elevation: origin.elevation};\ntry {\n    if (file.startsWith(\"jb2a.\") && !Sequencer.Database.entryExists(file)) return;\n    let sequence = new Sequence();\n    let effect = sequence.effect().file(file).atLocation(origin).stretchTo(end).belowTokens();\n    if (radiant && file === \"jb2a.breath_weapons.fire.cone.orange.01\") effect.tint(\"#fff1ad\");\n    sequence.play().catch(error => console.warn(\"Astral Flood cone animation\", error));\n} catch (error) { console.warn(\"Astral Flood cone animation\", error); }\n\n"
+        },
+        {
+          "name": "Apply the Failed-Save Rider",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let astralVisionPath = \"flags.chris-premades.astralFloodVision\";\n\nfunction astralVisionRange(scene) {\n    let units = scene.grid.units.trim().toLowerCase();\n    return [\"m\", \"meter\", \"meters\", \"metre\", \"metres\"].includes(units) ? 4.57 : 15;\n}\n\nasync function capAstralVision(tokenDoc, effect) {\n    let old = tokenDoc.flags[\"chris-premades\"]?.astralFloodVision;\n    if (old) {\n        await genericUtils.update(tokenDoc, {[astralVisionPath]: {...old, owner: effect.uuid}});\n        return;\n    }\n    let max = astralVisionRange(tokenDoc.parent);\n    let source = tokenDoc.toObject();\n    let rawModes = source.detectionModes ?? [];\n    let capped = [];\n    let sightType = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.SIGHT;\n    let modes = rawModes.map(mode => {\n        let visual = mode.id === \"lightPerception\" || mode.id === \"basicSight\" || CONFIG.Canvas.detectionModes[mode.id]?.type === sightType;\n        if (!mode.enabled || !visual || (Number.isFinite(mode.range) && mode.range <= max)) return mode;\n        capped.push({id: mode.id, original: mode});\n        return {...mode, range: max};\n    });\n    if (source.sight.enabled && !modes.some(mode => mode.id === \"lightPerception\")) {\n        capped.push({id: \"lightPerception\", original: null});\n        modes.push({id: \"lightPerception\", enabled: true, range: max});\n    }\n    let changedRange = source.sight.range > max;\n    if (!capped.length && !changedRange) return;\n    let lease = {owner: effect.uuid, max, changedRange, originalRange: source.sight.range, capped};\n    let update = {[astralVisionPath]: lease};\n    if (changedRange) update[\"sight.range\"] = max;\n    if (capped.length) update.detectionModes = modes;\n    await genericUtils.update(tokenDoc, update);\n}\n\nasync function restoreAstralVision(tokenDoc, effectUuid) {\n    let lease = tokenDoc.flags[\"chris-premades\"]?.astralFloodVision;\n    if (lease?.owner !== effectUuid) return;\n    let source = tokenDoc.toObject();\n    let update = {\"flags.chris-premades.-=astralFloodVision\": null};\n    if (lease.changedRange && source.sight.range === lease.max) update[\"sight.range\"] = lease.originalRange;\n    if (lease.capped.length) {\n        update.detectionModes = source.detectionModes.flatMap(mode => {\n            let entry = lease.capped.find(record => record.id === mode.id);\n            if (!entry || mode.range !== lease.max) return [mode];\n            if (entry.original) return [{...mode, range: entry.original.range}];\n            return mode.enabled ? [] : [mode];\n        });\n    }\n    await genericUtils.update(tokenDoc, update);\n}\n\nif (workflow.aborted || workflow.astralFloodRider || MidiQOL.configSettings().autoCheckSaves === \"none\") return;\nlet ids = workflow.item.flags[\"chris-premades\"].activityIdentifiers;\nlet radiant = workflow.activity.id === ids.astralFloodRadiant;\nif (!radiant && workflow.activity.id !== ids.astralFloodCold) return;\nworkflow.astralFloodRider = true;\nlet template = workflow.item.effects.find(effect => effect.id === (radiant ? \"astrFloodGlare01\" : \"astrFloodChill01\"));\nif (!template) return;\nlet combat = workflow.token?.combatant?.combat;\nlet timed = combat?.started;\nlet duration = timed ? {startRound: combat.round, startTurn: combat.turn} : {seconds: 2 * CONFIG.time.roundTime, startTime: game.time.worldTime};\nlet seen = new Set();\nfor (let target of workflow.failedSaves) {\n    let affected = target.actor;\n    if (!affected || affected.statuses.has(\"dead\") || seen.has(affected.uuid)) continue;\n    if (radiant && actorUtils.checkTrait(affected, \"ci\", \"blinded\")) continue;\n    seen.add(affected.uuid);\n    let previous = affected.effects.filter(effect => effect.flags[\"chris-premades\"]?.astralFlood);\n    let data = template.toObject();\n    delete data._id;\n    data.origin = workflow.item.uuid;\n    data.duration = duration;\n    data.flags.dae.specialDuration = timed ? [\"turnEndSource\", \"combatEnd\"] : [];\n    data.flags[\"chris-premades\"].astralFlood = {mode: radiant ? \"radiant\" : \"cold\", tokenUuid: target.document.uuid};\n    let [effect] = await genericUtils.createEmbeddedDocuments(affected, \"ActiveEffect\", [data]);\n    if (!effect) continue;\n    if (radiant) {\n        try { await capAstralVision(target.document, effect); }\n        catch (error) { console.error(\"Astral Flood could not restrict token vision\", error); }\n    }\n    if (previous.length) await genericUtils.deleteEmbeddedDocuments(affected, \"ActiveEffect\", previous.map(previousEffect => previousEffect.id));\n}\n\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/water/orb-water-bubbles-blue.webp",
+  "folder": "7699ff42ee76ebf4",
+  "_id": "fB4EEp2iXhQ96Hd5",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!fB4EEp2iXhQ96Hd5"
+}

@@ -1,0 +1,17 @@
+{
+  "_id": "e1fc373e974d6a5c",
+  "name": "Warlock",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 13000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!e1fc373e974d6a5c"
+}

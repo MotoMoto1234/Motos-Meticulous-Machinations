@@ -1,0 +1,81 @@
+{
+  "_id": "9Pgb0XrXCOyysSLn",
+  "name": "Adamantine Needle",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "adamantine-needle",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": []
+      },
+      "replace": false
+    },
+    "properties": [
+      "ada",
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "blowgunNeedle"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "adamantineNeedle",
+        "version": "1.3",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommonAmmo": "adamantine"
+    },
+    "dae": {
+      "macro": {
+        "name": "Adamantine Needle",
+        "type": "script",
+        "scope": "global",
+        "command": "if (workflow.aborted || !workflow.activity?.attack || workflow.ammunition?.uuid !== macroItem.uuid) return;\nlet hits = [...workflow.hitTargets, ...(workflow.hitTargetsEC ?? [])];\nif (hits.length && hits.every(t => t.actor && (t.actor.type === \"vehicle\" || MidiQOL.typeOrRace(t.actor) === \"object\"))) workflow.isCritical = true;"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[preDamageRoll]ItemMacro"
+    }
+  },
+  "img": "icons/weapons/thrown/dart-feathered.webp",
+  "folder": "831e8d12078fbfd5",
+  "sort": -200000,
+  "_key": "!items!9Pgb0XrXCOyysSLn"
+}

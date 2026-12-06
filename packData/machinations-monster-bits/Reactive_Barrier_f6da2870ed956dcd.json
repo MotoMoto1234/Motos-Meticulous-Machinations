@@ -1,0 +1,216 @@
+{
+  "name": "Reactive Barrier",
+  "type": "feat",
+  "system": {
+    "activities": {
+      "utilityPreaction": {
+        "type": "heal",
+        "_id": "utilityPreaction",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "condition": "When an attack hits this creature, before damage.",
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {},
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "useConditionText": "reaction === \"isHit\"",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "none",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "name": "Raise Barrier",
+        "healing": {
+          "number": 0,
+          "denomination": 0,
+          "bonus": "",
+          "types": [
+            "temphp"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "3 * @attributes.prof"
+          },
+          "scaling": {
+            "mode": ""
+          }
+        }
+      }
+    },
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "<p><span><em><strong>Reactive Barrier.</strong></em> When an attack hits [[lookup @name]], it can use its reaction to project an energy barrier around itself. Before taking damage from the triggering attack, it gains [[/heal formula=3*@attributes.prof type=temphp]]. Any of these temporary hit points that remain expire when it next benefits from a Short or Long Rest.</span></p>",
+      "chat": ""
+    },
+    "identifier": "parry",
+    "source": {
+      "revision": 1,
+      "rules": "2014"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "midiProperties": {
+      "saveDamage": "halfdam"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "reactiveBarrier",
+        "version": "1.2",
+        "rules": "legacy",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "reactiveBarrier": "utilityPreaction"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Shield Burst",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "barrierAnimation",
+          "label": "Shield Burst Key or Filepath",
+          "type": "text",
+          "default": "jb2a.shield.02.complete.01.white",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "barrierAnimation": "jb2a.shield.02.complete.01.white"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Reactive Barrier Shield Burst",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "if (workflow.aborted || workflow.activity?.id !== \"utilityPreaction\" || !workflow.token) return;\nif (!itemUtils.getConfig(workflow.item, \"playAnimation\")) return;\n\nconst file = String(itemUtils.getConfig(workflow.item, \"barrierAnimation\") ?? \"\").trim();\nif (!file || (file.startsWith(\"jb2a.\") && !Sequencer.Database.entryExists(file))) return;\n\ntry {\n    void new Sequence().effect().file(file).atLocation(workflow.token).scaleToObject(1.35).play()\n        .catch(error => console.warn(\"Reactive Barrier animation\", error));\n} catch (error) {\n    console.warn(\"Reactive Barrier animation\", error);\n}"
+        }
+      ]
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    }
+  },
+  "img": "icons/magic/defensive/barrier-shield-dome-deflect-teal.webp",
+  "folder": "9733239961f9b8e1",
+  "_id": "f6da2870ed956dcd",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!f6da2870ed956dcd"
+}

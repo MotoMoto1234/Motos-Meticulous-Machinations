@@ -1,0 +1,17 @@
+{
+  "_id": "5dfe171b307a1e06",
+  "name": "Bulwark Warrior",
+  "type": "Item",
+  "folder": "58cc43c1ec0661f2",
+  "sorting": "a",
+  "sort": 4000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!5dfe171b307a1e06"
+}

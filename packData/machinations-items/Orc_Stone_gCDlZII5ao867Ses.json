@@ -1,0 +1,174 @@
+{
+  "_id": "gCDlZII5ao867Ses",
+  "name": "Orc Stone",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "utilityOrcStoneI": {
+        "_id": "utilityOrcStoneI",
+        "name": "Summon Orc Spirit",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "value": 30,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "minute",
+          "value": "10",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [],
+        "profiles": [
+          {
+            "_id": "916b6619423ac939",
+            "name": "Summon Orc Spirit",
+            "count": "1",
+            "uuid": "Compendium.motos-meticulous-machinations.machinations-companions.Actor.SYzOFeweOhZ6Siel"
+          }
+        ],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        },
+        "visibility": {
+          "requireAttunement": true
+        }
+      },
+      "bd0f49cae274d2d8": {
+        "_id": "bd0f49cae274d2d8",
+        "name": "Open Summon",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "3",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "orc-stone",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "required",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "orcStone",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonOrcStone"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Summon Orc Spirit",
+        "actorName": "Orc War Chief",
+        "orcStone": true,
+        "multiple": true,
+        "range": 30,
+        "seconds": 600,
+        "retainSummon": true,
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/commodities/metal/clasp-skull-jeweled-red.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 16600000,
+  "effects": [],
+  "_key": "!items!gCDlZII5ao867Ses"
+}

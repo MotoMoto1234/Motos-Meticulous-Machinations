@@ -1,0 +1,487 @@
+{
+  "name": "Hex Slinger",
+  "type": "feat",
+  "effects": [
+    {
+      "_id": "sinEffect0000000",
+      "name": "Hex Slinger - Snake Eyes",
+      "type": "base",
+      "img": "systems/dnd5e/icons/svg/items/feature.svg",
+      "description": "",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "combat": null
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "sinnerSnake",
+            "version": "1.0"
+          },
+          "embeddedMacros": [
+            {
+              "name": "Jinx Next Turn",
+              "type": "combat",
+              "pass": "turnStart",
+              "priority": 50,
+              "macro": "let sinnerEscape = value => String(value).replace(/[&<>]/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\"})[character]);\nlet sinnerPanel = (heading, body) => `<section style=\"box-sizing:border-box;border:1px solid #ab8754;border-radius:14px;padding:20px;background:linear-gradient(145deg,#171321,#30202b,#142a25);color:#f3e8d2;line-height:1.6;overflow-wrap:anywhere;\"><div style=\"font-size:10px;letter-spacing:3px;color:#d6b576;\">CARDS &bull; BONES &bull; BORROWED FORTUNE</div><h2 style=\"border:0;color:#ead198;\"><i class=\"fas fa-dice\"></i> ${heading}</h2>${body}</section>`;\n\nif (!trigger.entity.active) return;\nawait genericUtils.update(trigger.entity, {\"flags.chris-premades.sinner.started\": true});\nlet kind = trigger.entity.flags[\"chris-premades\"]?.sinner?.kind;\nif (![\"snake\", \"whiskey\"].includes(kind)) return;\nlet owner = socketUtils.firstOwner(trigger.token.actor);\nif (!owner?.active) return;\nlet text = kind === \"snake\"\n    ? \"<p>This turn, choose only one: <strong>move, take an Action, or take a Bonus Action</strong>. Attacking the hex slinger or their allies triggers <strong>2d6 Psychic damage</strong>.</p>\"\n    : \"<p>You have dropped what you were holding. Until this turn ends, each time you pick up an item, make a <strong>DC 15 Dexterity save</strong>; on failure, drop it immediately. Use <strong>Whiskey Bottle - Pick Up Item</strong> on your sheet.</p>\";\nawait dialogUtils.buttonDialog(\"Hex Slinger - \" + trigger.entity.name, sinnerPanel(\"The House Collects\", text), [[\"Understood\", true]], {userId: owner.id});\n"
+            },
+            {
+              "name": "Snake Eyes Reprisal",
+              "type": "midi-actor",
+              "pass": "postAttackRoll",
+              "priority": 50,
+              "macro": "let state = trigger.entity.flags[\"chris-premades\"]?.sinner;\nif (!state?.started || !workflow.attackRoll || workflow.aborted || !trigger.entity.active) return;\nif (workflow.sinnerSnakePunished?.has(trigger.entity.uuid)) return;\nlet source = await fromUuid(state.sourceTokenUuid);\nif (!source) return;\nlet threatened = Array.from(workflow.targets).some(target => target.actor.uuid === state.sourceActorUuid\n    || (source.disposition !== 0 && target.document.disposition === source.disposition));\nif (!threatened) return;\nworkflow.sinnerSnakePunished ??= new Set();\nworkflow.sinnerSnakePunished.add(trigger.entity.uuid);\nlet data = {name: \"Snake Eyes - Psychic Reprisal\", type: \"feat\", img: trigger.entity.img, system: {description: {value: \"\"}, activities: {\n    snakeReprisal001: {_id: \"snakeReprisal001\", type: \"damage\", activation: {type: \"special\", value: 0, override: true},\n        consumption: {targets: [], spellSlot: false}, target: {affects: {type: \"self\"}, template: {}, override: true}, range: {units: \"self\", override: true},\n        damage: {critical: {allow: false}, parts: [{number: 2, denomination: 6, types: [\"psychic\"], custom: {enabled: false}, scaling: {mode: \"\"}}]}, midiProperties: {confirmTargets: \"never\"}}\n}}};\nawait workflowUtils.syntheticItemDataRoll(data, workflow.actor, [workflow.token], {options: {workflowOptions: {allowIncapacitated: true, noProvokeReaction: true}}});\n"
+            }
+          ]
+        }
+      },
+      "system": {},
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!ManbK3vq7JuDFZtl.sinEffect0000000"
+    },
+    {
+      "_id": "sinEffect0000001",
+      "name": "Hex Slinger - The Nightmare",
+      "type": "base",
+      "img": "systems/dnd5e/icons/svg/items/feature.svg",
+      "description": "",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "combat": null
+      },
+      "changes": [],
+      "statuses": [
+        "frightened"
+      ],
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "sinnerNightmare",
+            "version": "1.0"
+          },
+          "embeddedMacros": []
+        }
+      },
+      "system": {},
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!ManbK3vq7JuDFZtl.sinEffect0000001"
+    },
+    {
+      "_id": "sinEffect0000002",
+      "name": "Hex Slinger - Whiskey Bottle",
+      "type": "base",
+      "img": "systems/dnd5e/icons/svg/items/feature.svg",
+      "description": "",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "combat": null
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "sinnerWhiskey",
+            "version": "1.0"
+          },
+          "embeddedMacros": [
+            {
+              "name": "Jinx Next Turn",
+              "type": "combat",
+              "pass": "turnStart",
+              "priority": 50,
+              "macro": "let sinnerEscape = value => String(value).replace(/[&<>]/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\"})[character]);\nlet sinnerPanel = (heading, body) => `<section style=\"box-sizing:border-box;border:1px solid #ab8754;border-radius:14px;padding:20px;background:linear-gradient(145deg,#171321,#30202b,#142a25);color:#f3e8d2;line-height:1.6;overflow-wrap:anywhere;\"><div style=\"font-size:10px;letter-spacing:3px;color:#d6b576;\">CARDS &bull; BONES &bull; BORROWED FORTUNE</div><h2 style=\"border:0;color:#ead198;\"><i class=\"fas fa-dice\"></i> ${heading}</h2>${body}</section>`;\n\nif (!trigger.entity.active) return;\nawait genericUtils.update(trigger.entity, {\"flags.chris-premades.sinner.started\": true});\nlet kind = trigger.entity.flags[\"chris-premades\"]?.sinner?.kind;\nif (![\"snake\", \"whiskey\"].includes(kind)) return;\nlet owner = socketUtils.firstOwner(trigger.token.actor);\nif (!owner?.active) return;\nlet text = kind === \"snake\"\n    ? \"<p>This turn, choose only one: <strong>move, take an Action, or take a Bonus Action</strong>. Attacking the hex slinger or their allies triggers <strong>2d6 Psychic damage</strong>.</p>\"\n    : \"<p>You have dropped what you were holding. Until this turn ends, each time you pick up an item, make a <strong>DC 15 Dexterity save</strong>; on failure, drop it immediately. Use <strong>Whiskey Bottle - Pick Up Item</strong> on your sheet.</p>\";\nawait dialogUtils.buttonDialog(\"Hex Slinger - \" + trigger.entity.name, sinnerPanel(\"The House Collects\", text), [[\"Understood\", true]], {userId: owner.id});\n"
+            }
+          ]
+        }
+      },
+      "system": {},
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!ManbK3vq7JuDFZtl.sinEffect0000002"
+    },
+    {
+      "_id": "sinEffect0000003",
+      "name": "Hex Slinger - Cheap Shot",
+      "type": "base",
+      "img": "systems/dnd5e/icons/svg/items/feature.svg",
+      "description": "",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "combat": null
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.grants.advantage.attack.all",
+          "value": "true",
+          "mode": 0,
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.movement.walk",
+          "value": "0.5",
+          "mode": 1,
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.movement.fly",
+          "value": "0.5",
+          "mode": 1,
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.movement.swim",
+          "value": "0.5",
+          "mode": 1,
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.movement.climb",
+          "value": "0.5",
+          "mode": 1,
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.movement.burrow",
+          "value": "0.5",
+          "mode": 1,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "sinnerCheap",
+            "version": "1.0"
+          },
+          "embeddedMacros": []
+        }
+      },
+      "system": {},
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!ManbK3vq7JuDFZtl.sinEffect0000003"
+    },
+    {
+      "_id": "sinEffect0000004",
+      "name": "Hex Slinger - Withered Arm",
+      "type": "base",
+      "img": "systems/dnd5e/icons/svg/items/feature.svg",
+      "description": "",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "combat": null
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.disadvantage.attack.str",
+          "value": "true",
+          "mode": 0,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.disadvantage.ability.check.str",
+          "value": "true",
+          "mode": 0,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.disadvantage.ability.save.str",
+          "value": "true",
+          "mode": 0,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "sinnerWithered",
+            "version": "1.0"
+          },
+          "embeddedMacros": []
+        }
+      },
+      "system": {},
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!ManbK3vq7JuDFZtl.sinEffect0000004"
+    },
+    {
+      "_id": "sinEffect0000005",
+      "name": "Hex Slinger - Bad Luck",
+      "type": "base",
+      "img": "systems/dnd5e/icons/svg/items/feature.svg",
+      "description": "",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "combat": null
+      },
+      "changes": [
+        {
+          "key": "system.bonuses.mwak.attack",
+          "value": "-1d6",
+          "mode": 2,
+          "priority": 20
+        },
+        {
+          "key": "system.bonuses.rwak.attack",
+          "value": "-1d6",
+          "mode": 2,
+          "priority": 20
+        },
+        {
+          "key": "system.bonuses.msak.attack",
+          "value": "-1d6",
+          "mode": 2,
+          "priority": 20
+        },
+        {
+          "key": "system.bonuses.rsak.attack",
+          "value": "-1d6",
+          "mode": 2,
+          "priority": 20
+        },
+        {
+          "key": "system.bonuses.abilities.save",
+          "value": "-1d6",
+          "mode": 2,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "sinnerBad",
+            "version": "1.0"
+          },
+          "embeddedMacros": []
+        }
+      },
+      "system": {},
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!ManbK3vq7JuDFZtl.sinEffect0000005"
+    },
+    {
+      "_id": "sinEffect0000006",
+      "name": "Hex Slinger - Dead Man",
+      "type": "base",
+      "img": "systems/dnd5e/icons/svg/items/feature.svg",
+      "description": "",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "combat": null
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "sinnerDeadMan",
+            "version": "1.0"
+          },
+          "embeddedMacros": [
+            {
+              "name": "Dead Man Next Attack",
+              "type": "midi-actor",
+              "pass": "attackRollComplete",
+              "priority": 90,
+              "macro": "let sinnerEscape = value => String(value).replace(/[&<>]/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\"})[character]);\nlet sinnerPanel = (heading, body) => `<section style=\"box-sizing:border-box;border:1px solid #ab8754;border-radius:14px;padding:20px;background:linear-gradient(145deg,#171321,#30202b,#142a25);color:#f3e8d2;line-height:1.6;overflow-wrap:anywhere;\"><div style=\"font-size:10px;letter-spacing:3px;color:#d6b576;\">CARDS &bull; BONES &bull; BORROWED FORTUNE</div><h2 style=\"border:0;color:#ead198;\"><i class=\"fas fa-dice\"></i> ${heading}</h2>${body}</section>`;\n\nif (workflow.aborted || !workflow.attackRoll || !workflowUtils.isAttackType(workflow, \"attack\") || workflow.sinnerDeadMan) return;\nif (!trigger.entity.active) return;\nif (workflow.targets.size !== 1) {\n    ui.notifications.warn(\"Dead Man: resolve this multi-target attack manually, then remove Dead Man. Automatic handling requires one target.\");\n    await genericUtils.remove(trigger.entity);\n    return;\n}\nlet target = workflow.targets.first();\nlet alreadyHit = workflow.hitTargets.has(target);\nlet natural20 = workflow.attackRoll.dice[0]?.results.some(result => result.active !== false && !result.discarded && result.result === 20);\nworkflow.sinnerDeadMan = {triple: natural20 && alreadyHit, extraAdded: false};\nif (alreadyHit) workflow.isCritical = true;\nelse {\n    workflow.isCritical = false;\n    workflow.isFumble = false;\n    workflow.hitTargets.add(target);\n    workflow.hitTargetsEC?.delete(target);\n    workflow.failedSaves?.add(target);\n    await workflow.triggerTargetMacros([\"isHit\"], new Set([target]));\n}\nlet display = workflow.hitDisplayData?.[target.document.uuid];\nif (display) Object.assign(display, {isHit: true, hitClass: \"success\", hitSymbol: alreadyHit ? \"fas fa-check-double\" : \"fas fa-check\", hitResultNumeric: alreadyHit ? \"Critical: Dead Man\" : \"Hit: Dead Man\"});\nawait workflow.displayHits(workflow.whisperAttackCard);\nawait genericUtils.remove(trigger.entity);\nawait ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({token: workflow.token}), content: sinnerPanel(\"Dead Man Collects\", \"<p>\" + (natural20 && alreadyHit ? \"Natural 20: this attack rolls three sets of its damage dice.\" : alreadyHit ? \"Your hit becomes a Critical Hit.\" : \"Your miss becomes a normal hit.\") + \"</p>\")});\n"
+            }
+          ]
+        }
+      },
+      "system": {},
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!ManbK3vq7JuDFZtl.sinEffect0000006"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "max(1, @abilities.cha.mod)",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "hex-slinger",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "forceCEOff": true
+    },
+    "midiProperties": {
+      "confirmTargets": "default"
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "hexSlinger",
+        "version": "1.2"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Observe CPR Sneak Attack",
+          "type": "midi-actor",
+          "pass": "damageRollComplete",
+          "priority": 214,
+          "macro": "if (workflow.aborted || workflow.hitTargets.size !== 1 || !workflowUtils.isAttackType(workflow, \"attack\") || workflow.sinnerHex) return;\nlet sneak = itemUtils.getItemByIdentifier(workflow.actor, \"sneakAttack\");\nif (!sneak?.system.uses.value) return;\nlet mode = itemUtils.getConfig(trigger.entity, \"hexSlingerMode\");\nworkflow.sinnerHex = {\n    before: [...workflow.damageRolls],\n    featureUuid: trigger.entity.uuid,\n    mode,\n    naturalCritical: mode === \"criticalChoice\" && Boolean(workflow.isCritical && workflow.attackRoll?.isCritical)\n};\n"
+        },
+        {
+          "name": "Read First Two Sneak Dice",
+          "type": "midi-actor",
+          "pass": "damageRollComplete",
+          "priority": 216,
+          "macro": "let pending = workflow.sinnerHex;\nif (!pending || pending.featureUuid !== trigger.entity.uuid || pending.ready || pending.invalid) return;\nlet added = workflow.damageRolls.filter(roll => !pending.before.includes(roll));\nif (added.length !== 1) {\n    pending.invalid = true;\n    if (added.length > 1) ui.notifications.warn(\"Hex Slinger could not isolate the CPR Sneak Attack roll from other bonus rolls. No use was spent; resolve the jinx manually.\");\n    return;\n}\nlet sneakDamage = added[0];\nif (!(sneakDamage.total > 0)) {\n    pending.invalid = true;\n    return;\n}\nif (pending.mode === \"choose\") pending.selection = \"paid\";\nelse if (pending.naturalCritical && workflow.isCritical) pending.selection = \"free\";\nelse {\n    let faces = sneakDamage.dice.filter(die => die.faces === 6).flatMap(die => die.results.filter(result => result.active !== false && !result.discarded).map(result => result.result));\n    if (faces.length < 2) {\n        pending.invalid = true;\n        ui.notifications.info(\"Hex Slinger needs two rolled Sneak Attack d6s. No Hex Slinger resource was spent.\");\n        return;\n    }\n    pending.faces = faces.slice(0, 2);\n    pending.total = pending.faces[0] + pending.faces[1];\n}\npending.ready = true;\n"
+        },
+        {
+          "name": "Dead Man Third Damage Dice",
+          "type": "midi-actor",
+          "pass": "damageRollComplete",
+          "priority": 999,
+          "macro": "if (!workflow.sinnerDeadMan?.triple || workflow.sinnerDeadMan.extraAdded || workflow.aborted) return;\nworkflow.sinnerDeadMan.extraAdded = true;\nlet extra = [];\nfor (let roll of workflow.damageRolls) {\n    let parts = [];\n    for (let die of roll.dice) {\n        let number = roll.options.isCritical ? die.options.baseNumber : die.number / 2;\n        if (!Number.isInteger(number) || number <= 0) {\n            ui.notifications.warn(\"Dead Man: a nonstandard critical formula needs manual verification of the third set of dice.\");\n            continue;\n        }\n        parts.push(number + \"d\" + die.faces);\n    }\n    if (!parts.length) continue;\n    let added = await new CONFIG.Dice.DamageRoll(parts.join(\" + \"), workflow.activity.getRollData(), {type: roll.options.type ?? workflow.defaultDamageType}).evaluate();\n    extra.push(added);\n}\nawait workflow.setDamageRolls([...workflow.damageRolls, ...extra]);\n"
+        },
+        {
+          "name": "Offer Rolled Hex Slinger Jinx",
+          "type": "midi-actor",
+          "pass": "rollFinished",
+          "priority": 450,
+          "macro": "let sinnerEffects = {\"snake\":{\"_id\":\"sinEffect0000000\",\"name\":\"Hex Slinger - Snake Eyes\",\"type\":\"base\",\"img\":\"systems/dnd5e/icons/svg/items/feature.svg\",\"description\":\"\",\"transfer\":false,\"disabled\":false,\"duration\":{},\"changes\":[],\"statuses\":[],\"flags\":{\"chris-premades\":{\"info\":{\"identifier\":\"sinnerSnake\",\"version\":\"1.0\"},\"embeddedMacros\":[{\"name\":\"Jinx Next Turn\",\"type\":\"combat\",\"pass\":\"turnStart\",\"priority\":50,\"macro\":\"let sinnerEscape = value => String(value).replace(/[&<>]/g, character => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\"})[character]);\\nlet sinnerPanel = (heading, body) => `<section style=\\\"box-sizing:border-box;border:1px solid #ab8754;border-radius:14px;padding:20px;background:linear-gradient(145deg,#171321,#30202b,#142a25);color:#f3e8d2;line-height:1.6;overflow-wrap:anywhere;\\\"><div style=\\\"font-size:10px;letter-spacing:3px;color:#d6b576;\\\">CARDS &bull; BONES &bull; BORROWED FORTUNE</div><h2 style=\\\"border:0;color:#ead198;\\\"><i class=\\\"fas fa-dice\\\"></i> ${heading}</h2>${body}</section>`;\\n\\nif (!trigger.entity.active) return;\\nawait genericUtils.update(trigger.entity, {\\\"flags.chris-premades.sinner.started\\\": true});\\nlet kind = trigger.entity.flags[\\\"chris-premades\\\"]?.sinner?.kind;\\nif (![\\\"snake\\\", \\\"whiskey\\\"].includes(kind)) return;\\nlet owner = socketUtils.firstOwner(trigger.token.actor);\\nif (!owner?.active) return;\\nlet text = kind === \\\"snake\\\"\\n    ? \\\"<p>This turn, choose only one: <strong>move, take an Action, or take a Bonus Action</strong>. Attacking the hex slinger or their allies triggers <strong>2d6 Psychic damage</strong>.</p>\\\"\\n    : \\\"<p>You have dropped what you were holding. Until this turn ends, each time you pick up an item, make a <strong>DC 15 Dexterity save</strong>; on failure, drop it immediately. Use <strong>Whiskey Bottle - Pick Up Item</strong> on your sheet.</p>\\\";\\nawait dialogUtils.buttonDialog(\\\"Hex Slinger - \\\" + trigger.entity.name, sinnerPanel(\\\"The House Collects\\\", text), [[\\\"Understood\\\", true]], {userId: owner.id});\\n\"},{\"name\":\"Snake Eyes Reprisal\",\"type\":\"midi-actor\",\"pass\":\"postAttackRoll\",\"priority\":50,\"macro\":\"let state = trigger.entity.flags[\\\"chris-premades\\\"]?.sinner;\\nif (!state?.started || !workflow.attackRoll || workflow.aborted || !trigger.entity.active) return;\\nif (workflow.sinnerSnakePunished?.has(trigger.entity.uuid)) return;\\nlet source = await fromUuid(state.sourceTokenUuid);\\nif (!source) return;\\nlet threatened = Array.from(workflow.targets).some(target => target.actor.uuid === state.sourceActorUuid\\n    || (source.disposition !== 0 && target.document.disposition === source.disposition));\\nif (!threatened) return;\\nworkflow.sinnerSnakePunished ??= new Set();\\nworkflow.sinnerSnakePunished.add(trigger.entity.uuid);\\nlet data = {name: \\\"Snake Eyes - Psychic Reprisal\\\", type: \\\"feat\\\", img: trigger.entity.img, system: {description: {value: \\\"\\\"}, activities: {\\n    snakeReprisal001: {_id: \\\"snakeReprisal001\\\", type: \\\"damage\\\", activation: {type: \\\"special\\\", value: 0, override: true},\\n        consumption: {targets: [], spellSlot: false}, target: {affects: {type: \\\"self\\\"}, template: {}, override: true}, range: {units: \\\"self\\\", override: true},\\n        damage: {critical: {allow: false}, parts: [{number: 2, denomination: 6, types: [\\\"psychic\\\"], custom: {enabled: false}, scaling: {mode: \\\"\\\"}}]}, midiProperties: {confirmTargets: \\\"never\\\"}}\\n}}};\\nawait workflowUtils.syntheticItemDataRoll(data, workflow.actor, [workflow.token], {options: {workflowOptions: {allowIncapacitated: true, noProvokeReaction: true}}});\\n\"}]}}},\"nightmare\":{\"_id\":\"sinEffect0000001\",\"name\":\"Hex Slinger - The Nightmare\",\"type\":\"base\",\"img\":\"systems/dnd5e/icons/svg/items/feature.svg\",\"description\":\"\",\"transfer\":false,\"disabled\":false,\"duration\":{},\"changes\":[],\"statuses\":[\"frightened\"],\"flags\":{\"chris-premades\":{\"info\":{\"identifier\":\"sinnerNightmare\",\"version\":\"1.0\"},\"embeddedMacros\":[]}}},\"whiskey\":{\"_id\":\"sinEffect0000002\",\"name\":\"Hex Slinger - Whiskey Bottle\",\"type\":\"base\",\"img\":\"systems/dnd5e/icons/svg/items/feature.svg\",\"description\":\"\",\"transfer\":false,\"disabled\":false,\"duration\":{},\"changes\":[],\"statuses\":[],\"flags\":{\"chris-premades\":{\"info\":{\"identifier\":\"sinnerWhiskey\",\"version\":\"1.0\"},\"embeddedMacros\":[{\"name\":\"Jinx Next Turn\",\"type\":\"combat\",\"pass\":\"turnStart\",\"priority\":50,\"macro\":\"let sinnerEscape = value => String(value).replace(/[&<>]/g, character => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\"})[character]);\\nlet sinnerPanel = (heading, body) => `<section style=\\\"box-sizing:border-box;border:1px solid #ab8754;border-radius:14px;padding:20px;background:linear-gradient(145deg,#171321,#30202b,#142a25);color:#f3e8d2;line-height:1.6;overflow-wrap:anywhere;\\\"><div style=\\\"font-size:10px;letter-spacing:3px;color:#d6b576;\\\">CARDS &bull; BONES &bull; BORROWED FORTUNE</div><h2 style=\\\"border:0;color:#ead198;\\\"><i class=\\\"fas fa-dice\\\"></i> ${heading}</h2>${body}</section>`;\\n\\nif (!trigger.entity.active) return;\\nawait genericUtils.update(trigger.entity, {\\\"flags.chris-premades.sinner.started\\\": true});\\nlet kind = trigger.entity.flags[\\\"chris-premades\\\"]?.sinner?.kind;\\nif (![\\\"snake\\\", \\\"whiskey\\\"].includes(kind)) return;\\nlet owner = socketUtils.firstOwner(trigger.token.actor);\\nif (!owner?.active) return;\\nlet text = kind === \\\"snake\\\"\\n    ? \\\"<p>This turn, choose only one: <strong>move, take an Action, or take a Bonus Action</strong>. Attacking the hex slinger or their allies triggers <strong>2d6 Psychic damage</strong>.</p>\\\"\\n    : \\\"<p>You have dropped what you were holding. Until this turn ends, each time you pick up an item, make a <strong>DC 15 Dexterity save</strong>; on failure, drop it immediately. Use <strong>Whiskey Bottle - Pick Up Item</strong> on your sheet.</p>\\\";\\nawait dialogUtils.buttonDialog(\\\"Hex Slinger - \\\" + trigger.entity.name, sinnerPanel(\\\"The House Collects\\\", text), [[\\\"Understood\\\", true]], {userId: owner.id});\\n\"}]}}},\"cheap\":{\"_id\":\"sinEffect0000003\",\"name\":\"Hex Slinger - Cheap Shot\",\"type\":\"base\",\"img\":\"systems/dnd5e/icons/svg/items/feature.svg\",\"description\":\"\",\"transfer\":false,\"disabled\":false,\"duration\":{},\"changes\":[{\"key\":\"flags.midi-qol.grants.advantage.attack.all\",\"value\":\"true\",\"mode\":0,\"priority\":20},{\"key\":\"system.attributes.movement.walk\",\"value\":\"0.5\",\"mode\":1,\"priority\":20},{\"key\":\"system.attributes.movement.fly\",\"value\":\"0.5\",\"mode\":1,\"priority\":20},{\"key\":\"system.attributes.movement.swim\",\"value\":\"0.5\",\"mode\":1,\"priority\":20},{\"key\":\"system.attributes.movement.climb\",\"value\":\"0.5\",\"mode\":1,\"priority\":20},{\"key\":\"system.attributes.movement.burrow\",\"value\":\"0.5\",\"mode\":1,\"priority\":20}],\"statuses\":[],\"flags\":{\"chris-premades\":{\"info\":{\"identifier\":\"sinnerCheap\",\"version\":\"1.0\"},\"embeddedMacros\":[]}}},\"withered\":{\"_id\":\"sinEffect0000004\",\"name\":\"Hex Slinger - Withered Arm\",\"type\":\"base\",\"img\":\"systems/dnd5e/icons/svg/items/feature.svg\",\"description\":\"\",\"transfer\":false,\"disabled\":false,\"duration\":{},\"changes\":[{\"key\":\"flags.midi-qol.disadvantage.attack.str\",\"value\":\"true\",\"mode\":0,\"priority\":20},{\"key\":\"flags.midi-qol.disadvantage.ability.check.str\",\"value\":\"true\",\"mode\":0,\"priority\":20},{\"key\":\"flags.midi-qol.disadvantage.ability.save.str\",\"value\":\"true\",\"mode\":0,\"priority\":20}],\"statuses\":[],\"flags\":{\"chris-premades\":{\"info\":{\"identifier\":\"sinnerWithered\",\"version\":\"1.0\"},\"embeddedMacros\":[]}}},\"bad\":{\"_id\":\"sinEffect0000005\",\"name\":\"Hex Slinger - Bad Luck\",\"type\":\"base\",\"img\":\"systems/dnd5e/icons/svg/items/feature.svg\",\"description\":\"\",\"transfer\":false,\"disabled\":false,\"duration\":{},\"changes\":[{\"key\":\"system.bonuses.mwak.attack\",\"value\":\"-1d6\",\"mode\":2,\"priority\":20},{\"key\":\"system.bonuses.rwak.attack\",\"value\":\"-1d6\",\"mode\":2,\"priority\":20},{\"key\":\"system.bonuses.msak.attack\",\"value\":\"-1d6\",\"mode\":2,\"priority\":20},{\"key\":\"system.bonuses.rsak.attack\",\"value\":\"-1d6\",\"mode\":2,\"priority\":20},{\"key\":\"system.bonuses.abilities.save\",\"value\":\"-1d6\",\"mode\":2,\"priority\":20}],\"statuses\":[],\"flags\":{\"chris-premades\":{\"info\":{\"identifier\":\"sinnerBad\",\"version\":\"1.0\"},\"embeddedMacros\":[]}}},\"deadMan\":{\"_id\":\"sinEffect0000006\",\"name\":\"Hex Slinger - Dead Man\",\"type\":\"base\",\"img\":\"systems/dnd5e/icons/svg/items/feature.svg\",\"description\":\"\",\"transfer\":false,\"disabled\":false,\"duration\":{},\"changes\":[],\"statuses\":[],\"flags\":{\"chris-premades\":{\"info\":{\"identifier\":\"sinnerDeadMan\",\"version\":\"1.0\"},\"embeddedMacros\":[{\"name\":\"Dead Man Next Attack\",\"type\":\"midi-actor\",\"pass\":\"attackRollComplete\",\"priority\":90,\"macro\":\"let sinnerEscape = value => String(value).replace(/[&<>]/g, character => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\"})[character]);\\nlet sinnerPanel = (heading, body) => `<section style=\\\"box-sizing:border-box;border:1px solid #ab8754;border-radius:14px;padding:20px;background:linear-gradient(145deg,#171321,#30202b,#142a25);color:#f3e8d2;line-height:1.6;overflow-wrap:anywhere;\\\"><div style=\\\"font-size:10px;letter-spacing:3px;color:#d6b576;\\\">CARDS &bull; BONES &bull; BORROWED FORTUNE</div><h2 style=\\\"border:0;color:#ead198;\\\"><i class=\\\"fas fa-dice\\\"></i> ${heading}</h2>${body}</section>`;\\n\\nif (workflow.aborted || !workflow.attackRoll || !workflowUtils.isAttackType(workflow, \\\"attack\\\") || workflow.sinnerDeadMan) return;\\nif (!trigger.entity.active) return;\\nif (workflow.targets.size !== 1) {\\n    ui.notifications.warn(\\\"Dead Man: resolve this multi-target attack manually, then remove Dead Man. Automatic handling requires one target.\\\");\\n    await genericUtils.remove(trigger.entity);\\n    return;\\n}\\nlet target = workflow.targets.first();\\nlet alreadyHit = workflow.hitTargets.has(target);\\nlet natural20 = workflow.attackRoll.dice[0]?.results.some(result => result.active !== false && !result.discarded && result.result === 20);\\nworkflow.sinnerDeadMan = {triple: natural20 && alreadyHit, extraAdded: false};\\nif (alreadyHit) workflow.isCritical = true;\\nelse {\\n    workflow.isCritical = false;\\n    workflow.isFumble = false;\\n    workflow.hitTargets.add(target);\\n    workflow.hitTargetsEC?.delete(target);\\n    workflow.failedSaves?.add(target);\\n    await workflow.triggerTargetMacros([\\\"isHit\\\"], new Set([target]));\\n}\\nlet display = workflow.hitDisplayData?.[target.document.uuid];\\nif (display) Object.assign(display, {isHit: true, hitClass: \\\"success\\\", hitSymbol: alreadyHit ? \\\"fas fa-check-double\\\" : \\\"fas fa-check\\\", hitResultNumeric: alreadyHit ? \\\"Critical: Dead Man\\\" : \\\"Hit: Dead Man\\\"});\\nawait workflow.displayHits(workflow.whisperAttackCard);\\nawait genericUtils.remove(trigger.entity);\\nawait ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({token: workflow.token}), content: sinnerPanel(\\\"Dead Man Collects\\\", \\\"<p>\\\" + (natural20 && alreadyHit ? \\\"Natural 20: this attack rolls three sets of its damage dice.\\\" : alreadyHit ? \\\"Your hit becomes a Critical Hit.\\\" : \\\"Your miss becomes a normal hit.\\\") + \\\"</p>\\\")});\\n\"}]}}}};\nlet sinnerPickupFeature = {\"name\":\"Whiskey Bottle - Pick Up Item\",\"type\":\"feat\",\"img\":\"systems/dnd5e/icons/svg/items/feature.svg\",\"system\":{\"description\":{\"value\":\"\"},\"activities\":{\"sinnerPickup0001\":{\"_id\":\"sinnerPickup0001\",\"name\":\"Pick Up Item - DC 15 Dexterity Save\",\"type\":\"utility\",\"activation\":{\"type\":\"special\",\"value\":1,\"override\":true},\"consumption\":{\"targets\":[],\"spellSlot\":false},\"target\":{\"affects\":{\"type\":\"self\"},\"template\":{},\"override\":true,\"prompt\":false},\"range\":{\"units\":\"self\",\"override\":true},\"effects\":[],\"roll\":{\"prompt\":false,\"visible\":false},\"description\":{\"value\":\"\"},\"midiProperties\":{\"confirmTargets\":\"never\"}}}},\"flags\":{\"chris-premades\":{\"info\":{\"identifier\":\"sinnerWhiskeyPickup\",\"version\":\"1.0\"},\"embeddedMacros\":[{\"name\":\"Whiskey Pickup Save\",\"type\":\"midi-item\",\"pass\":\"rollFinished\",\"priority\":50,\"macro\":\"let sinnerEscape = value => String(value).replace(/[&<>]/g, character => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\"})[character]);\\nlet sinnerPanel = (heading, body) => `<section style=\\\"box-sizing:border-box;border:1px solid #ab8754;border-radius:14px;padding:20px;background:linear-gradient(145deg,#171321,#30202b,#142a25);color:#f3e8d2;line-height:1.6;overflow-wrap:anywhere;\\\"><div style=\\\"font-size:10px;letter-spacing:3px;color:#d6b576;\\\">CARDS &bull; BONES &bull; BORROWED FORTUNE</div><h2 style=\\\"border:0;color:#ead198;\\\"><i class=\\\"fas fa-dice\\\"></i> ${heading}</h2>${body}</section>`;\\n\\nif (workflow.aborted) return;\\nlet effect = await fromUuid(workflow.item.flags[\\\"chris-premades\\\"]?.sinnerEffectUuid);\\nif (!effect?.active) return ui.notifications.warn(\\\"Whiskey Bottle is no longer active.\\\");\\nlet result = await rollUtils.requestRoll(workflow.token, \\\"save\\\", \\\"dex\\\", {target: 15, title: \\\"Whiskey Bottle - Pick Up Item\\\"});\\nlet roll = Array.isArray(result) ? result[0] : result;\\nif (roll?.total === undefined) return;\\nlet owner = socketUtils.firstOwner(workflow.actor);\\nawait dialogUtils.buttonDialog(\\\"Whiskey Bottle\\\", sinnerPanel(roll.total >= 15 ? \\\"Steady Hands\\\" : \\\"Through Your Fingers\\\", \\\"<p>Your Dexterity save total is <strong>\\\" + roll.total + \\\"</strong> against DC 15.</p><p>\\\" + (roll.total >= 15 ? \\\"You can keep hold of the item.\\\" : \\\"Drop the item immediately. Resolve the drop manually.\\\") + \\\"</p>\\\"), [[\\\"Understood\\\", true]], {userId: owner.id});\\n\"}]}}};\nlet sinnerEscape = value => String(value).replace(/[&<>]/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\"})[character]);\nlet sinnerPanel = (heading, body) => `<section style=\"box-sizing:border-box;border:1px solid #ab8754;border-radius:14px;padding:20px;background:linear-gradient(145deg,#171321,#30202b,#142a25);color:#f3e8d2;line-height:1.6;overflow-wrap:anywhere;\"><div style=\"font-size:10px;letter-spacing:3px;color:#d6b576;\">CARDS &bull; BONES &bull; BORROWED FORTUNE</div><h2 style=\"border:0;color:#ead198;\"><i class=\"fas fa-dice\"></i> ${heading}</h2>${body}</section>`;\n\nlet pending = workflow.sinnerHex;\r\nif (!pending?.ready || pending.resolved || workflow.aborted || pending.featureUuid !== trigger.entity.uuid) return;\r\nlet target = workflow.hitTargets.first();\r\nif (!target || !workflow.damageList?.some(damage => damage.actorUuid === target.actor.uuid && (damage.hpDamage > 0 || damage.tempDamage > 0))) return;\r\npending.resolved = true;\r\nlet total = pending.total;\r\nlet kind;\r\nlet payment;\r\nlet explanations = {\r\n    snake: \"On the target's next turn it can only move, take an Action, or take a Bonus Action. Attacks against you or your allies on that turn trigger 2d6 Psychic damage.\",\r\n    nightmare: \"Frightened until the end of its next turn (unless immune). It must immediately use its Reaction, if available, to move as far away from you as possible, up to its Speed. Move the token manually.\",\r\n    whiskey: \"Drop everything currently held. Until the end of its next turn, use the temporary Whiskey Bottle - Pick Up Item activity for each pickup: DC 15 Dexterity save or drop the item immediately. Inventory changes are manual.\",\r\n    cheap: \"Speed is halved, and attack rolls against the target have Advantage, until the end of its next turn.\",\r\n    withered: \"Disadvantage on Strength-based attacks, checks, skills, and saving throws until the end of its next turn.\",\r\n    bad: \"Subtract 1d6 from attack rolls and saving throws until the end of its next turn.\",\r\n    deadMan: \"Your next attack roll before the end of your next turn: a miss becomes a hit; a hit becomes a Critical Hit; a natural 20 rolls three sets of damage dice.\"\r\n};\r\nlet borrowed = itemUtils.getItemByIdentifier(workflow.actor, \"borrowedLuck\");\r\nlet charges = Number(trigger.entity.system.uses.value ?? 0);\r\nlet inspired = Boolean(workflow.actor.system.attributes.inspiration);\r\nlet free = pending.selection === \"free\";\r\nlet buttons = [];\r\nif (charges) buttons.push([\"Use Hex Slinger (\" + charges + \" remaining)\", \"charge\"]);\r\nif (borrowed && inspired) buttons.push([\"Spend Heroic Inspiration instead\", \"inspiration\"]);\r\nif (!free && !buttons.length) return;\r\nbuttons.push([\"Keep my luck - decline\", \"decline\"]);\r\nlet owner = socketUtils.firstOwner(workflow.actor);\r\nif (!owner?.active) return;\r\nlet borrowedNote = borrowed ? \"<p>Borrowed Luck: spending a charge grants Heroic Inspiration if you lack it. Spending Inspiration does not grant it back.</p>\" : \"\";\r\nif (pending.selection) {\r\n    let options = Object.keys(explanations).map(value => ({value, label: sinnerEffects[value].name.replace(\"Hex Slinger - \", \"\")}));\r\n    let details = '<div style=\"max-height:34vh;overflow-y:auto;padding-right:8px;\">' + options.map(({label, value}) =>\r\n        \"<p><strong>\" + label + \"</strong><br>\" + explanations[value] + \"</p>\").join(\"\") + \"</div>\";\r\n    if (free) {\r\n        let choices = options.map(({label, value}) => [label, value]);\r\n        choices.push([\"Let this opportunity pass\", \"decline\"]);\r\n        kind = await dialogUtils.buttonDialog(\"Hex Slinger - A Critical Twist of Fate\", sinnerPanel(\"Choose Your Free Jinx\",\r\n            \"<p>Your natural Critical Hit dealt Sneak Attack damage. Choose any jinx <strong>without spending a Hex Slinger use or Heroic Inspiration</strong>.</p>\"\r\n            + (borrowed && !inspired ? \"<p><strong>Borrowed Luck</strong> also grants you Heroic Inspiration when you accept.</p>\" : \"\")\r\n            + details), choices, {userId: owner.id});\r\n        payment = \"free\";\r\n    } else {\r\n        let prompts = game.modules.get(\"motos-meticulous-machinations\")?.api?.prompts;\r\n        if (!prompts) return;\r\n        let phase = workflow.currentAction;\r\n        let selection = await prompts.ask(prompts.promptSession(workflow.actor, () => !workflow.aborted && workflow.currentAction === phase), {\r\n            title: \"Hex Slinger\",\r\n            content: sinnerPanel(\"Choose Your Jinx\", \"<p>Your Sneak Attack dealt damage. Pick any jinx and choose how to pay for it.</p>\" + borrowedNote + details),\r\n            inputs: [[\"selectOption\", [{label: \"Jinx\", name: \"jinx\", options: {options, currentValue: \"cheap\"}}]],\r\n                [\"button\", buttons.map(([label, name]) => ({label, name})), {displayAsRows: true}]]\r\n        });\r\n        kind = selection?.jinx;\r\n        payment = selection?.buttons;\r\n    }\r\n    if (!Object.hasOwn(explanations, kind)) return;\r\n} else {\r\n    kind = total === 2 ? \"snake\" : total <= 4 ? \"nightmare\" : total <= 6 ? \"whiskey\" : total === 7 ? \"cheap\" : total <= 9 ? \"withered\" : total <= 11 ? \"bad\" : \"deadMan\";\r\n    payment = await dialogUtils.buttonDialog(\"Hex Slinger - \" + sinnerEffects[kind].name, sinnerPanel(sinnerEffects[kind].name,\r\n        \"<p>The first two Sneak Attack dice rolled <strong>\" + pending.faces.join(\" + \") + \" = \" + total + \"</strong>.</p><p>\" + explanations[kind] + \"</p><p>Unleash this jinx?</p>\"\r\n        + borrowedNote), buttons, {userId: owner.id});\r\n}\r\nif (workflow.aborted || (!free && !buttons.some(([, value]) => value === payment && value !== \"decline\"))) return;\r\n\r\nif (payment === \"inspiration\") {\r\n    if (!borrowed || !workflow.actor.system.attributes.inspiration) return ui.notifications.warn(\"Heroic Inspiration is no longer available. Hex Slinger was not applied.\");\r\n    await genericUtils.update(workflow.actor, {\"system.attributes.inspiration\": false});\r\n} else if (payment === \"charge\") {\r\n    if (!trigger.entity.system.uses.value) return ui.notifications.warn(\"No Hex Slinger uses remain. The jinx was not applied.\");\r\n    await genericUtils.update(trigger.entity, {\"system.uses.spent\": trigger.entity.system.uses.spent + 1});\r\n    if (borrowed && !workflow.actor.system.attributes.inspiration) await genericUtils.update(workflow.actor, {\"system.attributes.inspiration\": true});\r\n}\r\nlet recipient = kind === \"deadMan\" ? workflow.actor : target.actor;\r\nlet data = foundry.utils.deepClone(sinnerEffects[kind]);\r\ndelete data._id;\r\ndata.origin = trigger.entity.uuid;\r\ndata.flags[\"chris-premades\"].sinner = {kind, started: false, sourceActorUuid: workflow.actor.uuid, sourceTokenUuid: workflow.token.document.uuid};\r\nlet combat = (kind === \"deadMan\" ? workflow.token : target)?.combatant?.combat ?? game.combat;\r\nlet tracked = combat?.started && combat.combatants.some(entry => entry.actor?.uuid === recipient.uuid);\r\ndata.duration = tracked\r\n    ? {startRound: combat.round, startTurn: combat.turn, combat: combat.id}\r\n    : {seconds: 12, startTime: game.time.worldTime};\r\ndata.flags.dae ??= {};\r\ndata.flags.dae.specialDuration = tracked ? [\"turnEnd\", \"combatEnd\"] : [];\r\nif (kind === \"nightmare\" && actorUtils.checkTrait(recipient, \"ci\", \"frightened\")) data.statuses = [];\r\nlet previous = recipient.effects.filter(effect => effect.flags[\"chris-premades\"]?.sinner?.kind === kind && effect.origin === trigger.entity.uuid);\r\nlet effect = await effectUtils.createEffect(recipient, data);\r\nif (!effect) return ui.notifications.warn(\"The Hex Slinger effect could not be created. Resolve the jinx and any spent resources manually.\");\r\nif (payment === \"free\" && borrowed && !workflow.actor.system.attributes.inspiration) await genericUtils.update(workflow.actor, {\"system.attributes.inspiration\": true});\r\nfor (let old of previous) await genericUtils.remove(old);\r\nif (kind === \"whiskey\") {\r\n    let feature = foundry.utils.deepClone(sinnerPickupFeature);\r\n    feature.flags[\"chris-premades\"].sinnerEffectUuid = effect.uuid;\r\n    await itemUtils.createItems(recipient, [feature], {parentEntity: effect});\r\n}\r\nlet resultText = free\r\n    ? \"<p>A natural Critical Hit with Sneak Attack granted this <strong>free chosen jinx</strong>.</p>\"\r\n    : pending.selection ? \"<p>Hex Slinger granted a <strong>chosen jinx</strong>.</p>\"\r\n        : \"<p>The designated Sneak Attack dice rolled <strong>\" + pending.faces.join(\" + \") + \" = \" + total + \"</strong>.</p>\";\r\nlet content = sinnerPanel(data.name, resultText + \"<p>\" + explanations[kind] + \"</p>\");\r\nawait ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({token: workflow.token}), content});\r\nif ([\"nightmare\", \"whiskey\", \"snake\"].includes(kind)) {\r\n    let reactionNote = \"\";\r\n    if (kind === \"nightmare\") {\r\n        if (!actorUtils.hasUsedReaction(recipient) && !tokenUtils.checkIncapacitated(target)) {\r\n            await actorUtils.setReactionUsed(recipient);\r\n            reactionNote = \"<p><strong>Reaction spent.</strong> Resolve the compulsory movement now.</p>\";\r\n        } else reactionNote = \"<p>No Reaction is currently available; no compulsory Reaction movement was spent.</p>\";\r\n    }\r\n    let owner = socketUtils.firstOwner(recipient);\r\n    if (owner?.active) await dialogUtils.buttonDialog(\"Hex Slinger - \" + data.name, content + reactionNote, [[\"Understood\", true]], {userId: owner.id});\r\n}\r\n"
+        }
+      ],
+      "customConfig": [
+        {
+          "value": "hexSlingerMode",
+          "label": "Hex Slinger Mode",
+          "type": "select",
+          "category": "mechanics",
+          "default": "raw",
+          "options": [
+            {
+              "value": "raw",
+              "label": "Rules as Written"
+            },
+            {
+              "value": "criticalChoice",
+              "label": "Crits Let Them Select"
+            },
+            {
+              "value": "choose",
+              "label": "Just Select"
+            }
+          ]
+        }
+      ],
+      "config": {
+        "hexSlingerMode": "raw"
+      }
+    }
+  },
+  "folder": "ae6adeada7548179",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "_id": "ManbK3vq7JuDFZtl",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!ManbK3vq7JuDFZtl"
+}

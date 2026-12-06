@@ -1,0 +1,176 @@
+{
+  "name": "Lucky",
+  "type": "feat",
+  "effects": [
+    {
+      "_id": "mmmLuckyOption01",
+      "name": "Lucky - Gain Advantage",
+      "img": "icons/equipment/neck/necklace-charm-clover.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": true,
+      "duration": {},
+      "statuses": [],
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmLucky.attack.all",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsLuckFeats.luckyReroll",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmLucky.check.all",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsLuckFeats.luckyReroll",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmLucky.skill.all",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsLuckFeats.luckyReroll",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmLucky.save.all",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsLuckFeats.luckyReroll",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmLucky.count",
+          "mode": 5,
+          "value": "every",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmLucky.label",
+          "mode": 5,
+          "value": "Lucky - Gain Advantage",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmLucky.activation",
+          "mode": 5,
+          "value": "CONFIG.MachinationsLuckFeats?.eligible(\"luckyOrigin\", workflow, options?.messageData) ?? false",
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        }
+      },
+      "description": "",
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!57fb2977fafc8c13.mmmLuckyOption01"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "@prof",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "lucky",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": null,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [
+      "trait"
+    ],
+    "requirements": "",
+    "type": {
+      "value": "feat",
+      "subtype": "origin"
+    },
+    "cover": null
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    },
+    "tidy5e-sheet": {
+      "section": "Feats"
+    },
+    "motos-meticulous-machinations": {
+      "nativeLuckOption": true
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "luckyOrigin",
+        "version": "1.1",
+        "rules": "modern",
+        "hasAnimation": false
+      },
+      "customConfig": [
+        {
+          "value": "luckPool",
+          "label": "Luck Pool with Protected",
+          "type": "select",
+          "default": "stack",
+          "category": "homebrew",
+          "homebrew": true,
+          "options": [
+            {
+              "value": "stack",
+              "label": "Stack (2 × proficiency bonus)"
+            },
+            {
+              "value": "shared",
+              "label": "Shared (proficiency bonus)"
+            }
+          ]
+        },
+        {
+          "value": "noDCThreshold",
+          "label": "No DC Threshold",
+          "type": "number",
+          "default": 12,
+          "category": "homebrew",
+          "homebrew": true
+        }
+      ],
+      "config": {
+        "luckPool": "stack",
+        "noDCThreshold": 12
+      }
+    }
+  },
+  "img": "icons/equipment/neck/necklace-charm-clover.webp",
+  "folder": "59077598723f1e06",
+  "_id": "57fb2977fafc8c13",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!57fb2977fafc8c13"
+}

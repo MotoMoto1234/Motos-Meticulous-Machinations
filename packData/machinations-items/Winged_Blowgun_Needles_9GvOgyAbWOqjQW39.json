@@ -1,0 +1,89 @@
+{
+  "_id": "9GvOgyAbWOqjQW39",
+  "name": "Winged Blowgun Needles",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "315a4dd58b878975",
+      "type": "base",
+      "name": "Winged Ammunition",
+      "transfer": true,
+      "disabled": false,
+      "changes": [
+        {
+          "key": "flags.midi-qol.sharpShooter",
+          "mode": 0,
+          "value": "(typeof workflow !== \"undefined\" && workflow?.attackRoll ? workflow.ammunition : activity.ammunitionItem)?.flags?.[\"motos-meticulous-machinations\"]?.uncommonAmmo === \"winged\"",
+          "priority": 20
+        }
+      ],
+      "duration": {},
+      "statuses": [],
+      "flags": {},
+      "_key": "!items.effects!9GvOgyAbWOqjQW39.315a4dd58b878975"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "winged-blowgun-needles",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": []
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "blowgunNeedle"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "wingedBlowgunNeedles",
+        "version": "1.1",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommonAmmo": "winged"
+    }
+  },
+  "img": "icons/weapons/thrown/dart-feathered.webp",
+  "folder": "08586d3454dacb8d",
+  "sort": 0,
+  "_key": "!items!9GvOgyAbWOqjQW39"
+}

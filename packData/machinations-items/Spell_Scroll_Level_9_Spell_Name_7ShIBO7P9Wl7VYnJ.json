@@ -1,0 +1,114 @@
+{
+  "_id": "7ShIBO7P9Wl7VYnJ",
+  "name": "Spell Scroll (Level 9)(Spell Name)",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "6b8d5fb237b3279b": {
+        "_id": "6b8d5fb237b3279b",
+        "type": "utility",
+        "name": "Choose Inscribed Spell",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "spell-scroll-level-9",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100000,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "scroll",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "spellScrollLevel9SpellName",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmLegendarySpellScrollLevel9SpellName"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/sundries/scrolls/scroll-bound-gold.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 10264063,
+  "effects": [],
+  "_key": "!items!7ShIBO7P9Wl7VYnJ"
+}

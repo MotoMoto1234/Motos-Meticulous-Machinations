@@ -1,0 +1,121 @@
+{
+  "name": "Musician",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [
+      {
+        "_id": "mmmMusicTraining",
+        "type": "Trait",
+        "level": 0,
+        "title": "Instrument Training",
+        "icon": "icons/tools/instruments/harp-lap-brown.webp",
+        "configuration": {
+          "mode": "default",
+          "allowReplacements": true,
+          "choices": [
+            {
+              "count": 3,
+              "pool": [
+                "tool:music:*"
+              ]
+            }
+          ],
+          "grants": []
+        },
+        "value": {
+          "chosen": []
+        }
+      }
+    ],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "musician",
+    "source": {
+      "book": "PHB 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "feat",
+      "subtype": "origin"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "musician",
+        "version": "1.1",
+        "rules": "modern",
+        "hasAnimation": false
+      },
+      "config": {
+        "encouragingSongReroll": false,
+        "encouragingSongSound": ""
+      },
+      "customConfig": [
+        {
+          "value": "encouragingSongReroll",
+          "label": "Encouraging Song Grants a D20 Reroll",
+          "type": "checkbox",
+          "default": false,
+          "category": "homebrew",
+          "homebrew": true
+        },
+        {
+          "value": "encouragingSongSound",
+          "label": "Encouraging Song Sound File",
+          "type": "file",
+          "fileType": "audio",
+          "default": "",
+          "category": "sound"
+        }
+      ],
+      "embeddedMacros": [
+        {
+          "name": "Encouraging Song",
+          "type": "rest",
+          "pass": "short",
+          "priority": 50,
+          "macro": "await game.modules.get(\"motos-meticulous-machinations\")?.api?.musician?.perform(trigger.entity, actor, trigger.data);"
+        }
+      ]
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    }
+  },
+  "img": "icons/tools/instruments/harp-lap-brown.webp",
+  "folder": "59077598723f1e06",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "5TLLQCpKW0mufts4",
+  "_key": "!items!5TLLQCpKW0mufts4"
+}

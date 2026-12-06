@@ -1,0 +1,585 @@
+{
+  "name": "Paladin's Smite",
+  "type": "feat",
+  "effects": [
+    {
+      "_id": "mmmSmiteOption01",
+      "name": "Paladin's Smite — Smite Options",
+      "img": "icons/skills/melee/weapons-crossed-swords-yellow-teal.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "statuses": [],
+      "description": "",
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmSmitedivineSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitedivineSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitedivineSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Divine Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitedivineSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"divineSmite\", workflow, options?.damageRolls) ?? false"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesearingSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesearingSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesearingSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Searing Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesearingSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"searingSmite\", workflow, options?.damageRolls) ?? false"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitethunderousSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitethunderousSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitethunderousSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Thunderous Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitethunderousSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"thunderousSmite\", workflow, options?.damageRolls) ?? false"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitewrathfulSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitewrathfulSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitewrathfulSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Wrathful Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitewrathfulSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"wrathfulSmite\", workflow, options?.damageRolls) ?? false"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteballisticSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteballisticSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteballisticSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Ballistic Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteballisticSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"ballisticSmite\", workflow, options?.damageRolls) ?? false"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteshiningSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteshiningSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteshiningSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Shining Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteshiningSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"shiningSmite\", workflow, options?.damageRolls) ?? false"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitebrandingSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitebrandingSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitebrandingSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Branding Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitebrandingSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"brandingSmite\", workflow, options?.damageRolls) ?? false"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitewiltingSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitewiltingSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitewiltingSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Wilting Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitewiltingSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"wiltingSmite\", workflow, options?.damageRolls) ?? false"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteblindingSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteblindingSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteblindingSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Blinding Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteblindingSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"blindingSmite\", workflow, options?.damageRolls) ?? false"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteboneChillingSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteboneChillingSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteboneChillingSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Bone-Chilling Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmiteboneChillingSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"boneChillingSmite\", workflow, options?.damageRolls) ?? false"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitestaggeringSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitestaggeringSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitestaggeringSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Staggering Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitestaggeringSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"staggeringSmite\", workflow, options?.damageRolls) ?? false"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesupernalSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesupernalSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesupernalSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Supernal Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesupernalSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"supernalSmite\", workflow, options?.damageRolls) ?? false"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitebanishingSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitebanishingSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitebanishingSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Banishing Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitebanishingSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"banishingSmite\", workflow, options?.damageRolls) ?? false"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesplatteringSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesplatteringSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesplatteringSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Splattering Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitesplatteringSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"splatteringSmite\", workflow, options?.damageRolls) ?? false"
+        }
+      ],
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!SJ7ACsijhwYArctR.mmmSmiteOption01"
+    }
+  ],
+  "system": {
+    "activities": {
+      "qnTOuHWRDEd8TJch": {
+        "type": "cast",
+        "spell": {
+          "uuid": "Compendium.motos-meticulous-machinations.machinations-spells.Item.vT69V9ZVVmAAsX0t",
+          "challenge": {
+            "override": false
+          },
+          "properties": [],
+          "spellbook": false,
+          "ability": "",
+          "level": 1
+        },
+        "_id": "qnTOuHWRDEd8TJch",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "override": true,
+          "condition": ""
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "value": "1",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [
+            {
+              "period": "lr",
+              "type": "recoverAll"
+            }
+          ],
+          "max": "1"
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "identifier": "mmmSmiteFree",
+          "confirmTargets": "never"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "name": "Divine Smite",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "otherActivityId": null
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "paladins-smite",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 2,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "motos-meticulous-machinations": {
+      "smite": "paladinsSmite"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "paladinsSmite",
+        "version": "1.5.21",
+        "rules": "modern",
+        "hasAnimation": false
+      },
+      "customConfig": [
+        {
+          "value": "automatic",
+          "label": "Offer smites in the damage bonus menu",
+          "type": "checkbox",
+          "default": true,
+          "category": "mechanics"
+        },
+        {
+          "value": "combatOnly",
+          "label": "Offer only in combat",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "criticalOnly",
+          "label": "Offer only on critical hits",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "minHP",
+          "label": "Minimum target HP percent (0 disables)",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        },
+        {
+          "value": "maxHP",
+          "label": "Maximum target HP percent (100 disables)",
+          "type": "number",
+          "default": 100,
+          "category": "mechanics"
+        },
+        {
+          "value": "minCR",
+          "label": "Minimum target CR, rounded up (0 disables)",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        },
+        {
+          "value": "reserveSlots",
+          "label": "Keep this many total spell slots in reserve",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        }
+      ],
+      "config": {
+        "automatic": true,
+        "combatOnly": false,
+        "criticalOnly": false,
+        "minHP": 0,
+        "maxHP": 100,
+        "minCR": 0,
+        "reserveSlots": 0
+      }
+    },
+    "midi-qol": {
+      "forceCEOff": true
+    }
+  },
+  "img": "icons/skills/melee/weapons-crossed-swords-yellow-teal.webp",
+  "folder": "2c8489994e4dd117",
+  "_id": "SJ7ACsijhwYArctR",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!SJ7ACsijhwYArctR"
+}

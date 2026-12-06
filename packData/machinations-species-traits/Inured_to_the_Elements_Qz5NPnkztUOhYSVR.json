@@ -1,0 +1,108 @@
+{
+  "_id": "Qz5NPnkztUOhYSVR",
+  "name": "Inured to the Elements",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "inured-to-the-elements",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "c764f572070de3e5",
+      "name": "Inured to the Elements",
+      "img": "systems/dnd5e/icons/svg/items/feature.svg",
+      "type": "base",
+      "disabled": false,
+      "transfer": true,
+      "description": "",
+      "duration": {},
+      "statuses": [],
+      "origin": null,
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmArisenInured.label",
+          "value": "Inured to the Elements - Ask GM",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmArisenInured.count",
+          "value": "every",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmArisenInured.save.con",
+          "value": "function.CONFIG.MachinationsArisen.requestAdvantage",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmArisenInured.activation",
+          "value": "CONFIG.MachinationsArisen?.eligible(options?.messageData) ?? false",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!Qz5NPnkztUOhYSVR.c764f572070de3e5"
+    }
+  ],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "arisenInuredToTheElements",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": false
+      }
+    }
+  },
+  "folder": "20963d488131870a",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!Qz5NPnkztUOhYSVR"
+}

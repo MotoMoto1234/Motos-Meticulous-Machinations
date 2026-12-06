@@ -1,0 +1,194 @@
+{
+  "_id": "TR6egaxOb4auUNtX",
+  "name": "Fire Shield",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilityFireShiel": {
+        "_id": "utilityFireShiel",
+        "name": "Drink Fire Shield",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "hour",
+          "value": "24",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "a97144a8575d8c09"
+          }
+        ]
+      },
+      "845623f20e0f9151": {
+        "_id": "845623f20e0f9151",
+        "name": "Feed Fire Shield",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": 5,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "24",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "a97144a8575d8c09"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "fire-shield",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "fireShield",
+        "version": "1.2",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommon": {
+        "special": "fireShield"
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 9500000,
+  "effects": [
+    {
+      "_id": "a97144a8575d8c09",
+      "name": "Fire Shield",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "seconds": 86400
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        },
+        "motos-meticulous-machinations": {
+          "uncommonKind": "fireShield"
+        },
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmUncommonFireShieldFireShieldEffect"
+              ]
+            }
+          }
+        }
+      },
+      "_key": "!items.effects!TR6egaxOb4auUNtX.a97144a8575d8c09"
+    }
+  ],
+  "_key": "!items!TR6egaxOb4auUNtX"
+}

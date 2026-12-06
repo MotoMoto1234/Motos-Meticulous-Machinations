@@ -1,0 +1,150 @@
+{
+  "_id": "jRi0erqiu3ZAOJMz",
+  "name": "Arrows, Walloping",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "aabd83546c373e24",
+      "name": "Prone",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "changes": [],
+      "duration": {},
+      "statuses": [
+        "prone"
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!jRi0erqiu3ZAOJMz.aabd83546c373e24"
+    }
+  ],
+  "system": {
+    "activities": {
+      "saveArrowsWallop": {
+        "_id": "saveArrowsWallop",
+        "name": "Walloping Impact",
+        "type": "save",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creature"
+          }
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "duration": {
+          "units": "perm",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [
+          {
+            "_id": "aabd83546c373e24",
+            "onSave": false
+          }
+        ],
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "10"
+          }
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "arrows-walloping",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "arrow"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "arrowsWalloping",
+        "version": "1.2",
+        "rules": "modern"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postRollFinished]ItemMacro"
+    },
+    "dae": {
+      "macro": {
+        "name": "Arrows, Walloping",
+        "type": "script",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.walloping(workflow, macroItem, \"saveArrowsWallop\");"
+      }
+    }
+  },
+  "img": "icons/skills/ranged/arrow-flying-broadhead-metal.webp",
+  "folder": "4772b5cb1db1a627",
+  "sort": 100000,
+  "_key": "!items!jRi0erqiu3ZAOJMz"
+}

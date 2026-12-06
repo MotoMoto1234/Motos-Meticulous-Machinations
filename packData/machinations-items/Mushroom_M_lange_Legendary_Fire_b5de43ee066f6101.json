@@ -1,0 +1,114 @@
+{
+  "_id": "b5de43ee066f6101",
+  "name": "Mushroom Mélange (Legendary, Fire)",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "utilityMusMlaLeg": {
+        "_id": "utilityMusMlaLeg",
+        "type": "utility",
+        "name": "Share Meal",
+        "activation": {
+          "type": "minute",
+          "value": 10,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "duration": {
+          "value": "8",
+          "units": "hour",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "autoDestroy": true,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "mushroom-melange-legendary-fire",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200000,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "food",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "mushroomMelangeLegendaryFire",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmLegendaryMushroomMelange"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "mealRecipe": "mushroomMelangeLegendary",
+      "mealDamageType": "fire"
+    }
+  },
+  "img": "icons/consumables/food/plate-chicken-grilled-mushroom-brown.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 300000,
+  "effects": [],
+  "_key": "!items!b5de43ee066f6101"
+}

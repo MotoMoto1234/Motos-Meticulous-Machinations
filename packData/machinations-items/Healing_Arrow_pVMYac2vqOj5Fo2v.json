@@ -1,0 +1,140 @@
+{
+  "name": "Healing Arrow",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "9598c60b6606bf45": {
+        "_id": "9598c60b6606bf45",
+        "name": "Heal on Hit",
+        "type": "heal",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [],
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "magicEffect": true
+        },
+        "healing": {
+          "custom": {
+            "enabled": true,
+            "formula": "2d4 + max(1, @abilities.dex.mod + @abilities.wis.mod)"
+          },
+          "types": [
+            "healing"
+          ],
+          "scaling": {
+            "number": 1
+          }
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "autoDestroy": true,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "healing-arrow",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "replace": true,
+      "base": {
+        "custom": {
+          "enabled": true,
+          "formula": "2d4 + max(1, @abilities.dex.mod + @abilities.wis.mod)"
+        },
+        "types": [
+          "healing"
+        ],
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "arrow"
+    }
+  },
+  "flags": {
+    "tidy5e-sheet": {
+      "section": "Expendables",
+      "actionSection": "Expendables"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "healingArrow",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "activityIdentifiers": {
+        "healingAmmunition": "9598c60b6606bf45"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "healingAmmunition": true
+    }
+  },
+  "img": "icons/weapons/ammunition/arrow-broadhead-glowing-orange.webp",
+  "folder": "8231bfbcfa33592b",
+  "_id": "pVMYac2vqOj5Fo2v",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!pVMYac2vqOj5Fo2v"
+}

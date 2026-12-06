@@ -1,0 +1,150 @@
+{
+  "_id": "zNm9gpVfRjLgGrN4",
+  "name": "Firearm Bullets, Walloping",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "34650a7910b5c706",
+      "name": "Prone",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "changes": [],
+      "duration": {},
+      "statuses": [
+        "prone"
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!zNm9gpVfRjLgGrN4.34650a7910b5c706"
+    }
+  ],
+  "system": {
+    "activities": {
+      "saveFireBullWall": {
+        "_id": "saveFireBullWall",
+        "name": "Walloping Impact",
+        "type": "save",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creature"
+          }
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "duration": {
+          "units": "perm",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [
+          {
+            "_id": "34650a7910b5c706",
+            "onSave": false
+          }
+        ],
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "10"
+          }
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "firearm-bullets-walloping",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "firearmBullet"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "firearmBulletsWalloping",
+        "version": "1.2",
+        "rules": "modern"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postRollFinished]ItemMacro"
+    },
+    "dae": {
+      "macro": {
+        "name": "Firearm Bullets, Walloping",
+        "type": "script",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.walloping(workflow, macroItem, \"saveFireBullWall\");"
+      }
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "4772b5cb1db1a627",
+  "sort": 400000,
+  "_key": "!items!zNm9gpVfRjLgGrN4"
+}

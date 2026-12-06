@@ -1,0 +1,80 @@
+{
+  "_id": "LENRV6dWPqSvQ4mI",
+  "name": "Void Bolt",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "void-bolt",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": []
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "crossbowBolt"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "voidBolt",
+        "version": "1.2",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommonAmmo": "void"
+    },
+    "dae": {
+      "macro": {
+        "name": "Void Bolt",
+        "type": "script",
+        "scope": "global",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.selected(workflow, macroItem, midiData.macroPass);"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postDamageRoll]ItemMacro"
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "8cc0527ef3cbe4db",
+  "sort": 0,
+  "_key": "!items!LENRV6dWPqSvQ4mI"
+}

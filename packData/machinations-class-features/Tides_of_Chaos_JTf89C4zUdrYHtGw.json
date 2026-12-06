@@ -1,0 +1,117 @@
+{
+  "name": "Tides of Chaos",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {
+      "utilityTiOCclass": {
+        "_id": "utilityTiOCclass",
+        "name": "Ready Advantage for the Next D20 Test",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": true,
+          "value": 1
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1"
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "formula": "",
+          "prompt": false,
+          "visible": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "identifier": "tides",
+          "confirmTargets": "never"
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "tides-of-chaos",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "motos-meticulous-machinations": {
+      "wildMagic": "tides"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "tidesOfChaos",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": false
+      }
+    }
+  },
+  "img": "icons/magic/control/debuff-chains-ropes-purple.webp",
+  "folder": "ffc18dcf4024c6ee",
+  "_id": "JTf89C4zUdrYHtGw",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!JTf89C4zUdrYHtGw"
+}

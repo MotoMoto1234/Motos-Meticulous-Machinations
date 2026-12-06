@@ -1,0 +1,219 @@
+{
+  "folder": "7ba4da05e5a073b9",
+  "name": "Hide in Plain Sight",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "activities": {
+      "WaterHidePuddle1": {
+        "_id": "WaterHidePuddle1",
+        "name": "Hide as a Puddle",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "WaterHideIce0001": {
+        "_id": "WaterHideIce0001",
+        "name": "Hide as an Ice Patch",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "WaterHideReveal1": {
+        "_id": "WaterHideReveal1",
+        "name": "Reveal",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "<p><span><em><strong>Hide in Plain Sight.</strong></em> [[lookup @name]] takes the form of a puddle or a patch of ice and makes a [[/check stealth format=long]] to hide, even while in plain sight.</span></p>",
+      "chat": ""
+    },
+    "identifier": "hide-in-plain-sight",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "waterElementalHideInPlainSight",
+        "rules": "modern",
+        "version": "1.0"
+      },
+      "embeddedActivityMacros": {
+        "WaterHidePuddle1": [
+          {
+            "name": "Hide as a Puddle",
+            "type": "midi-item",
+            "pass": "rollFinished",
+            "priority": 50,
+            "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.hide(workflow, \"puddle\");"
+          }
+        ],
+        "WaterHideIce0001": [
+          {
+            "name": "Hide as an Ice Patch",
+            "type": "midi-item",
+            "pass": "rollFinished",
+            "priority": 50,
+            "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.hide(workflow, \"ice\");"
+          }
+        ],
+        "WaterHideReveal1": [
+          {
+            "name": "Reveal",
+            "type": "midi-item",
+            "pass": "rollFinished",
+            "priority": 50,
+            "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.hide(workflow, \"reveal\");"
+          }
+        ]
+      },
+      "embeddedMacros": [
+        {
+          "name": "Reveal on Verbal Spell",
+          "type": "midi-actor",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.revealOnVocalSpell(workflow);"
+        }
+      ],
+      "activityIdentifiers": {
+        "puddle": "WaterHidePuddle1",
+        "ice": "WaterHideIce0001",
+        "reveal": "WaterHideReveal1"
+      }
+    }
+  },
+  "_id": "36af82fc5379fb05",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!36af82fc5379fb05"
+}

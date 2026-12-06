@@ -1,0 +1,264 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "weavebendCast001": {
+        "_id": "weavebendCast001",
+        "name": "Weavebend",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "override": true,
+          "condition": "When you see a creature within 60 feet casting a spell"
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "effects": [],
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "triggeredActivityId": "none",
+          "otherActivityCompatible": false,
+          "automationOnly": false,
+          "ignoreTraits": [],
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "false",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "weavebend",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "reaction",
+      "value": 1,
+      "condition": "which you take when you see a creature within range casting a spell"
+    },
+    "duration": {
+      "value": "",
+      "units": "inst"
+    },
+    "level": 4,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "method": "spell",
+    "prepared": 0,
+    "properties": [
+      "somatic"
+    ],
+    "range": {
+      "value": "60",
+      "units": "ft"
+    },
+    "school": "abj",
+    "target": {
+      "affects": {
+        "count": "1",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    }
+  },
+  "effects": [],
+  "name": "Weavebend",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "weavebendCustom",
+        "version": "1.6",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "weavebendCast": "weavebendCast001"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Weave Redirection Animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "redirectAnimation",
+          "label": "Redirection Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.energy_strands.range.standard.purple.04",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "redirectAnimation": "jb2a.energy_strands.range.standard.purple.04"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Offer Weavebend Before Resolution",
+          "type": "midi-actor",
+          "pass": "scenePreambleComplete",
+          "priority": 25,
+          "macro": "const weaveModule = game.modules.get(\"motos-meticulous-machinations\")?.api;\nconst weavePrompts = weaveModule?.prompts;\n\nfunction weaveSlotOptions(spell, actor) {\n    const activity = spell.system.activities.get(\"weavebendCast001\");\n    if (!activity) return [];\n    if (!activity.requiresSpellSlot) return [{key: \"innate\", label: \"Cast Weavebend\"}];\n    const options = [];\n    for (const [key, slot] of Object.entries(actor.system.spells ?? {})) {\n        const level = key === \"pact\" ? Number(slot.level) : Number(key.match(/^spell([1-9])$/)?.[1]);\n        if (level >= spell.system.level && slot.value > 0) {\n            options.push({key, label: key === \"pact\" ? \"Pact Slot (Level \" + level + \")\" : \"Level \" + level + \" Slot\"});\n        }\n    }\n    return options;\n}\n\nasync function weaveCompleteManagedReaction(workflow, reactor, spell, request, session) {\n    const choices = weaveSlotOptions(spell, reactor.actor);\n    if (!choices.length) return;\n    let ready = () => session.valid() && weaveCanReact(reactor, spell, workflow.token);\n    const key = await weavePrompts.buttons(session, \"Weavebend - Choose a Spell Slot\",\n        weavePanel(\"Fuel the Redirection\", \"<p>Confirming spends the Reaction and the selected resource. If a spellcasting check is needed, it will be rolled with the cast.</p>\"),\n        [...choices.map(({label, key}) => [label, key]), [\"Cancel Reaction\", \"cancel\"]]);\n    const slot = weaveSlotOptions(spell, reactor.actor).find(choice => choice.key === key);\n    const gm = game.users.activeGM;\n    if (!slot || !gm?.active || !ready()) return;\n\n    const result = await weaveModule.castManagedWeavebend({\n        spellUuid: spell.uuid, reactorUuid: reactor.document.uuid, slotKey: slot.key, request\n    }, ready);\n    const receipt = reactor.actor.flags[\"chris-premades\"]?.weavebendReceipts?.[request.id];\n    if (receipt) await genericUtils.update(reactor.actor, {[`flags.chris-premades.weavebendReceipts.-=${request.id}`]: null});\n    if (!result || !receipt || !session.valid()) return;\n    if (!receipt.success || request.mode === \"manual\") return receipt;\n\n    if (request.mode === \"attack\") {\n        receipt.replacements = {};\n        for (const uuid of request.targets) {\n            const original = (await fromUuid(uuid))?.object;\n            if (!original || original.document.parent.id !== canvas.scene?.id) return {...receipt, manual: true};\n            let replacement = await weavePickReplacement(session, original);\n            if (!replacement) return {...receipt, manual: true};\n            receipt.replacements[uuid] = replacement;\n        }\n        return receipt;\n    }\n\n    let destination = await weavePickDestination(session, request.template);\n    return destination ? {...receipt, destination} : {...receipt, manual: true};\n}\n\nfunction weaveValidReplacement(original, candidate) {\n    if (!candidate?.actor || candidate.document.hidden || candidate.document.uuid === original.document.uuid\n        || candidate.document.parent.id !== original.document.parent.id) return false;\n    let distance = tokenUtils.getDistance(original, candidate);\n    return distance >= 0 && distance <= 10;\n}\n\nasync function weavePickReplacement(session, original) {\n    let feedback = \"\";\n    while (session.valid()) {\n        let candidates = canvas.tokens.placeables.filter(token => weaveValidReplacement(original, token));\n        if (!candidates.length) return;\n        let picked = await weavePrompts.ask(session, {\n            title: \"Weavebend - Redirect the Attack\",\n            content: weavePanel(\"A Different Fate\", `<p>Choose another creature within 10 feet of <strong>${weaveEscape(original.name)}</strong>. The Reaction and slot have been spent. Cancel to let the GM resolve the redirection.${feedback}</p>`),\n            inputs: [[\"radio\", candidates.map(token => ({\n                label: weaveEscape(token.name), name: token.document.uuid, options: {image: token.document.texture?.src}\n            })), {radioName: \"replacement\", displayAsRows: true}]],\n            requiredRadio: {name: \"replacement\", buttons: [\"true\"]},\n            buttons: \"okCancel\"\n        });\n        if (!picked?.buttons) return;\n        let selected = candidates.find(token => token.document.uuid === picked.replacement);\n        let replacement = selected && (await fromUuid(selected.document.uuid))?.object;\n        if (session.valid() && weaveValidReplacement(original, replacement)) return picked.replacement;\n        feedback = \" That target is no longer available. Choose another.\";\n    }\n}\n\nasync function weavePickDestination(session, original) {\n    let template = original && await fromUuid(original.uuid);\n    if (!template || template.parent.id !== canvas.scene?.id) return;\n    let valid = () => session.valid() && template.x === original.x && template.y === original.y\n        && (Number(template.elevation) || 0) === original.elevation;\n    let pending = {...session, valid};\n    let scale = template.parent.grid.distance / template.parent.grid.size;\n    let feedback = \"\";\n    while (valid()) {\n        let point = await weavePrompts.ask(pending, {\n            title: \"Weavebend - Choose the New Origin\",\n            content: weavePanel(\"Move the Weave\", `<p>Pick a new origin up to 10 feet away. Size and direction stay the same. Cancel to let the GM resolve the redirection.${feedback}</p>`),\n            point: {sceneId: template.parent.id, size: 0.5, drawOutline: true,\n                rememberControlled: true, label: \"Weavebend - New Origin (10 ft maximum)\"}\n        });\n        if (!point || point.buttons === false || !valid()) return;\n        let horizontal = Math.hypot(point.x - original.x, point.y - original.y) * scale;\n        if (!(horizontal <= 10.001)) {\n            feedback = \" That point was more than 10 feet away.\";\n            continue;\n        }\n        let elevationFeedback = \"\";\n        while (valid()) {\n            let height = await weavePrompts.ask(pending, {\n                title: \"Weavebend - Area Elevation\",\n                content: weavePanel(\"Lift or Lower the Threads\", `<p>The origin shifted <strong>${horizontal.toFixed(1)} ft.</strong> horizontally. Enter the new elevation. The combined shift can be at most 10 feet.${elevationFeedback}</p>`),\n                inputs: [[\"number\", [{name: \"elevation\", label: \"New elevation (feet)\", options: {value: original.elevation, step: 1}}]]],\n                buttons: \"okCancel\"\n            });\n            if (!height?.buttons || !valid()) return;\n            let elevation = Number(height.elevation);\n            if (height.elevation != null && height.elevation !== \"\" && Math.hypot(horizontal, elevation - original.elevation) <= 10.001) {\n                return {...point, elevation};\n            }\n            elevationFeedback = \" That elevation would exceed the limit. Choose another or cancel.\";\n        }\n    }\n}\n\nif (!weavePrompts) return;\nlet weaveId = \"weavebendCustom\";\nlet weaveEscape = value => foundry.utils.escapeHTML(String(value ?? \"\"));\nfunction weavePanel(title, body) {\n    return `<style>\n    .application:has(.weave-dialog){width:min(530px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.weave-dialog) .window-content{overflow:auto;min-width:0}\n    .application:has(.weave-dialog) :is(label,p,button,.form-group,.row-display){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n    .application:has(.weave-dialog) button.form-button{height:auto;min-height:42px;padding:9px}\n    .application:has(.weave-dialog) input[type=\"radio\"]{appearance:none!important;position:relative;width:18px!important;height:18px!important;min-width:18px;padding:0!important;margin:0!important;border:2px solid #a998c8!important;border-radius:50%;background:#282038!important;box-shadow:none!important}\n    .application:has(.weave-dialog) input[type=\"radio\"]::before,.application:has(.weave-dialog) input[type=\"radio\"]::after{content:none!important;display:none!important}\n    .application:has(.weave-dialog) input[type=\"radio\"]:checked{border-color:#e7c977!important;background:radial-gradient(circle,#e7c977 0 4px,transparent 4.5px),#282038!important}\n    </style><section class=\"weave-dialog\" style=\"padding:20px;border:1px solid #d4b979;border-radius:14px;background:radial-gradient(ellipse at top right,#51416b,#282138 60%,#161b2a);color:#eee8fa;line-height:1.55\"><small style=\"letter-spacing:3px;color:#e6cb8d\">WEAVEBEND</small><h2 style=\"color:#ead39c;border:0;margin:12px 0\">${title}</h2>${body}</section>`;\n}\nlet weaveAsk = (actor, title, body, buttons) => dialogUtils.buttonDialog(\"Weavebend - \" + title, weavePanel(title, body), buttons, {userId: socketUtils.firstOwner(actor, true)});\nlet weaveAutomatic = (incoming, slot) => incoming <= 3 || (slot >= 5 && incoming < slot);\nfunction weaveScripted(entity) {\n    let flags = entity?.flags ?? {};\n    return !!(flags[\"chris-premades\"]?.embeddedMacros?.length || Object.keys(flags[\"chris-premades\"]?.macros ?? {}).length\n        || Object.keys(flags[\"chris-premades\"]?.embeddedActivityMacros ?? {}).length || flags[\"midi-qol\"]?.onUseMacroName\n        || flags.itemacro?.macro || flags.dae?.macro || entity?.macroData?.command);\n}\nfunction weaveMode(workflow) {\n    let attack = workflow.activity?.attack?.type;\n    let ranged = attack?.value === \"ranged\" && attack?.classification === \"spell\";\n    let templates = workflow.templateUuids?.length > 0;\n    let activities = Array.from(workflow.item.system.activities);\n    let potential = ranged || templates || !!workflow.activity.target?.template?.type\n        || activities.some(a => a.attack?.type?.value === \"ranged\" && a.attack?.type?.classification === \"spell\");\n    if (!potential) return null;\n    let scripted = weaveScripted(workflow.item) || weaveScripted(workflow.activity)\n        || !!workflow.otherActivity || workflow.activity.type === \"summon\"\n        || workflow.item.effects.some(e => weaveScripted(e) || e.changes.some(c => /macro|OverTime|ActivityOverTime/i.test(c.key)))\n        || [\"always\", \"true\"].includes(String(workflow.activity.attackRollPerTarget))\n        || !!workflow.activity.midiProperties?.triggeredActivityId && workflow.activity.midiProperties.triggeredActivityId !== \"none\";\n    if (scripted || (templates && ranged) || (templates && workflow.templateUuids.length !== 1)) return \"manual\";\n    if (templates) return \"area\";\n    if (ranged && workflow.targets.size) return \"attack\";\n    return \"manual\";\n}\nfunction weaveIsEnemy(reactor, source) {\n    const {FRIENDLY, HOSTILE} = CONST.TOKEN_DISPOSITIONS;\n    return (reactor?.disposition === FRIENDLY && source?.disposition === HOSTILE)\n        || (reactor?.disposition === HOSTILE && source?.disposition === FRIENDLY);\n}\nfunction weaveCanReact(token, spell, source) {\n    if (!token?.actor || !source?.actor || token.actor.uuid === source.actor.uuid) return false;\n    if (!weaveIsEnemy(token.document, source.document)) return false;\n    if (MidiQOL.checkIncapacitated(token.actor, false, false) || actorUtils.hasUsedReaction(token.actor) || !itemUtils.canUse(spell)) return false;\n    if (tokenUtils.getDistance(token, source) > 60 || !tokenUtils.canSee(token, source)) return false;\n    if (token.actor.type === \"character\" && CONFIG.DND5E.spellcasting[spell.system.method]?.prepares && spell.system.prepared === 0) return false;\n    if (spell.system.method === \"spell\" && !Object.entries(token.actor.system.spells ?? {}).some(([key, slot]) => {\n        let level = key === \"pact\" ? Number(slot.level) : Number(key.replace(\"spell\", \"\"));\n        return level >= 4 && slot.value > 0;\n    })) return false;\n    return true;\n}\nasync function weaveGM(title, body) {\n    let prompts = game.modules.get(\"motos-meticulous-machinations\")?.api?.prompts;\n    let gm = game.users.activeGM;\n    if (!prompts || !gm?.active) return ui.notifications.warn(\"Weavebend needs an active GM to finish resolving the spell.\");\n    let phase = workflow.currentAction;\n    let session = prompts.promptSession(workflow.actor, () => !workflow.aborted && workflow.currentAction === phase);\n    session.userId = gm.id;\n    return prompts.buttons(session, \"Weavebend - \" + title, weavePanel(title, body), [[\"Understood - Resolve the Redirection\", \"ok\"]]);\n}\nasync function weaveAnimation(spell, source, destination) {\n    if (!itemUtils.getConfig(spell, \"playAnimation\")) return;\n    let file = String(itemUtils.getConfig(spell, \"redirectAnimation\") || \"jb2a.energy_strands.range.standard.purple.04\").trim();\n    try {\n        if (file.startsWith(\"jb2a.\") && !Sequencer.Database.entryExists(file)) {\n            console.warn(\"Weavebend animation unavailable:\", file);\n            return;\n        }\n        await new Sequence().effect().file(file).atLocation(source).stretchTo(destination).play();\n    } catch (error) { console.warn(\"Weavebend animation\", error); }\n}\n\nif (workflow.aborted || workflow.weavebendReviewed || !workflow.token || workflow.item.type !== \"spell\"\n    || genericUtils.getIdentifier(workflow.item) === weaveId || workflow.workflowOptions?.isOverTime\n    || (workflow.item.system.method === \"spell\" && workflow.item.system.level > 0 && workflow.activity.consumption?.spellSlot === false)\n    || workflow.options?.[\"chris-premades\"]?.multiWorkflowAttack !== undefined\n    || workflow.item.flags[\"midi-qol\"]?.syntheticItem || workflow.activity.midiProperties?.automationOnly) return;\nif (![\"vocal\", \"somatic\", \"material\"].some(component => workflow.item.system.properties.has(component))) return;\nlet mode = weaveMode(workflow);\nif (!mode) return;\nworkflow.weavebendReviewed = true;\nlet sourceLevel = Math.max(0, workflowUtils.getCastLevel(workflow));\nif (!Number.isFinite(sourceLevel)) return;\nlet candidates = [];\nlet seen = new Set();\nfor (let document of workflow.token.document.parent.tokens) {\n    let candidate = document.object;\n    if (!candidate?.actor || seen.has(candidate.actor.uuid)) continue;\n    let spell = candidate.actor.items.find(item => genericUtils.getIdentifier(item) === weaveId);\n    if (!spell || !weaveCanReact(candidate, spell, workflow.token)) continue;\n    seen.add(candidate.actor.uuid);\n    candidates.push({token: candidate, spell});\n}\nlet phase = workflow.currentAction;\nlet source = workflow.token;\nlet valid = () => !workflow.aborted && !workflow.weavebendRedirected && workflow.currentAction === phase\n    && workflow.token === source && canvas.scene?.id === source.document.parent.id;\nfor (let candidate of candidates) {\n    if (!valid()) return;\n    let {token: reactor, spell} = candidate;\n    let session = weavePrompts.promptSession(reactor.actor, valid);\n    let accepted = await weavePrompts.buttons(session, \"Weavebend - Catch the Threads?\", weavePanel(\"Catch the Threads?\",\n        `<p><strong>${weaveEscape(workflow.token.name)}</strong> is casting <strong>${weaveEscape(workflow.item.name)}</strong>.</p>\n        <p>Use your <strong>Reaction and a spell slot</strong> to redirect the casting. A 4th-level Weavebend automatically redirects spells of 3rd level or lower. Higher slots automatically redirect spells below the slot level used; otherwise make a spellcasting ability check against <strong>DC 10 + the incoming spell's level</strong>.</p>\n        <p>${mode === \"area\" ? \"Shift the area up to 10 feet in any direction without changing its shape or orientation.\" : \"Choose a different target within 10 feet of each original target. This applies to all attacks from this casting.\"}</p>\n        ${mode === \"manual\" ? \"<p><strong>This spell has custom or multiple-stage mechanics.</strong> On success the GM will handle the whole redirection, including every attack or linked area. No custom consequences will be silently moved or duplicated.</p>\" : \"\"}`),\n        [[\"Cast Weavebend\", \"cast\"], [\"Let the Spell Proceed\", \"decline\"]]);\n    if (accepted !== \"cast\" || !valid() || !weaveCanReact(reactor, spell, workflow.token)) continue;\n    let template = mode === \"area\" ? await fromUuid(workflow.templateUuids[0]) : null;\n    if (!valid()) return;\n    if (mode === \"area\" && !template) continue;\n    let request = {\n        id: foundry.utils.randomID(), mode, sourceLevel, sourceName: workflow.item.name,\n        sourceTokenUuid: workflow.token.document.uuid, sourceSpellUuid: workflow.item.uuid,\n        targets: Array.from(workflow.targets).map(t => t.document.uuid),\n        template: template ? {uuid: template.uuid, x: template.x, y: template.y, elevation: Number(template.elevation) || 0} : null\n    };\n    let receipt;\n    try {\n        receipt = await weaveCompleteManagedReaction(workflow, reactor, spell, request, session);\n    } catch (error) {\n        console.error(\"Weavebend reaction\", error);\n        ui.notifications.warn(\"Weavebend did not return a completed result. Review its cast card; the original spell is unchanged.\");\n        continue;\n    }\n    if (!valid()) return;\n    if (receipt?.unresolved) {\n        await weaveGM(\"Ability Check Still Required\", `<p>${weaveEscape(reactor.name)} spent their Reaction and slot on Weavebend, but the spellcasting ability check was not completed.</p><p>Resolve <strong>DC ${10 + sourceLevel}</strong>. Only on success may they redirect all attacks or shift the area. The original workflow has not been changed; resolve this manually before continuing.</p>`);\n        return;\n    }\n    if (!receipt?.success) continue;\n    if (mode === \"manual\" || receipt.manual) {\n        await weaveAnimation(spell, reactor, workflow.token);\n        await weaveGM(\"Redirect the Entire Casting\", `<p><strong>${weaveEscape(reactor.name)}</strong> successfully used Weavebend on <strong>${weaveEscape(request.sourceName)}</strong>. Its slot and Reaction have been spent.</p>\n            <p>For <strong>every ranged spell attack from this casting</strong>, let the Weavebend caster choose a different target within 10 feet of that attack's original target. Resolve against the new target's defenses. For an area, shift the whole area up to 10 feet while retaining its shape and orientation.</p>\n            <p>Coordinate this with the spell's custom dialogs, secondary attacks, regions or summons as they resolve. The automation has <strong>not changed this custom spell's targets or documents</strong>. Closing this dialog resumes its workflow.</p>`);\n        workflow.weavebendRedirected = true;\n        return;\n    }\n    try {\n        if (mode === \"attack\") {\n            let mapped = [];\n            for (let original of workflow.targets) {\n                let replacementUuid = receipt.replacements?.[original.document.uuid];\n                let replacement = replacementUuid ? (await fromUuid(replacementUuid))?.object : null;\n                if (!weaveValidReplacement(original, replacement)) throw new Error(\"A replacement target is no longer valid.\");\n                mapped.push(replacement);\n            }\n            if (!mapped.length) throw new Error(\"There are no replacement targets.\");\n            if (new Set(mapped.map(t => t.document.uuid)).size !== mapped.length) throw new Error(\"Multiple attacks now share a target; the GM must preserve each separate attack and damage application.\");\n            if (!valid()) return;\n            workflow.setTargets(new Set(mapped));\n            await genericUtils.updateTargets(mapped);\n            workflow.hitTargets = new Set();\n            workflow.hitTargetsEC = new Set();\n            await weaveAnimation(spell, reactor, mapped[0]);\n        } else {\n            let live = await fromUuid(request.template.uuid);\n            if (!live || live.x !== request.template.x || live.y !== request.template.y || (Number(live.elevation) || 0) !== request.template.elevation) throw new Error(\"The area changed while Weavebend was being resolved.\");\n            let destination = receipt.destination;\n            let unitsPerPixel = live.parent.grid.distance / live.parent.grid.size;\n            if (!destination || ![destination.x, destination.y, destination.elevation].every(Number.isFinite)\n                || Math.hypot((destination.x - live.x) * unitsPerPixel, (destination.y - live.y) * unitsPerPixel, destination.elevation - (Number(live.elevation) || 0)) > 10.001) throw new Error(\"The shift exceeds 10 feet.\");\n            if (!valid()) return;\n            let originalTargets = new Set(workflow.targets);\n            await genericUtils.update(live, destination);\n            try {\n                let autoTarget = workflow.activity.midiProperties?.autoTargetAction;\n                if (!autoTarget || autoTarget === \"default\") autoTarget = MidiQOL.configSettings().autoTarget;\n                if (!autoTarget || autoTarget === \"none\") autoTarget = \"always\";\n                workflow.selectAllTemplateTargets({item: workflow.item, actor: workflow.actor, target: workflow.activity.target,\n                    midiProperties: {...workflow.activity.midiProperties, autoTargetAction: autoTarget}});\n            } catch (error) {\n                await genericUtils.update(live, {x: request.template.x, y: request.template.y, elevation: request.template.elevation});\n                workflow.setTargets(originalTargets);\n                await genericUtils.updateTargets(originalTargets);\n                throw error;\n            }\n            await weaveAnimation(spell, reactor, {x: live.x, y: live.y});\n        }\n        workflow.weavebendRedirected = true;\n        await ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor: reactor.actor}),\n            content: `<p><strong>Weavebend:</strong> ${weaveEscape(request.sourceName)} was redirected ${mode === \"area\" ? \"by shifting its area and recalculating affected targets\" : \"to the replacement targets before its attacks resolve\"}.</p>`});\n    } catch (error) {\n        console.error(\"Weavebend redirection\", error);\n        await weaveGM(\"Successful Weavebend - Manual Completion\", `<p>The Reaction succeeded, but its redirection could not be completed automatically: <strong>${weaveEscape(error.message)}</strong>.</p><p>The slot and Reaction were spent. Resolve the new targets for all attacks, or the area shift, manually before continuing.</p>`);\n        workflow.weavebendRedirected = true;\n    }\n    return;\n}\n"
+        },
+        {
+          "name": "Validate Weavebend Reaction",
+          "type": "midi-item",
+          "pass": "preItemRoll",
+          "priority": 25,
+          "macro": "let weaveId = \"weavebendCustom\";\nlet weaveEscape = value => foundry.utils.escapeHTML(String(value ?? \"\"));\nfunction weavePanel(title, body) {\n    return `<style>\n    .application:has(.weave-dialog){width:min(530px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.weave-dialog) .window-content{overflow:auto;min-width:0}\n    .application:has(.weave-dialog) :is(label,p,button,.form-group,.row-display){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n    .application:has(.weave-dialog) button.form-button{height:auto;min-height:42px;padding:9px}\n    .application:has(.weave-dialog) input[type=\"radio\"]{appearance:none!important;position:relative;width:18px!important;height:18px!important;min-width:18px;padding:0!important;margin:0!important;border:2px solid #a998c8!important;border-radius:50%;background:#282038!important;box-shadow:none!important}\n    .application:has(.weave-dialog) input[type=\"radio\"]::before,.application:has(.weave-dialog) input[type=\"radio\"]::after{content:none!important;display:none!important}\n    .application:has(.weave-dialog) input[type=\"radio\"]:checked{border-color:#e7c977!important;background:radial-gradient(circle,#e7c977 0 4px,transparent 4.5px),#282038!important}\n    </style><section class=\"weave-dialog\" style=\"padding:20px;border:1px solid #d4b979;border-radius:14px;background:radial-gradient(ellipse at top right,#51416b,#282138 60%,#161b2a);color:#eee8fa;line-height:1.55\"><small style=\"letter-spacing:3px;color:#e6cb8d\">WEAVEBEND</small><h2 style=\"color:#ead39c;border:0;margin:12px 0\">${title}</h2>${body}</section>`;\n}\nlet weaveAsk = (actor, title, body, buttons) => dialogUtils.buttonDialog(\"Weavebend - \" + title, weavePanel(title, body), buttons, {userId: socketUtils.firstOwner(actor, true)});\nlet weaveAutomatic = (incoming, slot) => incoming <= 3 || (slot >= 5 && incoming < slot);\nfunction weaveScripted(entity) {\n    let flags = entity?.flags ?? {};\n    return !!(flags[\"chris-premades\"]?.embeddedMacros?.length || Object.keys(flags[\"chris-premades\"]?.macros ?? {}).length\n        || Object.keys(flags[\"chris-premades\"]?.embeddedActivityMacros ?? {}).length || flags[\"midi-qol\"]?.onUseMacroName\n        || flags.itemacro?.macro || flags.dae?.macro || entity?.macroData?.command);\n}\nfunction weaveMode(workflow) {\n    let attack = workflow.activity?.attack?.type;\n    let ranged = attack?.value === \"ranged\" && attack?.classification === \"spell\";\n    let templates = workflow.templateUuids?.length > 0;\n    let activities = Array.from(workflow.item.system.activities);\n    let potential = ranged || templates || !!workflow.activity.target?.template?.type\n        || activities.some(a => a.attack?.type?.value === \"ranged\" && a.attack?.type?.classification === \"spell\");\n    if (!potential) return null;\n    let scripted = weaveScripted(workflow.item) || weaveScripted(workflow.activity)\n        || !!workflow.otherActivity || workflow.activity.type === \"summon\"\n        || workflow.item.effects.some(e => weaveScripted(e) || e.changes.some(c => /macro|OverTime|ActivityOverTime/i.test(c.key)))\n        || [\"always\", \"true\"].includes(String(workflow.activity.attackRollPerTarget))\n        || !!workflow.activity.midiProperties?.triggeredActivityId && workflow.activity.midiProperties.triggeredActivityId !== \"none\";\n    if (scripted || (templates && ranged) || (templates && workflow.templateUuids.length !== 1)) return \"manual\";\n    if (templates) return \"area\";\n    if (ranged && workflow.targets.size) return \"attack\";\n    return \"manual\";\n}\nfunction weaveIsEnemy(reactor, source) {\n    const {FRIENDLY, HOSTILE} = CONST.TOKEN_DISPOSITIONS;\n    return (reactor?.disposition === FRIENDLY && source?.disposition === HOSTILE)\n        || (reactor?.disposition === HOSTILE && source?.disposition === FRIENDLY);\n}\nfunction weaveCanReact(token, spell, source) {\n    if (!token?.actor || !source?.actor || token.actor.uuid === source.actor.uuid) return false;\n    if (!weaveIsEnemy(token.document, source.document)) return false;\n    if (MidiQOL.checkIncapacitated(token.actor, false, false) || actorUtils.hasUsedReaction(token.actor) || !itemUtils.canUse(spell)) return false;\n    if (tokenUtils.getDistance(token, source) > 60 || !tokenUtils.canSee(token, source)) return false;\n    if (token.actor.type === \"character\" && CONFIG.DND5E.spellcasting[spell.system.method]?.prepares && spell.system.prepared === 0) return false;\n    if (spell.system.method === \"spell\" && !Object.entries(token.actor.system.spells ?? {}).some(([key, slot]) => {\n        let level = key === \"pact\" ? Number(slot.level) : Number(key.replace(\"spell\", \"\"));\n        return level >= 4 && slot.value > 0;\n    })) return false;\n    return true;\n}\nasync function weaveGM(title, body) {\n    let id = socketUtils.gmID();\n    if (!game.users.get(id)?.active) {\n        ui.notifications.warn(\"Weavebend needs an active GM to resolve this custom spell.\");\n        return;\n    }\n    await dialogUtils.buttonDialog(\"Weavebend - \" + title, weavePanel(title, body), [[\"Understood - Resolve the Redirection\", \"ok\"]], {userId: id});\n}\nasync function weaveAnimation(spell, source, destination) {\n    if (!itemUtils.getConfig(spell, \"playAnimation\")) return;\n    let file = String(itemUtils.getConfig(spell, \"redirectAnimation\") || \"jb2a.energy_strands.range.standard.purple.04\").trim();\n    try {\n        if (file.startsWith(\"jb2a.\") && !Sequencer.Database.entryExists(file)) {\n            console.warn(\"Weavebend animation unavailable:\", file);\n            return;\n        }\n        await new Sequence().effect().file(file).atLocation(source).stretchTo(destination).play();\n    } catch (error) { console.warn(\"Weavebend animation\", error); }\n}\n\nif (workflow.workflowOptions?.weavebendRequest?.managed) return;\nif (actorUtils.hasUsedReaction(workflow.actor) || MidiQOL.checkIncapacitated(workflow.actor, false, false)) {\n    ui.notifications.warn(\"Weavebend requires an available Reaction and the ability to act.\");\n    return true;\n}\nif (!game.users.activeGM?.active) {\n    ui.notifications.warn(\"Weavebend requires an active GM for fallback resolution.\");\n    return true;\n}\nlet request = workflow.workflowOptions?.weavebendRequest;\nif (request) {\n    let source = (await fromUuid(request.sourceTokenUuid))?.object;\n    if (!weaveIsEnemy(workflow.token?.document, source?.document)) {\n        ui.notifications.warn(\"Weavebend requires an enemy spellcaster.\");\n        return true;\n    }\n    if (!workflow.token || !source || tokenUtils.getDistance(workflow.token, source) > 60 || !tokenUtils.canSee(workflow.token, source)) {\n        ui.notifications.warn(\"You must see the spellcaster within 60 feet to use Weavebend.\");\n        return true;\n    }\n    return;\n}\nlet prompts = game.modules.get(\"motos-meticulous-machinations\")?.api?.prompts;\nlet gm = game.users.activeGM;\nif (!prompts || !gm?.active) return true;\nlet phase = workflow.currentAction;\nlet valid = () => !workflow.aborted && workflow.currentAction === phase && !actorUtils.hasUsedReaction(workflow.actor)\n    && !MidiQOL.checkIncapacitated(workflow.actor, false, false);\nlet proceed = await prompts.buttons(prompts.promptSession(workflow.actor, valid), \"Weavebend - Manual Intervention\",\n    weavePanel(\"Manual Intervention\", \"<p>Confirm you can see the enemy caster within 60 feet and can take your Reaction. The GM will supply the incoming spell level and handle any successful redirection.</p>\"),\n    [[\"Continue to Cast\", \"continue\"], [\"Cancel\", \"cancel\"]]);\nif (proceed !== \"continue\" || !valid()) return true;\nlet session = prompts.promptSession(workflow.actor, valid);\nsession.userId = gm.id;\nwhile (valid()) {\n    let answer = await prompts.ask(session, {\n        title: \"Weavebend - Incoming Spell Level\",\n        content: weavePanel(\"Read the Threads\", \"<p>Enter the incoming spell's cast level, from 0 for a cantrip to 9.</p>\"),\n        inputs: [[\"number\", [{name: \"level\", label: \"Incoming spell level\", options: {min: 0, max: 9, step: 1, value: 4}}]]],\n        buttons: \"okCancel\"\n    });\n    if (!answer?.buttons || !valid()) return true;\n    let level = Number(answer.level);\n    if (answer.level != null && answer.level !== \"\" && Number.isInteger(level) && level >= 0 && level <= 9) {\n        workflow.weavebendManualLevel = level;\n        return;\n    }\n}\nreturn true;"
+        },
+        {
+          "name": "Resolve Weavebend and Choose Redirection",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 25,
+          "macro": "let weaveId = \"weavebendCustom\";\nlet weaveEscape = value => foundry.utils.escapeHTML(String(value ?? \"\"));\nfunction weavePanel(title, body) {\n    return `<style>\n    .application:has(.weave-dialog){width:min(530px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.weave-dialog) .window-content{overflow:auto;min-width:0}\n    .application:has(.weave-dialog) :is(label,p,button,.form-group,.row-display){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n    .application:has(.weave-dialog) button.form-button{height:auto;min-height:42px;padding:9px}\n    .application:has(.weave-dialog) input[type=\"radio\"]{appearance:none!important;position:relative;width:18px!important;height:18px!important;min-width:18px;padding:0!important;margin:0!important;border:2px solid #a998c8!important;border-radius:50%;background:#282038!important;box-shadow:none!important}\n    .application:has(.weave-dialog) input[type=\"radio\"]::before,.application:has(.weave-dialog) input[type=\"radio\"]::after{content:none!important;display:none!important}\n    .application:has(.weave-dialog) input[type=\"radio\"]:checked{border-color:#e7c977!important;background:radial-gradient(circle,#e7c977 0 4px,transparent 4.5px),#282038!important}\n    </style><section class=\"weave-dialog\" style=\"padding:20px;border:1px solid #d4b979;border-radius:14px;background:radial-gradient(ellipse at top right,#51416b,#282138 60%,#161b2a);color:#eee8fa;line-height:1.55\"><small style=\"letter-spacing:3px;color:#e6cb8d\">WEAVEBEND</small><h2 style=\"color:#ead39c;border:0;margin:12px 0\">${title}</h2>${body}</section>`;\n}\nlet weaveAsk = (actor, title, body, buttons) => dialogUtils.buttonDialog(\"Weavebend - \" + title, weavePanel(title, body), buttons, {userId: socketUtils.firstOwner(actor, true)});\nlet weaveAutomatic = (incoming, slot) => incoming <= 3 || (slot >= 5 && incoming < slot);\nfunction weaveScripted(entity) {\n    let flags = entity?.flags ?? {};\n    return !!(flags[\"chris-premades\"]?.embeddedMacros?.length || Object.keys(flags[\"chris-premades\"]?.macros ?? {}).length\n        || Object.keys(flags[\"chris-premades\"]?.embeddedActivityMacros ?? {}).length || flags[\"midi-qol\"]?.onUseMacroName\n        || flags.itemacro?.macro || flags.dae?.macro || entity?.macroData?.command);\n}\nfunction weaveMode(workflow) {\n    let attack = workflow.activity?.attack?.type;\n    let ranged = attack?.value === \"ranged\" && attack?.classification === \"spell\";\n    let templates = workflow.templateUuids?.length > 0;\n    let activities = Array.from(workflow.item.system.activities);\n    let potential = ranged || templates || !!workflow.activity.target?.template?.type\n        || activities.some(a => a.attack?.type?.value === \"ranged\" && a.attack?.type?.classification === \"spell\");\n    if (!potential) return null;\n    let scripted = weaveScripted(workflow.item) || weaveScripted(workflow.activity)\n        || !!workflow.otherActivity || workflow.activity.type === \"summon\"\n        || workflow.item.effects.some(e => weaveScripted(e) || e.changes.some(c => /macro|OverTime|ActivityOverTime/i.test(c.key)))\n        || [\"always\", \"true\"].includes(String(workflow.activity.attackRollPerTarget))\n        || !!workflow.activity.midiProperties?.triggeredActivityId && workflow.activity.midiProperties.triggeredActivityId !== \"none\";\n    if (scripted || (templates && ranged) || (templates && workflow.templateUuids.length !== 1)) return \"manual\";\n    if (templates) return \"area\";\n    if (ranged && workflow.targets.size) return \"attack\";\n    return \"manual\";\n}\nfunction weaveIsEnemy(reactor, source) {\n    const {FRIENDLY, HOSTILE} = CONST.TOKEN_DISPOSITIONS;\n    return (reactor?.disposition === FRIENDLY && source?.disposition === HOSTILE)\n        || (reactor?.disposition === HOSTILE && source?.disposition === FRIENDLY);\n}\nfunction weaveCanReact(token, spell, source) {\n    if (!token?.actor || !source?.actor || token.actor.uuid === source.actor.uuid) return false;\n    if (!weaveIsEnemy(token.document, source.document)) return false;\n    if (MidiQOL.checkIncapacitated(token.actor, false, false) || actorUtils.hasUsedReaction(token.actor) || !itemUtils.canUse(spell)) return false;\n    if (tokenUtils.getDistance(token, source) > 60 || !tokenUtils.canSee(token, source)) return false;\n    if (token.actor.type === \"character\" && CONFIG.DND5E.spellcasting[spell.system.method]?.prepares && spell.system.prepared === 0) return false;\n    if (spell.system.method === \"spell\" && !Object.entries(token.actor.system.spells ?? {}).some(([key, slot]) => {\n        let level = key === \"pact\" ? Number(slot.level) : Number(key.replace(\"spell\", \"\"));\n        return level >= 4 && slot.value > 0;\n    })) return false;\n    return true;\n}\nasync function weaveGM(title, body) {\n    let prompts = game.modules.get(\"motos-meticulous-machinations\")?.api?.prompts;\n    let gm = game.users.activeGM;\n    if (!prompts || !gm?.active) return ui.notifications.warn(\"Weavebend needs an active GM to finish resolving the spell.\");\n    let phase = workflow.currentAction;\n    let session = prompts.promptSession(workflow.actor, () => !workflow.aborted && workflow.currentAction === phase);\n    session.userId = gm.id;\n    return prompts.buttons(session, \"Weavebend - \" + title, weavePanel(title, body), [[\"Understood - Resolve the Redirection\", \"ok\"]]);\n}\nasync function weaveAnimation(spell, source, destination) {\n    if (!itemUtils.getConfig(spell, \"playAnimation\")) return;\n    let file = String(itemUtils.getConfig(spell, \"redirectAnimation\") || \"jb2a.energy_strands.range.standard.purple.04\").trim();\n    try {\n        if (file.startsWith(\"jb2a.\") && !Sequencer.Database.entryExists(file)) {\n            console.warn(\"Weavebend animation unavailable:\", file);\n            return;\n        }\n        await new Sequence().effect().file(file).atLocation(source).stretchTo(destination).play();\n    } catch (error) { console.warn(\"Weavebend animation\", error); }\n}\n\nif (workflow.aborted || workflow.weavebendResolved) return;\nworkflow.weavebendResolved = true;\nlet request = workflow.workflowOptions?.weavebendRequest;\nlet sourceLevel = request?.sourceLevel ?? workflow.weavebendManualLevel;\nif (!Number.isFinite(sourceLevel)) return;\nif (!actorUtils.hasUsedReaction(workflow.actor)) await actorUtils.setReactionUsed(workflow.actor);\nlet slot = workflowUtils.getCastLevel(workflow);\nlet success = weaveAutomatic(sourceLevel, slot);\nlet total;\nif (!success) {\n    let ability = workflow.item.abilityMod;\n    let rolls;\n    try {\n        if (ability) rolls = await workflow.actor.rollAbilityCheck({ability, target: 10 + sourceLevel}, {configure: false}, {create: true, data: {flavor: \"Weavebend - Spellcasting Ability Check\"}});\n    } catch (error) { console.warn(\"Weavebend ability check\", error); }\n    total = rolls?.[0]?.total;\n    if (!Number.isFinite(total)) {\n        if (request) await genericUtils.update(workflow.actor, {[`flags.chris-premades.weavebendReceipts.${request.id}`]: {success: false, unresolved: true}});\n        else await weaveGM(\"Resolve the Missing Ability Check\", `<p>${weaveEscape(workflow.actor.name)} spent their Reaction and spell slot, but the required check did not return a result.</p><p>Resolve a spellcasting ability check against <strong>DC ${10 + sourceLevel}</strong>. <strong>Redirection is not established until that check succeeds.</strong> Handle its outcome and redirection manually.</p>`);\n        return;\n    }\n    success = total >= 10 + sourceLevel;\n}\nawait ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor: workflow.actor, token: workflow.token}),\n    content: `<p><strong>Weavebend:</strong> ${success ? \"Success\" : \"Failure\"}. ${total === undefined ? `The ${slot}th-level slot redirects this level-${sourceLevel} spell automatically.` : `Spellcasting ability check: <strong>${total}</strong> (modifiers included) against <strong>DC ${10 + sourceLevel}</strong>.`} ${success ? \"Resolve the redirection.\" : \"The incoming spell proceeds unchanged.\"}</p>`});\nif (!request) {\n    if (success) await weaveGM(\"Manual Redirection\", \"<p>Weavebend succeeded. Redirect <strong>all ranged spell attacks from this casting</strong>, choosing a different target within 10 feet of each original target, or shift the spell's area up to 10 feet without changing its shape or orientation.</p>\");\n    return;\n}\nawait genericUtils.update(workflow.actor, {[\"flags.chris-premades.weavebendReceipts.\" + request.id]: {success}});"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/control/energy-stream-link-spiral-teal.webp",
+  "folder": "21cdcaa3cf549c9d",
+  "_id": "ZCWrZC0qk1jtg76w",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!ZCWrZC0qk1jtg76w"
+}

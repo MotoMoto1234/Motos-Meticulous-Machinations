@@ -1,0 +1,17 @@
+{
+  "_id": "c30e2bb7e03b293f",
+  "name": "Bottled Bombs",
+  "type": "Item",
+  "folder": "4877ae68f9556497",
+  "sorting": "a",
+  "sort": 6000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!c30e2bb7e03b293f"
+}

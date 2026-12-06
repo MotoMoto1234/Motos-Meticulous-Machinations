@@ -1,0 +1,140 @@
+{
+  "name": "Healing Sling Bullet",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "4a19c8951bfc8000": {
+        "_id": "4a19c8951bfc8000",
+        "name": "Heal on Hit",
+        "type": "heal",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [],
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "magicEffect": true
+        },
+        "healing": {
+          "custom": {
+            "enabled": true,
+            "formula": "2d4 + max(1, @abilities.dex.mod + @abilities.wis.mod)"
+          },
+          "types": [
+            "healing"
+          ],
+          "scaling": {
+            "number": 1
+          }
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "autoDestroy": true,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "healing-sling-bullet",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "replace": true,
+      "base": {
+        "custom": {
+          "enabled": true,
+          "formula": "2d4 + max(1, @abilities.dex.mod + @abilities.wis.mod)"
+        },
+        "types": [
+          "healing"
+        ],
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "slingBullet"
+    }
+  },
+  "flags": {
+    "tidy5e-sheet": {
+      "section": "Expendables",
+      "actionSection": "Expendables"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "healingSlingBullet",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "activityIdentifiers": {
+        "healingAmmunition": "4a19c8951bfc8000"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "healingAmmunition": true
+    }
+  },
+  "img": "icons/skills/ranged/bullets-triple-ball-yellow.webp",
+  "folder": "8231bfbcfa33592b",
+  "_id": "0PhswBnbJGFWC6OS",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!0PhswBnbJGFWC6OS"
+}

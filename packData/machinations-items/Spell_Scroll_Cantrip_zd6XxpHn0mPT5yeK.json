@@ -1,0 +1,120 @@
+{
+  "_id": "zd6XxpHn0mPT5yeK",
+  "name": "Spell Scroll (Cantrip)",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "a4fdfd1d39097d64": {
+        "_id": "a4fdfd1d39097d64",
+        "name": "Choose Inscribed Spell",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "spell-scroll-cantrip",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "scroll",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "spellScrollCantrip",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonSpellScrollCantrip"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Choose Inscribed Spell",
+        "seconds": 0,
+        "noSpend": true,
+        "special": "inscribe",
+        "level": 0,
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/sundries/scrolls/scroll-symbol-eye-brown.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 13100000,
+  "effects": [],
+  "_key": "!items!zd6XxpHn0mPT5yeK"
+}

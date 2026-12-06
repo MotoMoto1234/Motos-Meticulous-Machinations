@@ -1,0 +1,17 @@
+{
+  "_id": "35530d635066ee93",
+  "name": "Rogue",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 11000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!35530d635066ee93"
+}

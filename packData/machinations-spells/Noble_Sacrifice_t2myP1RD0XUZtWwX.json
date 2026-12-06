@@ -1,0 +1,243 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "utilityNobleSacr": {
+        "type": "utility",
+        "_id": "utilityNobleSacr",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "false",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "Validate Noble Sacrifice",
+          "command": "let reactionApi = game.modules.get(\"motos-meticulous-machinations\")?.api;\nlet prompts = reactionApi?.prompts;\nif (!prompts) return;\nlet {activityUtils, actorUtils, dialogUtils, socketUtils, tokenUtils} = chrisPremades.utils;\nlet nobleId = \"nobleSacrifice\";\nlet nobleEscape = value => foundry.utils.escapeHTML(String(value ?? \"\"));\nlet nobleWindow = actor => actor.flags[\"chris-premades\"]?.nobleSacrificeWindow;\nfunction noblePanel(title, body) {\n    return `<style>\n    .application:has(.noble-sacrifice-dialog){width:min(495px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.noble-sacrifice-dialog) .window-content{overflow:auto;min-width:0}\n    .application:has(.noble-sacrifice-dialog) button{white-space:normal;overflow-wrap:anywhere;min-height:39px;height:auto}\n    </style><section class=\"noble-sacrifice-dialog\" style=\"border:1px solid #c2a26c;border-radius:12px;padding:18px;background:radial-gradient(ellipse at top right,#584132,#352128 65%,#1e1a28);color:#faede4;line-height:1.5;overflow-wrap:anywhere\">\n    <h2 style=\"border:0;color:#f3d79d;margin:0 0 10px\">${title}</h2>${body}</section>`;\n}\nfunction nobleCanReach(caster, recipient) {\n    if (!caster?.actor || !recipient?.actor || caster.actor.uuid === recipient.actor.uuid) return false;\n    if (caster.document.parent?.uuid !== recipient.document.parent?.uuid) return false;\n    let disposition = caster.document.disposition;\n    if (Math.abs(disposition) !== 1 || disposition !== recipient.document.disposition) return false;\n    let distance = tokenUtils.getDistance(caster, recipient);\n    return Number.isFinite(distance) && distance >= 0 && distance <= 30 && tokenUtils.canSee(caster, recipient);\n}\nfunction nobleCanCast(caster, activity, recipient) {\n    if (!nobleCanReach(caster, recipient) || !activityUtils.canUse(activity) || caster.actor.system.attributes.hp.value <= 0) return false;\n    if (actorUtils.hasUsedReaction(caster.actor) || MidiQOL.checkIncapacitated(caster.actor, false, false)) return false;\n    let spell = activity.item;\n    if (caster.actor.type === \"character\" && CONFIG.DND5E.spellcasting[spell.system.method]?.prepares && spell.system.prepared === 0) return false;\n    if (!activity.consumption.spellSlot || !activity.requiresSpellSlot) return true;\n    return Object.entries(caster.actor.system.spells ?? {}).some(([key, slot]) => {\n        let level = key === \"pact\" ? Number(slot.level) : Number(key.replace(/^spell/, \"\"));\n        return level >= spell.system.level && slot.value > 0;\n    });\n}\n\nlet target = workflow.targets.first();\nif (workflow.targets.size !== 1 || target?.actor?.system.attributes.hp?.value !== 0 || !nobleCanCast(workflow.token, workflow.activity, target)) {\n    ui.notifications.warn(\"Noble Sacrifice requires an eligible ally at 0 HP within 30 feet, an available Reaction, and the ability to cast.\");\n    return false;\n}\nlet request = workflow.workflowOptions?.nobleSacrificeRequest;\nif (request) {\n    let window = nobleWindow(target.actor);\n    if (request.targetUuid !== target.document.uuid || request.id !== window?.id\n        || window.casterUuid !== workflow.actor.uuid || Date.now() >= window.expiresAt) {\n        ui.notifications.warn(\"The Noble Sacrifice reaction window has closed.\");\n        return false;\n    }\n} else {\n    let gm = game.users.activeGM;\n    if (!gm?.active) {\n        ui.notifications.warn(\"The GM confirms manual Noble Sacrifice casts.\");\n        return false;\n    }\n    let phase = workflow.currentAction;\n    let valid = () => !workflow.aborted && workflow.currentAction === phase && workflow.targets.has(target) &&\n        target.actor.system.attributes.hp.value === 0 && nobleCanCast(workflow.token, workflow.activity, target);\n    let session = prompts.promptSession(workflow.actor, valid);\n    session.userId = gm.id;\n    let loss = Math.floor(workflow.actor.system.attributes.hp.value / 2);\n    let confirmed = await prompts.buttons(session, \"Noble Sacrifice - Confirm Trigger\", noblePanel(\"A Moment to Intervene\",\n        `<p>Confirm that <strong>${nobleEscape(target.name)}</strong> just dropped to 0 HP or just reached their third death-save failure.</p>\n        <p><strong>${nobleEscape(workflow.token.name)}</strong> spends a Reaction and spell slot to restore the creature to 1 HP and loses <strong>${loss} HP</strong> at their current health.</p>`),\n    [[\"Confirm Immediate Trigger\", \"yes\"], [\"Cancel\", \"cancel\"]]);\n    if (confirmed !== \"yes\" || target.actor.system.attributes.hp.value !== 0 || !nobleCanCast(workflow.token, workflow.activity, target)) return false;\n}\nworkflow.nobleSacrificeTarget = target.document.uuid;"
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Noble Sacrifice"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "noble-sacrifice",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "reaction",
+      "value": 1,
+      "condition": "which you take when a creature you can see drops to 0 Hit Points or fails its third Death Saving Throw"
+    },
+    "duration": {
+      "value": "",
+      "units": "inst"
+    },
+    "level": 4,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "method": "spell",
+    "prepared": 0,
+    "properties": [
+      "vocal"
+    ],
+    "range": {
+      "value": "30",
+      "units": "ft"
+    },
+    "school": "abj",
+    "target": {
+      "affects": {
+        "count": "1",
+        "type": "ally",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    }
+  },
+  "effects": [],
+  "name": "Noble Sacrifice",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "onUseMacroName": "[preItemRoll]ActivityMacro-utilityNobleSacr"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "nobleSacrifice",
+        "version": "1.3",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "nobleSacrifice": "utilityNobleSacr"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Noble Sacrifice Animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "rescueAnimation",
+          "label": "Rescue Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.healing_generic.03.burst.bluepurple",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "rescueAnimation": "jb2a.healing_generic.03.burst.bluepurple"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Resolve Noble Sacrifice",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let nobleId = \"nobleSacrifice\";\nlet nobleEscape = value => foundry.utils.escapeHTML(String(value ?? \"\"));\nlet nobleWindow = actor => actor.flags[\"chris-premades\"]?.nobleSacrificeWindow;\nfunction noblePanel(title, body) {\n    return `<style>\n    .application:has(.noble-sacrifice-dialog){width:min(495px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.noble-sacrifice-dialog) .window-content{overflow:auto;min-width:0}\n    .application:has(.noble-sacrifice-dialog) button{white-space:normal;overflow-wrap:anywhere;min-height:39px;height:auto}\n    </style><section class=\"noble-sacrifice-dialog\" style=\"border:1px solid #c2a26c;border-radius:12px;padding:18px;background:radial-gradient(ellipse at top right,#584132,#352128 65%,#1e1a28);color:#faede4;line-height:1.5;overflow-wrap:anywhere\">\n    <h2 style=\"border:0;color:#f3d79d;margin:0 0 10px\">${title}</h2>${body}</section>`;\n}\nfunction nobleCanReach(caster, recipient) {\n    if (!caster?.actor || !recipient?.actor || caster.actor.uuid === recipient.actor.uuid) return false;\n    if (caster.document.parent?.uuid !== recipient.document.parent?.uuid) return false;\n    let disposition = caster.document.disposition;\n    if (Math.abs(disposition) !== 1 || disposition !== recipient.document.disposition) return false;\n    let distance = tokenUtils.getDistance(caster, recipient);\n    return Number.isFinite(distance) && distance >= 0 && distance <= 30 && tokenUtils.canSee(caster, recipient);\n}\nfunction nobleCanCast(caster, activity, recipient) {\n    if (!nobleCanReach(caster, recipient) || !activityUtils.canUse(activity) || caster.actor.system.attributes.hp.value <= 0) return false;\n    if (actorUtils.hasUsedReaction(caster.actor) || MidiQOL.checkIncapacitated(caster.actor, false, false)) return false;\n    let spell = activity.item;\n    if (caster.actor.type === \"character\" && CONFIG.DND5E.spellcasting[spell.system.method]?.prepares && spell.system.prepared === 0) return false;\n    if (!activity.consumption.spellSlot || !activity.requiresSpellSlot) return true;\n    return Object.entries(caster.actor.system.spells ?? {}).some(([key, slot]) => {\n        let level = key === \"pact\" ? Number(slot.level) : Number(key.replace(/^spell/, \"\"));\n        return level >= spell.system.level && slot.value > 0;\n    });\n}\n\nif (workflow.aborted || !workflow.nobleSacrificeTarget || workflow.targets.size !== 1) return;\nlet target = workflow.targets.first();\nif (target.document.uuid !== workflow.nobleSacrificeTarget || target.actor.system.attributes.hp.value !== 0) return;\nlet reactor = workflow.actor;\nlet recipient = target.actor;\nlet request = workflow.workflowOptions?.nobleSacrificeRequest;\nlet window = nobleWindow(recipient);\nif (request && (!window || request.id !== window.id || window.casterUuid !== reactor.uuid || Date.now() >= window.expiresAt)) return;\nlet current = reactor.system.attributes.hp.value;\nif (current <= 0 || !nobleCanReach(workflow.token, target)) return;\nlet sacrificed = Math.floor(current / 2);\nlet paid = current - sacrificed;\nasync function refund() {\n    if (sacrificed && reactor.system.attributes.hp.value === paid) {\n        await genericUtils.update(reactor, {\"system.attributes.hp.value\": current});\n    }\n}\ntry {\n    if (sacrificed) {\n        await genericUtils.update(reactor, {\"system.attributes.hp.value\": paid});\n        if (reactor.system.attributes.hp.value !== paid) throw Error(\"HP sacrifice could not be confirmed\");\n    }\n    if (recipient.system.attributes.hp.value !== 0) {\n        await refund();\n        return;\n    }\n    let updates = {\"system.attributes.hp.value\": 1};\n    if (recipient.system.attributes.death) {\n        updates[\"system.attributes.death.success\"] = 0;\n        updates[\"system.attributes.death.failure\"] = 0;\n    }\n    await genericUtils.update(recipient, updates);\n    if (recipient.system.attributes.hp.value !== 1) throw Error(\"Recipient restoration could not be confirmed\");\n} catch (error) {\n    if (recipient.system.attributes.hp.value === 0) await refund();\n    console.error(\"Noble Sacrifice HP transfer\", error);\n    ui.notifications.warn(\"Noble Sacrifice needs GM review. Check both creatures' HP and the spell slot.\");\n    return;\n}\ntry {\n    let statuses = new Set([\"bleeding-out\", \"stable\", \"dead\", \"unconscious\"]);\n    let names = new Set([\"bleeding out\", \"stable\", \"dead\", \"unconscious\"]);\n    let ids = new Set(CONFIG.statusEffects.filter(status => statuses.has(status.id) && status._id).map(status => status._id));\n    let effects = recipient.effects.filter(effect => !effect.flags[\"chris-premades\"]?.endureCollapse\n        && (names.has(effect.name.toLowerCase()) || ids.has(effect.id) ||\n            Array.from(effect.statuses).some(status => statuses.has(status))));\n    if (effects.length) await genericUtils.deleteEmbeddedDocuments(recipient, \"ActiveEffect\", effects.map(effect => effect.id));\n    for (let combat of game.combats) {\n        for (let combatant of combat.combatants) {\n            if (combatant.actor?.uuid === recipient.uuid && combatant.defeated) await genericUtils.update(combatant, {defeated: false});\n        }\n    }\n} catch (error) {\n    console.error(\"Noble Sacrifice status cleanup\", error);\n    ui.notifications.warn(\"Noble Sacrifice restored HP. The GM should review any remaining dying or defeated state.\");\n}\nawait ChatMessage.implementation.create({\n    speaker: ChatMessage.implementation.getSpeaker({actor: reactor, token: workflow.token}),\n    content: `<p><strong>Noble Sacrifice:</strong> ${nobleEscape(reactor.name)} gives up <strong>${sacrificed} HP</strong>. ${nobleEscape(target.name)} returns to <strong>1 HP</strong>.</p>`\n});\nif (!itemUtils.getConfig(workflow.item, \"playAnimation\")) return;\ntry {\n    let asset = itemUtils.getConfig(workflow.item, \"rescueAnimation\");\n    if (asset && (!asset.startsWith(\"jb2a.\") || Sequencer.Database.entryExists(asset))) {\n        void new Sequence().effect().file(asset).atLocation(target).scaleToObject(1.5).play()\n            .catch(error => console.warn(\"Noble Sacrifice animation could not play\", error));\n    }\n} catch (error) {\n    console.warn(\"Noble Sacrifice animation could not play\", error);\n}\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/life/heart-hand-gold-green-light.webp",
+  "folder": "21cdcaa3cf549c9d",
+  "_id": "t2myP1RD0XUZtWwX",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!t2myP1RD0XUZtWwX"
+}

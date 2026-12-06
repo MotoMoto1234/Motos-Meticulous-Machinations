@@ -1,0 +1,103 @@
+{
+  "_id": "td9vY5xQMk2pZBAW",
+  "name": "Touch of Death",
+  "type": "feat",
+  "img": "icons/magic/death/skull-energy-light-purple.webp",
+  "folder": "ab6a0aec25ca4727",
+  "sort": 0,
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "touch-of-death",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "S2okMn7WtdKVCAHr": {
+        "_id": "S2okMn7WtdKVCAHr",
+        "type": "utility",
+        "name": "Death Touch",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "template": {
+            "units": "ft"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "units": "spec",
+          "override": true
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "roll": {
+          "formula": "",
+          "prompt": false,
+          "visible": false
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "identifier": "deathTouch"
+        },
+        "description": {}
+      }
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "touchOfDeath",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "customConfig": [
+        {
+          "value": "impactSound",
+          "label": "Special hit sound file",
+          "type": "text",
+          "default": "",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "impactSound": ""
+      },
+      "embeddedMacros": [
+        {
+          "name": "Death Touch: Make an unarmed strike",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "await game.modules.get('motos-meticulous-machinations')?.api?.touchOfDeath?.use(workflow);"
+        }
+      ]
+    }
+  },
+  "_key": "!items!td9vY5xQMk2pZBAW"
+}

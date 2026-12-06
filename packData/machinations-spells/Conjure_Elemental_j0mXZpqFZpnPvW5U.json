@@ -1,0 +1,422 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "0rLDAm5e8YXiOmMV": {
+        "type": "utility",
+        "name": "Cast",
+        "_id": "0rLDAm5e8YXiOmMV",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {
+          "region-attacher": {
+            "attachRegionToTemplate": false
+          }
+        },
+        "range": {
+          "value": "60",
+          "units": "ft",
+          "override": true,
+          "special": ""
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "choice": false,
+            "count": "",
+            "special": ""
+          },
+          "template": {
+            "type": "sphere",
+            "size": "20",
+            "units": "ft",
+            "contiguous": false,
+            "count": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "never",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "img": ""
+      },
+      "BjZE6rN848QoPJyG": {
+        "type": "save",
+        "_id": "BjZE6rN848QoPJyG",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": true,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "flags": {
+          "chris-premades": {
+            "embeddedMacros": [
+              {
+                "name": "Template Handles Saves",
+                "type": "midi-item",
+                "pass": "preTargeting",
+                "priority": 50,
+                "macro": "ui.notifications.info(\"Conjure Elemental resolves saves through its active template.\");\nreturn true;"
+              }
+            ]
+          }
+        },
+        "range": {
+          "units": "any",
+          "override": true,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "creature",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "damage": {
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          },
+          "parts": []
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "Elemental Save DC"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "conjure-elemental",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action"
+    },
+    "duration": {
+      "units": "minute",
+      "value": "10"
+    },
+    "level": 5,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "somatic",
+      "concentration"
+    ],
+    "range": {
+      "units": "ft",
+      "value": "60"
+    },
+    "school": "con",
+    "target": {
+      "template": {
+        "contiguous": false,
+        "units": "ft"
+      },
+      "affects": {
+        "choice": false
+      }
+    },
+    "method": "spell",
+    "prepared": 0
+  },
+  "effects": [],
+  "name": "Conjure Elemental",
+  "flags": {
+    "midi-qol": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "conjureElementalTemplate",
+        "version": "1.1"
+      },
+      "customConfig": [
+        {
+          "value": "airOverlayImage",
+          "label": "Air Overlay Image",
+          "type": "file",
+          "fileType": "image",
+          "default": "",
+          "category": "animation"
+        },
+        {
+          "value": "earthOverlayImage",
+          "label": "Earth Overlay Image",
+          "type": "file",
+          "fileType": "image",
+          "default": "",
+          "category": "animation"
+        },
+        {
+          "value": "fireOverlayImage",
+          "label": "Fire Overlay Image",
+          "type": "file",
+          "fileType": "image",
+          "default": "",
+          "category": "animation"
+        },
+        {
+          "value": "waterOverlayImage",
+          "label": "Water Overlay Image",
+          "type": "file",
+          "fileType": "image",
+          "default": "",
+          "category": "animation"
+        },
+        {
+          "value": "overlayOpacity",
+          "label": "Overlay Opacity (%) — 0 to 100",
+          "type": "number",
+          "default": 25,
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "airOverlayImage": "",
+        "earthOverlayImage": "",
+        "fireOverlayImage": "",
+        "waterOverlayImage": "",
+        "overlayOpacity": 25
+      },
+      "embeddedMacros": [
+        {
+          "name": "Choose Element",
+          "type": "midi-item",
+          "pass": "preTargeting",
+          "priority": 50,
+          "macro": "let elementalEscape = value => String(value).replace(/[&<>\"']/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", \"\\\"\": \"&quot;\", \"'\": \"&#39;\"})[character]);\nlet elementalPanel = (title, body, color = \"#9bc9e5\") => `<style>\n.application:has(.elemental-pact){width:min(510px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh}\n.application:has(.elemental-pact) .window-content{overflow-y:auto;min-width:0}\n.application:has(.elemental-pact) .form-button{white-space:normal;height:auto;min-height:42px}\n</style><section class=\"elemental-pact\" style=\"padding:20px;border:1px solid ${color};border-radius:14px;background:linear-gradient(145deg,#182937,#302235,#152b2b);color:#f0eee5;line-height:1.6;overflow-wrap:anywhere\">\n<h2 style=\"color:${color};border:0\"><i class=\"fas fa-hurricane\"></i> ${title}</h2>${body}</section>`;\nlet elementalTypes = {\n    lightning: {name: \"Air\", color: \"#a7d9ff\"},\n    thunder: {name: \"Earth\", color: \"#d5bb8c\"},\n    fire: {name: \"Fire\", color: \"#ffb078\"},\n    cold: {name: \"Water\", color: \"#7cd9d2\"}\n};\n\nif (activity.id !== \"0rLDAm5e8YXiOmMV\") return;\nlet owner = socketUtils.firstOwner(actor);\nif (!owner?.active) return true;\nlet choice = await dialogUtils.buttonDialog(\"Conjure Elemental\", elementalPanel(\"Call an Elemental Power\",\n    \"<p>Choose the power that fills your <strong>20 × 20-foot area</strong>. It can hold one creature at a time.</p><p>You will be offered a choice when a creature you can see enters the area or starts its turn there.</p>\"),\n    [[\"Air · Lightning\", \"lightning\"], [\"Earth · Thunder\", \"thunder\"], [\"Fire · Fire\", \"fire\"], [\"Water · Cold\", \"cold\"], [\"Cancel\", false]], {userId: owner.id});\nif (!Object.hasOwn(elementalTypes, choice)) return true;\nconfig.workflow.workflowOptions.elementalType = choice;\n"
+        },
+        {
+          "name": "Create Elemental Area",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let elementalEscape = value => String(value).replace(/[&<>\"']/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", \"\\\"\": \"&quot;\", \"'\": \"&#39;\"})[character]);\nlet elementalPanel = (title, body, color = \"#9bc9e5\") => `<style>\n.application:has(.elemental-pact){width:min(510px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh}\n.application:has(.elemental-pact) .window-content{overflow-y:auto;min-width:0}\n.application:has(.elemental-pact) .form-button{white-space:normal;height:auto;min-height:42px}\n</style><section class=\"elemental-pact\" style=\"padding:20px;border:1px solid ${color};border-radius:14px;background:linear-gradient(145deg,#182937,#302235,#152b2b);color:#f0eee5;line-height:1.6;overflow-wrap:anywhere\">\n<h2 style=\"color:${color};border:0\"><i class=\"fas fa-hurricane\"></i> ${title}</h2>${body}</section>`;\nlet elementalTypes = {\n    lightning: {name: \"Air\", color: \"#a7d9ff\"},\n    thunder: {name: \"Earth\", color: \"#d5bb8c\"},\n    fire: {name: \"Fire\", color: \"#ffb078\"},\n    cold: {name: \"Water\", color: \"#7cd9d2\"}\n};\n\nasync function playElementalOverlay(spell, template, damageType, concentration) {\n    let keys = {lightning: \"airOverlayImage\", thunder: \"earthOverlayImage\", fire: \"fireOverlayImage\", cold: \"waterOverlayImage\"};\n    let file = itemUtils.getConfig(spell, keys[damageType]);\n    if (!file?.trim()) return;\n    let configuredOpacity = Number(itemUtils.getConfig(spell, \"overlayOpacity\") ?? 25);\n    let opacity = Math.min(100, Math.max(0, Number.isFinite(configuredOpacity) ? configuredOpacity : 25)) / 100;\n    if (!opacity) return;\n    if (!animationUtils.sequencerCheck()) {\n        ui.notifications.warn(\"Conjure Elemental's image overlay requires Sequencer to be active.\");\n        return;\n    }\n    try {\n        let bounds = template.object.shape.getBounds();\n        let pixelsPerUnit = template.parent.grid.size / template.parent.grid.distance;\n        let ray = template.t === \"ray\";\n        let side = ray ? template.distance * pixelsPerUnit : Math.max(Math.abs(bounds.width), Math.abs(bounds.height));\n        await new Sequence()\n            .effect()\n            .name(\"conjureElementalOverlay:\" + template.uuid)\n            .file(file.trim())\n            .attachTo(template, {\n                bindAlpha: false, bindScale: false, bindRotation: ray,\n                offset: {x: ray ? side / 2 : 0, y: 0}, local: true\n            })\n            .size({width: side, height: side})\n            .opacity(opacity)\n            .belowTokens()\n            .persist()\n            .tieToDocuments([template, concentration])\n            .play();\n    } catch (error) {\n        console.error(\"Conjure Elemental overlay\", error);\n        ui.notifications.warn(\"Conjure Elemental is active, but its overlay could not load. Check the image path in the spell's CPR Medkit configuration.\");\n    }\n}\n\nlet elementalHelper = {\"name\":\"Conjure Elemental — Resolution\",\"type\":\"feat\",\"img\":\"icons/creatures/fish/fish-fangtooth-skeletal-pink.webp\",\"system\":{\"description\":{\"value\":\"\",\"chat\":\"\"},\"activities\":{\"elementCapture01\":{\"type\":\"save\",\"_id\":\"elementCapture01\",\"sort\":0,\"activation\":{\"type\":\"special\",\"value\":1,\"override\":true},\"consumption\":{\"scaling\":{\"allowed\":false},\"spellSlot\":false,\"targets\":[]},\"description\":{\"value\":\"\",\"chatFlavor\":\"\"},\"duration\":{\"units\":\"inst\",\"concentration\":false,\"override\":true},\"effects\":[],\"flags\":{},\"range\":{\"units\":\"any\",\"override\":true,\"special\":\"\"},\"target\":{\"affects\":{\"type\":\"creature\",\"count\":\"1\"},\"template\":{},\"override\":true,\"prompt\":false},\"uses\":{\"spent\":0,\"recovery\":[],\"max\":\"\"},\"visibility\":{\"level\":{\"min\":null,\"max\":null},\"requireAttunement\":false,\"requireIdentification\":false,\"requireMagic\":false},\"damage\":{\"onSave\":\"none\",\"critical\":{\"allow\":false},\"parts\":[{\"number\":8,\"denomination\":8,\"bonus\":\"\",\"types\":[\"fire\"],\"custom\":{\"enabled\":false},\"scaling\":{\"mode\":\"\",\"number\":1}}]},\"save\":{\"ability\":[\"dex\"],\"dc\":{\"calculation\":\"spellcasting\",\"formula\":\"\"}},\"useConditionText\":\"\",\"useConditionReason\":\"\",\"effectConditionText\":\"\",\"macroData\":{\"name\":\"\",\"command\":\"\"},\"ignoreTraits\":{\"idi\":false,\"idr\":false,\"idv\":false,\"ida\":false,\"idm\":false},\"midiProperties\":{\"ignoreTraits\":[],\"triggeredActivityId\":\"none\",\"triggeredActivityConditionText\":\"\",\"triggeredActivityTargets\":\"targets\",\"triggeredActivityRollAs\":\"self\",\"triggeredActivityConsume\":true,\"triggeredActivityConfigure\":true,\"autoConsume\":false,\"forceConsumeDialog\":\"default\",\"forceRollDialog\":\"default\",\"forceDamageDialog\":\"default\",\"confirmTargets\":\"never\",\"autoTargetType\":\"any\",\"autoTargetAction\":\"default\",\"automationOnly\":true,\"otherActivityCompatible\":false,\"otherActivityAsParentType\":true,\"identifier\":\"\",\"displayActivityName\":false,\"rollMode\":\"default\",\"chooseEffects\":false,\"toggleEffect\":false,\"ignoreFullCover\":true,\"removeChatButtons\":\"default\",\"magicEffect\":true,\"magicDamage\":true,\"noConcentrationCheck\":false,\"skipConcentrationCheck\":false,\"autoCEEffects\":\"default\"},\"isOverTimeFlag\":false,\"overTimeProperties\":{\"saveRemoves\":true,\"rollAs\":\"target\",\"preRemoveConditionText\":\"\",\"postRemoveConditionText\":\"\"},\"otherActivityId\":\"none\",\"otherActivityAsParentType\":true,\"friendlySave\":\"default\",\"name\":\"Elemental Grasp\"},\"elementRepeat001\":{\"type\":\"save\",\"_id\":\"elementRepeat001\",\"sort\":0,\"activation\":{\"type\":\"special\",\"value\":1,\"override\":true},\"consumption\":{\"scaling\":{\"allowed\":false},\"spellSlot\":false,\"targets\":[]},\"description\":{\"value\":\"\",\"chatFlavor\":\"\"},\"duration\":{\"units\":\"inst\",\"concentration\":false,\"override\":true},\"effects\":[],\"flags\":{},\"range\":{\"units\":\"any\",\"override\":true,\"special\":\"\"},\"target\":{\"affects\":{\"type\":\"creature\",\"count\":\"1\"},\"template\":{},\"override\":true,\"prompt\":false},\"uses\":{\"spent\":0,\"recovery\":[],\"max\":\"\"},\"visibility\":{\"level\":{\"min\":null,\"max\":null},\"requireAttunement\":false,\"requireIdentification\":false,\"requireMagic\":false},\"damage\":{\"onSave\":\"none\",\"critical\":{\"allow\":false},\"parts\":[{\"number\":4,\"denomination\":8,\"bonus\":\"\",\"types\":[\"fire\"],\"custom\":{\"enabled\":false},\"scaling\":{\"mode\":\"\",\"number\":1}}]},\"save\":{\"ability\":[\"dex\"],\"dc\":{\"calculation\":\"spellcasting\",\"formula\":\"\"}},\"useConditionText\":\"\",\"useConditionReason\":\"\",\"effectConditionText\":\"\",\"macroData\":{\"name\":\"\",\"command\":\"\"},\"ignoreTraits\":{\"idi\":false,\"idr\":false,\"idv\":false,\"ida\":false,\"idm\":false},\"midiProperties\":{\"ignoreTraits\":[],\"triggeredActivityId\":\"none\",\"triggeredActivityConditionText\":\"\",\"triggeredActivityTargets\":\"targets\",\"triggeredActivityRollAs\":\"self\",\"triggeredActivityConsume\":true,\"triggeredActivityConfigure\":true,\"autoConsume\":false,\"forceConsumeDialog\":\"default\",\"forceRollDialog\":\"default\",\"forceDamageDialog\":\"default\",\"confirmTargets\":\"never\",\"autoTargetType\":\"any\",\"autoTargetAction\":\"default\",\"automationOnly\":true,\"otherActivityCompatible\":false,\"otherActivityAsParentType\":true,\"identifier\":\"\",\"displayActivityName\":false,\"rollMode\":\"default\",\"chooseEffects\":false,\"toggleEffect\":false,\"ignoreFullCover\":true,\"removeChatButtons\":\"default\",\"magicEffect\":true,\"magicDamage\":true,\"noConcentrationCheck\":false,\"skipConcentrationCheck\":false,\"autoCEEffects\":\"default\"},\"isOverTimeFlag\":false,\"overTimeProperties\":{\"saveRemoves\":true,\"rollAs\":\"target\",\"preRemoveConditionText\":\"\",\"postRemoveConditionText\":\"\"},\"otherActivityId\":\"none\",\"otherActivityAsParentType\":true,\"friendlySave\":\"default\",\"name\":\"Elemental Restraint\"}}},\"flags\":{\"chris-premades\":{\"info\":{\"identifier\":\"conjureElementalResolution\",\"version\":\"1.0\"},\"embeddedMacros\":[{\"name\":\"Resolve Through Template\",\"type\":\"midi-item\",\"pass\":\"preItemRoll\",\"priority\":50,\"macro\":\"if (workflow.workflowOptions.elementalTemplateUuid !== workflow.item.flags[\\\"chris-premades\\\"].elementalTemplateUuid) {\\n    workflow.aborted = true;\\n    return true;\\n}\\n\"}]}}};\nlet elementalTemplateMacros = [{\"name\":\"Elemental Entry\",\"type\":\"template\",\"pass\":\"enter\",\"priority\":50,\"macro\":\"let elementalEscape = value => String(value).replace(/[&<>\\\"']/g, character => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\", \\\"\\\\\\\"\\\": \\\"&quot;\\\", \\\"'\\\": \\\"&#39;\\\"})[character]);\\nlet elementalPanel = (title, body, color = \\\"#9bc9e5\\\") => `<style>\\n.application:has(.elemental-pact){width:min(510px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh}\\n.application:has(.elemental-pact) .window-content{overflow-y:auto;min-width:0}\\n.application:has(.elemental-pact) .form-button{white-space:normal;height:auto;min-height:42px}\\n</style><section class=\\\"elemental-pact\\\" style=\\\"padding:20px;border:1px solid ${color};border-radius:14px;background:linear-gradient(145deg,#182937,#302235,#152b2b);color:#f0eee5;line-height:1.6;overflow-wrap:anywhere\\\">\\n<h2 style=\\\"color:${color};border:0\\\"><i class=\\\"fas fa-hurricane\\\"></i> ${title}</h2>${body}</section>`;\\nlet elementalTypes = {\\n    lightning: {name: \\\"Air\\\", color: \\\"#a7d9ff\\\"},\\n    thunder: {name: \\\"Earth\\\", color: \\\"#d5bb8c\\\"},\\n    fire: {name: \\\"Fire\\\", color: \\\"#ffb078\\\"},\\n    cold: {name: \\\"Water\\\", color: \\\"#7cd9d2\\\"}\\n};\\n\\nasync function resolveElemental(template, target, repeat, isTurnStart) {\\n    if (!socketUtils.isTheGM() || !template || !target?.actor) return;\\n    let queues = globalThis[Symbol.for(\\\"world.conjureElementalQueues\\\")] ??= new Map();\\n    let previous = queues.get(template.uuid) ?? Promise.resolve();\\n    let release;\\n    let current = new Promise(resolve => {release = resolve;});\\n    queues.set(template.uuid, current);\\n    await previous;\\n    try {\\n        let state = template.flags[\\\"chris-premades\\\"]?.elemental;\\n        if (!state || !template.parent.templates.has(template.id) || game.time.worldTime >= state.expiresAt) return;\\n        let concentration = await fromUuid(state.concentrationUuid);\\n        if (!concentration?.active) return;\\n        let bound = state.boundEffectUuid ? await fromUuid(state.boundEffectUuid) : null;\\n        if (bound && (!bound.active || !bound.statuses.has(\\\"restrained\\\"))) bound = null;\\n        if (repeat) {\\n            if (!bound || bound.parent.uuid !== target.actor.uuid || bound.flags[\\\"chris-premades\\\"].elementalTokenUuid !== target.document.uuid) return;\\n        } else if (bound) return;\\n        let turnKey = game.combat?.started ? [game.combat.uuid, game.combat.round, game.combat.turn, target.document.uuid].join(\\\":\\\") : null;\\n        if (isTurnStart && turnKey && state.lastTurn === turnKey) return;\\n        if (isTurnStart && turnKey) await genericUtils.update(template, {\\\"flags.chris-premades.elemental.lastTurn\\\": turnKey});\\n        let helper = await fromUuid(state.helperUuid);\\n        if (!helper) return;\\n        if (!repeat) {\\n            let casterToken = (await fromUuid(state.casterTokenUuid))?.object;\\n            if (!casterToken || casterToken.document.parent.id !== target.document.parent.id || !tokenUtils.canSee(casterToken, target)) return;\\n            let owner = socketUtils.firstOwner(helper.actor);\\n            if (!owner?.active) return;\\n            let theme = elementalTypes[state.damageType];\\n            let accept = await dialogUtils.buttonDialog(\\\"Conjure Elemental — \\\" + theme.name,\\n                elementalPanel(\\\"Seize \\\" + elementalEscape(target.name) + \\\"?\\\",\\n                    \\\"<p><strong>\\\" + elementalEscape(target.name) + \\\"</strong> \\\" + (isTurnStart ? \\\"starts its turn in\\\" : \\\"enters\\\")\\n                    + \\\" your elemental area.</p><p>Force a <strong>DC \\\" + state.dc + \\\" Dexterity save</strong>? On failure, it takes <strong>\\\"\\n                    + (8 + state.level - 5) + \\\"d8 \\\" + game.i18n.localize(CONFIG.DND5E.damageTypes[state.damageType].label)\\n                    + \\\" damage</strong> and becomes Restrained. Your area can hold only one creature.</p>\\\", theme.color),\\n                [[\\\"Unleash the Element\\\", true], [\\\"Let Them Pass\\\", false]], {userId: owner.id});\\n            if (!accept || !template.parent.templates.has(template.id) || !concentration.active || game.time.worldTime >= state.expiresAt) return;\\n            if (!tokenUtils.canSee(casterToken, target)) return;\\n        }\\n        let activity = helper.system.activities.get(repeat ? \\\"elementRepeat001\\\" : \\\"elementCapture01\\\");\\n        let result = await workflowUtils.syntheticActivityRoll(activity, [target], {\\n            userId: game.user.id,\\n            options: {workflowOptions: {elementalTemplateUuid: template.uuid, targetConfirmation: \\\"none\\\"}}\\n        });\\n        if (!result || result.aborted || !template.parent.templates.has(template.id) || !concentration.active) return;\\n        if (result.saves?.has(target)) {\\n            if (repeat && bound) {\\n                await genericUtils.remove(bound);\\n                await genericUtils.update(template, {\\\"flags.chris-premades.elemental.boundEffectUuid\\\": null});\\n            }\\n            return;\\n        }\\n        if (!result.failedSaves?.has(target) || repeat || actorUtils.checkTrait(target.actor, \\\"ci\\\", \\\"restrained\\\")) return;\\n        let data = (await ActiveEffect.implementation.fromStatusEffect(\\\"restrained\\\")).toObject();\\n        delete data._id;\\n        data.name = helper.name + \\\" — Restrained\\\";\\n        data.img = helper.img;\\n        data.description = \\\"\\\";\\n        data.origin = state.spellUuid;\\n        data.duration = {seconds: Math.max(0, state.expiresAt - game.time.worldTime), startTime: game.time.worldTime};\\n        data.flags ??= {};\\n        data.flags[\\\"chris-premades\\\"] = {\\n            info: {identifier: \\\"conjureElementalRestrained\\\", version: \\\"1.0\\\"},\\n            elementalTemplateUuid: template.uuid, elementalTokenUuid: target.document.uuid,\\n            embeddedMacros: template.flags[\\\"chris-premades\\\"].elementalRepeatMacros\\n        };\\n        let effect = await effectUtils.createEffect(target.actor, data, {parentEntity: concentration});\\n        if (effect) {\\n            if (!template.parent.templates.has(template.id) || !concentration.active) return await genericUtils.remove(effect);\\n            await genericUtils.update(template, {\\\"flags.chris-premades.elemental.boundEffectUuid\\\": effect.uuid});\\n        }\\n    } finally {\\n        release();\\n        if (queues.get(template.uuid) === current) queues.delete(template.uuid);\\n    }\\n}\\n\\nawait resolveElemental(trigger.entity, trigger.token, false, false);\"},{\"name\":\"Elemental Passage\",\"type\":\"template\",\"pass\":\"passedThrough\",\"priority\":50,\"macro\":\"let elementalEscape = value => String(value).replace(/[&<>\\\"']/g, character => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\", \\\"\\\\\\\"\\\": \\\"&quot;\\\", \\\"'\\\": \\\"&#39;\\\"})[character]);\\nlet elementalPanel = (title, body, color = \\\"#9bc9e5\\\") => `<style>\\n.application:has(.elemental-pact){width:min(510px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh}\\n.application:has(.elemental-pact) .window-content{overflow-y:auto;min-width:0}\\n.application:has(.elemental-pact) .form-button{white-space:normal;height:auto;min-height:42px}\\n</style><section class=\\\"elemental-pact\\\" style=\\\"padding:20px;border:1px solid ${color};border-radius:14px;background:linear-gradient(145deg,#182937,#302235,#152b2b);color:#f0eee5;line-height:1.6;overflow-wrap:anywhere\\\">\\n<h2 style=\\\"color:${color};border:0\\\"><i class=\\\"fas fa-hurricane\\\"></i> ${title}</h2>${body}</section>`;\\nlet elementalTypes = {\\n    lightning: {name: \\\"Air\\\", color: \\\"#a7d9ff\\\"},\\n    thunder: {name: \\\"Earth\\\", color: \\\"#d5bb8c\\\"},\\n    fire: {name: \\\"Fire\\\", color: \\\"#ffb078\\\"},\\n    cold: {name: \\\"Water\\\", color: \\\"#7cd9d2\\\"}\\n};\\n\\nasync function resolveElemental(template, target, repeat, isTurnStart) {\\n    if (!socketUtils.isTheGM() || !template || !target?.actor) return;\\n    let queues = globalThis[Symbol.for(\\\"world.conjureElementalQueues\\\")] ??= new Map();\\n    let previous = queues.get(template.uuid) ?? Promise.resolve();\\n    let release;\\n    let current = new Promise(resolve => {release = resolve;});\\n    queues.set(template.uuid, current);\\n    await previous;\\n    try {\\n        let state = template.flags[\\\"chris-premades\\\"]?.elemental;\\n        if (!state || !template.parent.templates.has(template.id) || game.time.worldTime >= state.expiresAt) return;\\n        let concentration = await fromUuid(state.concentrationUuid);\\n        if (!concentration?.active) return;\\n        let bound = state.boundEffectUuid ? await fromUuid(state.boundEffectUuid) : null;\\n        if (bound && (!bound.active || !bound.statuses.has(\\\"restrained\\\"))) bound = null;\\n        if (repeat) {\\n            if (!bound || bound.parent.uuid !== target.actor.uuid || bound.flags[\\\"chris-premades\\\"].elementalTokenUuid !== target.document.uuid) return;\\n        } else if (bound) return;\\n        let turnKey = game.combat?.started ? [game.combat.uuid, game.combat.round, game.combat.turn, target.document.uuid].join(\\\":\\\") : null;\\n        if (isTurnStart && turnKey && state.lastTurn === turnKey) return;\\n        if (isTurnStart && turnKey) await genericUtils.update(template, {\\\"flags.chris-premades.elemental.lastTurn\\\": turnKey});\\n        let helper = await fromUuid(state.helperUuid);\\n        if (!helper) return;\\n        if (!repeat) {\\n            let casterToken = (await fromUuid(state.casterTokenUuid))?.object;\\n            if (!casterToken || casterToken.document.parent.id !== target.document.parent.id || !tokenUtils.canSee(casterToken, target)) return;\\n            let owner = socketUtils.firstOwner(helper.actor);\\n            if (!owner?.active) return;\\n            let theme = elementalTypes[state.damageType];\\n            let accept = await dialogUtils.buttonDialog(\\\"Conjure Elemental — \\\" + theme.name,\\n                elementalPanel(\\\"Seize \\\" + elementalEscape(target.name) + \\\"?\\\",\\n                    \\\"<p><strong>\\\" + elementalEscape(target.name) + \\\"</strong> \\\" + (isTurnStart ? \\\"starts its turn in\\\" : \\\"enters\\\")\\n                    + \\\" your elemental area.</p><p>Force a <strong>DC \\\" + state.dc + \\\" Dexterity save</strong>? On failure, it takes <strong>\\\"\\n                    + (8 + state.level - 5) + \\\"d8 \\\" + game.i18n.localize(CONFIG.DND5E.damageTypes[state.damageType].label)\\n                    + \\\" damage</strong> and becomes Restrained. Your area can hold only one creature.</p>\\\", theme.color),\\n                [[\\\"Unleash the Element\\\", true], [\\\"Let Them Pass\\\", false]], {userId: owner.id});\\n            if (!accept || !template.parent.templates.has(template.id) || !concentration.active || game.time.worldTime >= state.expiresAt) return;\\n            if (!tokenUtils.canSee(casterToken, target)) return;\\n        }\\n        let activity = helper.system.activities.get(repeat ? \\\"elementRepeat001\\\" : \\\"elementCapture01\\\");\\n        let result = await workflowUtils.syntheticActivityRoll(activity, [target], {\\n            userId: game.user.id,\\n            options: {workflowOptions: {elementalTemplateUuid: template.uuid, targetConfirmation: \\\"none\\\"}}\\n        });\\n        if (!result || result.aborted || !template.parent.templates.has(template.id) || !concentration.active) return;\\n        if (result.saves?.has(target)) {\\n            if (repeat && bound) {\\n                await genericUtils.remove(bound);\\n                await genericUtils.update(template, {\\\"flags.chris-premades.elemental.boundEffectUuid\\\": null});\\n            }\\n            return;\\n        }\\n        if (!result.failedSaves?.has(target) || repeat || actorUtils.checkTrait(target.actor, \\\"ci\\\", \\\"restrained\\\")) return;\\n        let data = (await ActiveEffect.implementation.fromStatusEffect(\\\"restrained\\\")).toObject();\\n        delete data._id;\\n        data.name = helper.name + \\\" — Restrained\\\";\\n        data.img = helper.img;\\n        data.description = \\\"\\\";\\n        data.origin = state.spellUuid;\\n        data.duration = {seconds: Math.max(0, state.expiresAt - game.time.worldTime), startTime: game.time.worldTime};\\n        data.flags ??= {};\\n        data.flags[\\\"chris-premades\\\"] = {\\n            info: {identifier: \\\"conjureElementalRestrained\\\", version: \\\"1.0\\\"},\\n            elementalTemplateUuid: template.uuid, elementalTokenUuid: target.document.uuid,\\n            embeddedMacros: template.flags[\\\"chris-premades\\\"].elementalRepeatMacros\\n        };\\n        let effect = await effectUtils.createEffect(target.actor, data, {parentEntity: concentration});\\n        if (effect) {\\n            if (!template.parent.templates.has(template.id) || !concentration.active) return await genericUtils.remove(effect);\\n            await genericUtils.update(template, {\\\"flags.chris-premades.elemental.boundEffectUuid\\\": effect.uuid});\\n        }\\n    } finally {\\n        release();\\n        if (queues.get(template.uuid) === current) queues.delete(template.uuid);\\n    }\\n}\\n\\nawait resolveElemental(trigger.entity, trigger.token, false, false);\"},{\"name\":\"Elemental Turn Start\",\"type\":\"template\",\"pass\":\"turnStart\",\"priority\":50,\"macro\":\"let elementalEscape = value => String(value).replace(/[&<>\\\"']/g, character => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\", \\\"\\\\\\\"\\\": \\\"&quot;\\\", \\\"'\\\": \\\"&#39;\\\"})[character]);\\nlet elementalPanel = (title, body, color = \\\"#9bc9e5\\\") => `<style>\\n.application:has(.elemental-pact){width:min(510px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh}\\n.application:has(.elemental-pact) .window-content{overflow-y:auto;min-width:0}\\n.application:has(.elemental-pact) .form-button{white-space:normal;height:auto;min-height:42px}\\n</style><section class=\\\"elemental-pact\\\" style=\\\"padding:20px;border:1px solid ${color};border-radius:14px;background:linear-gradient(145deg,#182937,#302235,#152b2b);color:#f0eee5;line-height:1.6;overflow-wrap:anywhere\\\">\\n<h2 style=\\\"color:${color};border:0\\\"><i class=\\\"fas fa-hurricane\\\"></i> ${title}</h2>${body}</section>`;\\nlet elementalTypes = {\\n    lightning: {name: \\\"Air\\\", color: \\\"#a7d9ff\\\"},\\n    thunder: {name: \\\"Earth\\\", color: \\\"#d5bb8c\\\"},\\n    fire: {name: \\\"Fire\\\", color: \\\"#ffb078\\\"},\\n    cold: {name: \\\"Water\\\", color: \\\"#7cd9d2\\\"}\\n};\\n\\nasync function resolveElemental(template, target, repeat, isTurnStart) {\\n    if (!socketUtils.isTheGM() || !template || !target?.actor) return;\\n    let queues = globalThis[Symbol.for(\\\"world.conjureElementalQueues\\\")] ??= new Map();\\n    let previous = queues.get(template.uuid) ?? Promise.resolve();\\n    let release;\\n    let current = new Promise(resolve => {release = resolve;});\\n    queues.set(template.uuid, current);\\n    await previous;\\n    try {\\n        let state = template.flags[\\\"chris-premades\\\"]?.elemental;\\n        if (!state || !template.parent.templates.has(template.id) || game.time.worldTime >= state.expiresAt) return;\\n        let concentration = await fromUuid(state.concentrationUuid);\\n        if (!concentration?.active) return;\\n        let bound = state.boundEffectUuid ? await fromUuid(state.boundEffectUuid) : null;\\n        if (bound && (!bound.active || !bound.statuses.has(\\\"restrained\\\"))) bound = null;\\n        if (repeat) {\\n            if (!bound || bound.parent.uuid !== target.actor.uuid || bound.flags[\\\"chris-premades\\\"].elementalTokenUuid !== target.document.uuid) return;\\n        } else if (bound) return;\\n        let turnKey = game.combat?.started ? [game.combat.uuid, game.combat.round, game.combat.turn, target.document.uuid].join(\\\":\\\") : null;\\n        if (isTurnStart && turnKey && state.lastTurn === turnKey) return;\\n        if (isTurnStart && turnKey) await genericUtils.update(template, {\\\"flags.chris-premades.elemental.lastTurn\\\": turnKey});\\n        let helper = await fromUuid(state.helperUuid);\\n        if (!helper) return;\\n        if (!repeat) {\\n            let casterToken = (await fromUuid(state.casterTokenUuid))?.object;\\n            if (!casterToken || casterToken.document.parent.id !== target.document.parent.id || !tokenUtils.canSee(casterToken, target)) return;\\n            let owner = socketUtils.firstOwner(helper.actor);\\n            if (!owner?.active) return;\\n            let theme = elementalTypes[state.damageType];\\n            let accept = await dialogUtils.buttonDialog(\\\"Conjure Elemental — \\\" + theme.name,\\n                elementalPanel(\\\"Seize \\\" + elementalEscape(target.name) + \\\"?\\\",\\n                    \\\"<p><strong>\\\" + elementalEscape(target.name) + \\\"</strong> \\\" + (isTurnStart ? \\\"starts its turn in\\\" : \\\"enters\\\")\\n                    + \\\" your elemental area.</p><p>Force a <strong>DC \\\" + state.dc + \\\" Dexterity save</strong>? On failure, it takes <strong>\\\"\\n                    + (8 + state.level - 5) + \\\"d8 \\\" + game.i18n.localize(CONFIG.DND5E.damageTypes[state.damageType].label)\\n                    + \\\" damage</strong> and becomes Restrained. Your area can hold only one creature.</p>\\\", theme.color),\\n                [[\\\"Unleash the Element\\\", true], [\\\"Let Them Pass\\\", false]], {userId: owner.id});\\n            if (!accept || !template.parent.templates.has(template.id) || !concentration.active || game.time.worldTime >= state.expiresAt) return;\\n            if (!tokenUtils.canSee(casterToken, target)) return;\\n        }\\n        let activity = helper.system.activities.get(repeat ? \\\"elementRepeat001\\\" : \\\"elementCapture01\\\");\\n        let result = await workflowUtils.syntheticActivityRoll(activity, [target], {\\n            userId: game.user.id,\\n            options: {workflowOptions: {elementalTemplateUuid: template.uuid, targetConfirmation: \\\"none\\\"}}\\n        });\\n        if (!result || result.aborted || !template.parent.templates.has(template.id) || !concentration.active) return;\\n        if (result.saves?.has(target)) {\\n            if (repeat && bound) {\\n                await genericUtils.remove(bound);\\n                await genericUtils.update(template, {\\\"flags.chris-premades.elemental.boundEffectUuid\\\": null});\\n            }\\n            return;\\n        }\\n        if (!result.failedSaves?.has(target) || repeat || actorUtils.checkTrait(target.actor, \\\"ci\\\", \\\"restrained\\\")) return;\\n        let data = (await ActiveEffect.implementation.fromStatusEffect(\\\"restrained\\\")).toObject();\\n        delete data._id;\\n        data.name = helper.name + \\\" — Restrained\\\";\\n        data.img = helper.img;\\n        data.description = \\\"\\\";\\n        data.origin = state.spellUuid;\\n        data.duration = {seconds: Math.max(0, state.expiresAt - game.time.worldTime), startTime: game.time.worldTime};\\n        data.flags ??= {};\\n        data.flags[\\\"chris-premades\\\"] = {\\n            info: {identifier: \\\"conjureElementalRestrained\\\", version: \\\"1.0\\\"},\\n            elementalTemplateUuid: template.uuid, elementalTokenUuid: target.document.uuid,\\n            embeddedMacros: template.flags[\\\"chris-premades\\\"].elementalRepeatMacros\\n        };\\n        let effect = await effectUtils.createEffect(target.actor, data, {parentEntity: concentration});\\n        if (effect) {\\n            if (!template.parent.templates.has(template.id) || !concentration.active) return await genericUtils.remove(effect);\\n            await genericUtils.update(template, {\\\"flags.chris-premades.elemental.boundEffectUuid\\\": effect.uuid});\\n        }\\n    } finally {\\n        release();\\n        if (queues.get(template.uuid) === current) queues.delete(template.uuid);\\n    }\\n}\\n\\nawait resolveElemental(trigger.entity, trigger.token, false, true);\"},{\"name\":\"End Elemental Area\",\"type\":\"template\",\"pass\":\"deleted\",\"priority\":50,\"macro\":\"let state = trigger.entity.flags[\\\"chris-premades\\\"]?.elemental;\\nif (!state) return;\\nif (game.modules.get(\\\"sequencer\\\")?.active) {\\n    try {\\n        await Sequencer.EffectManager.endEffects({name: \\\"conjureElementalOverlay:\\\" + trigger.entity.uuid});\\n    } catch (error) {\\n        console.error(\\\"Conjure Elemental overlay cleanup\\\", error);\\n    }\\n}\\nfor (let uuid of [state.boundEffectUuid, state.helperUuid]) {\\n    if (!uuid) continue;\\n    let document = await fromUuid(uuid);\\n    if (document) await genericUtils.remove(document);\\n}\\n\"}];\nlet elementalRepeatMacros = [{\"name\":\"Elemental Restraint Save\",\"type\":\"combat\",\"pass\":\"turnStart\",\"priority\":50,\"macro\":\"let elementalEscape = value => String(value).replace(/[&<>\\\"']/g, character => ({\\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\", \\\"\\\\\\\"\\\": \\\"&quot;\\\", \\\"'\\\": \\\"&#39;\\\"})[character]);\\nlet elementalPanel = (title, body, color = \\\"#9bc9e5\\\") => `<style>\\n.application:has(.elemental-pact){width:min(510px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh}\\n.application:has(.elemental-pact) .window-content{overflow-y:auto;min-width:0}\\n.application:has(.elemental-pact) .form-button{white-space:normal;height:auto;min-height:42px}\\n</style><section class=\\\"elemental-pact\\\" style=\\\"padding:20px;border:1px solid ${color};border-radius:14px;background:linear-gradient(145deg,#182937,#302235,#152b2b);color:#f0eee5;line-height:1.6;overflow-wrap:anywhere\\\">\\n<h2 style=\\\"color:${color};border:0\\\"><i class=\\\"fas fa-hurricane\\\"></i> ${title}</h2>${body}</section>`;\\nlet elementalTypes = {\\n    lightning: {name: \\\"Air\\\", color: \\\"#a7d9ff\\\"},\\n    thunder: {name: \\\"Earth\\\", color: \\\"#d5bb8c\\\"},\\n    fire: {name: \\\"Fire\\\", color: \\\"#ffb078\\\"},\\n    cold: {name: \\\"Water\\\", color: \\\"#7cd9d2\\\"}\\n};\\n\\nasync function resolveElemental(template, target, repeat, isTurnStart) {\\n    if (!socketUtils.isTheGM() || !template || !target?.actor) return;\\n    let queues = globalThis[Symbol.for(\\\"world.conjureElementalQueues\\\")] ??= new Map();\\n    let previous = queues.get(template.uuid) ?? Promise.resolve();\\n    let release;\\n    let current = new Promise(resolve => {release = resolve;});\\n    queues.set(template.uuid, current);\\n    await previous;\\n    try {\\n        let state = template.flags[\\\"chris-premades\\\"]?.elemental;\\n        if (!state || !template.parent.templates.has(template.id) || game.time.worldTime >= state.expiresAt) return;\\n        let concentration = await fromUuid(state.concentrationUuid);\\n        if (!concentration?.active) return;\\n        let bound = state.boundEffectUuid ? await fromUuid(state.boundEffectUuid) : null;\\n        if (bound && (!bound.active || !bound.statuses.has(\\\"restrained\\\"))) bound = null;\\n        if (repeat) {\\n            if (!bound || bound.parent.uuid !== target.actor.uuid || bound.flags[\\\"chris-premades\\\"].elementalTokenUuid !== target.document.uuid) return;\\n        } else if (bound) return;\\n        let turnKey = game.combat?.started ? [game.combat.uuid, game.combat.round, game.combat.turn, target.document.uuid].join(\\\":\\\") : null;\\n        if (isTurnStart && turnKey && state.lastTurn === turnKey) return;\\n        if (isTurnStart && turnKey) await genericUtils.update(template, {\\\"flags.chris-premades.elemental.lastTurn\\\": turnKey});\\n        let helper = await fromUuid(state.helperUuid);\\n        if (!helper) return;\\n        if (!repeat) {\\n            let casterToken = (await fromUuid(state.casterTokenUuid))?.object;\\n            if (!casterToken || casterToken.document.parent.id !== target.document.parent.id || !tokenUtils.canSee(casterToken, target)) return;\\n            let owner = socketUtils.firstOwner(helper.actor);\\n            if (!owner?.active) return;\\n            let theme = elementalTypes[state.damageType];\\n            let accept = await dialogUtils.buttonDialog(\\\"Conjure Elemental — \\\" + theme.name,\\n                elementalPanel(\\\"Seize \\\" + elementalEscape(target.name) + \\\"?\\\",\\n                    \\\"<p><strong>\\\" + elementalEscape(target.name) + \\\"</strong> \\\" + (isTurnStart ? \\\"starts its turn in\\\" : \\\"enters\\\")\\n                    + \\\" your elemental area.</p><p>Force a <strong>DC \\\" + state.dc + \\\" Dexterity save</strong>? On failure, it takes <strong>\\\"\\n                    + (8 + state.level - 5) + \\\"d8 \\\" + game.i18n.localize(CONFIG.DND5E.damageTypes[state.damageType].label)\\n                    + \\\" damage</strong> and becomes Restrained. Your area can hold only one creature.</p>\\\", theme.color),\\n                [[\\\"Unleash the Element\\\", true], [\\\"Let Them Pass\\\", false]], {userId: owner.id});\\n            if (!accept || !template.parent.templates.has(template.id) || !concentration.active || game.time.worldTime >= state.expiresAt) return;\\n            if (!tokenUtils.canSee(casterToken, target)) return;\\n        }\\n        let activity = helper.system.activities.get(repeat ? \\\"elementRepeat001\\\" : \\\"elementCapture01\\\");\\n        let result = await workflowUtils.syntheticActivityRoll(activity, [target], {\\n            userId: game.user.id,\\n            options: {workflowOptions: {elementalTemplateUuid: template.uuid, targetConfirmation: \\\"none\\\"}}\\n        });\\n        if (!result || result.aborted || !template.parent.templates.has(template.id) || !concentration.active) return;\\n        if (result.saves?.has(target)) {\\n            if (repeat && bound) {\\n                await genericUtils.remove(bound);\\n                await genericUtils.update(template, {\\\"flags.chris-premades.elemental.boundEffectUuid\\\": null});\\n            }\\n            return;\\n        }\\n        if (!result.failedSaves?.has(target) || repeat || actorUtils.checkTrait(target.actor, \\\"ci\\\", \\\"restrained\\\")) return;\\n        let data = (await ActiveEffect.implementation.fromStatusEffect(\\\"restrained\\\")).toObject();\\n        delete data._id;\\n        data.name = helper.name + \\\" — Restrained\\\";\\n        data.img = helper.img;\\n        data.description = \\\"\\\";\\n        data.origin = state.spellUuid;\\n        data.duration = {seconds: Math.max(0, state.expiresAt - game.time.worldTime), startTime: game.time.worldTime};\\n        data.flags ??= {};\\n        data.flags[\\\"chris-premades\\\"] = {\\n            info: {identifier: \\\"conjureElementalRestrained\\\", version: \\\"1.0\\\"},\\n            elementalTemplateUuid: template.uuid, elementalTokenUuid: target.document.uuid,\\n            embeddedMacros: template.flags[\\\"chris-premades\\\"].elementalRepeatMacros\\n        };\\n        let effect = await effectUtils.createEffect(target.actor, data, {parentEntity: concentration});\\n        if (effect) {\\n            if (!template.parent.templates.has(template.id) || !concentration.active) return await genericUtils.remove(effect);\\n            await genericUtils.update(template, {\\\"flags.chris-premades.elemental.boundEffectUuid\\\": effect.uuid});\\n        }\\n    } finally {\\n        release();\\n        if (queues.get(template.uuid) === current) queues.delete(template.uuid);\\n    }\\n}\\n\\nlet template = await fromUuid(trigger.entity.flags[\\\"chris-premades\\\"].elementalTemplateUuid);\\nif (template) await resolveElemental(template, trigger.token, true, true);\\nelse await genericUtils.remove(trigger.entity);\"}];\nif (workflow.aborted || workflow.activity.id !== \"0rLDAm5e8YXiOmMV\" || workflow.elementalCreated) return;\nworkflow.elementalCreated = true;\nlet template = workflow.template;\nlet concentration = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);\nif (!template || !concentration) {\n    if (template) await genericUtils.remove(template);\n    if (concentration) await genericUtils.remove(concentration);\n    ui.notifications.warn(\"Conjure Elemental needs its placed template and Concentrating effect. Cast it again to establish both.\");\n    return;\n}\nlet damageType = workflow.workflowOptions.elementalType;\nif (!Object.hasOwn(elementalTypes, damageType)) return;\nlet level = workflowUtils.getCastLevel(workflow);\nlet dc = itemUtils.getSaveDC(workflow.item);\nlet helper = foundry.utils.deepClone(elementalHelper);\nhelper.img = workflow.item.img;\nhelper.name = \"Conjure Elemental — \" + elementalTypes[damageType].name;\nfor (let save of Object.values(helper.system.activities)) {\n    save.damage.parts[0].number += level - 5;\n    save.damage.parts[0].types = [damageType];\n    save.save.dc = {calculation: \"\", formula: String(dc)};\n}\nhelper.flags[\"chris-premades\"].elementalTemplateUuid = template.uuid;\nlet [feature] = await itemUtils.createItems(workflow.actor, [helper], {parentEntity: concentration});\nif (!feature) {\n    await genericUtils.remove(template);\n    await genericUtils.remove(concentration);\n    return;\n}\nif (!template.parent.templates.has(template.id) || !concentration.active) {\n    await genericUtils.remove(feature);\n    return;\n}\nawait effectUtils.addDependent(concentration, [template]);\nawait genericUtils.update(template, {\n    fillColor: elementalTypes[damageType].color,\n    \"flags.chris-premades.template.name\": helper.name,\n    \"flags.chris-premades.castData\": {...workflow.castData, castLevel: level, saveDC: dc},\n    \"flags.chris-premades.embeddedMacros\": elementalTemplateMacros,\n    \"flags.chris-premades.elementalRepeatMacros\": elementalRepeatMacros,\n    \"flags.chris-premades.elemental\": {\n        casterUuid: workflow.actor.uuid, casterTokenUuid: workflow.token.document.uuid,\n        spellUuid: workflow.item.uuid, helperUuid: feature.uuid, concentrationUuid: concentration.uuid,\n        damageType, level, dc, expiresAt: game.time.worldTime + 600, boundEffectUuid: null, lastTurn: null\n    }\n});\nawait playElementalOverlay(workflow.item, template, damageType, concentration);\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/creatures/fish/fish-fangtooth-skeletal-pink.webp",
+  "folder": "13f1ce47ac426845",
+  "_id": "j0mXZpqFZpnPvW5U",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!j0mXZpqFZpnPvW5U"
+}

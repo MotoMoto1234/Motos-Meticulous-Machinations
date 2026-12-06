@@ -1,0 +1,323 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "mmmSmiteCast0001": {
+        "_id": "mmmSmiteCast0001",
+        "name": "Cast Wrathful Smite",
+        "type": "utility",
+        "sort": 0,
+        "effects": [],
+        "activation": {
+          "type": "bonus",
+          "override": true,
+          "value": 1,
+          "condition": "Immediately after a qualifying hit"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "concentration": false,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1"
+            }
+          ],
+          "scaling": {
+            "allowed": true
+          }
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "midiProperties": {
+          "identifier": "mmmSmiteCast",
+          "confirmTargets": "never"
+        }
+      },
+      "mmmSmiteSave0001": {
+        "_id": "mmmSmiteSave0001",
+        "name": "Wrathful Smite Saving Throw",
+        "type": "save",
+        "sort": 1,
+        "effects": [],
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        },
+        "midiProperties": {
+          "identifier": "mmmSmiteSave",
+          "automationOnly": true,
+          "confirmTargets": "never"
+        }
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "wrathful-smite",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "ability": "",
+    "activation": {
+      "type": "bonus",
+      "condition": "",
+      "value": 1
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "level": 1,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "mgc"
+    ],
+    "range": {
+      "value": "0",
+      "units": "self",
+      "special": ""
+    },
+    "school": "nec",
+    "target": {
+      "affects": {
+        "type": "any",
+        "count": "",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "units": "ft",
+        "contiguous": false,
+        "type": ""
+      }
+    },
+    "sourceClass": "",
+    "method": "spell",
+    "prepared": 1
+  },
+  "effects": [
+    {
+      "_id": "mmmSmiteOption01",
+      "name": "Wrathful Smite — Smite Options",
+      "img": "icons/magic/fire/dagger-rune-enchant-flame-purple-orange.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "statuses": [],
+      "description": "",
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmSmitewrathfulSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitewrathfulSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitewrathfulSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Wrathful Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitewrathfulSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"wrathfulSmite\", workflow, options?.damageRolls) ?? false"
+        }
+      ],
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!SwovpHhiwzvIHyBb.mmmSmiteOption01"
+    }
+  ],
+  "name": "Wrathful Smite",
+  "flags": {
+    "motos-meticulous-machinations": {
+      "smite": "wrathfulSmite"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "wrathfulSmite",
+        "version": "1.1.15",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "value": "automatic",
+          "label": "Offer smites in the damage bonus menu",
+          "type": "checkbox",
+          "default": true,
+          "category": "mechanics"
+        },
+        {
+          "value": "combatOnly",
+          "label": "Offer only in combat",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "criticalOnly",
+          "label": "Offer only on critical hits",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "minHP",
+          "label": "Minimum target HP percent (0 disables)",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        },
+        {
+          "value": "maxHP",
+          "label": "Maximum target HP percent (100 disables)",
+          "type": "number",
+          "default": 100,
+          "category": "mechanics"
+        },
+        {
+          "value": "minCR",
+          "label": "Minimum target CR, rounded up (0 disables)",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        },
+        {
+          "value": "reserveSlots",
+          "label": "Keep this many total spell slots in reserve",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        },
+        {
+          "value": "playAnimation",
+          "label": "Play an impact animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "impactAnimation",
+          "label": "Impact animation key or filepath",
+          "type": "text",
+          "default": "jb2a.impact.009.purple",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "automatic": true,
+        "combatOnly": false,
+        "criticalOnly": false,
+        "minHP": 0,
+        "maxHP": 100,
+        "minCR": 0,
+        "reserveSlots": 0,
+        "playAnimation": true,
+        "impactAnimation": "jb2a.impact.009.purple"
+      }
+    },
+    "midi-qol": {
+      "forceCEOff": true
+    }
+  },
+  "img": "icons/magic/fire/dagger-rune-enchant-flame-purple-orange.webp",
+  "folder": "66d212b9e6a813e2",
+  "_id": "SwovpHhiwzvIHyBb",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!SwovpHhiwzvIHyBb"
+}

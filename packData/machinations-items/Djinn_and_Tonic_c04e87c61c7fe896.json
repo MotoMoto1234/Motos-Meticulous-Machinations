@@ -1,0 +1,17 @@
+{
+  "_id": "c04e87c61c7fe896",
+  "name": "Djinn and Tonic",
+  "type": "Item",
+  "folder": "84731b040ecbf018",
+  "sorting": "a",
+  "sort": 9000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!c04e87c61c7fe896"
+}

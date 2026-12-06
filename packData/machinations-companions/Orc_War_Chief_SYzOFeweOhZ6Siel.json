@@ -1,0 +1,1933 @@
+{
+  "name": "Orc War Chief",
+  "type": "npc",
+  "img": "icons/weapons/axes/axe-battle-skull-black.webp",
+  "system": {
+    "currency": {
+      "pp": 0,
+      "gp": 0,
+      "ep": 0,
+      "sp": 0,
+      "cp": 0
+    },
+    "abilities": {
+      "str": {
+        "value": 18,
+        "proficient": 1,
+        "max": null,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "dex": {
+        "value": 12,
+        "proficient": 0,
+        "max": null,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "con": {
+        "value": 18,
+        "proficient": 1,
+        "max": null,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "int": {
+        "value": 11,
+        "proficient": 0,
+        "max": null,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "wis": {
+        "value": 11,
+        "proficient": 1,
+        "max": null,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "cha": {
+        "value": 16,
+        "proficient": 0,
+        "max": null,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      }
+    },
+    "bonuses": {
+      "mwak": {
+        "attack": "",
+        "damage": ""
+      },
+      "rwak": {
+        "attack": "",
+        "damage": ""
+      },
+      "msak": {
+        "attack": "",
+        "damage": ""
+      },
+      "rsak": {
+        "attack": "",
+        "damage": ""
+      },
+      "abilities": {
+        "check": "",
+        "save": "",
+        "skill": ""
+      },
+      "spell": {
+        "dc": ""
+      }
+    },
+    "skills": {
+      "acr": {
+        "ability": "dex",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "ani": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "arc": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "ath": {
+        "ability": "str",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "dec": {
+        "ability": "cha",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "his": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "ins": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "itm": {
+        "ability": "cha",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 1,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "inv": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "med": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "nat": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "prc": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "prf": {
+        "ability": "cha",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "per": {
+        "ability": "cha",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "rel": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "slt": {
+        "ability": "dex",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "ste": {
+        "ability": "dex",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      },
+      "sur": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "value": 0,
+        "bonuses": {
+          "check": "",
+          "passive": ""
+        }
+      }
+    },
+    "tools": {},
+    "spells": {
+      "spell1": {
+        "value": 0
+      },
+      "spell2": {
+        "value": 0
+      },
+      "spell3": {
+        "value": 0
+      },
+      "spell4": {
+        "value": 0
+      },
+      "spell5": {
+        "value": 0
+      },
+      "spell6": {
+        "value": 0
+      },
+      "spell7": {
+        "value": 0
+      },
+      "spell8": {
+        "value": 0
+      },
+      "spell9": {
+        "value": 0
+      },
+      "pact": {
+        "value": 0
+      }
+    },
+    "attributes": {
+      "ac": {
+        "flat": 16,
+        "calc": "natural",
+        "formula": ""
+      },
+      "init": {
+        "ability": "",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "bonus": ""
+      },
+      "movement": {
+        "units": "ft",
+        "hover": false,
+        "ignoredDifficultTerrain": [],
+        "walk": "30"
+      },
+      "attunement": {
+        "max": 3
+      },
+      "senses": {
+        "darkvision": 60,
+        "blindsight": 0,
+        "tremorsense": 0,
+        "truesight": 0,
+        "units": "ft",
+        "special": ""
+      },
+      "spellcasting": "",
+      "exhaustion": 0,
+      "concentration": {
+        "ability": "",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "bonuses": {
+          "save": ""
+        },
+        "limit": 1
+      },
+      "loyalty": {},
+      "hd": {
+        "spent": 0
+      },
+      "hp": {
+        "value": 93,
+        "max": 93,
+        "temp": 0,
+        "tempmax": 0,
+        "formula": "11d8 + 44"
+      },
+      "death": {
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0
+        },
+        "success": 0,
+        "failure": 0,
+        "bonuses": {
+          "save": ""
+        }
+      },
+      "price": {
+        "value": null,
+        "denomination": "gp"
+      },
+      "spell": {
+        "level": 0
+      }
+    },
+    "details": {
+      "biography": {
+        "value": "",
+        "public": ""
+      },
+      "alignment": "Chaotic Evil",
+      "ideal": "",
+      "bond": "",
+      "flaw": "",
+      "race": null,
+      "type": {
+        "value": "humanoid",
+        "subtype": "Orc"
+      },
+      "habitat": {
+        "value": [],
+        "custom": ""
+      },
+      "cr": 4,
+      "treasure": {
+        "value": []
+      }
+    },
+    "resources": {
+      "legact": {
+        "max": 0,
+        "spent": 0
+      },
+      "legres": {
+        "max": 0,
+        "spent": 0
+      },
+      "lair": {
+        "value": false,
+        "initiative": null,
+        "inside": false
+      }
+    },
+    "source": {
+      "book": "MM",
+      "page": "",
+      "custom": "",
+      "license": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "traits": {
+      "size": "med",
+      "di": {
+        "value": [],
+        "bypasses": [],
+        "custom": ""
+      },
+      "dr": {
+        "value": [],
+        "bypasses": [],
+        "custom": ""
+      },
+      "dv": {
+        "value": [],
+        "bypasses": [],
+        "custom": ""
+      },
+      "dm": {
+        "amount": {},
+        "bypasses": []
+      },
+      "ci": {
+        "value": [],
+        "custom": ""
+      },
+      "languages": {
+        "value": [
+          "common",
+          "orc"
+        ],
+        "custom": "",
+        "communication": {}
+      },
+      "important": false
+    }
+  },
+  "prototypeToken": {
+    "name": "Orc War Chief",
+    "displayName": 50,
+    "actorLink": false,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "icons/weapons/axes/axe-battle-skull-black.webp",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "offsetX": 0,
+      "offsetY": 0,
+      "fit": "contain",
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "lockRotation": true,
+    "rotation": 0,
+    "alpha": 1,
+    "disposition": 1,
+    "displayBars": 50,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": true,
+      "range": 60,
+      "angle": 360,
+      "visionMode": "darkvision",
+      "brightness": 0.1,
+      "saturation": -1,
+      "contrast": 0,
+      "color": null,
+      "attenuation": 0.1
+    },
+    "detectionModes": [],
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": true,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": "spin",
+      "src": null,
+      "disposition": true
+    },
+    "movementAction": null,
+    "flags": {},
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false
+  },
+  "items": [
+    {
+      "_id": "0Inse5inKWUHeqhr",
+      "name": "Multiattack",
+      "type": "feat",
+      "system": {
+        "activities": {
+          "utilityMulaction": {
+            "type": "utility",
+            "_id": "utilityMulaction",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "value": "",
+              "chat": ""
+            },
+            "duration": {
+              "value": "",
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": "ft"
+              },
+              "affects": {
+                "count": "",
+                "type": "",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "roll": {
+              "prompt": false,
+              "visible": false
+            },
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "confirmTargets": "default",
+              "automationOnly": false,
+              "identifier": "",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true,
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "otherActivityCompatible": true,
+              "otherActivityAsParentType": true,
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default"
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "rollAs": "target",
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": ""
+            },
+            "otherActivityId": "none",
+            "otherActivityAsParentType": true
+          }
+        },
+        "uses": {
+          "spent": null,
+          "recovery": []
+        },
+        "advancement": [],
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "identifier": "multiattack",
+        "source": {
+          "rules": "2024"
+        },
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": "",
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        }
+      },
+      "effects": [],
+      "flags": {
+        "midiProperties": {
+          "saveDamage": "halfdam"
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        },
+        "chris-premades": {
+          "embeddedMacros": [
+            {
+              "type": "combat",
+              "name": "UseMultiattack",
+              "macro": "await MidiQOL.completeItemUse(trigger.entity);",
+              "priority": "50",
+              "pass": "turnStart"
+            },
+            {
+              "type": "midi-item",
+              "name": "MultiattackUse",
+              "macro": "let actionAttackPrompts = 2;\nlet bonusAttackPrompts = 1;\nlet actionNames = [\"Frostmourne\",\"Spear\", \"Generic Actions\", \"Unarmed Strike\"];\nlet bonusNames = [\"Battle Cry\", \"Aggressive\"];\nlet bonusActionOrder = \"ask\";   // \"action-first\" | \"bonus-first\" | \"ask\"\nlet endTurnActivity = \"End Turn\";\nlet hideSpentItems = true;\nlet askToEndTurn = true;\nlet dockDialogUnderSidebar = true;\nlet blockedStatuses = [\n    \"dead\",\n    \"bleeding-out\",\n    \"incapacitated\",\n    \"stable\",\n    \"petrified\",\n    \"stunned\"\n];\n\n// === Look ===\nlet STYLED_PROMPTS = true;       // false = plain CPR dialog\nlet CARD_THEME = \"black\";        // \"black\" | \"black-red\" | \"slate-teal\" (Moto's look)\n\n// === Script ===\nlet actor = workflow.actor;\nif (blockedStatuses.some(status => actor.statuses.has(status))) return;\n\nlet title = workflow.item.name;\nlet userId = socketUtils.firstOwner(actor, true);\n\n// Turn tracking: stamp now, compare after every dialog.\nlet combat = game.combat;\nlet turnStamp = () => `${game.combat?.id}.${game.combat?.round}.${game.combat?.combatant?.id}`;\nlet startStamp = turnStamp();\nlet turnMoved = () => !!combat && turnStamp() !== startStamp;\nlet canEndTurn = !!combat?.started && combat.combatant?.actor?.uuid === actor.uuid;\nlet endTurnNow = async () => {\n    if (canEndTurn && !turnMoved()) await combat.nextTurn();\n};\n\nlet endTurn;\nif (canEndTurn) {\n    endTurn = workflow.item.system.activities.find(activity => activity.name === endTurnActivity);\n    if (!endTurn) ui.notifications.warn(`${title}: no \"${endTurnActivity}\" activity found, so the End Turn button is hidden.`);\n}\n\nlet getItems = names => names\n    .map(name => {\n        let item = actor.items.getName(name);\n        if (!item) ui.notifications.warn(`${title}: \"${name}\" not found on ${actor.name}.`);\n        return item;\n    })\n    .filter(Boolean);\nlet hasUsesLeft = item => !hideSpentItems || !item.system.uses?.max || (item.system.uses.value ?? 1) > 0;\n\n// Resolve the lists up front so a typo warns immediately, not mid-turn.\n// A phase with 0 prompts is dropped before its names are looked up.\nlet phases = [\n    { label: \"Action\", prompts: actionAttackPrompts, names: actionNames },\n    { label: \"Bonus Action\", prompts: bonusAttackPrompts, names: bonusNames }\n]\n    .filter(phase => phase.prompts > 0)\n    .map(phase => ({ ...phase, items: getItems(phase.names) }));\n\n// Card styling: the shared standard card (see the header).\n// --- card ui ---\n// Shared dialog look for every automation (source of truth: _tools/blocks/card-ui.js; a project's build copies it\n// in with _tools/blocks.py, so edit it THERE, never in a macro). It is CPR's own dialog (dialogUtils.buttonDialog /\n// selectDocumentDialog) with a card in its text: portrait + eyebrow + name, a heading, step pills, a hint bar, and\n// big icon buttons. The CSS is scoped to windows that contain a .ucard, so no other dialog changes, and it travels\n// inside the macro (works at any table, on a player's screen too).\n// Reads two constants from the macro's Settings block:\n//   CARD_THEME      \"black\" (default: black like the dark-mode windows; takes the accent and the secondary\n//                   colour from Carolingian UI's theme when it is on (--color-highlights / --color-warm-1 /\n//                   --color-secondary), else Carolingian's Royal Blood colours #9f2331 / #281f31)\n//                   | \"black-red\" (red-tinted panel) | \"slate-teal\" (Moto's DM card)\n//   STYLED_PROMPTS  false = CPR's plain dialog (heading + hint as text, no icons)\n// Recolour every card at a table at once, without touching a macro: CSS (Custom CSS module / world stylesheet)\n//   :root { --card-accent: #6fd6c6; --card-top: #1f3539; --card-bottom: #10171b; --card-on-accent: #0b1a1c;\n//           --card-text: #eef6f5; --card-muted: #b5c7c6; --card-line: #34474c; --card-quiet-bg: #37312b;\n//           --card-quiet-line: #c08a55; }\n//   (also --card-accent-text, --card-frame, --card-header, --card-button-bg, --card-button-line, --card-hover-bg, --card-icon-bg,\n//    --card-glow, --card-sheen for the finer details)\n// Use:\n//   await cardButtons(title, { img, eyebrow, name, heading, hint, stepsLabel, done, total, active, pick, quiet },\n//                     [[label, value, image], ...], { userId })        -> the value, false when closed\n//   await cardPick(title, { ...same card options }, documents, { userId, showUses })   -> the document, false when closed\n//   cardText(options) -> the content string, for any other CPR dialog\n// Pills: `total` circles, the first `done` filled, the next one lit when `active`. `pick` = the value of the button\n// to highlight (default choice), `quiet` = values drawn dashed (Cancel, No, End Turn...; default cancel/no/notYet).\nconst cardTinted = {          // panel and buttons tinted by the accent colour\n  frame: \"color-mix(in srgb, var(--uc-accent) 50%, #000)\", header: \"color-mix(in srgb, var(--uc-bottom) 70%, #000)\",\n  buttonBg: \"rgba(255, 255, 255, .035)\", buttonLine: \"color-mix(in srgb, var(--uc-accent) 30%, var(--uc-line))\",\n  hoverBg: \"color-mix(in srgb, var(--uc-accent) 14%, var(--uc-bottom))\", iconBg: \"color-mix(in srgb, var(--uc-accent) 16%, #000)\",\n  glow: \"color-mix(in srgb, var(--uc-accent) 18%, transparent)\", sheen: \"none\"\n};\nconst cardThemes = {\n  \"black\": {\n    accent: \"var(--color-highlights, #9f2331)\", accentText: \"var(--color-warm-1, #c8394a)\",\n    top: \"color-mix(in srgb, var(--color-secondary, #281f31) 45%, #070608)\", bottom: \"#060507\",\n    onAccent: \"#ffffff\", text: \"#f1f0f3\", muted: \"#aaa6b0\",\n    line: \"#2d2833\", quietBg: \"rgba(255, 255, 255, .015)\", quietLine: \"#3b4047\", frame: \"#2a2e34\", header: \"#050506\",\n    buttonBg: \"rgba(32, 37, 43, .55)\", buttonLine: \"rgba(255, 255, 255, .08)\", hoverBg: \"rgba(255, 255, 255, .07)\",\n    iconBg: \"rgba(255, 255, 255, .06)\", glow: \"rgba(0, 0, 0, 0)\",\n    sheen: \"radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, .07), transparent 55%)\"\n  },\n  \"black-red\": { ...cardTinted, accent: \"#e5383b\", top: \"#1c0b0e\", bottom: \"#080506\", onAccent: \"#ffffff\", text: \"#f6ecec\", muted: \"#cdb4b6\", line: \"#3a2326\", quietBg: \"rgba(255, 255, 255, .02)\", quietLine: \"#6a3a3d\" },\n  \"slate-teal\": { ...cardTinted, accent: \"#6fd6c6\", top: \"#1f3539\", bottom: \"#10171b\", onAccent: \"#0b1a1c\", text: \"#eef6f5\", muted: \"#b5c7c6\", line: \"#34474c\", quietBg: \"#37312b\", quietLine: \"#c08a55\" }\n};\nconst cardEsc = (text) => String(text ?? \"\").replace(/[&<>\"']/g, (c) => ({ \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\" })[c]);\nconst cardAttr = (value) => String(value ?? \"\").replace(/[\"\\\\]/g, \"\\\\$&\");\nconst cardStyle = ({ pick = \"\", quiet = [] } = {}) => {\n  const t = cardThemes[typeof CARD_THEME === \"string\" ? CARD_THEME : \"\"] ?? cardThemes[\"black\"];\n  const app = \".application:has(.ucard)\";\n  const quietSel = quiet.map((value) => `${app} .form-button[name=\"${cardAttr(value)}\"]`).join(\", \");\n  const pickSel = pick ? `${app} .form-button[name=\"${cardAttr(pick)}\"]` : \"\";\n  return `<style>\n${app} { --uc-accent: var(--card-accent, ${t.accent}); --uc-top: var(--card-top, ${t.top}); --uc-bottom: var(--card-bottom, ${t.bottom}); --uc-on-accent: var(--card-on-accent, ${t.onAccent}); --uc-accent-text: var(--card-accent-text, ${t.accentText ?? t.accent}); --uc-text: var(--card-text, ${t.text}); --uc-muted: var(--card-muted, ${t.muted}); --uc-line: var(--card-line, ${t.line}); --uc-quiet-bg: var(--card-quiet-bg, ${t.quietBg}); --uc-quiet-line: var(--card-quiet-line, ${t.quietLine}); --uc-frame: var(--card-frame, ${t.frame}); --uc-header: var(--card-header, ${t.header}); --uc-button-bg: var(--card-button-bg, ${t.buttonBg}); --uc-button-line: var(--card-button-line, ${t.buttonLine}); --uc-hover-bg: var(--card-hover-bg, ${t.hoverBg}); --uc-icon-bg: var(--card-icon-bg, ${t.iconBg}); --uc-glow: var(--card-glow, ${t.glow}); --uc-sheen: var(--card-sheen, ${t.sheen}); width: 430px !important; min-width: 340px; background: var(--uc-sheen), linear-gradient(155deg, var(--uc-top), var(--uc-bottom)); border: 1px solid var(--uc-frame); border-radius: 8px; box-shadow: 0 12px 40px #000d, 0 0 24px var(--uc-glow), inset 0 1px 0 rgba(255, 255, 255, .05); overflow: hidden; }\n${app} .window-header { background: var(--uc-header); border-bottom: 1px solid color-mix(in srgb, var(--uc-accent) 30%, #000); color: #fff; }\n${app} .window-title { font-weight: 700; font-size: 13px; letter-spacing: .02em; }\n${app} .window-content { background: transparent; padding: 14px 16px 18px; }\n${app} #dialog-app { padding: 0; gap: 0; }\n${app} p.content { margin: 0; }\n${app} .form-group { margin: 0; }\n.ucard { display: block; color: var(--uc-text); }\n.ucard-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }\n.ucard .ucard-portrait { width: 58px; height: 58px; flex: none; object-fit: cover; border: 1px solid var(--uc-accent); border-radius: 12px; background: #000; box-shadow: 0 0 12px color-mix(in srgb, var(--uc-accent) 35%, transparent); }\n.ucard-titles { display: flex; flex-direction: column; gap: 3px; min-width: 0; }\n.ucard-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--uc-accent-text); }\n.ucard-name { font-size: 22px; font-weight: 800; line-height: 1.1; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.ucard-heading { display: block; text-align: center; font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 10px; }\n.ucard-steps { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }\n.ucard-steps-label { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--uc-muted); margin-right: 4px; }\n.ucard-pill { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--uc-muted); background: color-mix(in srgb, var(--uc-bottom) 70%, #000); border: 1px solid var(--uc-line); }\n.ucard-pill.done { color: var(--uc-text); background: color-mix(in srgb, var(--uc-accent) 22%, var(--uc-bottom)); border-color: color-mix(in srgb, var(--uc-accent) 55%, #000); }\n.ucard-pill.active { color: var(--uc-on-accent); background: var(--uc-accent); border-color: var(--uc-accent); box-shadow: 0 0 12px color-mix(in srgb, var(--uc-accent) 55%, transparent); }\n.ucard-hint { display: block; padding: 10px 14px; margin-bottom: 14px; font-size: 12px; line-height: 1.4; color: var(--uc-muted); background: rgba(255, 255, 255, .04); border-left: 3px solid var(--uc-accent); border-radius: 4px; }\n${app} .flex-col { display: flex; flex-direction: column; gap: 8px; }\n${app} .form-button { display: flex; align-items: center; gap: 14px; width: 100%; height: auto; min-height: 0; margin: 0; padding: 8px 12px; line-height: 1.2; text-align: left; color: var(--uc-text); background: var(--uc-button-bg); border: 1px solid var(--uc-button-line); border-radius: 9px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03); transition: border-color .12s, background .12s, box-shadow .12s, transform .12s; }\n${app} .form-button:hover, ${app} .form-button:focus-visible { background: var(--uc-hover-bg); border-color: var(--uc-accent); box-shadow: 0 4px 14px rgba(0, 0, 0, .45), 0 0 12px color-mix(in srgb, var(--uc-accent) 28%, transparent); transform: translateY(-1px); outline: none; }\n${app} .form-button .button-image { width: 50px; height: 50px; flex: none; margin: 0; object-fit: cover; border: 1px solid rgba(255, 255, 255, .06); border-radius: 9px; background: #000; }\n${app} .form-button .button-image[src$=\".svg\"] { object-fit: contain; padding: 11px; background: var(--uc-icon-bg); }\n${app} .form-button .button-text { flex: 1; margin: 0; font-size: 15px; font-weight: 700; text-align: left; color: inherit; }\n${quietSel ? `${quietSel} { border-style: dashed; border-color: var(--uc-quiet-line); background: var(--uc-quiet-bg); color: var(--uc-text); }` : \"\"}\n${pickSel ? `${pickSel} { background: color-mix(in srgb, var(--uc-accent) 24%, var(--uc-bottom)); border-color: var(--uc-accent); color: #fff; }` : \"\"}\n</style>`;\n};\nconst cardText = ({ img = \"\", eyebrow = \"\", name = \"\", heading = \"\", hint = \"\", stepsLabel = \"\", done = 0, total = 0, active = true, pick = \"\", quiet = [\"cancel\", \"no\", \"notYet\"] } = {}) => {\n  if (typeof STYLED_PROMPTS !== \"undefined\" && !STYLED_PROMPTS) {\n    return `${heading ? `<p><strong>${cardEsc(heading)}</strong></p>` : \"\"}${hint ? `<p>${cardEsc(hint)}</p>` : \"\"}`;\n  }\n  const pills = Array.from({ length: Math.max(0, Number(total) || 0) }, (_, index) => {\n    const state = index < done ? \" done\" : active && index === done ? \" active\" : \"\";\n    return `<span class=\"ucard-pill${state}\">${index + 1}</span>`;\n  }).join(\"\");\n  return cardStyle({ pick, quiet })\n    + `<span class=\"ucard\">`\n    + (img || eyebrow || name\n      ? `<span class=\"ucard-head\">${img ? `<img class=\"ucard-portrait\" src=\"${cardEsc(img)}\">` : \"\"}<span class=\"ucard-titles\">`\n        + `<span class=\"ucard-eyebrow\">${cardEsc(eyebrow)}</span><span class=\"ucard-name\">${cardEsc(name)}</span></span></span>`\n      : \"\")\n    + (heading ? `<span class=\"ucard-heading\">${cardEsc(heading)}</span>` : \"\")\n    + (pills ? `<span class=\"ucard-steps\">${stepsLabel ? `<span class=\"ucard-steps-label\">${cardEsc(stepsLabel)}</span>` : \"\"}${pills}</span>` : \"\")\n    + (hint ? `<span class=\"ucard-hint\">${cardEsc(hint)}</span>` : \"\")\n    + `</span>`;\n};\nconst cardButtons = async (title, options, buttons, extra = {}) => {\n  const styled = typeof STYLED_PROMPTS === \"undefined\" || !!STYLED_PROMPTS;\n  const list = buttons.map(([label, value, image]) => [label, value, styled && image ? { image } : {}]);\n  return await dialogUtils.buttonDialog(title, cardText(options), list, extra);\n};\nconst cardPick = async (title, options, documents, extra = {}) => await dialogUtils.selectDocumentDialog(title, cardText(options), documents, extra);\n// --- end card ui ---\n// Dialog text: the card, or CPR's plain line when styling is off. The hint sentences are the ones the prompt\n// cleanup world script looks for, so keep their wording. The End Turn activity and \"Not Yet\" are drawn dashed.\nlet promptText = (plain, { heading = \"\", step = 0, steps = 0, pick = \"\" } = {}) => STYLED_PROMPTS\n    ? cardText({\n        img: actor.img, eyebrow: \"Action sequence\", name: actor.name, heading, hint: plain,\n        done: Math.max(0, step - 1), total: steps, active: true, pick, quiet: [endTurn?.id, \"notYet\"].filter(Boolean)\n    })\n    : plain;\n\n// Dialog placement: while one of our prompts is opening, a render hook docks it just under\n// the sidebar's tab icons with its right edge against the chat panel (clear of the map).\n// The hook only exists around our own dialog calls, so the attack workflows' dialogs are\n// untouched. If the sidebar can't be found the dialog just opens where Foundry puts it.\nlet dockToSidebar = app => {\n    let tabs = document.getElementById(\"sidebar-tabs\");\n    if (!tabs || !app.element) return;\n    let tabsBox = tabs.getBoundingClientRect();\n    let width = app.element.getBoundingClientRect().width;\n    app.setPosition({ left: tabsBox.right - width, top: tabsBox.bottom });\n};\nlet openDocked = async openDialog => {\n    // A player-owned actor's prompt opens on that player's screen, not on this client. The card styling\n    // still works there (it is all in the dialog text); docking only runs on this client.\n    if (!dockDialogUnderSidebar || userId !== game.user.id) return openDialog();\n    let handled = new WeakSet();\n    let hookId = Hooks.on(\"renderApplicationV2\", app => {\n        if (app.windowTitle !== game.i18n.localize(title) || handled.has(app)) return;\n        handled.add(app);\n        dockToSidebar(app);\n    });\n    try {\n        return await openDialog();\n    } finally {\n        Hooks.off(\"renderApplicationV2\", hookId);\n    }\n};\n\n// Phase order. Only a Bonus Action phase that can still be used is worth moving; \"ask\" opens one\n// question and closing it keeps the normal order (action first).\nif (![\"action-first\", \"bonus-first\", \"ask\"].includes(bonusActionOrder)) {\n    ui.notifications.warn(`${title}: bonusActionOrder \"${bonusActionOrder}\" is not action-first, bonus-first or ask, so the action goes first.`);\n}\nlet bonusFirst = false;\nif (phases.length > 1 && !actorUtils.hasUsedBonusAction(actor)) {\n    if (bonusActionOrder === \"bonus-first\") bonusFirst = true;\n    else if (bonusActionOrder === \"ask\") {\n        let order = await openDocked(() => dialogUtils.buttonDialog(\n            title,\n            promptText(\"Which do you want to do first?\", { heading: \"Choose the order\" }),\n            [[\"Action attacks first\", \"action\"], [\"Bonus action first\", \"bonus\"]],\n            { userId }\n        ));\n        if (turnMoved()) return;\n        bonusFirst = order === \"bonus\";\n    }\n}\nif (bonusFirst) phases.reverse();\n\nlet totalPrompts = phases.reduce((sum, phase) => sum + phase.prompts, 0);\nlet promptsShown = 0;\nfor (let phase of phases) {\n    for (let prompt = 1; prompt <= phase.prompts; prompt++) {\n        if (turnMoved()) return;\n        let choices = [...phase.items.filter(hasUsesLeft), endTurn].filter(Boolean);\n        if (!choices.length) break;\n\n        promptsShown++;\n        let selection = await openDocked(() => dialogUtils.selectDocumentDialog(\n            title,\n            promptText(\n                `${phase.label} ${prompt}/${phase.prompts}. Change your target now, if applicable, before choosing an attack.`,\n                { heading: \"Choose an action\", step: promptsShown, steps: totalPrompts }\n            ),\n            choices,\n            { showUses: true, userId }\n        ));\n        if (turnMoved()) return;\n\n        if (endTurn && selection === endTurn) {\n            await endTurnNow();\n            return;\n        }\n        if (selection) await workflowUtils.completeItemUse(selection, {}, { asUser: userId });\n    }\n}\n\nif (!askToEndTurn || !canEndTurn || turnMoved()) return;\nlet endTurnSelection = await openDocked(() => dialogUtils.buttonDialog(\n    title,\n    promptText(\"Do you want to end your turn?\", { heading: \"End your turn?\", step: totalPrompts + 1, steps: totalPrompts, pick: \"endTurn\" }),\n    [[\"End Turn\", \"endTurn\"], [\"Not Yet\", \"notYet\"]],\n    { userId }\n));\nif (endTurnSelection === \"endTurn\") await endTurnNow();\n",
+              "priority": "50",
+              "pass": "rollFinished"
+            }
+          ]
+        }
+      },
+      "sort": 0,
+      "img": "icons/skills/melee/strike-weapons-orange.webp",
+      "folder": null,
+      "_key": "!actors.items!SYzOFeweOhZ6Siel.0Inse5inKWUHeqhr"
+    },
+    {
+      "_id": "SvFBE9ZnuSHiRRv6",
+      "name": "Frostmourne",
+      "type": "weapon",
+      "system": {
+        "activities": {
+          "attackGreaaction": {
+            "type": "attack",
+            "_id": "attackGreaaction",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "value": "",
+              "chat": ""
+            },
+            "duration": {
+              "value": "",
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": "ft"
+              },
+              "affects": {
+                "count": "1",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "attack": {
+              "ability": "str",
+              "bonus": "",
+              "critical": {},
+              "flat": false,
+              "type": {
+                "value": "melee",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {},
+              "includeBase": true,
+              "parts": []
+            },
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "confirmTargets": "default",
+              "automationOnly": false,
+              "identifier": "",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true,
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "otherActivityCompatible": true,
+              "otherActivityAsParentType": true,
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default"
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "rollAs": "target",
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": ""
+            },
+            "otherActivityId": "",
+            "otherActivityAsParentType": true,
+            "attackMode": "oneHanded",
+            "ammunition": "",
+            "otherActivityUuid": "",
+            "attackRollPerTarget": "default",
+            "fumbleThreshold": 1
+          }
+        },
+        "uses": {
+          "spent": null,
+          "recovery": []
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "identifier": "greataxe",
+        "source": {
+          "rules": "2024"
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "gp"
+        },
+        "rarity": "",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "crew": {
+          "value": []
+        },
+        "ammunition": {},
+        "armor": {},
+        "damage": {
+          "base": {
+            "number": null,
+            "denomination": 0,
+            "bonus": "1d8 + 1d12 + @mod",
+            "types": [
+              "slashing"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            }
+          },
+          "versatile": {
+            "types": [],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "mastery": "cleave",
+        "properties": [
+          "hvy",
+          "two"
+        ],
+        "proficient": 1,
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "ft",
+          "reach": 5
+        },
+        "type": {
+          "value": "martialM",
+          "baseItem": "greataxe"
+        }
+      },
+      "effects": [],
+      "flags": {
+        "midiProperties": {
+          "otherSaveDamage": "halfdam"
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        }
+      },
+      "sort": 1,
+      "img": "icons/weapons/swords/sword-flanged-lightning.webp",
+      "folder": null,
+      "_key": "!actors.items!SYzOFeweOhZ6Siel.SvFBE9ZnuSHiRRv6"
+    },
+    {
+      "_id": "1Z3QwIAt1L6QsXOu",
+      "name": "Spear",
+      "type": "weapon",
+      "system": {
+        "activities": {
+          "attackSpeaaction": {
+            "type": "attack",
+            "_id": "attackSpeaaction",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "value": "",
+              "chat": ""
+            },
+            "duration": {
+              "value": "",
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": "ft"
+              },
+              "affects": {
+                "count": "1",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "attack": {
+              "ability": "str",
+              "bonus": "",
+              "critical": {},
+              "flat": false,
+              "type": {
+                "value": "ranged",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {},
+              "includeBase": true,
+              "parts": []
+            },
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "confirmTargets": "default",
+              "automationOnly": false,
+              "identifier": "",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true,
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "otherActivityCompatible": true,
+              "otherActivityAsParentType": true,
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default"
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "rollAs": "target",
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": ""
+            },
+            "otherActivityId": "",
+            "otherActivityAsParentType": true,
+            "attackMode": "oneHanded",
+            "ammunition": "",
+            "otherActivityUuid": "",
+            "attackRollPerTarget": "default",
+            "fumbleThreshold": 1
+          }
+        },
+        "uses": {
+          "spent": null,
+          "recovery": []
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "identifier": "spear",
+        "source": {
+          "rules": "2024"
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "gp"
+        },
+        "rarity": "",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "crew": {
+          "value": []
+        },
+        "ammunition": {},
+        "armor": {},
+        "damage": {
+          "base": {
+            "number": null,
+            "denomination": 0,
+            "bonus": "1d6 + 1d8 + @mod",
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            }
+          },
+          "versatile": {
+            "types": [],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "mastery": "sap",
+        "properties": [
+          "thr",
+          "ver"
+        ],
+        "proficient": 1,
+        "range": {
+          "value": 20,
+          "long": 60,
+          "units": "ft",
+          "reach": null
+        },
+        "type": {
+          "value": "simpleM",
+          "baseItem": "spear"
+        }
+      },
+      "effects": [],
+      "flags": {
+        "midiProperties": {
+          "otherSaveDamage": "halfdam"
+        }
+      },
+      "sort": 2,
+      "img": "icons/weapons/polearms/spear-flared-green.webp",
+      "folder": null,
+      "_key": "!actors.items!SYzOFeweOhZ6Siel.1Z3QwIAt1L6QsXOu"
+    },
+    {
+      "_id": "3v9k87omWpbu5lCX",
+      "name": "Battle Cry",
+      "type": "feat",
+      "system": {
+        "activities": {
+          "utilityBaCaction": {
+            "type": "utility",
+            "_id": "utilityBaCaction",
+            "sort": 0,
+            "activation": {
+              "type": "bonus",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "value": "",
+              "chat": ""
+            },
+            "duration": {
+              "value": "",
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "value": "30",
+              "units": "ft",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "radius",
+                "size": "30",
+                "width": "",
+                "height": "",
+                "units": "ft"
+              },
+              "affects": {
+                "count": "",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "roll": {
+              "prompt": false,
+              "visible": false
+            },
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "confirmTargets": "default",
+              "automationOnly": false,
+              "identifier": "",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true,
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "otherActivityCompatible": true,
+              "otherActivityAsParentType": true,
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default"
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "rollAs": "target",
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": ""
+            },
+            "otherActivityId": "none",
+            "otherActivityAsParentType": true
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "day",
+              "type": "recoverAll"
+            }
+          ]
+        },
+        "advancement": [],
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "identifier": "battle-cry",
+        "source": {
+          "rules": "2024"
+        },
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": "",
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        }
+      },
+      "effects": [],
+      "flags": {
+        "midiProperties": {
+          "saveDamage": "halfdam"
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        },
+        "chris-premades": {
+          "embeddedMacros": [
+            {
+              "name": "BattleCryUse",
+              "macro": "// BATTLE CRY — CPR embedded macro (chris-premades.embeddedMacros)\n// ------------------------------------------------------------\n// Feature text: \"Each creature of the fiendish orc's choice that is within\n// 30 feet of it, can hear it, and not already affected by Battle Cry gain\n// advantage on attack rolls until the start of the fiendish orc's next turn.\n// The fiendish orc can then make one attack as a bonus action.\"  (1/1 charge)\n//\n// Wire-up (same shape as Pounce.js / Cadenza.js):\n//   Item flags -> chris-premades.embeddedMacros -> add an entry:\n//     type:     \"midi-item\"\n//     name:     \"BattleCryUse\"   (whatever label you want)\n//     pass:     \"rollFinished\"\n//     priority: \"50\"\n//     macro:    <paste the code below>\n//\n// Keep the feature's activity as Action / 30 ft emanation with its 1/1\n// charge. The macro finds the creatures itself, so midi's own targets from\n// the emanation aren't used.\n//\n// What this automates:\n//   1. Lists creatures within 30 ft (any disposition except the fiendish\n//      orc itself) that aren't deafened or dead and don't already carry a\n//      \"Battle Cry\" effect. The orc's owner ticks the ones they choose.\n//   2. Gives each chosen creature a \"Battle Cry\" effect:\n//      flags.midi-qol.advantage.attack.all = 1, lasting until the start of\n//      the orc's next turn (DAE \"turnStartSource\" + \"combatEnd\").\n//   3. Then asks whether to make the follow-up attack now. If yes: pick an\n//      enemy you can see, pick a weapon, and the attack runs through the\n//      normal workflow. That spends the orc's Bonus Action (checked first -\n//      if it's already used, the prompt is skipped).\n//\n// Not handled: \"can hear it\" only checks the Deafened condition.\n\n// === Settings ===\nconst RANGE = 30;   // ft\nconst IDENTIFIER = \"battleCry\";\nconst blockedStatuses = [\"dead\", \"bleeding-out\", \"incapacitated\", \"stunned\", \"paralyzed\", \"petrified\", \"unconscious\"];\nconst cantHearStatuses = [\"deafened\"];\n\n// === Script ===\nlet { effectUtils, tokenUtils, dialogUtils, actorUtils, socketUtils, workflowUtils } = chrisPremades.utils;\n\nlet actor = workflow.actor;\nlet token = workflow.token ?? actor.getActiveTokens()[0];\nif (!token) return;\nlet userId = socketUtils.firstOwner(actor, true);\n\n// --- 1. Choose the creatures ---\nlet candidates = tokenUtils.findNearby(token, RANGE, \"any\", { includeIncapacitated: true })\n  .filter(t => t.id !== token.id\n    && t.actor\n    && !t.actor.statuses.has(\"dead\")\n    && !cantHearStatuses.some(status => t.actor.statuses.has(status))\n    && !effectUtils.getEffectByIdentifier(t.actor, IDENTIFIER));\n\nlet chosen = [];\nif (candidates.length) {\n  let result = await dialogUtils.selectTargetDialog(\n    workflow.item.name,\n    `Choose the creatures within ${RANGE} ft that gain advantage on attack rolls:`,\n    candidates,\n    { type: \"multiple\", maxAmount: candidates.length, userId }\n  );\n  let picked = Array.isArray(result) ? result[0] : result;\n  if (Array.isArray(result) && !result[1]) picked = [];   // dialog cancelled\n  chosen = (picked ?? []).map(p => p?.document ?? p).map(p => canvas.tokens.get(p.id)).filter(Boolean);\n} else {\n  ui.notifications.info(`${workflow.item.name}: no creature within ${RANGE} ft can hear it.`);\n}\n\n// --- 2. Apply the effect ---\nlet effectData = {\n  name: workflow.item.name,\n  img: workflow.item.img,\n  origin: workflow.item.uuid,\n  duration: { rounds: 1 },\n  changes: [\n    { key: \"flags.midi-qol.advantage.attack.all\", mode: 0, value: 1, priority: 20 }\n  ],\n  flags: { dae: { specialDuration: [\"turnStartSource\", \"combatEnd\"] } }\n};\nfor (let t of chosen) {\n  await effectUtils.createEffect(t.actor, foundry.utils.duplicate(effectData), { identifier: IDENTIFIER });\n}\nif (chosen.length) {\n  ChatMessage.create({\n    speaker: ChatMessage.getSpeaker({ token: token.document }),\n    content: `<strong>${actor.name}</strong> bellows a battle cry! ${chosen.map(t => t.name).join(\", \")} ${chosen.length === 1 ? \"has\" : \"have\"} advantage on attack rolls until the start of ${actor.name}'s next turn.`\n  });\n}\n\n// --- 3. Bonus action attack ---\nif (blockedStatuses.some(status => actor.statuses.has(status))) return;\nif (MidiQOL.hasUsedBonusAction(actor)) return;\n\nlet proceed = await dialogUtils.confirm(\n  workflow.item.name,\n  `Make one attack now as a Bonus Action?`,\n  { userId }\n);\nif (!proceed) return;\n\nlet enemies = canvas.tokens.placeables\n  .filter(t => t.actor\n    && t.id !== token.id\n    && t.document.disposition === -token.document.disposition\n    && !t.document.hidden\n    && t.actor.system.attributes?.hp?.value > 0\n    && tokenUtils.canSee(token, t));\nif (!enemies.length) {\n  ui.notifications.warn(`${workflow.item.name}: ${actor.name} can't see an enemy to attack.`);\n  return;\n}\n\nlet result = await dialogUtils.selectTargetDialog(\n  workflow.item.name,\n  \"Choose the enemy to attack:\",\n  enemies,\n  { userId }\n);\nlet enemy = Array.isArray(result) ? result[0] : result;\nif (Array.isArray(result) && !result[1]) return;   // dialog cancelled\nif (enemy && !enemy.actor && enemy.id) enemy = canvas.tokens.get(enemy.id);\nif (!enemy) return;\n\nlet weapons = actor.items.filter(item =>\n  item.type === \"weapon\" && item.system.activities.some(a => a.type === \"attack\"));\nif (!weapons.length) {\n  ui.notifications.warn(`${workflow.item.name}: ${actor.name} has no weapon with an attack.`);\n  return;\n}\nlet weapon = weapons[0];\nif (weapons.length > 1) {\n  weapon = await dialogUtils.selectDocumentDialog(\n    workflow.item.name,\n    \"Choose the weapon for your attack:\",\n    weapons,\n    { userId }\n  );\n}\nif (!weapon) return;\n\nawait MidiQOL.setBonusActionUsed(actor);\nawait workflowUtils.completeItemUse(\n  weapon,\n  {},\n  { targetUuids: [enemy.document.uuid], asUser: userId }\n);\n",
+              "type": "midi-item",
+              "priority": "50",
+              "pass": "rollFinished"
+            }
+          ]
+        }
+      },
+      "sort": 3,
+      "img": "icons/skills/toxins/cup-goblet-poisoned-spilled.webp",
+      "folder": null,
+      "_key": "!actors.items!SYzOFeweOhZ6Siel.3v9k87omWpbu5lCX"
+    },
+    {
+      "_id": "DuQhkhphsdTVtTRY",
+      "name": "Aggressive",
+      "type": "feat",
+      "system": {
+        "activities": {
+          "utilityAgspecial": {
+            "type": "utility",
+            "_id": "utilityAgspecial",
+            "sort": 0,
+            "activation": {
+              "type": "bonus",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "value": "",
+              "chat": ""
+            },
+            "duration": {
+              "value": "",
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": "ft"
+              },
+              "affects": {
+                "count": "",
+                "type": "",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "roll": {
+              "prompt": false,
+              "visible": false
+            },
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "confirmTargets": "default",
+              "automationOnly": false,
+              "identifier": "",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true,
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "otherActivityCompatible": true,
+              "otherActivityAsParentType": true,
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default"
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "rollAs": "target",
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": ""
+            },
+            "otherActivityId": "none",
+            "otherActivityAsParentType": true
+          }
+        },
+        "uses": {
+          "spent": null,
+          "recovery": []
+        },
+        "advancement": [],
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "identifier": "aggressive",
+        "source": {
+          "rules": "2024"
+        },
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": "",
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        }
+      },
+      "effects": [],
+      "flags": {
+        "midiProperties": {
+          "saveDamage": "halfdam"
+        },
+        "chris-premades": {
+          "embeddedMacros": [
+            {
+              "name": "AggressiveUse",
+              "macro": "// AGGRESSIVE — CPR embedded macro (chris-premades.embeddedMacros)\n// ------------------------------------------------------------\n// Feature text: \"As a bonus action, the tanarukk can move up to its speed\n// toward a hostile creature that it can see.\"\n//\n// Wire-up (same shape as Pounce.js):\n//   Item flags -> chris-premades.embeddedMacros -> add an entry:\n//     type:     \"midi-item\"\n//     name:     \"AggressiveUse\"   (whatever label you want)\n//     pass:     \"rollFinished\"\n//     priority: \"50\"\n//     macro:    <paste the code below>\n//\n// The feature needs one Utility activity, Activation: Bonus Action (what\n// your screenshot already has).\n//\n// What this automates:\n//   1. Uses CPR's own Teleport crosshair (same one Pounce.js and Misty Step\n//      use), centered on the tanarukk and capped at its walking Speed\n//      (rounded down to a multiple of 5 ft). Click any spot in the circle.\n//      Teleport's built-in puff is turned off (\"none\") so this macro can\n//      play its own charge animation instead.\n//   2. Animation (JB2A): a smoke ring where it starts; after the jump,\n//      a smoke ring and red ground cracks where it lands.\n//   3. Before it moves, it names the nearest hostile creature it can see,\n//      so the crosshair is aimed at something. Nothing forces the landing\n//      spot to be closer to that creature (CPR's crosshair has no hook for\n//      that), so this is on the honor system.\n//      If it sees no hostile creature, it warns and stops before anything\n//      is spent.\n//\n// Sequencer keys used (verified in jb2a_patreon's jb2a_sequencer.js):\n//   jb2a.smoke.puff.ring.01.white\n//   jb2a.ground_cracks.dark_red.01\n// Change the constants below if you want other looks.\n\n// === Settings ===\nconst START_EFFECT = \"jb2a.smoke.puff.ring.01.white\";\nconst LAND_EFFECT = \"jb2a.smoke.puff.ring.01.white\";\nconst LAND_CRACKS = \"jb2a.ground_cracks.dark_red.01\";\nconst blockedStatuses = [\"dead\", \"bleeding-out\", \"incapacitated\", \"stunned\", \"paralyzed\", \"petrified\", \"unconscious\", \"restrained\", \"grappled\"];\n\n// === Script ===\nlet actor = workflow.actor;\nlet token = workflow.token ?? actor.getActiveTokens()[0];\nif (!token) return;\nif (blockedStatuses.some(status => actor.statuses.has(status))) {\n  ui.notifications.warn(`${workflow.item.name}: ${actor.name} can't move right now.`);\n  return;\n}\n\nlet speed = 5 * Math.floor(0.2 * (actor.system.attributes.movement.walk ?? 0));\nif (speed <= 0) {\n  ui.notifications.warn(`${workflow.item.name}: ${actor.name} has no walking Speed.`);\n  return;\n}\n\n// Nearest hostile creature it can see.\nlet hostile = canvas.tokens.placeables\n  .filter(t => t.actor\n    && t.id !== token.id\n    && t.document.disposition === -token.document.disposition\n    && !t.document.hidden\n    && !t.actor.statuses.has(\"dead\")\n    && t.actor.system.attributes?.hp?.value > 0)\n  .filter(t => canvas.visibility?.testVisibility(t.center, { object: token }) ?? true)\n  .map(t => ({ t, d: MidiQOL.computeDistance(token, t, { wallsBlock: false }) }))\n  .filter(x => x.d >= 0)\n  .sort((a, b) => a.d - b.d)[0]?.t;\n\nif (!hostile) {\n  ui.notifications.warn(`${workflow.item.name}: ${actor.name} doesn't see a hostile creature to move toward.`);\n  return;\n}\nui.notifications.info(`${actor.name} charges toward ${hostile.name}! (up to ${speed} ft)`);\n\nlet hasSequencer = game.modules.get(\"sequencer\")?.active;\nlet startPos = { x: token.center.x, y: token.center.y };\n\nlet before = { x: token.document.x, y: token.document.y };\nawait Teleport.target(token, token, { range: speed, animation: \"none\" });\n\n// Cancelled crosshair => token didn't move, so no landing effects.\nlet moved = token.document.x !== before.x || token.document.y !== before.y;\nif (!moved || !hasSequencer) return;\n\nnew Sequence()\n  .effect()\n    .file(START_EFFECT)\n    .atLocation(startPos)\n    .scaleToObject(1.6)\n    .belowTokens()\n  .effect()\n    .file(LAND_EFFECT)\n    .atLocation(token)\n    .scaleToObject(1.8)\n    .belowTokens()\n  .effect()\n    .file(LAND_CRACKS)\n    .atLocation(token)\n    .scaleToObject(2)\n    .belowTokens()\n    .fadeOut(800)\n    .duration(2500)\n  .play();\n",
+              "type": "midi-item",
+              "priority": "50",
+              "pass": "rollFinished"
+            }
+          ]
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        }
+      },
+      "sort": 4,
+      "img": "icons/creatures/fish/fish-fangtooth-skeletal-pink.webp",
+      "folder": null,
+      "_key": "!actors.items!SYzOFeweOhZ6Siel.DuQhkhphsdTVtTRY"
+    },
+    {
+      "_id": "BKii3jHwKFV4EhRl",
+      "name": "Gruumsh's Fury",
+      "type": "feat",
+      "system": {
+        "activities": {
+          "damageGrFspecial": {
+            "type": "damage",
+            "_id": "damageGrFspecial",
+            "sort": 0,
+            "activation": {
+              "type": "special",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "value": "",
+              "chat": ""
+            },
+            "duration": {
+              "value": "",
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": "ft"
+              },
+              "affects": {
+                "count": "",
+                "type": "",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "damage": {
+              "critical": {
+                "allow": false
+              },
+              "parts": [
+                {
+                  "number": 1,
+                  "denomination": 8,
+                  "bonus": "",
+                  "types": [],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "",
+                    "number": null,
+                    "formula": ""
+                  }
+                }
+              ]
+            },
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "confirmTargets": "default",
+              "automationOnly": false,
+              "identifier": "",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true,
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "otherActivityCompatible": true,
+              "otherActivityAsParentType": true,
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default"
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "rollAs": "target",
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": ""
+            },
+            "otherActivityId": null
+          }
+        },
+        "uses": {
+          "spent": null,
+          "recovery": []
+        },
+        "advancement": [],
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "identifier": "gruumshs-fury",
+        "source": {
+          "rules": "2024"
+        },
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": "",
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        }
+      },
+      "effects": [],
+      "flags": {
+        "midiProperties": {
+          "saveDamage": "halfdam"
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        }
+      },
+      "sort": 5,
+      "img": "icons/skills/melee/hand-grip-hammer-spiked-blue.webp",
+      "folder": null,
+      "_key": "!actors.items!SYzOFeweOhZ6Siel.BKii3jHwKFV4EhRl"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_id": "SYzOFeweOhZ6Siel",
+  "_key": "!actors!SYzOFeweOhZ6Siel"
+}

@@ -1,0 +1,17 @@
+{
+  "_id": "71eeb51c4f78a3ae",
+  "name": "Rejuvenating Drafts",
+  "type": "Item",
+  "folder": "84731b040ecbf018",
+  "sorting": "a",
+  "sort": 10000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!71eeb51c4f78a3ae"
+}

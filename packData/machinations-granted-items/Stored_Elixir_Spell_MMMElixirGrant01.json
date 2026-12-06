@@ -1,0 +1,91 @@
+{
+  "_id": "MMMElixirGrant01",
+  "name": "Stored Elixir Spell",
+  "type": "consumable",
+  "img": "icons/svg/book.svg",
+  "folder": null,
+  "effects": [],
+  "system": {
+    "type": {
+      "value": "trinket",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "quantity": 1,
+    "equipped": true,
+    "identified": true,
+    "properties": [
+      "mgc"
+    ],
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "autoDestroy": true,
+      "recovery": []
+    },
+    "activities": {
+      "QlthShhvpxs5aZZL": {
+        "_id": "QlthShhvpxs5aZZL",
+        "type": "cast",
+        "name": "Cast Stored Spell",
+        "activation": {
+          "override": false
+        },
+        "duration": {
+          "override": false
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "spellbook": true,
+          "challenge": {
+            "override": true,
+            "attack": 9,
+            "save": 17
+          },
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ]
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "unknownElixirGrant",
+        "version": "1.0",
+        "rules": "modern"
+      }
+    },
+    "tidy5e-sheet": {
+      "section": "Boons",
+      "actionSection": "Boons"
+    }
+  },
+  "_key": "!items!MMMElixirGrant01"
+}

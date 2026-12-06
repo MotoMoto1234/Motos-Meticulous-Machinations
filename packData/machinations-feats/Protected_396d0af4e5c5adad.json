@@ -1,0 +1,170 @@
+{
+  "name": "Protected",
+  "type": "feat",
+  "effects": [
+    {
+      "_id": "mmmGuardOption01",
+      "name": "Protected - Reroll the d20",
+      "img": "icons/magic/defensive/armor-stone-skin.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": true,
+      "duration": {},
+      "statuses": [],
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmProtected.attack.all",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsLuckFeats.protectedReroll",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmProtected.check.all",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsLuckFeats.protectedReroll",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmProtected.skill.all",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsLuckFeats.protectedReroll",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmProtected.save.all",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsLuckFeats.protectedReroll",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmProtected.count",
+          "mode": 5,
+          "value": "every",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmProtected.label",
+          "mode": 5,
+          "value": "Protected - Reroll the d20",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmProtected.activation",
+          "mode": 5,
+          "value": "CONFIG.MachinationsLuckFeats?.eligible(\"protectedOrigin\", workflow, options?.messageData) ?? false",
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        }
+      },
+      "description": "",
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!396d0af4e5c5adad.mmmGuardOption01"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "@prof",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "protected",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "requirements": "",
+    "type": {
+      "value": "feat",
+      "subtype": "origin"
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    },
+    "tidy5e-sheet": {
+      "section": "Feats"
+    },
+    "motos-meticulous-machinations": {
+      "nativeLuckOption": true
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "protectedOrigin",
+        "version": "1.1",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Stabilize Animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "stabilizeAnimation",
+          "label": "Stabilize Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.shield.02.complete.01.white",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "stabilizeAnimation": "jb2a.shield.02.complete.01.white"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Protected: Stabilize",
+          "type": "midi-actor",
+          "pass": "targetApplyDamage",
+          "priority": 90,
+          "macro": "const automation = game.modules.get(\"motos-meticulous-machinations\")?.api?.luckFeats;\nawait automation?.stabilize(trigger.entity, trigger.token, workflow, ditem);"
+        }
+      ]
+    }
+  },
+  "img": "icons/magic/defensive/armor-stone-skin.webp",
+  "folder": "59077598723f1e06",
+  "_id": "396d0af4e5c5adad",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!396d0af4e5c5adad"
+}

@@ -1,0 +1,124 @@
+{
+  "name": "Arcane Battery",
+  "type": "consumable",
+  "img": "icons/commodities/gems/pearl-fire-swirl.webp",
+  "system": {
+    "activities": {
+      "H0VEwPF5qag1FNYn": {
+        "_id": "H0VEwPF5qag1FNYn",
+        "name": "Recharge Magic Item",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true,
+          "condition": "Magic action"
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "",
+            "count": "1"
+          },
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "1d4+1",
+          "name": "Charges restored"
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "arcane-battery",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "folder": "2e0abee0c8ba9f3f",
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "arcaneBattery",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonArcaneBattery"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmRechargeMagicItem": "H0VEwPF5qag1FNYn"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "arcaneBattery": true
+    }
+  },
+  "_id": "BaB7WtIpVkSyUFpC",
+  "sort": 10800000,
+  "effects": [],
+  "_key": "!items!BaB7WtIpVkSyUFpC"
+}

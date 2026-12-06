@@ -1,0 +1,80 @@
+{
+  "_id": "s17W8Gd45Gc7cjq7",
+  "name": "Dried Leech, Blowgun Needles",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "dried-leech-blowgun-needles",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": []
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "blowgunNeedle"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "driedLeechBlowgunNeedles",
+        "version": "1.3",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommonAmmo": "leech"
+    },
+    "dae": {
+      "macro": {
+        "name": "Dried Leech, Blowgun Needles",
+        "type": "script",
+        "scope": "global",
+        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.selected(workflow, macroItem, midiData.macroPass);"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postRollFinished]ItemMacro"
+    }
+  },
+  "img": "icons/weapons/thrown/dart-feathered.webp",
+  "folder": "576c32ee44d1769f",
+  "sort": 0,
+  "_key": "!items!s17W8Gd45Gc7cjq7"
+}

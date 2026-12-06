@@ -1,0 +1,110 @@
+{
+  "_id": "e4454zkCMZn2wiJq",
+  "name": "Tar-rasque Marrow Broth (Legendary)",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "damageTarrMaBrLe": {
+        "_id": "damageTarrMaBrLe",
+        "type": "utility",
+        "name": "Share Meal",
+        "activation": {
+          "type": "minute",
+          "value": 10,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "duration": {
+          "value": "8",
+          "units": "hour",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "autoDestroy": true,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "tar-rasque-marrow-broth-legendary",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200000,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "food",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "tarRasqueMarrowBrothLegendary",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmLegendaryTarRasqueMarrowBroth"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/consumables/food/bowl-stew-tofu-potato-red.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 700000,
+  "effects": [],
+  "_key": "!items!e4454zkCMZn2wiJq"
+}

@@ -1,0 +1,85 @@
+{
+  "_id": "y9zghRjQ07PZ0NXS",
+  "name": "Salubrious Plate Armor",
+  "type": "equipment",
+  "img": "icons/equipment/chest/breastplate-layered-steel-grey.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "salubrious-plate-armor",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 65,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "required",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": 18,
+      "dex": 0
+    },
+    "proficient": null,
+    "properties": [
+      "stealthDisadvantage",
+      "mgc"
+    ],
+    "strength": 15,
+    "type": {
+      "value": "heavy",
+      "baseItem": "plate"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "salubriousPlateArmor",
+        "version": "1.1",
+        "rules": "modern",
+        "hasAnimation": false
+      },
+      "macros": {
+        "item": [
+          "mmmRareSalubriousPlateArmor"
+        ]
+      }
+    }
+  },
+  "effects": [],
+  "_key": "!items!y9zghRjQ07PZ0NXS"
+}

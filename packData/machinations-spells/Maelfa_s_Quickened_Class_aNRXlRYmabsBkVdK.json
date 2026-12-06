@@ -1,0 +1,250 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "utilityMaeQuiCla": {
+        "type": "utility",
+        "_id": "utilityMaeQuiCla",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": true,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "name": "Teach a Lesson"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "maelfas-quickened-class",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "minute",
+      "value": 10,
+      "condition": ""
+    },
+    "duration": {
+      "value": "24",
+      "units": "hour"
+    },
+    "level": 3,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "method": "spell",
+    "prepared": 0,
+    "properties": [
+      "vocal",
+      "somatic"
+    ],
+    "range": {
+      "value": "30",
+      "units": "ft"
+    },
+    "school": "enc",
+    "target": {
+      "affects": {
+        "count": "",
+        "type": "creature",
+        "choice": false,
+        "special": "Willing creatures"
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    }
+  },
+  "effects": [],
+  "name": "Maelfa's Quickened Class",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "maelfasQuickenedClass",
+        "version": "1.2",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "maelfasTeachLesson": "utilityMaeQuiCla"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Lesson Animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "lessonAnimation",
+          "label": "Lesson Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.magic_signs.circle.02.conjuration.intro.blue",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "lessonAnimation": "jb2a.magic_signs.circle.02.conjuration.intro.blue"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Choose a Lesson Before Casting",
+          "type": "midi-item",
+          "pass": "preTargeting",
+          "priority": 50,
+          "macro": "function lessonPanel(title, body) {\n    return `<style>\n    .application:has(.maelfa-lesson){width:min(500px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n    .application:has(.maelfa-lesson) .window-content{overflow:auto;min-width:0}\n    .application:has(.maelfa-lesson) :is(select,button,.form-group){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n    </style><section class=\"maelfa-lesson\" style=\"padding:18px;border:1px solid #bea16b;border-radius:12px;background:radial-gradient(ellipse at right top,#403c63,#242339 60%,#171824);color:#f3eadb;line-height:1.5\">\n    <h2 style=\"border:0;color:#efd39a;margin:0 0 10px\">${title}</h2>${body}</section>`;\n}\n\nlet lessonName = \"Maelfa's Quickened Class\";\nlet eligibleSpells = actor.items.filter(spell =>\n    spell.type === \"spell\" && !spell.flags.dnd5e?.cachedFor\n    && Array.from(spell.system.activities).some(entry => !entry.midiProperties?.automationOnly && entry.type !== \"enchant\")\n    && (spell.system.level === 0 || spell.system.prepared > 0 || !CONFIG.DND5E.spellcasting[spell.system.method]?.prepares)\n);\nlet skills = Object.entries(CONFIG.DND5E.skills)\n    .filter(([key]) => actor.system.skills?.[key]?.value >= 1)\n    .map(([value, skill]) => ({value, label: game.i18n.localize(skill.label)}));\nlet languageLabels = new Map(constants.languageOptions().map(entry => [entry.value, game.i18n.localize(entry.label)]));\nlet languages = Array.from(actor.system.traits?.languages?.value ?? [], value => ({\n    value, label: languageLabels.get(value) ?? value\n}));\nlet customs = (actor.system.traits?.languages?.custom ?? \"\").split(\";\").map(label => label.trim()).filter(Boolean);\nlanguages.push(...customs.map((label, index) => ({value: \"custom-\" + index, label, custom: true})));\nlet options = {\n    spell: eligibleSpells.map(spell => ({value: spell.id, label: spell.name + (spell.system.level === 0 ? \" (Cantrip)\" : \" (Level \" + spell.system.level + \")\")})),\n    skill: skills,\n    language: languages\n};\nlet categories = [[\"Teach a Spell\", \"spell\"], [\"Teach a Skill\", \"skill\"], [\"Teach a Language\", \"language\"]]\n    .filter(([, kind]) => options[kind].length);\nif (!categories.length) {\n    ui.notifications.warn(\"There are no eligible spells, proficient skills, or languages on this caster's sheet.\");\n    return true;\n}\nlet type = await dialogUtils.buttonDialog(lessonName, lessonPanel(\"Choose a Subject\",\n    \"<p>Teach one subject to all willing creatures you target within 30 feet. Each student receives the same spell, skill, or language. A new lesson replaces that student's earlier Quickened Class lesson.</p>\"),\n    [...categories, [\"Cancel Casting\", \"cancel\"]]);\nif (!options[type]) return true;\nlet value = await dialogUtils.selectDialog(lessonName, lessonPanel(\"Choose the Lesson\",\n    \"<p>Choose the \" + type + \" to teach. You will choose the spell slot in the normal casting dialog. The slot sets how long students retain the lesson.</p>\"),\n    {label: \"Lesson\", name: \"lesson\", options: {options: options[type].slice().sort((a, b) => a.label.localeCompare(b.label))}});\nlet subject = options[type].find(entry => entry.value === value);\nif (!subject) return true;\nconfig.workflow.maelfaLesson = {type, value, label: subject.label, custom: Boolean(subject.custom)};\n"
+        },
+        {
+          "name": "Grant the Lesson",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let maelfaLoanGuard = {\"name\":\"Check Quickened Class Lesson Is Active\",\"type\":\"midi-item\",\"pass\":\"preTargeting\",\"priority\":5,\"macro\":\"let loan = activity.item.flags[\\\"chris-premades\\\"]?.maelfaLoan;\\nif (!loan) return;\\nlet lesson = actor.effects.get(loan.effectId);\\nif (lesson && !lesson.disabled && !lesson.isSuppressed && game.time.worldTime < loan.expiresAt) return;\\nui.notifications.warn(\\\"This Quickened Class lesson has ended. The taught spell can no longer be cast.\\\");\\nreturn true;\\n\"};\nfunction createLessonSpell(source, effect, expiresAt) {\n    let copy = source.toObject();\n    for (let key of [\"_id\", \"_stats\", \"folder\", \"ownership\", \"sort\"]) delete copy[key];\n    copy.system.prepared = CONFIG.DND5E.spellPreparationStates.always.value;\n    copy.system.method = \"spell\";\n    copy.system.sourceClass = \"\";\n    copy.system.ability = \"\";\n    copy.system.uses = {spent: null, max: \"\", recovery: []};\n    copy.flags ??= {};\n    delete copy.flags.core?.sourceId;\n    delete copy.flags.dnd5e?.cachedFor;\n    delete copy.flags.dnd5e?.last;\n    delete copy.flags.dnd5e?.sourceId;\n    delete copy.flags.dnd5e?.advancementOrigin;\n    copy.flags.dnd5e ??= {};\n    copy.flags.dnd5e.dependentOn = effect.uuid;\n    copy.flags[\"chris-premades\"] ??= {};\n    copy.flags[\"chris-premades\"].maelfaLoan = {effectId: effect.id, expiresAt};\n    let macros = copy.flags[\"chris-premades\"].embeddedMacros ?? [];\n    copy.flags[\"chris-premades\"].embeddedMacros = [maelfaLoanGuard, ...macros.filter(entry => entry.name !== maelfaLoanGuard.name)];\n    let entries = Object.values(copy.system.activities);\n    for (let entry of entries) {\n        entry.consumption ??= {};\n        entry.consumption.targets = (entry.consumption.targets ?? []).filter(cost =>\n            cost.type === \"material\" || (cost.type === \"activityUses\" && (!cost.target || copy.system.activities[cost.target]))\n        );\n        if (entry.uses) entry.uses.spent = 0;\n    }\n    if (copy.system.level > 0 && !entries.some(entry => entry.consumption.spellSlot)) {\n        let casting = entries.find(entry => !entry.midiProperties?.automationOnly && entry.type !== \"enchant\"\n            && !entry.isOverTimeFlag && !entry.flags?.dnd5e?.dependentOn);\n        if (!casting) throw Error(\"No castable activity on taught spell\");\n        casting.consumption.spellSlot = true;\n    }\n    return copy;\n}\n\nlet lesson = workflow.maelfaLesson;\nif (workflow.aborted || !lesson) return;\nlet castSpell = workflow.item;\nlet source = lesson.type === \"spell\" ? workflow.actor.items.get(lesson.value) : null;\nif (lesson.type === \"spell\" && !source) {\n    ui.notifications.warn(\"The selected spell is no longer on the caster's sheet. No lessons were applied.\");\n    return;\n}\nlet level = workflowUtils.getCastLevel(workflow);\nlet days = level >= 9 ? 365 : level >= 7 ? 30 : level >= 5 ? 10 : level >= 4 ? 3 : 1;\nlet durationText = days === 365 ? \"1 year\" : days === 1 ? \"24 hours\" : days + \" days\";\nlet startTime = game.time.worldTime;\nlet seconds = days * 86400;\nlet expiresAt = startTime + seconds;\nlet changes = [];\nif (lesson.type === \"skill\") {\n    changes.push({key: \"system.skills.\" + lesson.value + \".value\", mode: CONST.ACTIVE_EFFECT_MODES.UPGRADE, value: \"1\", priority: 20});\n} else if (lesson.type === \"language\") {\n    let field = lesson.custom ? \"custom\" : \"value\";\n    changes.push({key: \"system.traits.languages.\" + field, mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: lesson.custom ? lesson.label : lesson.value, priority: 20});\n}\nlet students = new Map();\nlet omitted = [];\nfor (let target of workflow.targets) {\n    if (!target.actor || ![\"character\", \"npc\"].includes(target.actor.type)) continue;\n    let distance = target.document.uuid === workflow.token?.document.uuid ? 0 : workflow.token && tokenUtils.getDistance(workflow.token, target);\n    if (!Number.isFinite(distance) || distance < 0 || distance > 30) {\n        omitted.push(target.name);\n        continue;\n    }\n    students.set(target.actor.uuid, target);\n}\nif (!students.size) {\n    ui.notifications.warn(\"Quickened Class did not have any valid creature targets within 30 feet.\");\n    return;\n}\nlet taught = [];\nlet failed = [];\nfor (let target of students.values()) {\n    let student = target.actor;\n    let previous = student.effects.filter(effect => effect.flags[\"chris-premades\"]?.info?.identifier === \"maelfasQuickenedClassLesson\");\n    let effect;\n    try {\n        effect = await effectUtils.createEffect(student, {\n            name: \"Quickened Class: \" + lesson.label, img: castSpell.img, origin: castSpell.uuid,\n            description: \"<p>Temporary \" + lesson.type + \" lesson. Ends after \" + durationText + \" or when this student receives another Quickened Class lesson.</p>\",\n            transfer: false, duration: {seconds, startTime},\n            changes: foundry.utils.deepClone(changes), flags: {dae: {showIcon: true}}\n        }, {identifier: \"maelfasQuickenedClassLesson\", animate: false});\n        if (!effect) throw Error(\"Lesson effect creation failed\");\n        if (source) {\n            let [spell] = await itemUtils.createItems(student, [createLessonSpell(source, effect, expiresAt)], {section: \"Quickened Class\"});\n            if (!spell) throw Error(\"Taught spell creation failed\");\n        }\n    } catch (error) {\n        console.error(\"Quickened Class could not grant lesson\", student.uuid, error);\n        if (effect) await genericUtils.remove(effect).catch(cleanupError => console.error(\"Quickened Class could not remove incomplete lesson\", cleanupError));\n        failed.push(target.name);\n        continue;\n    }\n    for (let oldEffect of previous) {\n        try {\n            await genericUtils.remove(oldEffect);\n        } catch (error) {\n            console.error(\"Quickened Class could not replace prior lesson\", oldEffect.uuid, error);\n            failed.push(target.name + \" (prior lesson cleanup)\");\n        }\n    }\n    taught.push(target);\n}\nlet escape = value => foundry.utils.escapeHTML(String(value));\nlet names = values => values.map(escape).join(\", \");\nlet body = taught.length ? \"<p><strong>\" + escape(lesson.label) + \"</strong> was taught to \" + names(taught.map(target => target.name)) + \" for <strong>\" + durationText + \"</strong>.</p>\" : \"<p>No new lessons were applied.</p>\";\nif (source && taught.length) body += \"<p>The taught spell is always prepared and uses each student's normal spellcasting resources.</p>\";\nif (omitted.length) body += \"<p>Outside casting range: \" + names(omitted) + \".</p>\";\nif (failed.length) body += \"<p>Needs GM review: \" + names(failed) + \".</p>\";\nawait ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor: workflow.actor}), content: \"<h4>Maelfa's Quickened Class</h4>\" + body});\nif (taught.length && itemUtils.getConfig(castSpell, \"playAnimation\") && workflow.token) {\n    try {\n        let path = itemUtils.getConfig(castSpell, \"lessonAnimation\");\n        if (path && (!path.startsWith(\"jb2a.\") || Sequencer.Database.entryExists(path))) {\n            let sequence = new Sequence();\n            sequence.effect().file(path).atLocation(workflow.token).scaleToObject(1.7);\n            for (let target of taught) {\n                if (target.document.uuid === workflow.token.document.uuid) continue;\n                sequence.effect().file(path).atLocation(target).scaleToObject(1.2).opacity(0.7);\n            }\n            await sequence.play();\n        }\n    } catch (error) {\n        console.warn(\"Quickened Class animation could not play\", error);\n    }\n}\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/skills/trades/academics-book-study-purple.webp",
+  "folder": "7699ff42ee76ebf4",
+  "_id": "aNRXlRYmabsBkVdK",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!aNRXlRYmabsBkVdK"
+}

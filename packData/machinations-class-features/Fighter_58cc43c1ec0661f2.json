@@ -1,0 +1,17 @@
+{
+  "_id": "58cc43c1ec0661f2",
+  "name": "Fighter",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 3000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!58cc43c1ec0661f2"
+}

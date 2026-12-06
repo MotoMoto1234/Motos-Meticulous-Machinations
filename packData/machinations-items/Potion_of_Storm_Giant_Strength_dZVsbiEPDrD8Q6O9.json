@@ -1,0 +1,210 @@
+{
+  "_id": "dZVsbiEPDrD8Q6O9",
+  "name": "Potion of Storm Giant Strength",
+  "type": "consumable",
+  "effects": [
+    {
+      "img": "icons/consumables/potions/bottle-circular-corked-labeled-green.webp",
+      "name": "Potion of Storm Giant Strength - Consumable Effects",
+      "statuses": [],
+      "changes": [
+        {
+          "key": "system.abilities.str.value",
+          "value": "29",
+          "mode": 4,
+          "priority": 3
+        }
+      ],
+      "duration": {
+        "seconds": 3600
+      },
+      "tint": "#ffffff",
+      "transfer": false,
+      "disabled": false,
+      "flags": {
+        "dae": {
+          "showIcon": false,
+          "transfer": false,
+          "stackable": "noneNameOnly"
+        },
+        "midi-qol": {
+          "forceCEOff": true
+        },
+        "core": {}
+      },
+      "description": "",
+      "_id": "UKHFX7AhX0kwHJzS",
+      "type": "base",
+      "system": {},
+      "origin": null,
+      "sort": 0,
+      "_key": "!items.effects!dZVsbiEPDrD8Q6O9.UKHFX7AhX0kwHJzS"
+    }
+  ],
+  "system": {
+    "activities": {
+      "utilityPotioOSGS": {
+        "_id": "utilityPotioOSGS",
+        "type": "utility",
+        "name": "Drink Yourself",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "value": "1",
+          "units": "hour",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": [
+          {
+            "_id": "UKHFX7AhX0kwHJzS"
+          }
+        ]
+      },
+      "1b4f794ace02250d": {
+        "_id": "1b4f794ace02250d",
+        "type": "utility",
+        "name": "Feed To Other",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "prompt": true,
+          "override": true
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "value": "1",
+          "units": "hour",
+          "override": true
+        },
+        "description": {
+          "value": ""
+        },
+        "effects": [
+          {
+            "_id": "UKHFX7AhX0kwHJzS"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "1",
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "potion-of-storm-giant-strength",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100000,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dae": {
+      "alwaysActive": false,
+      "activeEquipped": false
+    },
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "forceCEOff": true
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "potionOfStormGiantStrength",
+        "version": "1.0",
+        "rules": "modern"
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-circular-corked-labeled-green.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 10110938,
+  "_key": "!items!dZVsbiEPDrD8Q6O9"
+}

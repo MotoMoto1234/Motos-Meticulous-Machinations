@@ -1,0 +1,62 @@
+{
+  "name": "Improved Defender",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "improved-defender",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 15,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "battleSmithImprovedDefender",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": false
+      },
+      "embeddedMacros": []
+    }
+  },
+  "img": "icons/equipment/shield/kite-wooden-oak-glow.webp",
+  "folder": "6bfd4d3380847ca7",
+  "_id": "EZ77alxb57e0vm7C",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!EZ77alxb57e0vm7C"
+}

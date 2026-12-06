@@ -1,0 +1,267 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "mmmSmiteCast0001": {
+        "_id": "mmmSmiteCast0001",
+        "name": "Cast Branding Smite",
+        "type": "utility",
+        "sort": 0,
+        "effects": [],
+        "activation": {
+          "type": "bonus",
+          "override": true,
+          "value": 1,
+          "condition": "Immediately after a qualifying hit"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "concentration": true,
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {},
+          "override": true,
+          "prompt": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1"
+            }
+          ],
+          "scaling": {
+            "allowed": true
+          }
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "midiProperties": {
+          "identifier": "mmmSmiteCast",
+          "confirmTargets": "never"
+        }
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "branding-smite",
+    "source": {
+      "page": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "ability": "",
+    "activation": {
+      "type": "bonus",
+      "value": 1,
+      "condition": "Immediately after a qualifying hit"
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "level": 2,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "method": "spell",
+    "prepared": 0,
+    "properties": [
+      "vocal",
+      "concentration"
+    ],
+    "range": {
+      "units": "self",
+      "special": ""
+    },
+    "school": "evo",
+    "target": {
+      "affects": {
+        "type": "self",
+        "count": "",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "units": "ft",
+        "contiguous": false,
+        "type": ""
+      }
+    },
+    "sourceClass": ""
+  },
+  "effects": [
+    {
+      "_id": "mmmSmiteOption01",
+      "name": "Branding Smite — Smite Options",
+      "img": "icons/magic/fire/dagger-rune-enchant-flame-strong-purple.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "statuses": [],
+      "description": "",
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmSmitebrandingSmite.damage.all",
+          "mode": 5,
+          "priority": 20,
+          "value": "function.CONFIG.MachinationsSmites.choose"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitebrandingSmite.count",
+          "mode": 5,
+          "priority": 20,
+          "value": "every"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitebrandingSmite.label",
+          "mode": 5,
+          "priority": 20,
+          "value": "Branding Smite"
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSmitebrandingSmite.activation",
+          "mode": 5,
+          "priority": 20,
+          "value": "CONFIG.MachinationsSmites?.eligible(\"brandingSmite\", workflow, options?.damageRolls) ?? false"
+        }
+      ],
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!Vs7WkDOaNR8Stgsx.mmmSmiteOption01"
+    }
+  ],
+  "name": "Branding Smite",
+  "flags": {
+    "motos-meticulous-machinations": {
+      "smite": "brandingSmite"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "brandingSmite",
+        "version": "1.1.1",
+        "rules": "legacy",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "value": "automatic",
+          "label": "Offer smites in the damage bonus menu",
+          "type": "checkbox",
+          "default": true,
+          "category": "mechanics"
+        },
+        {
+          "value": "combatOnly",
+          "label": "Offer only in combat",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "criticalOnly",
+          "label": "Offer only on critical hits",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "minHP",
+          "label": "Minimum target HP percent (0 disables)",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        },
+        {
+          "value": "maxHP",
+          "label": "Maximum target HP percent (100 disables)",
+          "type": "number",
+          "default": 100,
+          "category": "mechanics"
+        },
+        {
+          "value": "minCR",
+          "label": "Minimum target CR, rounded up (0 disables)",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        },
+        {
+          "value": "reserveSlots",
+          "label": "Keep this many total spell slots in reserve",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        },
+        {
+          "value": "playAnimation",
+          "label": "Play an impact animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "impactAnimation",
+          "label": "Impact animation key or filepath",
+          "type": "text",
+          "default": "jb2a.impact.009.purple",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "automatic": true,
+        "combatOnly": false,
+        "criticalOnly": false,
+        "minHP": 0,
+        "maxHP": 100,
+        "minCR": 0,
+        "reserveSlots": 0,
+        "playAnimation": true,
+        "impactAnimation": "jb2a.impact.009.purple"
+      }
+    },
+    "midi-qol": {
+      "forceCEOff": true
+    }
+  },
+  "img": "icons/magic/fire/dagger-rune-enchant-flame-strong-purple.webp",
+  "folder": "a8ac1467bc3c1f42",
+  "_id": "Vs7WkDOaNR8Stgsx",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!Vs7WkDOaNR8Stgsx"
+}

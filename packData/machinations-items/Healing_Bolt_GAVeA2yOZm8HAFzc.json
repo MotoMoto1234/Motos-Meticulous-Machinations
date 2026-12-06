@@ -1,0 +1,140 @@
+{
+  "name": "Healing Bolt",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "2d2d404aaf58d959": {
+        "_id": "2d2d404aaf58d959",
+        "name": "Heal on Hit",
+        "type": "heal",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [],
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "magicEffect": true
+        },
+        "healing": {
+          "custom": {
+            "enabled": true,
+            "formula": "2d4 + max(1, @abilities.dex.mod + @abilities.wis.mod)"
+          },
+          "types": [
+            "healing"
+          ],
+          "scaling": {
+            "number": 1
+          }
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "autoDestroy": true,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "healing-bolt",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "replace": true,
+      "base": {
+        "custom": {
+          "enabled": true,
+          "formula": "2d4 + max(1, @abilities.dex.mod + @abilities.wis.mod)"
+        },
+        "types": [
+          "healing"
+        ],
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "crossbowBolt"
+    }
+  },
+  "flags": {
+    "tidy5e-sheet": {
+      "section": "Expendables",
+      "actionSection": "Expendables"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "healingBolt",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "activityIdentifiers": {
+        "healingAmmunition": "2d2d404aaf58d959"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "healingAmmunition": true
+    }
+  },
+  "img": "icons/magic/light/projectile-bolts-salvo-yellow.webp",
+  "folder": "8231bfbcfa33592b",
+  "_id": "GAVeA2yOZm8HAFzc",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!GAVeA2yOZm8HAFzc"
+}

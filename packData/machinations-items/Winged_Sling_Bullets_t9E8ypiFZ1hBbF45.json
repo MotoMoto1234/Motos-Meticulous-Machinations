@@ -1,0 +1,89 @@
+{
+  "_id": "t9E8ypiFZ1hBbF45",
+  "name": "Winged Sling Bullets",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "e9ec70bb2e58ef77",
+      "type": "base",
+      "name": "Winged Ammunition",
+      "transfer": true,
+      "disabled": false,
+      "changes": [
+        {
+          "key": "flags.midi-qol.sharpShooter",
+          "mode": 0,
+          "value": "(typeof workflow !== \"undefined\" && workflow?.attackRoll ? workflow.ammunition : activity.ammunitionItem)?.flags?.[\"motos-meticulous-machinations\"]?.uncommonAmmo === \"winged\"",
+          "priority": 20
+        }
+      ],
+      "duration": {},
+      "statuses": [],
+      "flags": {},
+      "_key": "!items.effects!t9E8ypiFZ1hBbF45.e9ec70bb2e58ef77"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "winged-sling-bullets",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": []
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "slingBullet"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "wingedSlingBullets",
+        "version": "1.1",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "uncommonAmmo": "winged"
+    }
+  },
+  "img": "icons/weapons/ammunition/shot-round-blue.webp",
+  "folder": "08586d3454dacb8d",
+  "sort": -150000,
+  "_key": "!items!t9E8ypiFZ1hBbF45"
+}

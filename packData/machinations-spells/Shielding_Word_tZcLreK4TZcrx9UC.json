@@ -1,0 +1,281 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "healShieldWordII": {
+        "type": "utility",
+        "_id": "healShieldWordII",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "condition": "When you or an ally within range is about to take damage",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "value": "30",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "willing",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "false",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": true,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "name": "Cast Shielding Word",
+        "otherActivityId": null,
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "shielding-word",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "reaction",
+      "value": 1,
+      "condition": "When you or an ally within range is about to take damage"
+    },
+    "duration": {
+      "value": "1",
+      "units": "round"
+    },
+    "level": 2,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "method": "spell",
+    "prepared": 0,
+    "properties": [
+      "vocal"
+    ],
+    "range": {
+      "value": "30",
+      "units": "ft"
+    },
+    "school": "abj",
+    "target": {
+      "affects": {
+        "count": "1",
+        "type": "willing",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    }
+  },
+  "effects": [],
+  "name": "Shielding Word",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "dae": {
+      "macro": {
+        "name": "Track Shielding Word's Temporary HP",
+        "type": "script",
+        "command": "let pool = actor.flags[\"chris-premades\"]?.shieldingWordPool;\nif (pool?.id !== shieldEffectId) return;\nlet changes = lastArgValue.updates;\nlet flags = changes.flags?.[\"chris-premades\"];\nif (flags && (\"shieldingWordPool\" in flags || \"-=shieldingWordPool\" in flags)) return;\nlet next = Number(changes.system.attributes.hp.temp);\nif (!Number.isFinite(next)) return;\nlet displaced = pool.displaced || next > pool.remaining;\nfoundry.utils.setProperty(changes, \"flags.chris-premades.shieldingWordPool\", {...pool, remaining: next, displaced});\n"
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "shieldingWord",
+        "version": "1.1",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "shieldingWordCast": "healShieldWordII"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Shield Animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "shieldAnimation",
+          "label": "Shield Animation Key or Filepath",
+          "type": "text",
+          "default": "jb2a.shield.02.complete.01.white",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "shieldAnimation": "jb2a.shield.02.complete.01.white"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Offer Protection to the Recipient",
+          "type": "midi-actor",
+          "pass": "sceneApplyDamage",
+          "priority": 20,
+          "macro": "let reactionApi = game.modules.get(\"motos-meticulous-machinations\")?.api;\nlet prompts = reactionApi?.prompts;\nif (!prompts) return;\nlet shieldIdentifier = \"shieldingWord\";\nlet shieldActivityId = \"healShieldWordII\";\nlet shieldPoolPath = \"flags.chris-premades.shieldingWordPool\";\nlet shieldEscape = value => foundry.utils.escapeHTML(String(value ?? \"\"));\n\nfunction shieldPanel(title, body) {\n    return `<style>\n        .application:has(.shielding-word-dialog){width:min(480px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n        .application:has(.shielding-word-dialog) .window-content{overflow:auto;min-width:0}\n        .application:has(.shielding-word-dialog) :is(label,p,button,.form-group,.row-display,select){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n        .application:has(.shielding-word-dialog) button.form-button{height:auto;min-height:40px;padding:9px}\n    </style><section class=\"shielding-word-dialog\" style=\"padding:19px;border:1px solid #75cbdc;border-radius:14px;background:radial-gradient(ellipse at top right,#245c72,#193449 58%,#131e31);color:#e8f6fa;line-height:1.5\">\n        <h2 style=\"color:#a0e8f3;border:0;margin:0 0 10px\">${title}</h2>${body}</section>`;\n}\n\nfunction shieldOwner(token) {\n    let sceneId = token.document.parent.id;\n    let owner = game.users.get(socketUtils.firstOwner(token.actor, true));\n    if (owner?.active && (!owner.viewedScene || owner.viewedScene === sceneId)) return owner;\n    let gm = game.users.get(socketUtils.gmID());\n    if (gm?.active && (!gm.viewedScene || gm.viewedScene === sceneId)) return gm;\n}\n\nfunction shieldDistance(source, recipient) {\n    if (source.document.uuid === recipient.document.uuid) return 0;\n    return tokenUtils.getDistance(source, recipient);\n}\n\nfunction shieldAllied(source, recipient) {\n    if (source.document.uuid === recipient.document.uuid) return true;\n    let disposition = recipient.document.disposition;\n    return (disposition === CONST.TOKEN_DISPOSITIONS.FRIENDLY || disposition === CONST.TOKEN_DISPOSITIONS.HOSTILE)\n        && source.document.disposition === disposition;\n}\n\nfunction shieldOptions(source, recipient, activity) {\n    let actor = source.actor;\n    let spell = activity.item;\n    if (source.document.parent !== recipient.document.parent || !shieldAllied(source, recipient)) return [];\n    if (MidiQOL.checkIncapacitated(actor, false, false) || actorUtils.hasUsedReaction(actor) || !activityUtils.canUse(activity)) return [];\n    let method = CONFIG.DND5E.spellcasting[spell.system.method];\n    if (actor.type === \"character\" && method?.prepares && spell.system.prepared === 0) return [];\n    let distance = shieldDistance(source, recipient);\n    if (!Number.isFinite(distance) || distance < 0) return [];\n    let cover = MidiQOL.configSettings().optionalRules.coverCalculation;\n    if (source !== recipient && cover && cover !== \"none\" && !activity.midiProperties.ignoreFullCover) {\n        if (recipient.actor.statuses.has(\"coverTotal\")) return [];\n        if (cover !== \"dnd5eStatus\" && MidiQOL.computeCoverBonus(source, recipient, activity) === Infinity) return [];\n    }\n    let options = [];\n    for (let [slotKey, slot] of Object.entries(actor.system.spells ?? {})) {\n        let level = Number(slot.level);\n        if (!slot.type || !(slot.value > 0) || !Number.isInteger(level) || level < 2 || level > 9) continue;\n        if (spell.system.method !== slot.type && (method?.exclusive?.spells || CONFIG.DND5E.spellcasting[slot.type]?.exclusive?.slots)) continue;\n        for (let rangeLevels = 0; rangeLevels <= level - 2; rangeLevels++) {\n            let range = 30 + 30 * rangeLevels;\n            if (distance > range) continue;\n            let tempHP = 15 + 5 * (level - 2 - rangeLevels);\n            options.push({key: `${slotKey}:${rangeLevels}`, slotKey, level, rangeLevels, range, tempHP, slotType: slot.type});\n        }\n    }\n    return options.sort((a, b) => a.level - b.level || a.rangeLevels - b.rangeLevels || a.slotKey.localeCompare(b.slotKey));\n}\n\nif (!ditem?.wasHit || !(ditem.healingAdjustedTotalDamage > 0)) return;\nlet recipient = trigger.targetToken ?? trigger.token;\nif (!recipient?.actor || recipient.document.uuid !== ditem.targetUuid || recipient.actor.statuses.has(\"dead\")) return;\nlet seen = workflow.shieldingWordOffers ??= new Set();\nlet packet = `${ditem.targetUuid}:${ditem.damageSelector}`;\nif (seen.has(packet)) return;\nseen.add(packet);\n\nlet phase = workflow.currentAction;\nlet valid = () => !workflow.aborted && workflow.currentAction === phase && ditem.wasHit &&\n    ditem.healingAdjustedTotalDamage > 0 && !recipient.actor.statuses.has(\"dead\");\nlet recipientSession = prompts.promptSession(recipient.actor, valid);\nlet candidates = new Map();\nfor (let doc of recipient.document.parent.tokens) {\n    let source = doc.object;\n    if (!source?.actor || !shieldAllied(source, recipient)) continue;\n    for (let spell of source.actor.items) {\n        if (spell.flags[\"chris-premades\"]?.info?.identifier !== shieldIdentifier) continue;\n        let activity = spell.system.activities.get(shieldActivityId);\n        if (!activity || !shieldOptions(source, recipient, activity).length) continue;\n        let distance = shieldDistance(source, recipient);\n        let existing = candidates.get(source.actor.uuid);\n        if (!existing || distance < existing.distance) candidates.set(source.actor.uuid, {source, activity, distance});\n    }\n}\nif (!candidates.size) return;\nlet ordered = Array.from(candidates.values()).sort((a, b) => a.distance - b.distance);\nlet buttons = ordered.map(({source, distance}) => [\n    `Ask ${shieldEscape(source.name)} (${Math.round(distance * 10) / 10} ft.)`, source.document.uuid,\n    {image: source.document.texture.src}\n]);\nbuttons.push([\"Continue Without a Shield\", \"decline\"]);\nlet selected = await prompts.buttons(recipientSession, \"Shielding Word - Request Protection\", shieldPanel(\"A Moment to Call for Aid\",\n    `<p><strong>${shieldEscape(recipient.name)}</strong> is about to take damage. An ally can use their Reaction to grant temporary HP before the damage lands.</p>\n    <p>Choose a caster to ask. They decide whether to cast and which slot to spend.</p>`), buttons);\nlet candidate = ordered.find(({source}) => source.document.uuid === selected);\nif (!candidate || !valid()) return;\n\nlet {source, activity} = candidate;\nlet choices = shieldOptions(source, recipient, activity);\nif (!choices.length) return;\nlet available = () => valid() && shieldOptions(source, recipient, activity).length > 0;\nlet casterSession = prompts.promptSession(source.actor, available);\nlet pickedCast = await prompts.ask(casterSession, {\n    title: \"Shielding Word - Cast or Decline\",\n    content: shieldPanel(\"Speak the Warding Word\", `<p><strong>${shieldEscape(recipient.name)}</strong> requests your protection.</p><p>Each extra slot level adds 30 feet of range or 5 temporary HP. Confirm to spend the spell slot and your Reaction.</p>`),\n    inputs: [[\"selectOption\", [{label: \"Cast with\", name: \"shieldCast\", options: {options: choices.map(choice => ({\n        value: choice.key, label: `Level ${choice.level}${choice.slotType === \"pact\" ? \" Pact\" : \"\"} | ${choice.range} ft. | ${choice.tempHP} temporary HP`\n    }))}}]]],\n    buttons: \"okCancel\"\n});\nif (!pickedCast?.buttons || !available()) return;\nlet choice = shieldOptions(source, recipient, activity).find(option => option.key === pickedCast.shieldCast);\nif (!choice) return;\n\nlet oldPool = recipient.actor.system.attributes.hp.temp ?? 0;\nlet keepPool = false;\nif (oldPool > 0) {\n    let pick = await prompts.buttons(recipientSession, \"Shielding Word - Temporary HP\", shieldPanel(\"Choose Your Protection\",\n        `<p><strong>${shieldEscape(source.name)}</strong> agreed to cast. You have <strong>${oldPool} temporary HP</strong> and the spell offers <strong>${choice.tempHP} temporary HP</strong> until the start of your next turn.</p>\n        <p>Choose the pool you want to absorb this damage.</p>`),\n        [[`Keep ${oldPool} Temporary HP`, \"keep\"], [`Take ${choice.tempHP} from Shielding Word`, \"shield\"]]);\n    keepPool = pick !== \"shield\";\n}\nif (!valid() || (recipient.actor.system.attributes.hp.temp ?? 0) !== oldPool ||\n    !shieldOptions(source, recipient, activity).some(option => option.key === choice.key)) return;\ntry {\n    await reactionApi.reactionCasts.castReaction(activity, recipient, choice.slotKey, {shieldingWordRequest: {\n        sourceUuid: source.document.uuid, recipientUuid: recipient.document.uuid,\n        key: choice.key, slotKey: choice.slotKey, rangeLevels: choice.rangeLevels, oldPool, keepPool\n    }});\n} finally {\n    let hp = recipient.actor.system.attributes.hp;\n    if (hp.temp !== oldPool) {\n        let absorbed = Math.min(hp.temp, ditem.healingAdjustedTotalDamage);\n        let grantedByDamage = (ditem.damageDetail ?? []).filter(entry => entry.type === \"temphp\")\n            .reduce((total, entry) => total + entry.value, 0);\n        ditem.oldTempHP = hp.temp;\n        ditem.oldHP = hp.value;\n        ditem.newTempHP = Math.floor(Math.max(0, hp.temp - absorbed, grantedByDamage));\n        ditem.tempDamage = hp.temp - ditem.newTempHP;\n        ditem.hpDamage = Math.min(hp.value, ditem.healingAdjustedTotalDamage - absorbed);\n        ditem.newHP = hp.value - ditem.hpDamage;\n    }\n}\n"
+        },
+        {
+          "name": "Offer Self-Cast Protection",
+          "type": "midi-actor",
+          "pass": "targetApplyDamage",
+          "priority": 20,
+          "macro": "let reactionApi = game.modules.get(\"motos-meticulous-machinations\")?.api;\nlet prompts = reactionApi?.prompts;\nif (!prompts) return;\nlet shieldIdentifier = \"shieldingWord\";\nlet shieldActivityId = \"healShieldWordII\";\nlet shieldPoolPath = \"flags.chris-premades.shieldingWordPool\";\nlet shieldEscape = value => foundry.utils.escapeHTML(String(value ?? \"\"));\n\nfunction shieldPanel(title, body) {\n    return `<style>\n        .application:has(.shielding-word-dialog){width:min(480px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n        .application:has(.shielding-word-dialog) .window-content{overflow:auto;min-width:0}\n        .application:has(.shielding-word-dialog) :is(label,p,button,.form-group,.row-display,select){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n        .application:has(.shielding-word-dialog) button.form-button{height:auto;min-height:40px;padding:9px}\n    </style><section class=\"shielding-word-dialog\" style=\"padding:19px;border:1px solid #75cbdc;border-radius:14px;background:radial-gradient(ellipse at top right,#245c72,#193449 58%,#131e31);color:#e8f6fa;line-height:1.5\">\n        <h2 style=\"color:#a0e8f3;border:0;margin:0 0 10px\">${title}</h2>${body}</section>`;\n}\n\nfunction shieldOwner(token) {\n    let sceneId = token.document.parent.id;\n    let owner = game.users.get(socketUtils.firstOwner(token.actor, true));\n    if (owner?.active && (!owner.viewedScene || owner.viewedScene === sceneId)) return owner;\n    let gm = game.users.get(socketUtils.gmID());\n    if (gm?.active && (!gm.viewedScene || gm.viewedScene === sceneId)) return gm;\n}\n\nfunction shieldDistance(source, recipient) {\n    if (source.document.uuid === recipient.document.uuid) return 0;\n    return tokenUtils.getDistance(source, recipient);\n}\n\nfunction shieldAllied(source, recipient) {\n    if (source.document.uuid === recipient.document.uuid) return true;\n    let disposition = recipient.document.disposition;\n    return (disposition === CONST.TOKEN_DISPOSITIONS.FRIENDLY || disposition === CONST.TOKEN_DISPOSITIONS.HOSTILE)\n        && source.document.disposition === disposition;\n}\n\nfunction shieldOptions(source, recipient, activity) {\n    let actor = source.actor;\n    let spell = activity.item;\n    if (source.document.parent !== recipient.document.parent || !shieldAllied(source, recipient)) return [];\n    if (MidiQOL.checkIncapacitated(actor, false, false) || actorUtils.hasUsedReaction(actor) || !activityUtils.canUse(activity)) return [];\n    let method = CONFIG.DND5E.spellcasting[spell.system.method];\n    if (actor.type === \"character\" && method?.prepares && spell.system.prepared === 0) return [];\n    let distance = shieldDistance(source, recipient);\n    if (!Number.isFinite(distance) || distance < 0) return [];\n    let cover = MidiQOL.configSettings().optionalRules.coverCalculation;\n    if (source !== recipient && cover && cover !== \"none\" && !activity.midiProperties.ignoreFullCover) {\n        if (recipient.actor.statuses.has(\"coverTotal\")) return [];\n        if (cover !== \"dnd5eStatus\" && MidiQOL.computeCoverBonus(source, recipient, activity) === Infinity) return [];\n    }\n    let options = [];\n    for (let [slotKey, slot] of Object.entries(actor.system.spells ?? {})) {\n        let level = Number(slot.level);\n        if (!slot.type || !(slot.value > 0) || !Number.isInteger(level) || level < 2 || level > 9) continue;\n        if (spell.system.method !== slot.type && (method?.exclusive?.spells || CONFIG.DND5E.spellcasting[slot.type]?.exclusive?.slots)) continue;\n        for (let rangeLevels = 0; rangeLevels <= level - 2; rangeLevels++) {\n            let range = 30 + 30 * rangeLevels;\n            if (distance > range) continue;\n            let tempHP = 15 + 5 * (level - 2 - rangeLevels);\n            options.push({key: `${slotKey}:${rangeLevels}`, slotKey, level, rangeLevels, range, tempHP, slotType: slot.type});\n        }\n    }\n    return options.sort((a, b) => a.level - b.level || a.rangeLevels - b.rangeLevels || a.slotKey.localeCompare(b.slotKey));\n}\n\nif (!ditem?.wasHit || !(ditem.healingAdjustedTotalDamage > 0)) return;\nlet recipient = trigger.targetToken ?? trigger.token;\nif (!recipient?.actor || recipient.document.uuid !== ditem.targetUuid || recipient.actor.statuses.has(\"dead\")) return;\nlet seen = workflow.shieldingWordOffers ??= new Set();\nlet packet = `${ditem.targetUuid}:${ditem.damageSelector}`;\nif (seen.has(packet)) return;\nseen.add(packet);\n\nlet phase = workflow.currentAction;\nlet valid = () => !workflow.aborted && workflow.currentAction === phase && ditem.wasHit &&\n    ditem.healingAdjustedTotalDamage > 0 && !recipient.actor.statuses.has(\"dead\");\nlet recipientSession = prompts.promptSession(recipient.actor, valid);\nlet candidates = new Map();\nfor (let doc of recipient.document.parent.tokens) {\n    let source = doc.object;\n    if (!source?.actor || !shieldAllied(source, recipient)) continue;\n    for (let spell of source.actor.items) {\n        if (spell.flags[\"chris-premades\"]?.info?.identifier !== shieldIdentifier) continue;\n        let activity = spell.system.activities.get(shieldActivityId);\n        if (!activity || !shieldOptions(source, recipient, activity).length) continue;\n        let distance = shieldDistance(source, recipient);\n        let existing = candidates.get(source.actor.uuid);\n        if (!existing || distance < existing.distance) candidates.set(source.actor.uuid, {source, activity, distance});\n    }\n}\nif (!candidates.size) return;\nlet ordered = Array.from(candidates.values()).sort((a, b) => a.distance - b.distance);\nlet buttons = ordered.map(({source, distance}) => [\n    `Ask ${shieldEscape(source.name)} (${Math.round(distance * 10) / 10} ft.)`, source.document.uuid,\n    {image: source.document.texture.src}\n]);\nbuttons.push([\"Continue Without a Shield\", \"decline\"]);\nlet selected = await prompts.buttons(recipientSession, \"Shielding Word - Request Protection\", shieldPanel(\"A Moment to Call for Aid\",\n    `<p><strong>${shieldEscape(recipient.name)}</strong> is about to take damage. An ally can use their Reaction to grant temporary HP before the damage lands.</p>\n    <p>Choose a caster to ask. They decide whether to cast and which slot to spend.</p>`), buttons);\nlet candidate = ordered.find(({source}) => source.document.uuid === selected);\nif (!candidate || !valid()) return;\n\nlet {source, activity} = candidate;\nlet choices = shieldOptions(source, recipient, activity);\nif (!choices.length) return;\nlet available = () => valid() && shieldOptions(source, recipient, activity).length > 0;\nlet casterSession = prompts.promptSession(source.actor, available);\nlet pickedCast = await prompts.ask(casterSession, {\n    title: \"Shielding Word - Cast or Decline\",\n    content: shieldPanel(\"Speak the Warding Word\", `<p><strong>${shieldEscape(recipient.name)}</strong> requests your protection.</p><p>Each extra slot level adds 30 feet of range or 5 temporary HP. Confirm to spend the spell slot and your Reaction.</p>`),\n    inputs: [[\"selectOption\", [{label: \"Cast with\", name: \"shieldCast\", options: {options: choices.map(choice => ({\n        value: choice.key, label: `Level ${choice.level}${choice.slotType === \"pact\" ? \" Pact\" : \"\"} | ${choice.range} ft. | ${choice.tempHP} temporary HP`\n    }))}}]]],\n    buttons: \"okCancel\"\n});\nif (!pickedCast?.buttons || !available()) return;\nlet choice = shieldOptions(source, recipient, activity).find(option => option.key === pickedCast.shieldCast);\nif (!choice) return;\n\nlet oldPool = recipient.actor.system.attributes.hp.temp ?? 0;\nlet keepPool = false;\nif (oldPool > 0) {\n    let pick = await prompts.buttons(recipientSession, \"Shielding Word - Temporary HP\", shieldPanel(\"Choose Your Protection\",\n        `<p><strong>${shieldEscape(source.name)}</strong> agreed to cast. You have <strong>${oldPool} temporary HP</strong> and the spell offers <strong>${choice.tempHP} temporary HP</strong> until the start of your next turn.</p>\n        <p>Choose the pool you want to absorb this damage.</p>`),\n        [[`Keep ${oldPool} Temporary HP`, \"keep\"], [`Take ${choice.tempHP} from Shielding Word`, \"shield\"]]);\n    keepPool = pick !== \"shield\";\n}\nif (!valid() || (recipient.actor.system.attributes.hp.temp ?? 0) !== oldPool ||\n    !shieldOptions(source, recipient, activity).some(option => option.key === choice.key)) return;\ntry {\n    await reactionApi.reactionCasts.castReaction(activity, recipient, choice.slotKey, {shieldingWordRequest: {\n        sourceUuid: source.document.uuid, recipientUuid: recipient.document.uuid,\n        key: choice.key, slotKey: choice.slotKey, rangeLevels: choice.rangeLevels, oldPool, keepPool\n    }});\n} finally {\n    let hp = recipient.actor.system.attributes.hp;\n    if (hp.temp !== oldPool) {\n        let absorbed = Math.min(hp.temp, ditem.healingAdjustedTotalDamage);\n        let grantedByDamage = (ditem.damageDetail ?? []).filter(entry => entry.type === \"temphp\")\n            .reduce((total, entry) => total + entry.value, 0);\n        ditem.oldTempHP = hp.temp;\n        ditem.oldHP = hp.value;\n        ditem.newTempHP = Math.floor(Math.max(0, hp.temp - absorbed, grantedByDamage));\n        ditem.tempDamage = hp.temp - ditem.newTempHP;\n        ditem.hpDamage = Math.min(hp.value, ditem.healingAdjustedTotalDamage - absorbed);\n        ditem.newHP = hp.value - ditem.hpDamage;\n    }\n}\n"
+        },
+        {
+          "name": "Validate Requested Slot and Range",
+          "type": "midi-item",
+          "pass": "preTargeting",
+          "priority": 20,
+          "macro": "let shieldIdentifier = \"shieldingWord\";\nlet shieldActivityId = \"healShieldWordII\";\nlet shieldPoolPath = \"flags.chris-premades.shieldingWordPool\";\nlet shieldEscape = value => foundry.utils.escapeHTML(String(value ?? \"\"));\n\nfunction shieldPanel(title, body) {\n    return `<style>\n        .application:has(.shielding-word-dialog){width:min(480px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n        .application:has(.shielding-word-dialog) .window-content{overflow:auto;min-width:0}\n        .application:has(.shielding-word-dialog) :is(label,p,button,.form-group,.row-display,select){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n        .application:has(.shielding-word-dialog) button.form-button{height:auto;min-height:40px;padding:9px}\n    </style><section class=\"shielding-word-dialog\" style=\"padding:19px;border:1px solid #75cbdc;border-radius:14px;background:radial-gradient(ellipse at top right,#245c72,#193449 58%,#131e31);color:#e8f6fa;line-height:1.5\">\n        <h2 style=\"color:#a0e8f3;border:0;margin:0 0 10px\">${title}</h2>${body}</section>`;\n}\n\nfunction shieldOwner(token) {\n    let sceneId = token.document.parent.id;\n    let owner = game.users.get(socketUtils.firstOwner(token.actor, true));\n    if (owner?.active && (!owner.viewedScene || owner.viewedScene === sceneId)) return owner;\n    let gm = game.users.get(socketUtils.gmID());\n    if (gm?.active && (!gm.viewedScene || gm.viewedScene === sceneId)) return gm;\n}\n\nfunction shieldDistance(source, recipient) {\n    if (source.document.uuid === recipient.document.uuid) return 0;\n    return tokenUtils.getDistance(source, recipient);\n}\n\nfunction shieldAllied(source, recipient) {\n    if (source.document.uuid === recipient.document.uuid) return true;\n    let disposition = recipient.document.disposition;\n    return (disposition === CONST.TOKEN_DISPOSITIONS.FRIENDLY || disposition === CONST.TOKEN_DISPOSITIONS.HOSTILE)\n        && source.document.disposition === disposition;\n}\n\nfunction shieldOptions(source, recipient, activity) {\n    let actor = source.actor;\n    let spell = activity.item;\n    if (source.document.parent !== recipient.document.parent || !shieldAllied(source, recipient)) return [];\n    if (MidiQOL.checkIncapacitated(actor, false, false) || actorUtils.hasUsedReaction(actor) || !activityUtils.canUse(activity)) return [];\n    let method = CONFIG.DND5E.spellcasting[spell.system.method];\n    if (actor.type === \"character\" && method?.prepares && spell.system.prepared === 0) return [];\n    let distance = shieldDistance(source, recipient);\n    if (!Number.isFinite(distance) || distance < 0) return [];\n    let cover = MidiQOL.configSettings().optionalRules.coverCalculation;\n    if (source !== recipient && cover && cover !== \"none\" && !activity.midiProperties.ignoreFullCover) {\n        if (recipient.actor.statuses.has(\"coverTotal\")) return [];\n        if (cover !== \"dnd5eStatus\" && MidiQOL.computeCoverBonus(source, recipient, activity) === Infinity) return [];\n    }\n    let options = [];\n    for (let [slotKey, slot] of Object.entries(actor.system.spells ?? {})) {\n        let level = Number(slot.level);\n        if (!slot.type || !(slot.value > 0) || !Number.isInteger(level) || level < 2 || level > 9) continue;\n        if (spell.system.method !== slot.type && (method?.exclusive?.spells || CONFIG.DND5E.spellcasting[slot.type]?.exclusive?.slots)) continue;\n        for (let rangeLevels = 0; rangeLevels <= level - 2; rangeLevels++) {\n            let range = 30 + 30 * rangeLevels;\n            if (distance > range) continue;\n            let tempHP = 15 + 5 * (level - 2 - rangeLevels);\n            options.push({key: `${slotKey}:${rangeLevels}`, slotKey, level, rangeLevels, range, tempHP, slotType: slot.type});\n        }\n    }\n    return options.sort((a, b) => a.level - b.level || a.rangeLevels - b.rangeLevels || a.slotKey.localeCompare(b.slotKey));\n}\n\nlet request = config.workflow?.workflowOptions?.shieldingWordRequest;\nif (!request) return true;\nlet source = fromUuidSync(request.sourceUuid)?.object;\nlet recipient = fromUuidSync(request.recipientUuid)?.object;\nif (!source || source.actor?.uuid !== activity.actor.uuid || !recipient?.actor || recipient.actor.statuses.has(\"dead\")) return true;\nlet choice = shieldOptions(source, recipient, activity).find(option => option.key === request.key);\nif (!choice || config.spell?.slot !== choice.slotKey || request.slotKey !== choice.slotKey || request.rangeLevels !== choice.rangeLevels) {\n    ui.notifications.warn(\"Shielding Word is no longer available at the chosen slot or range.\");\n    return true;\n}\n"
+        },
+        {
+          "name": "Grant and Track the Shield",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 20,
+          "macro": "let shieldEffectMacros = [{\"name\":\"Expire Shielding Word's Temporary HP\",\"type\":\"effect\",\"pass\":\"deleted\",\"priority\":20,\"macro\":\"let ward = trigger.target;\\nlet recipient = ward.parent;\\nlet pool = recipient.flags[\\\"chris-premades\\\"]?.shieldingWordPool;\\nif (pool?.id !== ward.id) return;\\nlet changes = {\\\"flags.chris-premades.-=shieldingWordPool\\\": null};\\nlet current = recipient.system.attributes.hp.temp;\\nif (!pool.displaced && current > 0 && current === pool.remaining) changes[\\\"system.attributes.hp.temp\\\"] = 0;\\nawait genericUtils.update(recipient, changes);\\n\"}];\nlet shieldIdentifier = \"shieldingWord\";\nlet shieldActivityId = \"healShieldWordII\";\nlet shieldPoolPath = \"flags.chris-premades.shieldingWordPool\";\nlet shieldEscape = value => foundry.utils.escapeHTML(String(value ?? \"\"));\n\nfunction shieldPanel(title, body) {\n    return `<style>\n        .application:has(.shielding-word-dialog){width:min(480px,calc(100vw - 32px))!important;min-width:0!important;max-height:90vh}\n        .application:has(.shielding-word-dialog) .window-content{overflow:auto;min-width:0}\n        .application:has(.shielding-word-dialog) :is(label,p,button,.form-group,.row-display,select){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n        .application:has(.shielding-word-dialog) button.form-button{height:auto;min-height:40px;padding:9px}\n    </style><section class=\"shielding-word-dialog\" style=\"padding:19px;border:1px solid #75cbdc;border-radius:14px;background:radial-gradient(ellipse at top right,#245c72,#193449 58%,#131e31);color:#e8f6fa;line-height:1.5\">\n        <h2 style=\"color:#a0e8f3;border:0;margin:0 0 10px\">${title}</h2>${body}</section>`;\n}\n\nfunction shieldOwner(token) {\n    let sceneId = token.document.parent.id;\n    let owner = game.users.get(socketUtils.firstOwner(token.actor, true));\n    if (owner?.active && (!owner.viewedScene || owner.viewedScene === sceneId)) return owner;\n    let gm = game.users.get(socketUtils.gmID());\n    if (gm?.active && (!gm.viewedScene || gm.viewedScene === sceneId)) return gm;\n}\n\nfunction shieldDistance(source, recipient) {\n    if (source.document.uuid === recipient.document.uuid) return 0;\n    return tokenUtils.getDistance(source, recipient);\n}\n\nfunction shieldAllied(source, recipient) {\n    if (source.document.uuid === recipient.document.uuid) return true;\n    let disposition = recipient.document.disposition;\n    return (disposition === CONST.TOKEN_DISPOSITIONS.FRIENDLY || disposition === CONST.TOKEN_DISPOSITIONS.HOSTILE)\n        && source.document.disposition === disposition;\n}\n\nfunction shieldOptions(source, recipient, activity) {\n    let actor = source.actor;\n    let spell = activity.item;\n    if (source.document.parent !== recipient.document.parent || !shieldAllied(source, recipient)) return [];\n    if (MidiQOL.checkIncapacitated(actor, false, false) || actorUtils.hasUsedReaction(actor) || !activityUtils.canUse(activity)) return [];\n    let method = CONFIG.DND5E.spellcasting[spell.system.method];\n    if (actor.type === \"character\" && method?.prepares && spell.system.prepared === 0) return [];\n    let distance = shieldDistance(source, recipient);\n    if (!Number.isFinite(distance) || distance < 0) return [];\n    let cover = MidiQOL.configSettings().optionalRules.coverCalculation;\n    if (source !== recipient && cover && cover !== \"none\" && !activity.midiProperties.ignoreFullCover) {\n        if (recipient.actor.statuses.has(\"coverTotal\")) return [];\n        if (cover !== \"dnd5eStatus\" && MidiQOL.computeCoverBonus(source, recipient, activity) === Infinity) return [];\n    }\n    let options = [];\n    for (let [slotKey, slot] of Object.entries(actor.system.spells ?? {})) {\n        let level = Number(slot.level);\n        if (!slot.type || !(slot.value > 0) || !Number.isInteger(level) || level < 2 || level > 9) continue;\n        if (spell.system.method !== slot.type && (method?.exclusive?.spells || CONFIG.DND5E.spellcasting[slot.type]?.exclusive?.slots)) continue;\n        for (let rangeLevels = 0; rangeLevels <= level - 2; rangeLevels++) {\n            let range = 30 + 30 * rangeLevels;\n            if (distance > range) continue;\n            let tempHP = 15 + 5 * (level - 2 - rangeLevels);\n            options.push({key: `${slotKey}:${rangeLevels}`, slotKey, level, rangeLevels, range, tempHP, slotType: slot.type});\n        }\n    }\n    return options.sort((a, b) => a.level - b.level || a.rangeLevels - b.rangeLevels || a.slotKey.localeCompare(b.slotKey));\n}\n\nlet request = workflow.workflowOptions?.shieldingWordRequest;\nlet recipient = workflow.targets.first();\nif (!request || workflow.aborted || workflow.targets.size !== 1 || recipient?.document.uuid !== request.recipientUuid) return;\nlet source = fromUuidSync(request.sourceUuid)?.object;\nif (!source || source.actor?.uuid !== workflow.actor.uuid) return;\nlet level = workflowUtils.getCastLevel(workflow);\nlet rangeLevels = request.rangeLevels;\nif (!Number.isInteger(rangeLevels) || rangeLevels < 0 || rangeLevels > level - 2) return;\nlet distance = shieldDistance(source, recipient);\nif (!Number.isFinite(distance) || distance < 0 || distance > 30 + 30 * rangeLevels) return;\n\nlet recipientActor = recipient.actor;\nlet amount = 15 + 5 * (level - 2 - rangeLevels);\nif (request.keepPool || (recipientActor.system.attributes.hp.temp ?? 0) !== request.oldPool) return;\n\nlet earlier = recipientActor.effects.filter(effect => effect.flags[\"chris-premades\"]?.info?.identifier === \"shieldingWordWard\");\nlet id = foundry.utils.randomID();\nlet combat = game.combat;\nlet inCombat = combat?.started && combat.getCombatantsByActor(recipientActor).length > 0;\nlet [ward] = await genericUtils.createEmbeddedDocuments(recipientActor, \"ActiveEffect\", [{\n    _id: id, name: workflow.item.name, img: workflow.item.img, origin: workflow.item.uuid,\n    description: `<p>${amount} temporary hit points until the start of this creature's next turn.</p>`, transfer: false,\n    duration: inCombat ? {startRound: combat.round, startTurn: combat.turn} : {seconds: CONFIG.time.roundTime, startTime: game.time.worldTime},\n    changes: [{key: \"flags.dae.onUpdateTarget\", mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, priority: 20,\n        value: [workflow.item.uuid, recipient.document.uuid, source.document.uuid, workflow.actor.uuid,\n            \"shieldingWordPool\", \"ItemMacro\", \"system.attributes.hp.temp\", `shieldEffectId=${id}`].join(\",\")}],\n    flags: {\n        dae: {specialDuration: inCombat ? [\"turnStart\", \"combatEnd\"] : []},\n        \"chris-premades\": {info: {identifier: \"shieldingWordWard\"}, embeddedMacros: shieldEffectMacros}\n    }\n}], {keepId: true});\nif (!ward) return;\ntry {\n    await genericUtils.update(recipientActor, {\n        \"system.attributes.hp.temp\": amount,\n        [shieldPoolPath]: {id: ward.id, remaining: amount, displaced: false}\n    });\n} catch (error) {\n    await genericUtils.remove(ward);\n    throw error;\n}\nif (earlier.length) await genericUtils.deleteEmbeddedDocuments(recipientActor, \"ActiveEffect\", earlier.map(effect => effect.id));\n\nif (!itemUtils.getConfig(workflow.item, \"playAnimation\") || !animationUtils.sequencerCheck()) return;\nlet file = String(itemUtils.getConfig(workflow.item, \"shieldAnimation\") ?? \"\").trim();\nif (!file) return;\ntry {\n    if (file.startsWith(\"jb2a.\") && !Sequencer.Database.entryExists(file)) {\n        console.warn(\"Shielding Word animation unavailable:\", file);\n        return;\n    }\n    new Sequence().effect().file(file).atLocation(recipient).scaleToObject(1.45).tieToDocuments([recipient.document, ward])\n        .play().catch(error => console.warn(\"Shielding Word animation\", error));\n} catch (error) {\n    console.warn(\"Shielding Word animation\", error);\n}\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/equipment/shield/kite-wooden-oak-glow.webp",
+  "folder": "a8ac1467bc3c1f42",
+  "_id": "tZcLreK4TZcrx9UC",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!tZcLreK4TZcrx9UC"
+}

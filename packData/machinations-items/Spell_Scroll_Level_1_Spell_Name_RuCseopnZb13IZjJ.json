@@ -1,0 +1,120 @@
+{
+  "_id": "RuCseopnZb13IZjJ",
+  "name": "Spell Scroll (Level 1)(Spell Name)",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "993ac9fbf3d5ed5f": {
+        "_id": "993ac9fbf3d5ed5f",
+        "name": "Choose Inscribed Spell",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "spell-scroll-level-1",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "scroll",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "spellScrollLevel1SpellName",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonSpellScrollLevel1SpellName"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Choose Inscribed Spell",
+        "seconds": 0,
+        "noSpend": true,
+        "special": "inscribe",
+        "level": 1,
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/sundries/scrolls/scroll-symbol-eye-brown.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 13200000,
+  "effects": [],
+  "_key": "!items!RuCseopnZb13IZjJ"
+}

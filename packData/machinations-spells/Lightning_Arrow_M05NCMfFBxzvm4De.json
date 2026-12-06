@@ -1,0 +1,520 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "lightArrowCast01": {
+        "_id": "lightArrowCast01",
+        "name": "Cast Lightning Arrow",
+        "type": "utility",
+        "description": {},
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": true,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {},
+        "midiProperties": {
+          "confirmTargets": "never",
+          "autoCEEffects": "none",
+          "ignoreFullCover": true,
+          "automationOnly": false,
+          "magicDamage": true,
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false
+        },
+        "sort": 0,
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true
+      },
+      "lightArrowBolt01": {
+        "_id": "lightArrowBolt01",
+        "name": "Lightning Bolt",
+        "type": "damage",
+        "description": {},
+        "activation": {
+          "type": "special",
+          "value": 0,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {},
+        "midiProperties": {
+          "confirmTargets": "never",
+          "autoCEEffects": "none",
+          "ignoreFullCover": true,
+          "automationOnly": true,
+          "magicDamage": true,
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "number": 4,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "lightning"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "mode": "",
+                "number": 1
+              }
+            }
+          ]
+        },
+        "sort": 0,
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        }
+      },
+      "lightArrowBurst1": {
+        "_id": "lightArrowBurst1",
+        "name": "Lightning Burst",
+        "type": "save",
+        "description": {},
+        "activation": {
+          "type": "special",
+          "value": 0,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {},
+        "midiProperties": {
+          "confirmTargets": "never",
+          "autoCEEffects": "none",
+          "ignoreFullCover": true,
+          "automationOnly": true,
+          "magicDamage": true,
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "number": 2,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "lightning"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "mode": "",
+                "number": 1
+              }
+            }
+          ]
+        },
+        "sort": 0,
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "lightning-arrow",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "bonus",
+      "value": 1,
+      "condition": "which you take immediately after hitting or missing a target with a ranged attack using a weapon"
+    },
+    "duration": {
+      "value": "",
+      "units": "inst"
+    },
+    "level": 3,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "somatic"
+    ],
+    "range": {
+      "units": "self"
+    },
+    "school": "trs",
+    "target": {
+      "affects": {
+        "count": "",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "prepared": 0
+  },
+  "effects": [],
+  "name": "Lightning Arrow",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "lightningArrow2024",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Offer Lightning Arrow",
+          "type": "midi-actor",
+          "pass": "attackRollComplete",
+          "priority": 1,
+          "macro": "let arrowEscape = value => String(value ?? \"\").replace(/[&<>]/g, character => ({\"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\"})[character]);\nlet arrowPanel = (title, body) => `<style>.application:has(.lightning-arrow-dialog){width:min(530px,calc(100vw - 40px)) !important;min-width:0 !important;max-height:90vh}.application:has(.lightning-arrow-dialog) .window-content{overflow-y:auto}.application:has(.lightning-arrow-dialog) .form-button{height:auto !important;min-height:44px;white-space:normal}</style><section class=\"lightning-arrow-dialog\" style=\"padding:20px;border:1px solid #83bde8;border-radius:14px;background:linear-gradient(140deg,#121c32,#27415b,#20263c);color:#eef6ff;line-height:1.6;overflow-wrap:anywhere\"><div style=\"font-size:10px;letter-spacing:3px;color:#aedbff\">DRAW THE BOW &bull; RELEASE THE STORM</div><h2 style=\"border:0;color:#ffdf8b\">${title}</h2>${body}</section>`;\n\nif (workflow.aborted || workflow.lightningArrowOffered || !workflow.attackRoll || workflow.targets.size !== 1) return;\nif (workflow.activity.attack?.type?.value !== \"ranged\" || workflow.item.type !== \"weapon\") return;\nif (!workflow.token || tokenUtils.checkIncapacitated(workflow.token) || actorUtils.hasUsedBonusAction(workflow.actor)) return;\nif (game.combat?.started && !combatUtils.isOwnTurn(workflow.token)) return;\nif (trigger.entity.system.method === \"spell\") {\n    let slots = workflow.actor.system.spells;\n    let available = Object.entries(slots ?? {}).some(([key, slot]) => slot.value > 0 && (key === \"pact\" ? slot.level >= 3 : /^spell[3-9]$/.test(key)));\n    if (!available) return;\n}\nlet owner = socketUtils.firstOwner(workflow.actor);\nif (!owner?.active) return;\nlet target = workflow.targets.first();\nlet hit = workflow.hitTargets.has(target) || workflow.hitTargetsEC?.has(target);\nif (MidiQOL.configSettings().autoCheckHit === \"none\") {\n    hit = await dialogUtils.buttonDialog(\"Lightning Arrow — Attack Result\", arrowPanel(\"Did the Attack Hit?\", `<p>Confirm the outcome of your attack against <strong>${arrowEscape(target.name)}</strong> before transforming it.</p>`), [[\"Hit\", \"hit\"], [\"Miss\", \"miss\"], [\"Cancel\", \"cancel\"]], {userId: owner.id});\n    if (!hit || hit === \"cancel\") return;\n    hit = hit === \"hit\";\n}\nworkflow.lightningArrowOffered = true;\nlet use = await dialogUtils.confirm(\"Lightning Arrow\", arrowPanel(\"Turn the Shot into Lightning\", `<p>Your attack against <strong>${arrowEscape(target.name)}</strong> ${hit ? (workflow.isCritical ? \"is a <strong>Critical Hit</strong>\" : \"<strong>hits</strong>\") : \"<strong>misses</strong>\"}.</p><p>Spend your <strong>Bonus Action</strong> and a spell slot to replace its damage and effects with Lightning Arrow?</p><p>The direct bolt deals <strong>${hit && workflow.isCritical ? \"8d8\" : \"4d8\"}</strong> Lightning damage at 3rd level${hit ? \"\" : \", halved on this miss\"}. Every creature within 10 feet, <strong>including the original target and nearby allies</strong>, then makes a Dexterity save against the burst.</p><p>The casting window lets you choose a higher-level slot. Cancelling keeps your weapon attack.</p>`), {userId: owner.id});\nif (!use || workflow.aborted || actorUtils.hasUsedBonusAction(workflow.actor) || tokenUtils.checkIncapacitated(workflow.token)) return;\nif (game.combat?.started && !combatUtils.isOwnTurn(workflow.token)) return;\nlet cast = trigger.entity.system.activities.get(\"lightArrowCast01\");\nlet result = await workflowUtils.syntheticActivityRoll(cast, [target], {\n    userId: owner.id, consumeResources: true, consumeUsage: true, spellSlot: true,\n    options: {configureDialog: true, workflowOptions: {lightningArrowTrigger: {attackId: workflow.id, targetUuid: target.document.uuid, hit, critical: hit && workflow.isCritical}}},\n    dialog: {configure: true}\n});\nif (result?.workflowOptions?.lightningArrowResolved !== workflow.id) return;\nworkflow.keepActivityCard = true;\nif (workflow.itemCardUuid) await MidiQOL.Workflow.removeItemCardButtons(workflow.itemCardUuid, {removeAllButtons: true});\nworkflow.aborted = true;\nworkflow.targets.clear();\nworkflow.hitTargets.clear();\nworkflow.hitTargetsEC?.clear();\nreturn true;\n"
+        },
+        {
+          "name": "Validate Before Casting",
+          "type": "midi-item",
+          "pass": "preTargeting",
+          "priority": 1,
+          "macro": "let options = config.midiOptions?.workflowOptions;\nif (activity.id !== \"lightArrowCast01\") {\n    if (options?.lightningArrowHelper) return;\n    ui.notifications.warn(\"Lightning Arrow damage is resolved by the triggering weapon attack.\");\n    return true;\n}\nif (!options?.lightningArrowTrigger) {\n    ui.notifications.warn(\"Make a ranged weapon attack first. Lightning Arrow will offer itself after the hit or miss.\");\n    return true;\n}\nif (!token || actorUtils.hasUsedBonusAction(actor) || tokenUtils.checkIncapacitated(token)) return true;\nif (game.combat?.started && !combatUtils.isOwnTurn(token)) return true;\n"
+        },
+        {
+          "name": "Require Triggering Attack",
+          "type": "midi-item",
+          "pass": "preItemRoll",
+          "priority": 1,
+          "macro": "if (workflow.activity.id !== \"lightArrowCast01\") {\n    if (!workflow.workflowOptions.lightningArrowHelper) {\n        ui.notifications.warn(\"Lightning Arrow damage is resolved by the triggering weapon attack.\");\n        workflow.aborted = true;\n        return true;\n    }\n    return;\n}\nlet pending = workflow.workflowOptions.lightningArrowTrigger;\nif (!pending || !workflow.targets.some(target => target.document.uuid === pending.targetUuid)) {\n    ui.notifications.warn(\"Make a ranged weapon attack first. Lightning Arrow will offer itself after the hit or miss.\");\n    workflow.aborted = true;\n    return true;\n}\nif (tokenUtils.checkIncapacitated(workflow.token) || (game.combat?.started && !combatUtils.isOwnTurn(workflow.token))) {\n    workflow.aborted = true;\n    return true;\n}\n"
+        },
+        {
+          "name": "Center the Lightning Burst",
+          "type": "midi-item",
+          "pass": "preambleComplete",
+          "priority": 1,
+          "macro": "if (workflow.activity.id !== \"lightArrowBurst1\" || !workflow.workflowOptions.lightningArrowHelper) return;\nlet target = (await fromUuid(workflow.workflowOptions.lightningArrowBurstTokenUuid))?.object;\nif (!target) { workflow.aborted = true; return; }\nlet caster = workflow.actor;\nlet document = new Proxy(target.document, {get(source, key) {\n    if (key === \"actor\") return caster;\n    if (key === \"actorId\") return caster.id;\n    let value = Reflect.get(source, key, source);\n    return typeof value === \"function\" ? value.bind(source) : value;\n}});\nworkflow.token = new Proxy(target, {get(source, key) {\n    if (key === \"actor\") return caster;\n    if (key === \"document\") return document;\n    let value = Reflect.get(source, key, source);\n    return typeof value === \"function\" ? value.bind(source) : value;\n}});\n"
+        },
+        {
+          "name": "Resolve Lightning Arrow",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 1,
+          "macro": "if (workflow.aborted || workflow.activity.id !== \"lightArrowCast01\") return;\nlet pending = workflow.workflowOptions.lightningArrowTrigger;\nif (!pending) return;\nworkflow.workflowOptions = {...workflow.workflowOptions, lightningArrowResolved: pending.attackId};\nawait actorUtils.setBonusActionUsed(workflow.actor);\nlet target = (await fromUuid(pending.targetUuid))?.object;\nif (!target) return ui.notifications.warn(\"Lightning Arrow's target is no longer on the scene. Resolve the spell manually.\");\nlet level = Math.max(3, Number(workflow.castData?.castLevel ?? 3));\nlet directDice = level + 1;\nif (pending.critical && pending.hit) directDice *= 2;\nlet direct = workflow.item.system.activities.get(\"lightArrowBolt01\").toObject();\ndirect.damage.parts[0] = {types: [\"lightning\"], custom: {enabled: true, formula: pending.hit ? `${directDice}d8` : `floor((${directDice}d8) / 2)`}, scaling: {mode: \"\"}};\nlet targets = target.document.parent.tokens.filter(document => {\n    if (!document.actor || !document.object || document.actor.system.details?.type?.value === \"object\") return false;\n    if (document.uuid === target.document.uuid) return true;\n    let distance = tokenUtils.getDistance(target, document.object, {wallsBlock: true, checkCover: true});\n    return distance >= 0 && distance <= 10;\n}).map(document => document.object);\nlet options = {workflowOptions: {lightningArrowHelper: true, lightningArrowBurstTokenUuid: target.document.uuid}};\ntry {\n    await workflowUtils.syntheticActivityDataRoll(direct, workflow.item, workflow.actor, [target], {options});\n    if (targets.length) {\n        let burst = workflow.item.system.activities.get(\"lightArrowBurst1\").toObject();\n        burst.damage.parts[0] = {number: level - 1, denomination: 8, bonus: \"\", types: [\"lightning\"], custom: {enabled: false}, scaling: {mode: \"\"}};\n        await workflowUtils.syntheticActivityDataRoll(burst, workflow.item, workflow.actor, targets, {options});\n    }\n} catch (error) {\n    console.error(\"Lightning Arrow resolution failed\", error);\n    ui.notifications.warn(\"Lightning Arrow replaced the weapon attack, but part of its damage needs manual resolution. Check the chat cards before applying missing damage.\");\n}\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/weapons/polearms/spear-ice-crystal-blue.webp",
+  "folder": "7699ff42ee76ebf4",
+  "_id": "M05NCMfFBxzvm4De",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!M05NCMfFBxzvm4De"
+}

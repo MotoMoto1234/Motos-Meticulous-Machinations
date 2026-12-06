@@ -1,0 +1,17 @@
+{
+  "_id": "e659cce28036dee4",
+  "name": "Ranger",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 9000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!e659cce28036dee4"
+}

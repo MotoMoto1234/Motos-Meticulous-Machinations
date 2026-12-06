@@ -1,0 +1,135 @@
+{
+  "_id": "IWTb05QXzNGoIH0S",
+  "name": "Medal of Wit",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "utilityMedOfWitI": {
+        "_id": "utilityMedOfWitI",
+        "name": "Press Medal to Temple",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "medal-of-wit",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "medalOfWit",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonMedalOfWit"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "common": {
+        "activity": "Press Medal to Temple",
+        "seconds": 3600,
+        "changes": [
+          {
+            "key": "flags.midi-qol.advantage.check.int",
+            "value": "1",
+            "mode": 5,
+            "priority": 20
+          },
+          {
+            "key": "flags.midi-qol.advantage.save.int",
+            "value": "1",
+            "mode": 5,
+            "priority": 20
+          }
+        ],
+        "granted": []
+      }
+    }
+  },
+  "img": "icons/commodities/treasure/medal-ribbon-silver-blue.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 700000,
+  "effects": [],
+  "_key": "!items!IWTb05QXzNGoIH0S"
+}

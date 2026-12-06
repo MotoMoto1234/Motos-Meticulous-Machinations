@@ -1,0 +1,269 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "orrosFateCast001": {
+        "type": "utility",
+        "_id": "orrosFateCast001",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "false",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Cast Orros Mark of Fate",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        }
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "orros-mark-of-fate",
+    "source": {
+      "page": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "activation": {
+      "type": "reaction",
+      "value": 1,
+      "condition": "which you take in response to failing a saving throw"
+    },
+    "duration": {
+      "value": "0",
+      "units": "inst"
+    },
+    "level": 3,
+    "materials": {
+      "value": "a small iron shield",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "range": {
+      "units": "self"
+    },
+    "school": "nec",
+    "target": {
+      "affects": {
+        "count": "1",
+        "type": "self",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "prepared": 0
+  },
+  "effects": [],
+  "name": "Orros Mark of Fate",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "spell-class-filter-for-5e": {},
+    "tidy5e-sheet": {},
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "version": "1.3",
+        "rules": "legacy",
+        "identifier": "orrosMarkOfFateCustom",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Fate Redirection Animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "fateAnimation",
+          "label": "Fate Animation (Sequencer key or filepath)",
+          "type": "text",
+          "default": "jb2a.energy_beam.normal.yellow.03",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "fateAnimation": "jb2a.energy_beam.normal.yellow.03"
+      },
+      "embeddedMacros": [
+        {
+          "name": "Offer Fate After Failed Save",
+          "type": "midi-actor",
+          "pass": "targetSavesComplete",
+          "priority": 10,
+          "macro": "let reactionApi = game.modules.get(\"motos-meticulous-machinations\")?.api;\nlet prompts = reactionApi?.prompts;\nif (!prompts) return;\nlet fateId = \"orrosMarkOfFateCustom\";\nlet fateEscape = value => foundry.utils.escapeHTML(String(value));\nlet fatePanel = (title, body) => `<style>\n.application:has(.fate-dialog){width:510px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;max-height:90vh}\n.application:has(.fate-dialog) .window-content{overflow:auto;min-width:0}\n.cpr-dialog:has(.fate-dialog) :is(.form-group,.flex-col,label,p,button){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n.cpr-dialog:has(.fate-dialog) button.form-button{height:auto;min-height:42px;padding:8px;margin:3px 0}\n.cpr-dialog:has(.fate-dialog) .row-display{grid-template-columns:24px minmax(0,1fr)}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]{appearance:none!important;-webkit-appearance:none!important;display:block;position:relative;flex:none;width:18px!important;height:18px!important;min-width:18px;max-width:18px;padding:0!important;margin:0!important;align-self:center;box-sizing:border-box;border:2px solid #777083!important;border-radius:50%;background:#262333!important;box-shadow:none!important;cursor:pointer}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]::before,.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]::after{content:none!important;display:none!important}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]:checked{border-color:#a8e6f3!important;background:radial-gradient(circle,#a8e6f3 0 4px,transparent 4.5px),#262333!important}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]:focus-visible{outline:2px solid #e7c58c;outline-offset:3px}\n\n</style><div class=\"fate-dialog\" style=\"padding:18px;background:linear-gradient(135deg,#211a37,#122b35);border:1px solid #d0b479;border-radius:14px;color:#eee9ff\"><small style=\"letter-spacing:2px;color:#e7c58c\">ORROS MARK OF FATE</small><h2>${title}</h2>${body}</div>`;\nlet phase = workflow.currentAction;\nlet valid = () => !workflow.aborted && workflow.currentAction === phase;\nlet fateAsk = (actor, title, body, choices, session = prompts.promptSession(actor, valid)) =>\n    prompts.buttons(session, title, fatePanel(title, body), choices);\nfunction fateCustom(workflow) {\n    let source = workflow.saveActivity ?? workflow.activity;\n    let scripted = entity => !!(entity?.flags?.[\"chris-premades\"]?.embeddedMacros?.length || Object.keys(entity?.flags?.[\"chris-premades\"]?.macros ?? {}).length || entity?.flags?.[\"midi-qol\"]?.onUseMacroName || entity?.flags?.itemacro?.macro || entity?.macroData?.command);\n    return !!workflow.item.flags?.[\"midi-qol\"]?.isConcentrationCheck || source?.type !== \"save\" || source.id !== workflow.activity.id || !!workflow.otherActivity || !!source.effectConditionText?.trim() || scripted(workflow.item) || scripted(source) || workflow.item.effects.some(effect => scripted(effect) || effect.changes.some(change => /macro|OverTime|ActivityOverTime/i.test(change.key)));\n}\nasync function fateGM(title, body) {\n    let gm = game.users.activeGM;\n    if (!gm?.active) {\n        ui.notifications.warn(\"Orros Mark of Fate needs an active GM to resolve this transfer.\");\n        return;\n    }\n    let session = prompts.promptSession(workflow.actor, valid);\n    session.userId = gm.id;\n    await prompts.buttons(session, title, fatePanel(title, body), [[\"Understood - Resolve Manually\", \"ok\"]]);\n}\n\nlet spell = trigger.entity;\nlet victim = trigger.token;\nif (!victim?.actor || !workflow.failedSaves?.has(victim) || !workflow.saveActivity?.save || actorUtils.hasUsedReaction(victim.actor) || !itemUtils.canUse(spell)) return;\nlet details = workflow.targetSaveDetails?.[victim.document.uuid];\nlet savedRoll = details?.saveRoll;\nif (!savedRoll?.validD20Roll) return;\nlet mode = savedRoll.options.rollMode;\nlet ability = savedRoll.options.midiChosenId ?? details.rollAbilities?.[0];\nlet blindSaves = MidiQOL.configSettings().rollSavesBlind ?? [];\nlet blind = mode === \"blindroll\" || savedRoll.options.mmmAcceptedSaveReactions?.obscure ||\n    (mode !== \"selfroll\" && (blindSaves.includes(\"all\") || blindSaves.includes(ability)));\nworkflow.orrosOffered ??= new Set();\nif (workflow.orrosOffered.has(victim.actor.uuid)) return;\nworkflow.orrosOffered.add(victim.actor.uuid);\nlet candidates = canvas.tokens.placeables.filter(token => token.actor && token.actor.uuid !== victim.actor.uuid && tokenUtils.getDistance(victim, token) <= 30 && tokenUtils.canSee(victim, token));\nif (!candidates.length) return;\n\nlet manual = fateCustom(workflow);\nlet pending = () => valid() && workflow.failedSaves.has(victim) &&\n    !actorUtils.hasUsedReaction(victim.actor) && itemUtils.canUse(spell);\nlet session = prompts.promptSession(victim.actor, pending);\nif (blind) {\n    if (!game.users.activeGM?.active) return;\n    session.userId = game.users.activeGM.id;\n}\nlet activity = spell.system.activities.get(\"orrosFateCast001\");\nlet slotsNow = () => reactionApi.reactionCasts.reactionSlots(activity);\nif (!slotsNow().length) return;\nlet choice = await fateAsk(victim.actor, \"Refuse This Fate?\", `<p>You failed a saving throw against <strong>${fateEscape(workflow.item.name)}</strong>.</p><p>Cast Orros Mark of Fate using your <strong>Reaction and a spell slot</strong> to succeed instead. You still suffer any consequences of a successful save.</p><p>A visible creature within 30 feet receives a separate application and makes its own save with <strong>disadvantage</strong>. A creature already affected can be chosen and receives it a second time.</p>${manual ? \"<p><strong>This source has custom or mixed mechanics.</strong> The GM will resolve the transferred consequences manually; the original save will still become a success.</p>\" : \"\"}`, [[\"Choose a Recipient\", \"yes\"], [\"Accept My Failed Save\", \"no\"]], session);\nif (choice !== \"yes\" || !pending()) return;\nlet reachable = token => token?.actor && !token.document.hidden && token.actor.uuid !== victim.actor.uuid &&\n    token.document.parent.id === victim.document.parent.id && tokenUtils.canSee(victim, token) &&\n    tokenUtils.getDistance(victim, token) >= 0 && tokenUtils.getDistance(victim, token) <= 30;\ncandidates = candidates.filter(reachable);\nif (!candidates.length) return;\nlet selected = await prompts.ask(session, {\n    title: \"Choose Fate's New Bearer\",\n    content: fatePanel(\"Pass the Burden\", \"<p>Select a visible creature within 30 feet. Existing targets remain eligible and receive a separate application.</p>\"),\n    inputs: [[\"radio\", candidates.map((token, index) => {\n        let name = genericUtils.getCPRSetting?.(\"hideNames\") && token.document.disposition <= 0\n            ? game.i18n.localize(\"CHRISPREMADES.UnknownTarget\") + \" (\" + (index + 1) + \")\" : token.name;\n        let cover = tokenUtils.checkCover?.(victim, token, {displayName: true});\n        let distance = tokenUtils.getDistance(victim, token).toFixed(1);\n        let label = fateEscape(name) + (cover ? \" [\" + fateEscape(cover) + \"]\" : \"\") + \" [\" + distance + \" \" + fateEscape(canvas.scene?.grid.units ?? \"ft.\") + \"]\";\n        return {name: token.document.uuid, label, options: {image: token.document.texture?.src}};\n    }), {radioName: \"recipient\", displayAsRows: true}]],\n    requiredRadio: {name: \"recipient\", buttons: [\"true\"]}, buttons: \"okCancel\"\n});\nlet recipient = selected?.buttons && candidates.find(token => token.document.uuid === selected.recipient);\nif (!pending() || !reachable(recipient)) return;\nlet castSlots = slotsNow();\nif (!castSlots.length) return;\nlet slot = await prompts.buttons(session, \"Orros Mark of Fate - Confirm Cast\",\n    fatePanel(\"Seal the Transfer\", \"<p>Confirm to spend your Reaction and the selected casting resource.</p>\"),\n    [...castSlots.map(({label, key}) => [label, key]), [\"Cancel\", \"cancel\"]]);\nif (!pending() || !reachable(recipient) || !slotsNow().some(choice => choice.key === slot)) return;\nlet request = foundry.utils.randomID();\ntry {\n    await reactionApi.reactionCasts.castReaction(activity, victim, slot, {orrosRequest: request});\n    if (victim.actor.flags.world?.orrosReceipt !== request) return;\n    await genericUtils.update(victim.actor, {\"flags.world.-=orrosReceipt\": null});\n} catch (error) {\n    console.error(\"Orros Mark of Fate casting\", error);\n    ui.notifications.warn(\"The reaction cast did not complete. The original saving throw is unchanged.\");\n    return;\n}\nif (!valid()) return;\nworkflow.updateSaveFailSets(victim, true);\nworkflow.fumbleSaves?.delete(victim);\nfor (let entry of workflow.saveDisplayData ?? []) if (entry.id === victim.id) {\n    entry.saveSymbol = \"midi-qol-save-symbol fa-check\";\n    entry.rollTotal = \"Success (Orros)\";\n}\nawait workflow.displaySaves();\nworkflow.orrosTransfers ??= [];\nworkflow.orrosTransfers.push({casterUuid: victim.actor.uuid, casterTokenUuid: victim.document.uuid, recipientUuid: recipient.document.uuid, spellUuid: spell.uuid, manual});\nawait ChatMessage.implementation.create({speaker: ChatMessage.implementation.getSpeaker({actor: victim.actor}),content: `<p><strong>${fateEscape(victim.name)}</strong> uses Orros Mark of Fate: the failed save becomes a success. Successful-save consequences still apply. <strong>${fateEscape(recipient.name)}</strong> receives a separate application after the original effect resolves.</p>`});\n"
+        },
+        {
+          "name": "Resolve Separate Fate Application",
+          "type": "midi-actor",
+          "pass": "targetRollFinished",
+          "priority": 50,
+          "macro": "let reactionApi = game.modules.get(\"motos-meticulous-machinations\")?.api;\nlet prompts = reactionApi?.prompts;\nif (!prompts) return;\nlet fateId = \"orrosMarkOfFateCustom\";\nlet fateEscape = value => foundry.utils.escapeHTML(String(value));\nlet fatePanel = (title, body) => `<style>\n.application:has(.fate-dialog){width:510px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;max-height:90vh}\n.application:has(.fate-dialog) .window-content{overflow:auto;min-width:0}\n.cpr-dialog:has(.fate-dialog) :is(.form-group,.flex-col,label,p,button){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n.cpr-dialog:has(.fate-dialog) button.form-button{height:auto;min-height:42px;padding:8px;margin:3px 0}\n.cpr-dialog:has(.fate-dialog) .row-display{grid-template-columns:24px minmax(0,1fr)}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]{appearance:none!important;-webkit-appearance:none!important;display:block;position:relative;flex:none;width:18px!important;height:18px!important;min-width:18px;max-width:18px;padding:0!important;margin:0!important;align-self:center;box-sizing:border-box;border:2px solid #777083!important;border-radius:50%;background:#262333!important;box-shadow:none!important;cursor:pointer}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]::before,.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]::after{content:none!important;display:none!important}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]:checked{border-color:#a8e6f3!important;background:radial-gradient(circle,#a8e6f3 0 4px,transparent 4.5px),#262333!important}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]:focus-visible{outline:2px solid #e7c58c;outline-offset:3px}\n\n</style><div class=\"fate-dialog\" style=\"padding:18px;background:linear-gradient(135deg,#211a37,#122b35);border:1px solid #d0b479;border-radius:14px;color:#eee9ff\"><small style=\"letter-spacing:2px;color:#e7c58c\">ORROS MARK OF FATE</small><h2>${title}</h2>${body}</div>`;\nlet phase = workflow.currentAction;\nlet valid = () => !workflow.aborted && workflow.currentAction === phase;\nlet fateAsk = (actor, title, body, choices, session = prompts.promptSession(actor, valid)) =>\n    prompts.buttons(session, title, fatePanel(title, body), choices);\nfunction fateCustom(workflow) {\n    let source = workflow.saveActivity ?? workflow.activity;\n    let scripted = entity => !!(entity?.flags?.[\"chris-premades\"]?.embeddedMacros?.length || Object.keys(entity?.flags?.[\"chris-premades\"]?.macros ?? {}).length || entity?.flags?.[\"midi-qol\"]?.onUseMacroName || entity?.flags?.itemacro?.macro || entity?.macroData?.command);\n    return !!workflow.item.flags?.[\"midi-qol\"]?.isConcentrationCheck || source?.type !== \"save\" || source.id !== workflow.activity.id || !!workflow.otherActivity || !!source.effectConditionText?.trim() || scripted(workflow.item) || scripted(source) || workflow.item.effects.some(effect => scripted(effect) || effect.changes.some(change => /macro|OverTime|ActivityOverTime/i.test(change.key)));\n}\nasync function fateGM(title, body) {\n    let gm = game.users.activeGM;\n    if (!gm?.active) {\n        ui.notifications.warn(\"Orros Mark of Fate needs an active GM to resolve this transfer.\");\n        return;\n    }\n    let session = prompts.promptSession(workflow.actor, valid);\n    session.userId = gm.id;\n    await prompts.buttons(session, title, fatePanel(title, body), [[\"Understood - Resolve Manually\", \"ok\"]]);\n}\n\nlet fixedDamageScript=\"let parts = workflow.item.flags.world.orrosFixedDamage;\\nlet rolls = [];\\nfor (let part of parts) rolls.push(await new CONFIG.Dice.DamageRoll(String(part.total), {}, {type: part.type}).evaluate());\\nawait workflow.setDamageRolls(rolls);\\nif (workflow.bonusDamageRolls?.length) await workflow.setBonusDamageRolls([]);\\r\\n\";\nfunction fatePayload(workflow, marker) {\n    let item = workflow.item.toObject();\n    let source = workflow.saveActivity;\n    let activity = source.toObject();\n    let originals = [...(workflow.damageRolls ?? []), ...(workflow.bonusDamageRolls ?? [])];\n    let damage = originals.map(roll => ({total: roll.total, type: roll.options.type}));\n    if (damage.some(part => !Number.isFinite(part.total) || !part.type)) throw new Error(\"Damage types or totals could not be safely recovered.\");\n    if (source.hasDamage && !damage.length) throw new Error(\"The source damage has not been rolled.\");\n    let dc = source.save.dc.value;\n    if (!Number.isFinite(dc)) throw new Error(\"No numeric source save DC.\");\n    let ids = new Set((activity.effects ?? []).map(effect => effect._id));\n    item.effects = item.effects.filter(effect => ids.has(effect._id)).map(effect => {\n        effect.flags ??= {};\n        effect.flags.world = {...effect.flags.world, orrosTransfer: marker};\n        delete effect.flags.dnd5e?.dependentOn;\n        return effect;\n    });\n    item._id = foundry.utils.randomID();\n    item.name += \" — Fate Redirected\";\n    item.flags = {world: {orrosTransfer: marker, orrosFixedDamage: damage},\n        \"chris-premades\": {embeddedMacros: [{name: \"Reuse Original Fate Damage\", type: \"midi-item\", pass: \"damageRollComplete\", priority: 10000, macro: fixedDamageScript}]},\n        autoanimations: {isEnabled: false, isCustomized: false}};\n    item.system.properties = (item.system.properties ?? []).filter(property => ![\"concentration\", \"vocal\", \"somatic\", \"material\"].includes(property));\n    item.system.activation = {type: \"special\", value: 1};\n    item.system.uses = {spent: 0, max: \"\", recovery: []};\n    if (item.type === \"spell\") item.system.level = workflow.castData ? workflowUtils.getCastLevel(workflow) : item.system.level;\n    item.system.target = {affects: {type: \"creature\", count: \"1\"}, template: {}};\n    item.system.range = {units: \"any\"};\n    activity._id = \"fateTransfer0001\";\n    activity.activation = {type: \"special\", value: 1, override: true};\n    activity.consumption = {targets: [], spellSlot: false, scaling: {allowed: false}};\n    activity.target = {affects: {type: \"creature\", count: \"1\", choice: false}, template: {}, override: true, prompt: false};\n    activity.range = {units: \"any\", override: true};\n    activity.save.dc = {calculation: \"\", formula: String(dc)};\n    activity.damage.parts = damage.map(part => ({number: null, denomination: null, bonus: \"\", types: [part.type], custom: {enabled: true, formula: String(part.total)}, scaling: {mode: \"\", number: null, formula: \"\"}}));\n    activity.macroData = {name: \"\", command: \"\"};\n    activity.useConditionText = \"\";\n    activity.effectConditionText = \"\";\n    activity.midiProperties = {confirmTargets: \"never\", magicEffect: workflow.item.type === \"spell\" || source.midiProperties.magicEffect,\n        otherActivityCompatible: false, autoConsume: true, forceDamageDialog: \"false\", triggeredActivityId: \"none\"};\n    activity.flags = {};\n    activity.otherActivityId = \"none\";\n    item.system.activities = {[activity._id]: activity};\n    return item;\n}\n\nif (!workflow.orrosTransfers?.length || workflow.orrosResolved) return;\nworkflow.orrosResolved = true;\nfor (let transfer of workflow.orrosTransfers) {\n    let recipient = (await fromUuid(transfer.recipientUuid))?.object;\n    let caster = await fromUuid(transfer.casterUuid);\n    let spell = await fromUuid(transfer.spellUuid);\n    if (!recipient?.actor || !caster) {\n        await fateGM(\"Fate Transfer Needs Review\", \"<p>The chosen recipient or caster is no longer available. Resolve the pending transfer manually. The caster's successful save remains in effect.</p>\");\n        continue;\n    }\n    let summary = `<p><strong>${fateEscape(caster.name)}</strong> redirected <strong>${fateEscape(workflow.item.name)}</strong> to <strong>${fateEscape(recipient.name)}</strong>.</p><p>The recipient makes its own saving throw with <strong>disadvantage</strong>, using the original DC. If already targeted by the source, this is a <strong>separate second application</strong>.</p>`;\n    if (spell && itemUtils.getConfig(spell, \"playAnimation\") && animationUtils.sequencerCheck()) {\n        try {\n            let casterToken = (await fromUuid(transfer.casterTokenUuid))?.object;\n            let file = itemUtils.getConfig(spell, \"fateAnimation\");\n            if (casterToken && file && (!file.startsWith(\"jb2a.\") || Sequencer.Database.entryExists(file))) {\n                await new Sequence().effect().file(file).atLocation(casterToken).stretchTo(recipient).opacity(0.65).duration(1500).fadeIn(200).fadeOut(400).play();\n            }\n        } catch (error) {console.warn(\"Orros fate animation\", error);}\n    }\n    if (transfer.manual) {\n        await fateGM(\"Custom Fate Transfer — GM Resolution\", summary + \"<p>The source contains custom/mixed mechanics. Resolve the recipient's save and consequences manually. Also check whether the source's custom script already applied failed-save consequences to the original caster; remove those while retaining successful-save consequences.</p>\");\n        continue;\n    }\n    let disadvantage;\n    try {\n        let marker = foundry.utils.randomID();\n        let data = fatePayload(workflow, marker);\n        disadvantage = await effectUtils.createEffect(recipient.actor, {name: \"Orros: Redirected Save\", img: spell?.img ?? workflow.item.img, description: \"\", duration: {seconds: 60}, transfer: false,\n            changes: [{key: \"flags.midi-qol.disadvantage.save.all\", mode: 0, value: `workflow?.item?.flags?.world?.orrosTransfer === \"${marker}\"`, priority: 20}]});\n        if (!disadvantage) throw new Error(\"Could not establish the recipient's disadvantage.\");\n        await fateAsk(recipient.actor, \"Fate Turns Toward You\", summary + \"<p>Your saving throw will follow. Your own defenses and save modifiers apply; advantage can cancel the imposed disadvantage normally.</p>\", [[\"Roll My Redirected Save\", \"ok\"]]);\n        let result = await workflowUtils.syntheticItemDataRoll(data, workflow.actor, [recipient], {\n            killAnim: true,\n            options: {workflowOptions: {noOnUseMacro: true, autoRollDamage: \"always\", autoFastDamage: true}, configureDialog: false},\n            config: {consume: {resources: false, spellSlot: false}, consumeUsage: false}\n        });\n        if (!result || result.aborted) throw new Error(\"The redirected workflow was cancelled or failed.\");\n        let effects = actorUtils.getEffects(recipient.actor).filter(effect => effect.flags.world?.orrosTransfer === marker);\n        for (let effect of effects) await genericUtils.update(effect, {origin: workflow.saveActivity.uuid, \"flags.dae.itemUuid\": workflow.item.uuid});\n        if (workflow.item.system.properties.has(\"concentration\")) {\n            let concentration = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);\n            if (concentration) await effectUtils.addDependent(concentration, effects);\n            else for (let effect of effects) await genericUtils.remove(effect);\n        }\n    } catch (error) {\n        console.error(\"Orros fate transfer\", error);\n        await fateGM(\"Fate Transfer — Check Before Applying Again\", summary + \"<p>The automatic transfer did not finish cleanly. Inspect the chat and recipient before applying anything manually; part of the save, damage, or effects may already have resolved.</p>\");\n    } finally {\n        if (disadvantage && recipient.actor.effects.has(disadvantage.id)) await genericUtils.remove(disadvantage);\n    }\n}\n"
+        },
+        {
+          "name": "Prepare Fate Cast",
+          "type": "midi-item",
+          "pass": "preItemRoll",
+          "priority": 50,
+          "macro": "let reactionApi = game.modules.get(\"motos-meticulous-machinations\")?.api;\nlet prompts = reactionApi?.prompts;\nif (!prompts) return;\nlet fateId = \"orrosMarkOfFateCustom\";\nlet fateEscape = value => foundry.utils.escapeHTML(String(value));\nlet fatePanel = (title, body) => `<style>\n.application:has(.fate-dialog){width:510px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;max-height:90vh}\n.application:has(.fate-dialog) .window-content{overflow:auto;min-width:0}\n.cpr-dialog:has(.fate-dialog) :is(.form-group,.flex-col,label,p,button){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n.cpr-dialog:has(.fate-dialog) button.form-button{height:auto;min-height:42px;padding:8px;margin:3px 0}\n.cpr-dialog:has(.fate-dialog) .row-display{grid-template-columns:24px minmax(0,1fr)}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]{appearance:none!important;-webkit-appearance:none!important;display:block;position:relative;flex:none;width:18px!important;height:18px!important;min-width:18px;max-width:18px;padding:0!important;margin:0!important;align-self:center;box-sizing:border-box;border:2px solid #777083!important;border-radius:50%;background:#262333!important;box-shadow:none!important;cursor:pointer}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]::before,.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]::after{content:none!important;display:none!important}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]:checked{border-color:#a8e6f3!important;background:radial-gradient(circle,#a8e6f3 0 4px,transparent 4.5px),#262333!important}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]:focus-visible{outline:2px solid #e7c58c;outline-offset:3px}\n\n</style><div class=\"fate-dialog\" style=\"padding:18px;background:linear-gradient(135deg,#211a37,#122b35);border:1px solid #d0b479;border-radius:14px;color:#eee9ff\"><small style=\"letter-spacing:2px;color:#e7c58c\">ORROS MARK OF FATE</small><h2>${title}</h2>${body}</div>`;\nlet phase = workflow.currentAction;\nlet valid = () => !workflow.aborted && workflow.currentAction === phase;\nlet fateAsk = (actor, title, body, choices, session = prompts.promptSession(actor, valid)) =>\n    prompts.buttons(session, title, fatePanel(title, body), choices);\nfunction fateCustom(workflow) {\n    let source = workflow.saveActivity ?? workflow.activity;\n    let scripted = entity => !!(entity?.flags?.[\"chris-premades\"]?.embeddedMacros?.length || Object.keys(entity?.flags?.[\"chris-premades\"]?.macros ?? {}).length || entity?.flags?.[\"midi-qol\"]?.onUseMacroName || entity?.flags?.itemacro?.macro || entity?.macroData?.command);\n    return !!workflow.item.flags?.[\"midi-qol\"]?.isConcentrationCheck || source?.type !== \"save\" || source.id !== workflow.activity.id || !!workflow.otherActivity || !!source.effectConditionText?.trim() || scripted(workflow.item) || scripted(source) || workflow.item.effects.some(effect => scripted(effect) || effect.changes.some(change => /macro|OverTime|ActivityOverTime/i.test(change.key)));\n}\nasync function fateGM(title, body) {\n    let gm = game.users.activeGM;\n    if (!gm?.active) {\n        ui.notifications.warn(\"Orros Mark of Fate needs an active GM to resolve this transfer.\");\n        return;\n    }\n    let session = prompts.promptSession(workflow.actor, valid);\n    session.userId = gm.id;\n    await prompts.buttons(session, title, fatePanel(title, body), [[\"Understood - Resolve Manually\", \"ok\"]]);\n}\n\nif (actorUtils.hasUsedReaction(workflow.actor)) {\n    ui.notifications.warn(\"Your Reaction is already spent.\");\n    return true;\n}\nif (workflow.workflowOptions.orrosRequest) return;\nlet choice = await fateAsk(workflow.actor, \"Manual Fate Intervention\", \"<p>This cast was not opened by the automated failed-save prompt. Casting here consumes your Reaction and slot, but the GM must change the failed save to success and resolve a separate application against a visible creature within 30 feet, with disadvantage on its save.</p><p>Use this fallback for standalone or environmental saving throws.</p>\", [[\"Cast — Resolve with the GM\", \"yes\"], [\"Cancel\", \"no\"]]);\nif (choice !== \"yes\") return true;\n"
+        },
+        {
+          "name": "Confirm Fate Cast",
+          "type": "midi-item",
+          "pass": "rollFinished",
+          "priority": 50,
+          "macro": "let reactionApi = game.modules.get(\"motos-meticulous-machinations\")?.api;\nlet prompts = reactionApi?.prompts;\nif (!prompts) return;\nlet fateId = \"orrosMarkOfFateCustom\";\nlet fateEscape = value => foundry.utils.escapeHTML(String(value));\nlet fatePanel = (title, body) => `<style>\n.application:has(.fate-dialog){width:510px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;max-height:90vh}\n.application:has(.fate-dialog) .window-content{overflow:auto;min-width:0}\n.cpr-dialog:has(.fate-dialog) :is(.form-group,.flex-col,label,p,button){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n.cpr-dialog:has(.fate-dialog) button.form-button{height:auto;min-height:42px;padding:8px;margin:3px 0}\n.cpr-dialog:has(.fate-dialog) .row-display{grid-template-columns:24px minmax(0,1fr)}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]{appearance:none!important;-webkit-appearance:none!important;display:block;position:relative;flex:none;width:18px!important;height:18px!important;min-width:18px;max-width:18px;padding:0!important;margin:0!important;align-self:center;box-sizing:border-box;border:2px solid #777083!important;border-radius:50%;background:#262333!important;box-shadow:none!important;cursor:pointer}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]::before,.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]::after{content:none!important;display:none!important}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]:checked{border-color:#a8e6f3!important;background:radial-gradient(circle,#a8e6f3 0 4px,transparent 4.5px),#262333!important}\n.cpr-dialog:has(.fate-dialog) input[type=\"radio\"]:focus-visible{outline:2px solid #e7c58c;outline-offset:3px}\n\n</style><div class=\"fate-dialog\" style=\"padding:18px;background:linear-gradient(135deg,#211a37,#122b35);border:1px solid #d0b479;border-radius:14px;color:#eee9ff\"><small style=\"letter-spacing:2px;color:#e7c58c\">ORROS MARK OF FATE</small><h2>${title}</h2>${body}</div>`;\nlet phase = workflow.currentAction;\nlet valid = () => !workflow.aborted && workflow.currentAction === phase;\nlet fateAsk = (actor, title, body, choices, session = prompts.promptSession(actor, valid)) =>\n    prompts.buttons(session, title, fatePanel(title, body), choices);\nfunction fateCustom(workflow) {\n    let source = workflow.saveActivity ?? workflow.activity;\n    let scripted = entity => !!(entity?.flags?.[\"chris-premades\"]?.embeddedMacros?.length || Object.keys(entity?.flags?.[\"chris-premades\"]?.macros ?? {}).length || entity?.flags?.[\"midi-qol\"]?.onUseMacroName || entity?.flags?.itemacro?.macro || entity?.macroData?.command);\n    return !!workflow.item.flags?.[\"midi-qol\"]?.isConcentrationCheck || source?.type !== \"save\" || source.id !== workflow.activity.id || !!workflow.otherActivity || !!source.effectConditionText?.trim() || scripted(workflow.item) || scripted(source) || workflow.item.effects.some(effect => scripted(effect) || effect.changes.some(change => /macro|OverTime|ActivityOverTime/i.test(change.key)));\n}\nasync function fateGM(title, body) {\n    let gm = game.users.activeGM;\n    if (!gm?.active) {\n        ui.notifications.warn(\"Orros Mark of Fate needs an active GM to resolve this transfer.\");\n        return;\n    }\n    let session = prompts.promptSession(workflow.actor, valid);\n    session.userId = gm.id;\n    await prompts.buttons(session, title, fatePanel(title, body), [[\"Understood - Resolve Manually\", \"ok\"]]);\n}\n\nif (workflow.aborted) return;\nif (!actorUtils.hasUsedReaction(workflow.actor)) await actorUtils.setReactionUsed(workflow.actor);\nlet request = workflow.workflowOptions.orrosRequest;\nif (request) await genericUtils.update(workflow.actor, {\"flags.world.orrosReceipt\": request});\nelse await fateGM(\"Orros Mark of Fate — Manual Cast\", `<p>${fateEscape(workflow.actor.name)} cast the spell using its manual fallback. Change the triggering failed save to success, retaining successful-save consequences. Choose a visible creature within 30 feet; resolve a separate application with disadvantage on its save.</p>`);\n"
+        }
+      ]
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "7699ff42ee76ebf4",
+  "_id": "hMIhf5tRHOPKOYYD",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!hMIhf5tRHOPKOYYD"
+}

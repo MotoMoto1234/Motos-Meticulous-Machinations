@@ -1,0 +1,151 @@
+{
+  "_id": "SgcL3QduFID7cnp3",
+  "name": "Painted Indigo Stone",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "utilityPaiIndSto": {
+        "_id": "utilityPaiIndSto",
+        "name": "Activate Indigo Stone",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": [
+          {
+            "_id": "9738f244f7e1b8be"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "painted-indigo-stone",
+    "source": {
+      "rules": "2014"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "paintedIndigoStone",
+        "version": "1.3",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUncommonPaintedIndigoStone"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "paintedStone": "indigo"
+    }
+  },
+  "img": "icons/commodities/gems/gem-fragments-pink.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 86900000,
+  "effects": [
+    {
+      "_id": "9738f244f7e1b8be",
+      "name": "Painted Indigo Stone",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [],
+      "statuses": [
+        "invisible"
+      ],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "uncommonKind": "paintedStone",
+          "stone": "indigo"
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [
+            "1Attack",
+            "1Spell"
+          ]
+        }
+      },
+      "_key": "!items.effects!SgcL3QduFID7cnp3.9738f244f7e1b8be"
+    }
+  ],
+  "_key": "!items!SgcL3QduFID7cnp3"
+}

@@ -1,0 +1,128 @@
+{
+  "_id": "BbqtEdTeAT4o5XFB",
+  "name": "Grandma's Turnip Soup",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "CoSjiPRv6hEJnMiL": {
+        "_id": "CoSjiPRv6hEJnMiL",
+        "name": "Eat During Short Rest",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "1d4",
+          "name": ""
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "grandmas-turnip-soup",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "grandmasTurnipSoup",
+        "version": "1.3",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCommonGrandmasTurnipSoup"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmEatDuringShortRest": "CoSjiPRv6hEJnMiL"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "soupActivity": "CoSjiPRv6hEJnMiL"
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 9500000,
+  "effects": [],
+  "_key": "!items!BbqtEdTeAT4o5XFB"
+}

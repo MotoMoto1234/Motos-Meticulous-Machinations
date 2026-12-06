@@ -1,0 +1,64 @@
+{
+  "_id": "mmmSandWall00001",
+  "name": "Sand Structure",
+  "type": "npc",
+  "img": "icons/environment/settlement/fence-stone-brick.webp",
+  "folder": null,
+  "flags": {},
+  "effects": [],
+  "items": [],
+  "system": {
+    "identifier": "sand-structure",
+    "details": {
+      "type": {
+        "value": "custom",
+        "custom": "Structure"
+      },
+      "cr": 0,
+      "biography": {
+        "value": "",
+        "public": ""
+      }
+    },
+    "attributes": {
+      "ac": {
+        "calc": "flat",
+        "flat": 13
+      },
+      "hp": {
+        "value": 10,
+        "max": 10,
+        "temp": 0,
+        "formula": "10"
+      },
+      "movement": {
+        "walk": 0,
+        "units": "ft"
+      }
+    },
+    "traits": {
+      "size": "med"
+    },
+    "source": {
+      "rules": "2024"
+    }
+  },
+  "prototypeToken": {
+    "name": "Sand Structure",
+    "actorLink": false,
+    "width": 1,
+    "height": 0.2,
+    "disposition": 1,
+    "texture": {
+      "src": "icons/environment/settlement/fence-stone-brick.webp",
+      "fit": "fill"
+    },
+    "sight": {
+      "enabled": false
+    },
+    "bar1": {
+      "attribute": "attributes.hp"
+    }
+  },
+  "_key": "!actors!mmmSandWall00001"
+}

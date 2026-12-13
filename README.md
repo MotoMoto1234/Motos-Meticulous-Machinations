@@ -6,17 +6,51 @@
 
 [![Buy me a coffee on Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/motomoto0295)
 
+[V13 wiki](wiki/Home.md) · [Browse all eight packs](wiki/Catalog.md) · [First automation](wiki/Getting-Started.md) · [FAQ](FAQ.md) · [Report an issue](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues)
+
+Moto’s Meticulous Machinations (MMM) adds D&D 5e automations to the items, spells, and features already on your actors. Choose a Machinations entry in the **Cauldron of Plentiful Resources (CPR) Medkit**. Midi-QOL handles the rolls, and MMM brings decisions to the people who can make them.
+
+For example, a fighter misses a saving throw by one. The fighter’s player can ask for **Bend Luck**. The sorcerer sees the request and decides whether to spend a Reaction and a Sorcery Point. You can also choose smites after a hit, track a permanent companion across scenes, or let the GM review a failed Concentration save.
+
 > [!IMPORTANT]
 > **My release-testing pledge**  
 > I test every build in my live Foundry games before releasing it. Hotfixes are the only exception. This pledge applies to all of my Foundry modules.
 
-Moto’s Meticulous Machinations (MMM) is a library of Foundry VTT automations for D&D 5e. Apply them to the items, spells, and features on your actors through the Cauldron of Plentiful Resources (CPR) Medkit.
+## Start here
+
+| I want to… | Open |
+| --- | --- |
+| Set up a world and try one automation | [First session walkthrough](wiki/Getting-Started.md) |
+| Check whether a particular item or feature is covered | [Catalog by compendium and folder](wiki/Catalog.md) |
+| Play a sorcerer, manage spell choices, or respond to another player | [Metamagic](wiki/Metamagic.md) · [Combat and reactions](wiki/Combat-and-Reactions.md) |
+| Use a magic item, special ammunition, or an item spell | [Items and ammunition](wiki/Items-and-Ammunition.md) |
+| Keep the same companion from one scene to the next | [Permanent companions](wiki/Companions.md) |
+| Choose which table rules, prompts, and visuals to enable | [GM settings](wiki/GM-Settings.md) |
+| Find a missing prompt or fix a Medkit match | [Troubleshooting](wiki/Getting-Started.md#troubleshooting) · [Detailed FAQ](FAQ.md) |
+
+**Already using CPR?** Leave your current pack priorities in place and try MMM on one actor. Save a copy of any hand-edited activities or effects before applying a Medkit. The existing description stays, but the activities and effects are replaced.
 
 ## Compatibility
 
 The supported baseline is Foundry VTT **13.351** and D&D 5e **5.2.5**. MMM also supports D&D 5e **5.3.3**, with compatibility testing still pending.
 
 The initial release was built against CPR **1.5.51**, Midi-QOL **13.0.73**, Dynamic Active Effects **13.0.32**, and Times Up **13.1.9**. SocketLib and libWrapper are also required.
+
+### Required Midi-QOL workflow settings
+
+Open **Midi-QOL → Workflow Settings → Workflow** and set these three options.
+
+| Setting | Required value |
+| --- | --- |
+| **Require targets to be selected** | **Always**, so activities that require a target check for one both in and out of combat. |
+| **Auto check if attack hits target** | Any **Check** option. Choose who sees the result. |
+| **Auto apply damage to target** | **Yes + damage card** or **No + damage card**. |
+
+With **No + damage card**, Walloping Ammunition uses Midi’s confirmed hit. Dispelling, Goading, Paralyzing, Treant, and Ice-Trapping ammunition use Midi’s calculated damage for the target. The GM can apply the card afterward.
+
+### Required setting for item spells
+
+Enable **Display in Spellbook** on each item’s D&D 5e **Cast** activity. This includes Cast activities on temporary grants. Players cast the linked spell from **Spells → Additional Spells** on their character sheet. Reapply the updated item Medkit to pick up this setting on an existing item.
 
 ### Optional integrations
 
@@ -45,7 +79,7 @@ Mislead also requires an **Inaudible** status in the world. See the [FAQ](FAQ.md
    ```
 
 2. Enable **Moto’s Meticulous Machinations** and its dependencies in your D&D 5e world.
-3. In **Cauldron of Plentiful Resources → Compendium Options → Additional Compendiums**, enable the Machinations item packs you want to use.
+3. When a GM opens the world, MMM adds its five automation packs to CPR’s **Additional Compendiums**. To give them first priority, turn on **Configure Settings → Moto’s Meticulous Machinations → Prefer MMM before all others**.
 4. Open an existing actor item, spell, or feature. In its **Medkit**, choose the Machinations entry under **Selected Automation** and click **Apply**. Check **Configuration** for automation-specific settings.
 
 For manual installation, extract the release’s `module.zip` into Foundry’s `Data/modules` directory. Its top-level folder is `motos-meticulous-machinations`.
@@ -54,18 +88,34 @@ See the [FAQ](FAQ.md) for Midi-QOL settings, pack priority, and troubleshooting.
 
 ## Compendiums
 
+The five Medkit sources are **Items**, **Spells**, **Class & Subclass Features**, **Species Traits**, and **Feats**. When a GM opens the world, MMM adds new sources after your existing ones. **Granted Items**, **Monster Bits**, and **Companions** serve different purposes and stay out of automatic registration. The [full catalog](wiki/Catalog.md) lists every document by its Foundry folder, including ammunition variants and companion actors.
+
 | Pack | Contents |
 | --- | --- |
-| **Machinations Items** | Magic items, consumables, and special ammunition |
+| **Machinations Items** | Magic items, potions, consumables, and special ammunition. Try **Prepare Patches** on the Robe of Useful Items. |
 | **Machinations Granted Items** | Editable templates for items created during play. Unknown Elixir uses the stored spell template for its one-use grant. |
-| **Machinations Spells** | Spell automations, including Moonbeam, Wall of Force, and Witch Bolt |
-| **Machinations Class & Subclass Features** | Class features grouped with their subclasses, including Hex Slinger and permanent companion features |
-| **Machinations Species Traits** | Species feature automations, including Arisen traits |
-| **Machinations Feats** | Lucky, Protected, and an optional Cinematic Hero Points tracker |
-| **Monster Bits** | Monster features for use on NPCs |
-| **Machinations Companions** | Drake Companion, Steel Defender, and Otherworldly Steed actor templates |
+| **Machinations Spells** | Spell automations, including Moonbeam, Siphon Time, Tentacle Lash, Wall of Force, and Witch Bolt |
+| **Machinations Class & Subclass Features** | Class features grouped with their subclasses, including the ten 2024 Metamagic options, Hex Slinger, Wild Magic, and Path of the Primal Spirit |
+| **Machinations Species Traits** | Species feature automations, including Arisen traits and the Cyclopian’s Savant of Secrets |
+| **Machinations Feats** | Charger, Lucky, Lightning Caster, Musician, and the Cinematic Hero Points tracker |
+| **Monster Bits** | Individual NPC abilities such as Arcane Aegis, Fear Aura, and Reactive Barrier |
+| **Machinations Companions** | Actor templates including the Drake Companion, Steel Defender, Otherworldly Steed, and Primal Spirit |
 
 Monster Bits entries include their item descriptions. The other item packs are automation templates with blank descriptions. Applying an automation through the CPR Medkit keeps the description from the item already in your world.
+
+## Player choices during combat
+
+- **Metamagic.** Apply the 2024 Metamagic feature and the options the character knows. Open **Metamagic Settings** to choose when you want prompts. Hold **B** by default when starting a spell to skip the opening chooser. Seeking and Empowered Spell have separate prompts. [See all ten options](wiki/Metamagic.md).
+- **Reactions.** The 2024 Counterspell automation can respond to another Counterspell. Selected prompts, including Guardian Coil and Weavebend, can pass to the active GM if the player disconnects or times out. [Check who receives each prompt](wiki/Combat-and-Reactions.md).
+- **Companions.** Bind a world actor once and reuse linked tokens. For the Path of the Primal Spirit, use **Bind Permanent Spirit** on Primal Guardian or Primal Striker before summoning. [Set up a companion](wiki/Companions.md).
+
+## Tools for the GM
+
+Open **Configure Settings → Moto’s Meticulous Machinations**. The [GM settings guide](wiki/GM-Settings.md) covers defaults, dependencies, and interactions with CPR and Midi-QOL.
+
+- **Combat Ammunition Reminder** shows each eligible player their inventory when combat begins. The GM sees participating characters together, with low and empty stacks highlighted.
+- **Review Concentration Loss** lets the GM resolve selected causes of Concentration loss. Set up the corresponding Midi-QOL options first.
+- **Configure Reaction Icons** distinguishes the last Reaction spent from one or several still available. **Configure Weapon Masteries** controls how players see pending Vex targets.
 
 ## Enhanced Dialogs
 
@@ -83,7 +133,7 @@ Use a smite’s cast activity as a fallback after a recent qualifying hit. The f
 
 ## Wild Magic Sorcerer
 
-Apply MMM’s five **Wild Magic** Medkits from **Machinations Class & Subclass Features → Sorcerer → Wild Magic**. The surge feature tracks Sorcerer casts that actually spend a spell slot. For multiclass actors, set the source class on their Sorcerer spells. Use **Ready Advantage** before the roll for Tides of Chaos. Bend Luck asks the roller first, then asks the sorcerer whether to spend their Reaction and a Sorcery Point, and which direction to move the total.
+Apply MMM’s five **Wild Magic** Medkits from **Machinations Class & Subclass Features → Sorcerer → Wild Magic**. The surge feature tracks Sorcerer casts that actually spend a spell slot. For multiclass actors, set the source class on their Sorcerer spells. Use **Ready Advantage** before the roll for Tides of Chaos. Bend Luck asks an allied defender first when subtracting 1d4 could turn an incoming hit into a miss. An allied roller can also request +1d4 when it could rescue a failed attack, save, or ability check. The sorcerer then approves spending their Reaction and one Sorcery Point. Rolls without a known target number, including initiative, can use the manual Bend Luck activity.
 
 The surge Medkit’s **Extended Surge Table** option adds the three house-rule outcomes at 101–112 and makes them available to Tamed Surge. The **97–100** result rolls a d6 for restoration. **Roll the Wild Magic Surge Table** and **Resolve a Surge Result** provide manual entry points.
 
@@ -91,13 +141,15 @@ The **Compendium Pack ID for Surge Summons** and **Compendium Pack ID for Random
 
 ## CPR summon token art
 
-Supported CPR summons with placeholder token art use bundled D&D 5e tokens on future casts. This works with the world actors CPR has already imported. Per-spell Medkit art and custom prototype token art take priority. **CPR Summon Token Art** in the Machinations module settings can restore CPR defaults or prefer JB2A Premium animations. Sequencer resolves animation database entries. Tentacle of the Deeps uses a WebM from the installed JB2A Premium module directly. If a premium animation is unavailable, MMM uses bundled D&D 5e art where a match is available.
+**CPR Summon Token Art** fills placeholder images on future summons, including summons from actors CPR has already imported. Custom Medkit art, prototype token images and randomized token art take priority. The default uses bundled D&D 5e tokens and Foundry icons. Choose **CPR defaults** to leave all artwork to CPR.
+
+Choose **Prefer JB2A animations (Patreon or Free)** to use the installed JB2A edition. You only need one edition. If an animation is missing or fails to load, MMM uses [bundled artwork](defaultTokens.md). Sequencer resolves animation keys. The Patreon tentacle uses its WebM directly.
 
 Invoke Duplicity defaults to a horizontally mirrored copy of the caster’s current token art in either MMM art mode.
 
 ## Optional Bleeding Out rules
 
-**Manage Bleeding Out** is off by default. If you enable it, use the [FAQ](FAQ.md#should-i-turn-off-midi-qols-automatic-0-hp-status) to switch over from your existing 0 HP automation. The FAQ also covers custom Bleeding Out icons and token art.
+**Manage Bleeding Out** is off by default. If you enable it, use the [FAQ](FAQ.md#should-i-turn-off-midi-qols-automatic-0-hp-status) to configure Midi-QOL’s 0 HP settings. The FAQ also covers custom Bleeding Out icons and token art.
 
 ## Optional Cinematic Hero Points
 
@@ -105,10 +157,15 @@ Open **Configure Settings → Moto’s Meticulous Machinations → Configure Her
 
 Enter the name of the feature on your character sheets, or enter its compendium UUID to match copies brought into the world. The module reads the feature’s item uses. To use the included **Cinematic Hero Points** tracker, drag it from **Machinations Feats** onto each character, then click **Use MMM Tracker** in the settings window and save. The tracker starts empty. Set the maximum and remaining uses on the character’s copy to reflect their balance. The GM and players award and spend points manually.
 
-Four more reminders can be enabled individually. The first drop below half HP is tracked once per combat. The saving throw reminder needs a failed save with a known DC in Midi-QOL. The critical-hit reminders cover dealing and taking a critical hit confirmed by Midi-QOL.
+Four more reminders can be enabled individually. The first drop below half HP is tracked once per combat. The saving throw reminder appears when the player can see the save total and DC and the character misses by exactly one. The critical-hit reminders cover dealing and taking a critical hit confirmed by Midi-QOL.
+
+## Help and feedback
+
+If an automation behaves unexpectedly, [open an MMM issue](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues). Include the actor feature, rules year, selected Medkit source, Foundry and module versions, and the steps that reproduce it. For a missing prompt, tell me who made the roll, who owned the character, and who saw the dialog. Please leave private character data and published rules text out of reports.
 
 ## Repository layout
 
+- [The V13 wiki](wiki/Home.md) contains guides and a searchable catalog. [FAQ.md](FAQ.md) covers detailed settings and troubleshooting.
 - `module.json` defines the Foundry module, its dependencies, and its release URLs.
 - `scripts/` contains the module JavaScript.
 - `packs/` contains the Foundry-ready compendiums.

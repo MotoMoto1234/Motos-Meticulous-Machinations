@@ -1,0 +1,42 @@
+# Combat and reactions
+
+[Wiki home](Home.md) · [Catalog](Catalog.md) · [FAQ](../FAQ.md)
+
+## Bend Luck
+
+Apply the **Wild Magic** features from **Machinations Class & Subclass Features → Sorcerer → Wild Magic**. Check that the sorcerer has an available Reaction and Sorcery Point. Place the tokens on the same scene and check their dispositions. For allied assistance both need the same Friendly or Hostile disposition.
+
+| What happened | Who decides first | What the sorcerer can approve |
+| --- | --- | --- |
+| An ally fails an attack, save, or ability check that a d4 could rescue | The ally who rolled | Add 1d4 to the roll |
+| An attack would hit an ally and a d4 could turn it into a miss | The defender | Subtract 1d4 from the attacker’s roll |
+| The target number is unknown, as with initiative | Use the manual Bend Luck activity | Resolve the adjustment at the table |
+
+The player asking for help chooses a sorcerer. For automatic offers the sorcerer must be able to see the creature rolling the d20. On an incoming attack, that means the attacker. The sorcerer decides whether to spend the Reaction and one Sorcery Point. The adjustment can still fall short. A request by itself spends nothing.
+
+## Paladin smites
+
+Apply the MMM automation to **Paladin’s Smite** and to each smite spell the character knows. Make the switch as a set if the actor already has CPR smite automations. A character without the class feature can use the menu through the individual spell automations.
+
+After Midi confirms a qualifying hit, look in the **damage bonus menu**. The choices depend on the hit, remaining resources, and Medkit filters. If the original hit has finished, the spell’s cast activity can resolve a recent qualifying hit with a separate roll. See [smite configuration and exceptions](../README.md#paladin-smites).
+
+## Counterspell
+
+Use the **2024 Counterspell** Medkit from Machinations Spells. If Gambit’s Premades is handling Counterspell, MMM defers to it. To use MMM, disable Gambit’s **Enable Counterspell**, enable Midi’s **Auto check Saves**, and set **Enforce Reactions** to track the participating actors.
+
+In active combat, check for a visible opposing caster within 60 feet. A responding caster can choose an available spell slot, Pact Magic slot, or innate use. Each Counterspell can itself be countered. A successfully interrupted spell gets its actual slot back if it used one.
+
+**Counterspell (Manual Save)** rolls against your chosen target. The table still decides how to interrupt the original action. The optional [free attempt against spell attacks](../FAQ.md#how-do-i-switch-to-mmm-counterspell) is a separate world setting.
+
+## When a player steps away
+
+Guardian Coil, Weavebend, Corrupting Ichor, Marrow Transplant, and Hex Slinger’s **Just Select** support a GM handoff. These prompts use Midi’s **Reaction check timeout**. A zero or unset timeout gives the player 30 seconds.
+
+If the player times out or disconnects, their prompt closes. **GM Fallback** tells the active GM who received the first prompt. The GM can take the time needed to answer. For Weavebend, the remaining decisions stay with that GM.
+
+## When a reaction is missing
+
+1. Verify that the actor actually has the matching MMM automation, a connected owner or GM, and the required resources.
+2. Check whether the roll has reached the relevant step. Smites need a confirmed hit. Automatic Bend Luck needs a result the d4 could change.
+3. Check range, visibility, disposition, and combat state for the feature. Review [Midi-QOL’s reaction settings](../FAQ.md#which-midi-qol-settings-should-i-use) for built-in prompts.
+4. If the character has an extra Reaction, check [Severed Reaction](../FAQ.md#how-does-severed-reaction-track-the-extra-reaction) and [the token indicators](GM-Settings.md#reaction-icons-and-vex).

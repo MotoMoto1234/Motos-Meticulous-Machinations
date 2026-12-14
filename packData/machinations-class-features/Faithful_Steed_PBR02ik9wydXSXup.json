@@ -236,61 +236,26 @@
     "chris-premades": {
       "info": {
         "identifier": "faithfulSteed",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "modern",
         "hasAnimation": false
       },
-      "embeddedMacros": [
-        {
-          "name": "Faithful Steed Controls",
-          "type": "midi-item",
-          "pass": "rollFinished",
-          "priority": 50,
-          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Faithful Steed Controls\", {workflow});"
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmFaithfulSteed"
+          ],
+          "actor": [
+            "mmmFaithfulSteed"
+          ]
         },
-        {
-          "name": "Catch Spell Healing",
-          "type": "midi-actor",
-          "pass": "targetApplyDamage",
-          "priority": 100,
-          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Catch Spell Healing\", {workflow, trigger, ditem});"
-        },
-        {
-          "name": "Share Spell Healing",
-          "type": "midi-actor",
-          "pass": "targetRollFinished",
-          "priority": 50,
-          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Share Spell Healing\", {workflow, trigger});"
-        },
-        {
-          "name": "Synchronize the Steed",
-          "type": "combat",
-          "pass": "turnStart",
-          "priority": 50,
-          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Synchronize the Steed\", {trigger});"
-        },
-        {
-          "name": "End Fell Glare",
-          "type": "combat",
-          "pass": "turnEnd",
-          "priority": 50,
-          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"End Fell Glare\", {trigger});"
-        },
-        {
-          "name": "Clear Fell Glare at Combat End",
-          "type": "combat",
-          "pass": "combatEnd",
-          "priority": 50,
-          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Clear Fell Glare at Combat End\", {trigger});"
-        },
-        {
-          "name": "Recover Form Power",
-          "type": "rest",
-          "pass": "long",
-          "priority": 50,
-          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Recover Form Power\", {actor});"
-        }
-      ]
+        "combat": [
+          "mmmFaithfulSteed"
+        ],
+        "rest": [
+          "mmmFaithfulSteed"
+        ]
+      }
     }
   },
   "img": "icons/environment/creatures/horse-tan.webp",

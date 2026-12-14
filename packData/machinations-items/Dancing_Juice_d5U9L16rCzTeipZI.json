@@ -97,7 +97,7 @@
     "chris-premades": {
       "info": {
         "identifier": "dancingJuice",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -108,69 +108,147 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Coat Melee Weapon",
-        "seconds": 3600,
-        "special": "coat",
-        "granted": [
-          {
-            "activity": {
-              "_id": "c10ddd9e3b940f48",
-              "name": "Trigger on Coated Hit",
-              "type": "save",
-              "activation": {
-                "type": "action",
-                "value": 1,
-                "override": true
-              },
-              "target": {
-                "override": true,
-                "prompt": true,
-                "affects": {
-                  "type": "creature",
-                  "count": "1"
-                }
-              },
-              "range": {
-                "value": 5,
-                "units": "ft",
-                "override": true
-              },
-              "duration": {
-                "units": "inst",
-                "override": true
-              },
-              "consumption": {
-                "spellSlot": false,
-                "targets": []
-              },
-              "effects": [],
-              "save": {
-                "ability": [
-                  "con"
-                ],
-                "dc": {
-                  "calculation": "",
-                  "formula": "12"
-                }
-              }
-            },
-            "rule": {
-              "name": "Trigger on Coated Hit",
-              "save": "con",
-              "dc": 12,
-              "status": "stop",
-              "endOnFail": true
-            }
-          }
-        ]
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 1400000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "7d58e170005a6d57",
+      "name": "Dancing Juice",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [],
+      "flags": {
+        "dae": {
+          "stackable": "multi"
+        },
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmDancingJuiceCoating"
+              ]
+            }
+          }
+        },
+        "motos-meticulous-machinations": {
+          "saveFeature": {
+            "name": "Dancing Juice",
+            "type": "feat",
+            "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+            "system": {
+              "activities": {
+                "c10ddd9e3b940f48": {
+                  "_id": "c10ddd9e3b940f48",
+                  "name": "Trigger on Coated Hit",
+                  "type": "save",
+                  "activation": {
+                    "type": "special",
+                    "override": true
+                  },
+                  "target": {
+                    "override": true,
+                    "prompt": false,
+                    "affects": {
+                      "type": "creature",
+                      "count": "1"
+                    }
+                  },
+                  "range": {
+                    "units": "spec",
+                    "override": true
+                  },
+                  "duration": {
+                    "units": "inst",
+                    "override": true
+                  },
+                  "consumption": {
+                    "spellSlot": false,
+                    "targets": []
+                  },
+                  "effects": [],
+                  "save": {
+                    "ability": [
+                      "con"
+                    ],
+                    "dc": {
+                      "calculation": "",
+                      "formula": "12"
+                    }
+                  }
+                }
+              }
+            },
+            "flags": {
+              "chris-premades": {
+                "macros": {
+                  "midi": {
+                    "item": [
+                      "mmmDancingJuiceSave"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "movementEffect": {
+            "name": "Dancing Juice (Speed 0)",
+            "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+            "type": "base",
+            "transfer": false,
+            "changes": [
+              {
+                "key": "system.attributes.movement.walk",
+                "value": "0",
+                "mode": 5,
+                "priority": 50
+              },
+              {
+                "key": "system.attributes.movement.fly",
+                "value": "0",
+                "mode": 5,
+                "priority": 50
+              },
+              {
+                "key": "system.attributes.movement.swim",
+                "value": "0",
+                "mode": 5,
+                "priority": 50
+              },
+              {
+                "key": "system.attributes.movement.climb",
+                "value": "0",
+                "mode": 5,
+                "priority": 50
+              },
+              {
+                "key": "system.attributes.movement.burrow",
+                "value": "0",
+                "mode": 5,
+                "priority": 50
+              }
+            ],
+            "flags": {
+              "dae": {
+                "specialDuration": [
+                  "turnEnd",
+                  "combatEnd"
+                ],
+                "stackable": "noneNameOnly"
+              }
+            }
+          }
+        }
+      },
+      "_key": "!items.effects!d5U9L16rCzTeipZI.7d58e170005a6d57"
+    }
+  ],
   "_key": "!items!d5U9L16rCzTeipZI"
 }

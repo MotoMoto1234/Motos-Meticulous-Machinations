@@ -144,7 +144,7 @@
     "chris-premades": {
       "info": {
         "identifier": "potionOfGrowth",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -156,14 +156,6 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "drink": true,
-        "seconds": 600,
-        "feedId": "5f5adc16dfeada83",
-        "granted": [],
-        "nativeBenefit": true
-      },
       "growthReplacesCast": "castEnlPotOfGroI"
     }
   },

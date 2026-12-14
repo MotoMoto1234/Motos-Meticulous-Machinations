@@ -154,27 +154,21 @@
       "info": {
         "identifier": "waterElementalSlickFloor",
         "rules": "modern",
-        "version": "1.0"
+        "version": "1.1"
       },
-      "embeddedMacros": [
-        {
-          "name": "Resolve Slick Floor",
-          "type": "midi-item",
-          "pass": "rollFinished",
-          "priority": 50,
-          "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.slickCast(workflow, [{\"name\":\"Enter Slick Floor\",\"type\":\"template\",\"pass\":\"enter\",\"priority\":50,\"macro\":\"await game.modules.get(\\\"motos-meticulous-machinations\\\").api.waterMonsters.slickEntry(trigger);\"},{\"name\":\"Enter Slick Floor\",\"type\":\"template\",\"pass\":\"passedThrough\",\"priority\":50,\"macro\":\"await game.modules.get(\\\"motos-meticulous-machinations\\\").api.waterMonsters.slickEntry(trigger);\"},{\"name\":\"Land on Slick Floor\",\"type\":\"template\",\"pass\":\"stay\",\"priority\":50,\"macro\":\"await game.modules.get(\\\"motos-meticulous-machinations\\\").api.waterMonsters.slickEntry(trigger, true);\"}]);"
-        },
-        {
-          "name": "Recharge Slick Floor",
-          "type": "combat",
-          "pass": "turnStart",
-          "priority": 50,
-          "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.rechargeSlick(trigger);"
-        }
-      ],
       "activityIdentifiers": {
         "slickCast": "SlickFloorCast01",
         "slickSave": "SlickFloorSave01"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmSlickFloor"
+          ]
+        },
+        "combat": [
+          "mmmSlickFloor"
+        ]
       }
     }
   },

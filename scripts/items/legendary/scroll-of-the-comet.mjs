@@ -1,42 +1,28 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {completed, utils} from "../../legendary-consumables.mjs";
+import {sceneFeet} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 let impacts = new WeakMap();
 
-function locateComet(workflow) {
+function locateComet({workflow}) {
     let template = workflow.template;
-    if (workflow.activity.type === "save" && template)
+    if (workflow.activity.type === "save" && template && !impacts.has(workflow))
         impacts.set(workflow, {scene: template.parent, x: template.x, y: template.y});
 }
 
-async function cometCrater(workflow) {
-    if (workflow.aborted || workflow.activity.type !== "save" || completed.has(workflow)) return;
+async function cometCrater({workflow}) {
+    if (workflow.aborted || workflow.activity.type !== "save") return;
+    if (!impacts.has(workflow)) locateComet({workflow});
     let impact = impacts.get(workflow);
-    if (!impact && workflow.template) {
-        locateComet(workflow);
-        impact = impacts.get(workflow);
-    }
     if (!impact) return;
-    completed.add(workflow);
+    impacts.set(workflow, null);
     let {scene, x, y} = impact;
-    await utils().genericUtils.createEmbeddedDocuments(scene, "Region", [
+    await chrisPremades.utils.genericUtils.createEmbeddedDocuments(scene, "Region", [
         {
             name: "Comet Crater · 50 ft deep",
             color: "#806b60",
-            shapes: [{type: "circle", x, y, radius: (500 * scene.grid.size) / scene.grid.distance}]
+            shapes: [{type: "circle", x, y, radius: (sceneFeet(scene, 500) * scene.grid.size) / scene.grid.distance}]
         }
     ]);
-}
-
-export {cometCrater, locateComet};
-
-async function onLocatecomet({workflow}) {
-    return await locateComet(workflow);
-}
-
-async function onCometcrater({workflow}) {
-    return await cometCrater(workflow);
 }
 
 registerItemMacros({
@@ -44,8 +30,8 @@ registerItemMacros({
     name: "Scroll of the Comet",
     midi: {
         item: [
-            {pass: "preambleComplete", priority: 50, macro: onLocatecomet},
-            {pass: "rollFinished", priority: 50, macro: onCometcrater}
+            {pass: "preambleComplete", priority: 50, macro: locateComet},
+            {pass: "rollFinished", priority: 50, macro: cometCrater}
         ]
     }
 });

@@ -1,19 +1,17 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {strikeDamage, applyStrikeType} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function onStrikedamage({workflow, trigger}) {
-    await game.modules.get("motos-meticulous-machinations").api.uncommon.strikeDamage(workflow, trigger.entity);
+    await strikeDamage(workflow, trigger.entity, applyStrikeType);
 }
 
 registerItemMacros({
     identifier: "mmmUncommonLastRitesRum",
     name: "Last Rites Rum",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: checkIntake}
+    ]}
 });
 
 registerItemMacros({

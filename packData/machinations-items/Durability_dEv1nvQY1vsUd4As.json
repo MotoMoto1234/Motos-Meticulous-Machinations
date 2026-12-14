@@ -144,7 +144,7 @@
     "chris-premades": {
       "info": {
         "identifier": "durability",
-        "version": "1.2",
+        "version": "1.4",
         "rules": "modern"
       },
       "macros": {
@@ -155,16 +155,7 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "drink": true,
-        "seconds": 60,
-        "feedId": "utilityDurabilit",
-        "granted": [],
-        "nativeBenefit": true
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
@@ -182,7 +173,7 @@
         {
           "key": "flags.midi-qol.OverTime",
           "mode": 5,
-          "value": "turn=start, label=Durability, rollType=damage, damageRoll=10, damageType=temphp, chatFlavor=You become durable., allowIncapacitated=true, killAnim=true",
+          "value": "turn=start, label=Durability, rollType=damage, damageRoll=10, damageType=temphp, allowIncapacitated=true, killAnim=true",
           "priority": 20
         }
       ],

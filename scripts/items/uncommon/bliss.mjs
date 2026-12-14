@@ -1,7 +1,6 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {change, effect, roll, speedKeys, targetType, tempHP, update, warn} from "../../uncommon-consumables.mjs";
+import {itemUse, roll, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {change, update, speedKeys, targetType, tempHP, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function extendedPreparationBliss(w, p) {
     let {target} = p;
@@ -33,27 +32,22 @@ async function extendedBenefitsBliss(w, p) {
                     )
                 )
         ],
-        flags: {uncommonKind: "bliss"}
+        macros: cleanup, flags: {uncommonKind: "bliss"}
     });
 }
 
-export {extendedBenefitsBliss, extendedPreparationBliss};
-
-export async function endBliss(actor) {
+async function endBliss(actor) {
     let [save] = (await actor.rollSavingThrow({ability: "con", target: 15})) ?? [];
     if (save && save.total < 15)
         await update(actor, {"system.attributes.exhaustion": actor.system.attributes.exhaustion + 1});
 }
 
-export let blissActivities = {preItemRoll: extendedPreparationBliss, rollFinished: extendedBenefitsBliss};
-
 registerItemMacros({
     identifier: "mmmUncommonBliss",
     name: "Bliss",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({preItemRoll: extendedPreparationBliss, rollFinished: extendedBenefitsBliss})
     }
 });
+
+let cleanup = registerEffectEnd("mmmEndBliss", "Bliss", e => endBliss(e.parent));

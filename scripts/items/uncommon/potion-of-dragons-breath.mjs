@@ -1,25 +1,17 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemUse, roll, area, actionType, saveData, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {damagePart} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {grantAction, grantedActivity, moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {
-    actionType,
-    area,
-    damagePart,
-    effect,
-    grantAction,
-    makeFeature,
-    mod,
-    roll,
-    saveData,
-    state,
-    warn
-} from "../../uncommon-consumables.mjs";
+let determineAncestryId = "utilityPotioODBU";
 
 async function extendedPreparationDragonBreath(w, p) {
-    let {item, name} = p;
+    let {item, id} = p;
     let flags = state(item);
 
-    if (name.startsWith("Determine")) {
+    if (id === determineAncestryId) {
         if (!flags.breathType)
             await item.setFlag(mod, "breathType", ancestries[(await roll("1d10", item.name, w.actor)) - 1]);
         ui.notifications.info("Breath type: " + state(item).breathType);
@@ -29,59 +21,45 @@ async function extendedPreparationDragonBreath(w, p) {
 }
 
 async function extendedBenefitsDragonBreath(w, p) {
-    let {item, r} = p,
-        actor = p.target ?? w.actor,
-        mode = r.special,
-        f = state(item);
-    {
-        let [duration, feature, activation] = {
-            dragonBreath: [60, "Exhale Dragon Breath", "special"],
-            silence: [600, "Spit Ink", "bonus"],
-            pumpkin: [60, "Illuminate Creatures in Cone", "special"],
-            glowskin: [28800, "Intensify or Dim Glow", "bonus"],
-            withdraw: [60, "Teleport after Hostile Damage", "reaction"],
-            shifter: [3600, "Take 10 on Charisma Check", "special"]
-        }[mode];
-        let useNative = true;
-        let parent = useNative
-            ? await effect(actor, item, item.name, duration, {flags: {uncommonKind: mode}})
-            : await makeFeature(actor, item, duration, feature, mode, {activity: actionType(activation)});
-        if (parent)
-            for (let shape of ["line", "cone"])
-                await grantAction(
-                    actor,
-                    item,
-                    parent,
-                    "Exhale " + f.breathType + " " + shape,
-                    {
-                        type: "save",
-                        ...actionType("special"),
-                        ...area(shape, shape === "line" ? 30 : 15),
-                        save: saveData("dex", 13),
-                        damage: {onSave: "half", parts: [damagePart("2d10", f.breathType)]}
-                    },
-                    null,
-                    mode
-                );
-    }
+    let {item} = p;
+    let actor = p.target ?? w.actor;
+    let f = state(item);
+    let parent = await effect(actor, item, item.name, 60, {flags: {uncommonKind: "dragonBreath"}});
+    if (parent)
+        for (let shape of ["line", "cone"])
+            await grantAction(
+                actor,
+                item,
+                parent,
+                "Exhale " + f.breathType + " " + shape,
+                {
+                    type: "save",
+                    ...actionType("special"),
+                    ...area(shape, shape === "line" ? 30 : 15),
+                    save: saveData("dex", 13),
+                    damage: {onSave: "half", parts: [damagePart("2d10", f.breathType)]}
+                },
+                "mmmUseDragonBreath"
+            );
 }
 
 let ancestries = ["acid", "lightning", "fire", "lightning", "acid", "fire", "poison", "fire", "cold", "cold"];
-
-export {extendedBenefitsDragonBreath, extendedPreparationDragonBreath};
-
-export let dragonBreathActivities = {
-    preItemRoll: extendedPreparationDragonBreath,
-    rollFinished: extendedBenefitsDragonBreath
-};
 
 registerItemMacros({
     identifier: "mmmUncommonPotionOfDragonsBreath",
     name: "Potion of Dragon's Breath",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({
+            preItemRoll: extendedPreparationDragonBreath,
+            rollFinished: extendedBenefitsDragonBreath
+        })
     }
+});
+
+registerMedkitRule("potionOfDragonsBreathUncommon", ["breathType"]);
+
+registerItemMacros({
+    identifier: "mmmUseDragonBreath",
+    name: "Exhale Dragon Breath",
+    midi: {item: grantedActivity({consume: true})}
 });

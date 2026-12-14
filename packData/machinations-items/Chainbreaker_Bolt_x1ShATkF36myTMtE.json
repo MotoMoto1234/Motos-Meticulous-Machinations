@@ -209,19 +209,12 @@
   "folder": "31e9da14a1a0a8be",
   "flags": {
     "midi-qol": {
-      "onUseMacroName": "[postActiveEffects]ItemMacro"
-    },
-    "dae": {
-      "macro": {
-        "type": "script",
-        "name": "Chainbreaker Bolt",
-        "command": "await game.modules.get(\"motos-meticulous-machinations\").api.legendary.arc(workflow, macroItem);"
-      }
+      "onUseMacroName": "[postActiveEffects]function.CONFIG.MachinationsAmmunition.chainbreaker"
     },
     "chris-premades": {
       "info": {
         "identifier": "chainbreakerBolt",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       }
     }

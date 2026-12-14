@@ -1,30 +1,49 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {checkStock, countBag} from "../../lib/utilities/stock.mjs?mmm=2fbf96c57a942fd1079a";
+import {chat, dice, owned, pick, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {chat, dice, mod, owned, pick, state} from "../shared/consumable-activity.mjs";
+let throws = new WeakMap();
 
-async function prepareCrystals(w, p) {
-    let item = owned(w);
-
-    let contents = state(item).crystals ?? [];
-    let choices = [...new Set(contents)].map((n) => [crystalResults[n - 1] ?? "Black mystery crystal", String(n)]);
-    p.color = Number(await pick(w, "Choose one remaining crystal.", choices));
-    if (!contents.includes(p.color)) return true;
+async function chooseCrystal(context) {
+    if (await checkStock(context)) return true;
+    let {workflow} = context;
+    let item = owned(workflow);
+    let contents = item.flags[moduleId].crystals;
+    if (!contents?.length) return warn("There are no crystals left in this bag.");
+    let choices = [...new Set(contents)].map(n => [crystalResults[n - 1] ?? "Black mystery crystal", String(n)]);
+    let color = Number(await pick(workflow, "Choose one remaining crystal.", choices));
+    if (!contents.includes(color)) return true;
+    throws.set(workflow, {color, quantity: item.system.quantity, spent: item.system.uses.spent});
 }
 
-async function applyCrystals(w, p) {
-    let source = owned(w);
-    let n = p.color,
-        contents = [...(state(source).crystals ?? [])];
-    if (source && contents.includes(n)) {
-        contents.splice(contents.indexOf(n), 1);
-        await source.setFlag(mod, "crystals", contents);
+Hooks.on("dnd5e.activityConsumption", (activity, usage, message, updates) => {
+    let plan = throws.get(usage.workflow);
+    if (!plan || activity.id !== usage.workflow.activity.id) return;
+    let item = owned(usage.workflow);
+    let contents = [...item?.flags[moduleId]?.crystals ?? []];
+    let index = contents.indexOf(plan.color);
+    if (!item || index < 0 || item.system.quantity !== plan.quantity || item.system.uses.spent !== plan.spent) return false;
+    let row = updates.item.find(entry => entry._id === item.id);
+    if (!row && !updates.delete.includes(item.id)) return false;
+    if (row && (row["system.uses.spent"] ?? row.system?.uses?.spent) === undefined) return false;
+    let remaining = row?.["system.quantity"] ?? row?.system?.quantity;
+    if (remaining > 0 && remaining === plan.quantity - 1) {
+        Object.assign(row, countBag(item, {stock: item.flags[moduleId].stockFormula}));
+    } else if (row && plan.spent + 1 < Number(item.system.uses.max)) {
+        contents.splice(index, 1);
+        row["flags." + moduleId + ".crystals"] = contents;
     }
-    if (n === 8)
-        do {
-            n = await dice(w, "1d8");
-        } while (n === 8);
-    await chat(w, crystalResults[n - 1] + " until end of turn.");
+    plan.paid = true;
+});
+
+async function releaseCrystal({workflow}) {
+    let plan = throws.get(workflow);
+    throws.delete(workflow);
+    if (!plan?.paid || workflow.aborted) return;
+    let color = plan.color;
+    while (color === 8) color = await dice(workflow, "1d8");
+    await chat(workflow, crystalResults[color - 1] + " until end of turn.");
 }
 
 let crystalResults = [
@@ -37,17 +56,11 @@ let crystalResults = [
     "White glitter"
 ];
 
-export {applyCrystals, prepareCrystals};
-
-export let crystalsActivities = {preItemRoll: prepareCrystals, rollFinished: applyCrystals};
-
 registerItemMacros({
     identifier: "mmmCommonFirecrackerCrystals",
     name: "Firecracker Crystals",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: chooseCrystal},
+        {pass: "rollFinished", priority: 50, macro: releaseCrystal}
+    ]}
 });

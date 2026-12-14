@@ -1,12 +1,12 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-import {prepareConsumableTrigger} from "../shared/consumable-activity.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function prepare(context) {
     if (!game.users.activeGM || !(await fromUuid("Compendium.motos-meticulous-machinations.machinations-granted-items.Item.MMMFireBreath001"))) {
         ui.notifications.warn("Fire Breath needs an active GM and its Granted Items template.");
         return true;
     }
-    return prepareConsumableTrigger(context);
+    return checkIntake(context);
 }
 
 async function favorite({trigger}) {

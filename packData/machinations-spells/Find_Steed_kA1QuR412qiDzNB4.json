@@ -133,26 +133,10 @@
     "chris-premades": {
       "info": {
         "identifier": "faithfulSteedSpell",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "modern",
         "hasAnimation": true
       },
-      "embeddedMacros": [
-        {
-          "name": "Place the Permanent Steed",
-          "type": "midi-item",
-          "pass": "preItemRoll",
-          "priority": 50,
-          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Place the Permanent Steed\", {workflow});"
-        },
-        {
-          "name": "Summon the Permanent Steed",
-          "type": "midi-item",
-          "pass": "rollFinished",
-          "priority": 50,
-          "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Summon the Permanent Steed\", {workflow});"
-        }
-      ],
       "customConfig": [
         {
           "value": "playAnimation",
@@ -172,6 +156,13 @@
       "config": {
         "playAnimation": true,
         "summonAnimation": "jb2a.misty_step.01.blue"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmFaithfulSteedSpell"
+          ]
+        }
       }
     }
   },

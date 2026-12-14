@@ -1,0 +1,173 @@
+{
+  "name": "Boots of Soft Landing",
+  "type": "equipment",
+  "effects": [
+    {
+      "img": "icons/equipment/feet/boots-leather-furred.webp",
+      "name": "Boots of Soft Landing",
+      "statuses": [],
+      "changes": [
+        {
+          "key": "system.traits.ci.value",
+          "value": "prone",
+          "mode": 2,
+          "priority": 1
+        }
+      ],
+      "duration": {
+        "seconds": null,
+        "startTime": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null,
+        "combat": null
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": false,
+      "flags": {
+        "dae": {
+          "showIcon": false,
+          "transfer": true,
+          "stackable": "noneNameOnly"
+        },
+        "midi-qol": {
+          "forceCEOff": true
+        },
+        "core": {},
+        "chris-premades": {
+          "rules": "modern",
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmBootsOfSoftLanding"
+              ]
+            }
+          }
+        }
+      },
+      "description": "",
+      "_id": "NlnyAtujIZWnFeNT",
+      "type": "base",
+      "system": {},
+      "origin": null,
+      "sort": 0,
+      "_key": "!items.effects!bEXVrmmcsbpF4MLc.NlnyAtujIZWnFeNT"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "boots-of-soft-landing",
+    "source": {
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "dae": {
+      "alwaysActive": false,
+      "activeEquipped": true
+    },
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "forceCEOff": true
+    },
+    "midiProperties": {
+      "confirmTargets": "default"
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "bootsOfSoftLanding",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "config": {
+        "playAnimation": true,
+        "landingAnimation": "jb2a.impact.004.blue",
+        "landingOpacity": 80
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play a magical landing effect",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "landingAnimation",
+          "label": "Landing effect (Sequencer key, path or URL)",
+          "type": "text",
+          "default": "jb2a.impact.004.blue",
+          "category": "animation"
+        },
+        {
+          "value": "landingOpacity",
+          "label": "Landing opacity (0–100%)",
+          "type": "number",
+          "default": 80,
+          "category": "animation"
+        }
+      ]
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "img": "icons/equipment/feet/boots-leather-furred.webp",
+  "folder": "c030bc1936f2a23b",
+  "_id": "bEXVrmmcsbpF4MLc",
+  "sort": 0,
+  "_key": "!items!bEXVrmmcsbpF4MLc"
+}

@@ -1,49 +1,55 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {mod, selectDocument, state, update, warn} from "../../uncommon-consumables.mjs";
+import {itemUse, selectDocument, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {update} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function extendedPreparationReadyGunk(w, p) {
-    let {item, name, target} = p;
-    let actor = target ?? w.actor,
-        flags = state(item);
-
-    if (name === "Treat Gear") {
-        if (flags.boundGear) return warn("This paste has already been applied.");
-        p.gear = await selectDocument(
-            w.actor,
-            item,
-            "Choose the hand-held item to treat.",
-            actor.items.filter((i) => i !== item && ["weapon", "equipment", "tool"].includes(i.type))
-        );
-        if (!p.gear) return true;
-    } else {
-        p.gear = actor.items.get(flags.boundGear);
-        if (!p.gear) return warn("The bound item must be present on the user's sheet.");
-    }
+    let eligible = w.actor.items.filter(gear => !gear.system.equipped &&
+        (gear.type === "weapon" || (gear.type === "equipment" && gear.system.type.value === "shield")));
+    if (!eligible.length) return warn("There are no unequipped weapons or shields on your sheet.");
+    p.gear = await selectDocument(w.actor, p.item, "Choose an unequipped weapon or shield within 30 feet.", eligible);
+    if (!p.gear || w.actor.items.get(p.gear.id) !== p.gear || p.gear.system.equipped) return true;
 }
 
 async function extendedBenefitsReadyGunk(w, p) {
-    let {item, name} = p;
-
-    if (name === "Treat Gear") await item.setFlag(mod, "boundGear", p.gear.id);
-    else await update(p.gear, {"system.equipped": true});
+    if (w.actor.items.get(p.gear.id) === p.gear && !p.gear.system.equipped) await update(p.gear, {"system.equipped": true});
 }
-
-export {extendedBenefitsReadyGunk, extendedPreparationReadyGunk};
-
-export let readyGunkActivities = {
-    preItemRoll: extendedPreparationReadyGunk,
-    rollFinished: extendedBenefitsReadyGunk
-};
 
 registerItemMacros({
     identifier: "mmmUncommonReadyGunk",
     name: "Ready Gunk",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({preItemRoll: extendedPreparationReadyGunk, rollFinished: extendedBenefitsReadyGunk})
     }
+});
+
+let readyPack = "motos-meticulous-machinations.machinations-items";
+let readyId = "qLdm80Sgg2QpGvvl";
+function isReadyGunk(item) {
+    return item?.flags?.["chris-premades"]?.info?.identifier === "readyGunk" ||
+        (["equipment","consumable"].includes(item?.type) && ["Ready Gunk","Ready Gunk (Legacy)"].includes(item.name));
+}
+
+Hooks.once("ready", () => {
+    let path = "chrisPremades.utils.compendiumUtils.";
+    libWrapper.register("motos-meticulous-machinations",path+"getAllAutomations",async function(wrapped,item,options = {}) {
+        let entries = await wrapped(item,options);
+        if (!isReadyGunk(item) || (item.actor && !["character","npc"].includes(item.actor.type))) return entries;
+        let {genericUtils} = chrisPremades.utils;
+        let priority = genericUtils.getCPRSetting("additionalCompendiums")?.[readyPack];
+        if (priority == null) return entries;
+        let matching = entries.filter(row => !(row.source === readyPack && row.document.id === readyId));
+        if (options.rules && options.rules !== genericUtils.getRules(item)) return matching;
+        let doc = await game.packs.get(readyPack)?.getDocument(readyId);
+        if (doc) matching.push({document:doc,source:readyPack,priority,version:doc.flags["chris-premades"].info.version});
+        return matching.sort((a,b)=>a.priority-b.priority);
+    },"WRAPPER");
+    libWrapper.register("motos-meticulous-machinations",path+"getPreferredAutomation",async function(wrapped,item,options) {
+        if (!isReadyGunk(item)) return wrapped(item,options);
+        return (await chrisPremades.utils.compendiumUtils.getAllAutomations(item,options))[0]?.document;
+    },"MIXED");
+});
+Hooks.on("preUpdateItem",(item,delta,options) => {
+    if (!item.actor || options?.diff !== false || options.recursive !== false || delta.flags?.["chris-premades"]?.info?.identifier !== "readyGunk") return;
+    if (delta.system?.source) delta.system.source.rules = item.system.source.rules;
+    delta.flags["chris-premades"].info.rules = "";
 });

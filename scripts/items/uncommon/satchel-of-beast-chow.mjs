@@ -1,7 +1,7 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {targetType, warn} from "../../uncommon-consumables.mjs";
+import {itemUse, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {targetType} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {manualStock} from "../../lib/utilities/stock.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function extendedPreparationBeastChow(w, p) {
     let {target} = p;
@@ -15,17 +15,10 @@ async function extendedPreparationBeastChow(w, p) {
         return warn("Choose a beast or monstrosity of CR 2 or less and Intelligence 3 or less.");
 }
 
-export {extendedPreparationBeastChow};
-
-export let beastChowActivities = {preItemRoll: extendedPreparationBeastChow};
-
 registerItemMacros({
     identifier: "mmmUncommonSatchelOfBeastChow",
     name: "Satchel of Beast Chow",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({stock: manualStock("db2ac11869d3fc98"), preItemRoll: extendedPreparationBeastChow})
     }
 });

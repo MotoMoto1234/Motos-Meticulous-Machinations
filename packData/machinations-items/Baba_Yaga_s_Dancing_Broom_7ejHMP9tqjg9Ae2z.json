@@ -198,7 +198,7 @@
     "chris-premades": {
       "info": {
         "identifier": "babaYagasDancingBroom",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -210,13 +210,10 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Animate Broom",
+      "companion": {
         "actorName": "Animated Broom",
         "broom": true,
-        "range": 5,
-        "retainSummon": true,
-        "granted": []
+        "retainSummon": true
       }
     }
   },

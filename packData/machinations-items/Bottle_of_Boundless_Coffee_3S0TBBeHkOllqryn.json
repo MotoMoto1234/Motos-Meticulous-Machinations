@@ -2,6 +2,7 @@
   "_id": "3S0TBBeHkOllqryn",
   "name": "Bottle of Boundless Coffee",
   "type": "equipment",
+  "effects": [],
   "system": {
     "activities": {
       "7d944cfb0acfe597": {
@@ -87,7 +88,7 @@
     "chris-premades": {
       "info": {
         "identifier": "bottleOfBoundlessCoffee",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {
@@ -98,19 +99,10 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Coffee",
-        "seconds": 0,
-        "reusable": true,
-        "special": "coffee",
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/consumables/drinks/wine-amphora-clay-gray.webp",
   "folder": "2e0abee0c8ba9f3f",
   "sort": 400000,
-  "effects": [],
   "_key": "!items!3S0TBBeHkOllqryn"
 }

@@ -1,8 +1,9 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {checkStock} from "../../lib/utilities/stock.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {ask, promptSession} from "../../prompts.mjs";
-import {chat, owned} from "../shared/consumable-activity.mjs";
+import {ask, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {chat, owned} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function prepareFall(w, p) {
     let item = owned(w);
@@ -24,15 +25,22 @@ async function applyFall(w, p) {
 
 export {applyFall, prepareFall};
 
-export let fallActivities = {preItemRoll: prepareFall, rollFinished: applyFall};
+async function prepareUse(context) {
+    if (await checkStock(context)) return true;
+    return stageItemUse(context, prepareFall);
+}
+
+async function finishUse({workflow}) {
+    let use = takeItemUse(workflow);
+    if (!use) return;
+    await applyFall(workflow, use);
+}
 
 registerItemMacros({
     identifier: "mmmCommonSlipBaneBracelet",
     name: "Slip-Bane Bracelet",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareUse},
+        {pass: "rollFinished", priority: 50, macro: finishUse}
+    ]}
 });

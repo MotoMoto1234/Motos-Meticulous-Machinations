@@ -1,0 +1,292 @@
+{
+  "_id": "J7EyL6OsTEXgu5jA",
+  "name": "Blizzard Sphere",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "4fd455b1d724db1c": {
+        "_id": "4fd455b1d724db1c",
+        "type": "utility",
+        "name": "Throw Sphere",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "value": "30",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creatureOrObject",
+            "count": "1"
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "blizzard-sphere",
+    "source": {
+      "book": "GSB1",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "blizzardSphere",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareBlizzardSphere"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true,
+      "exposure": {
+        "type": "feat",
+        "name": "Blizzard Sphere · Exposure",
+        "img": "icons/magic/water/snowflake-ice-blue-white.webp",
+        "system": {
+          "activities": {
+            "saveBlizzaSphere": {
+              "type": "save",
+              "_id": "saveBlizzaSphere",
+              "sort": 0,
+              "activation": {
+                "override": true,
+                "type": "special",
+                "value": 0
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "description": {
+                "value": "",
+                "chat": ""
+              },
+              "duration": {
+                "units": "inst",
+                "override": true,
+                "concentration": false
+              },
+              "effects": [
+                {
+                  "_id": "840285acc9028a43",
+                  "onSave": false
+                }
+              ],
+              "flags": {},
+              "range": {
+                "override": true,
+                "units": "spec"
+              },
+              "target": {
+                "override": true,
+                "affects": {
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "uses": {
+                "spent": null,
+                "recovery": []
+              },
+              "visibility": {
+                "level": {},
+                "requireAttunement": false,
+                "requireIdentification": false,
+                "requireMagic": false
+              },
+              "damage": {
+                "parts": [
+                  {
+                    "number": 4,
+                    "denomination": 8,
+                    "bonus": "",
+                    "types": [
+                      "cold"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ],
+                "onSave": "half",
+                "critical": {
+                  "allow": false,
+                  "bonus": ""
+                }
+              },
+              "save": {
+                "ability": [
+                  "con"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "15"
+                }
+              },
+              "useConditionText": "",
+              "useConditionReason": "",
+              "effectConditionText": "",
+              "macroData": {
+                "name": "",
+                "command": ""
+              },
+              "ignoreTraits": {
+                "idi": false,
+                "idr": false,
+                "idv": false,
+                "ida": false,
+                "idm": false
+              },
+              "midiProperties": {
+                "automationOnly": true
+              },
+              "isOverTimeFlag": false,
+              "overTimeProperties": {
+                "saveRemoves": true,
+                "rollAs": "target",
+                "preRemoveConditionText": "",
+                "postRemoveConditionText": ""
+              },
+              "otherActivityId": "",
+              "otherActivityAsParentType": true,
+              "friendlySave": "default",
+              "name": "Resolve Blizzard Exposure"
+            }
+          }
+        },
+        "flags": {
+          "motos-meticulous-machinations": {
+            "wisteriaExposure": false
+          }
+        },
+        "effects": [
+          {
+            "_id": "840285acc9028a43",
+            "name": "Blizzard · Half Speed",
+            "img": "icons/magic/water/snowflake-ice-blue-white.webp",
+            "type": "base",
+            "system": {},
+            "changes": [
+              {
+                "key": "system.attributes.movement.walk",
+                "mode": 1,
+                "value": "0.5",
+                "priority": 20
+              },
+              {
+                "key": "system.attributes.movement.fly",
+                "mode": 1,
+                "value": "0.5",
+                "priority": 20
+              },
+              {
+                "key": "system.attributes.movement.swim",
+                "mode": 1,
+                "value": "0.5",
+                "priority": 20
+              },
+              {
+                "key": "system.attributes.movement.climb",
+                "mode": 1,
+                "value": "0.5",
+                "priority": 20
+              },
+              {
+                "key": "system.attributes.movement.burrow",
+                "mode": 1,
+                "value": "0.5",
+                "priority": 20
+              }
+            ],
+            "transfer": false,
+            "disabled": false,
+            "duration": {
+              "seconds": 6
+            },
+            "statuses": [],
+            "flags": {
+              "dae": {
+                "specialDuration": [
+                  "turnStart"
+                ]
+              }
+            },
+            "description": ""
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/magic/water/snowflake-ice-blue-white.webp",
+  "folder": "84731b040ecbf018",
+  "effects": [],
+  "_key": "!items!J7EyL6OsTEXgu5jA"
+}

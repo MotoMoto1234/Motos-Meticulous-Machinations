@@ -86,7 +86,7 @@
     "chris-premades": {
       "info": {
         "identifier": "helsCoin",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -97,16 +97,7 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Resolve Death Save",
-        "seconds": 0,
-        "special": "hel",
-        "action": "special",
-        "noSpend": true,
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/svg/item-bag.svg",
   "folder": "2e0abee0c8ba9f3f",

@@ -1,7 +1,10 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {feetLabel} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {buttons,promptSession} from "../../prompts.mjs";
-import {available,feetInPixels,spendPlacedDose} from "../../placement-resources.mjs";
+import {buttons,promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {
+    canSpendPlacedItem, distanceFromTokenInPixels, feetInPixels, requirePlacementActivity, spendPlacedItem
+} from "../shared/placement-resources.mjs?mmm=2fbf96c57a942fd1079a";
 
 let mod="motos-meticulous-machinations",socket;
 let plans=new WeakMap(),busy=new Set(),expiring=new WeakSet();
@@ -14,12 +17,10 @@ function placement(token,first,last){
         if(!Number.isFinite(point?.x)||!Number.isFinite(point?.y)||!scene.dimensions.sceneRect.contains(point.x,point.y))
             throw new Error("Choose both ends of the bridge inside the scene.");
     }
-    let centers=token.getOccupiedGridSpaceOffsets().map(offset=>grid.getCenterPoint(offset));
-    if(!centers.length)centers.push(token.getCenterPoint());
-    if(centers.some(p=>Math.hypot(p.x-first.x,p.y-first.y)<5*scale-1e-6))
-        throw new Error("Throw the seed at least 5 feet to the first bank.");
+    if (distanceFromTokenInPixels(token, first) < 5 * scale - 1e-6)
+        throw new Error(`Throw the seed at least ${feetLabel(5, scene)} to the first bank.`);
     let dx=last.x-first.x,dy=last.y-first.y,length=Math.hypot(dx,dy);
-    if(length<1||length>40*scale+1e-6)throw new Error("Choose two distinct banks no more than 40 feet apart.");
+    if(length<1||length>40*scale+1e-6)throw new Error(`Choose two distinct banks no more than ${feetLabel(40, scene)} apart.`);
     length=Math.round(length);
     let width=grid.size;
     return {x:(first.x+last.x-length)/2,y:(first.y+last.y-width)/2,elevation:token.elevation,
@@ -35,10 +36,11 @@ async function choose(w){
     if(plans.has(w))return true;
     let plan={tokenUuid:token.uuid,itemUuid:item.uuid,quantity:item.system.quantity};
     plans.set(w,plan);
-    let valid=()=>!w.aborted && token.parent===canvas.scene && token.parent.tokens.get(token.id)===token && available(item,plan.quantity);
+    let valid = () => !w.aborted && token.parent === canvas.scene && token.parent.tokens.get(token.id) === token
+        && canSpendPlacedItem(item, plan.quantity);
     try{
         if(!valid())return stop("There is no unused Bridge Seed in this stack.");
-        for(let [key,label] of [["first","Bridge Seed · throw to the first bank (at least 5 ft.)"],["last","Bridge Seed · choose the far bank (up to 40 ft.)"]]){
+        for(let [key,label] of [["first","Bridge Seed · throw to the first bank (at least " + feetLabel(5, token.parent) + ")"],["last","Bridge Seed · choose the far bank (up to " + feetLabel(40, token.parent) + ")"]]){
             let point=await chrisPremades.utils.crosshairUtils.aimCrosshair({token:w.token,trackDistance:false,
                 crosshairsConfig:{label,size:0.5,icon:item.img}});
             if(!point||point.cancelled||!valid())return true;
@@ -64,16 +66,18 @@ async function place(userId,plan){
         if(!controls(item)||!user||!item.actor?.testUserPermission(user,"OWNER")||!token?.actor||token.actor.uuid!==item.actor.uuid ||
             token.documentName!=="Token"||!["temporary","shadow"].includes(plan.plane))throw new Error("This throw is no longer available.");
         let scene=token.parent;
-        let valid=()=>game.users.activeGM?.isSelf && scene.tokens.get(token.id)===token && available(item,plan.quantity);
+        let valid = () => game.users.activeGM?.isSelf && scene.tokens.get(token.id) === token
+            && canSpendPlacedItem(item, plan.quantity);
         if(!valid())throw new Error("The token or seed stack has changed. Try the throw again.");
-        let spend=item.system.activities.get(controls(item).spend);
+        let spendId = controls(item).spend;
+        requirePlacementActivity(item, spendId);
         let roll=plan.plane==="temporary"?await new Roll("2d12").evaluate():null;
         let data=placement(token,plan.first,plan.last);
         data.author=game.user.id;
         data.flags={[mod]:{bridgeSeedDrawing:{expires:roll?game.time.worldTime+roll.total*3600:null}}};
         [drawing]=await scene.createEmbeddedDocuments("Drawing",[data]);
         if(!drawing||!valid())throw new Error("The bridge could not be placed with this seed.");
-        await spendPlacedDose(item,spend,plan.quantity);
+        await spendPlacedItem(item, spendId, plan.quantity);
         return {hours:roll?.total??null};
     }catch(error){
         if(drawing)await drawing.delete();

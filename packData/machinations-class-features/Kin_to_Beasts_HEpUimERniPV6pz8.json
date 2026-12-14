@@ -1,0 +1,142 @@
+{
+  "_id": "HEpUimERniPV6pz8",
+  "name": "Kin to Beasts",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "sort": 3000,
+  "folder": "mmmPrimalPath001",
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "kinToBeasts",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "castActivities": [
+        {
+          "name": "Animal Friendship",
+          "activityId": "kinAnimalFriends"
+        },
+        {
+          "name": "Speak with Animals",
+          "activityId": "kinSpeakToBeasts"
+        }
+      ],
+      "macros": {
+        "item": [
+          "mmmConfiguredCastSpells"
+        ]
+      }
+    },
+    "motos-meticulous-machinations": {
+      "useConfiguredSpells": true
+    }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "kinAnimalFriends": {
+        "_id": "kinAnimalFriends",
+        "name": "Animal Friendship",
+        "type": "cast",
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "sr",
+              "type": "recoverAll"
+            }
+          ]
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "spell": {
+          "uuid": "Compendium.dnd5e.spells24.Item.phbsplAnimalFrie",
+          "ability": "con",
+          "properties": [],
+          "spellbook": true,
+          "challenge": {
+            "override": false
+          }
+        }
+      },
+      "kinSpeakToBeasts": {
+        "_id": "kinSpeakToBeasts",
+        "name": "Speak with Animals",
+        "type": "cast",
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "sr",
+              "type": "recoverAll"
+            }
+          ]
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "spell": {
+          "uuid": "Compendium.dnd5e.spells24.Item.phbsplSpeakwithA",
+          "ability": "con",
+          "properties": [],
+          "spellbook": true,
+          "challenge": {
+            "override": false
+          }
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "kin-to-beasts",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 6,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "_key": "!items!HEpUimERniPV6pz8"
+}

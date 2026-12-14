@@ -1,0 +1,227 @@
+{
+  "name": "Metamagic: Subtle Spell",
+  "type": "feat",
+  "system": {
+    "activities": {
+      "utilityMeSSclass": {
+        "type": "utility",
+        "_id": "utilityMeSSclass",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "sorcery-points",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "prompt": true,
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": true,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true,
+        "name": "Subtle Spell Cost"
+      },
+      "subtleCastHint01": {
+        "_id": "subtleCastHint01",
+        "name": "How to Use Subtle Spell",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": ""
+          },
+          "template": {}
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [],
+        "midiProperties": {
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "otherActivityCompatible": false
+        },
+        "useConditionText": "false",
+        "useConditionReason": "Cast your spell normally, then choose Cast subtly in the casting prompt to spend 1 Sorcery Point. Costly or consumed material components are still required."
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "chat": "",
+      "value": ""
+    },
+    "identifier": "metamagic-subtle-spell",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": "metamagic"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "metamagicSubtleSpell",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "metamagicSubtleSpell"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/creatures/slimes/slime-movement-swirling-blue.webp",
+  "folder": "d3b4d9f63ee6e657",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_id": "E5afBDYGtIBwXTI2",
+  "sort": 0,
+  "_key": "!items!E5afBDYGtIBwXTI2"
+}

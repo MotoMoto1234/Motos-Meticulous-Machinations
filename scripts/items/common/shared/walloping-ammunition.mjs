@@ -1,10 +1,10 @@
 let resolved = new WeakSet();
 
-export async function impact(workflow, ammunition, activityId) {
+export async function impact({workflow, macroItem: ammunition}) {
     if (workflow.aborted || !workflow.activity?.attack || !ammunition?.uuid ||
         workflow.ammunition?.uuid !== ammunition.uuid || resolved.has(workflow)) return;
 
-    let save = ammunition.system.activities.get(activityId);
+    let save = ammunition.system.activities.get(ammunition.flags["chris-premades"].activityIdentifiers.wallopingImpact);
     if (!save) return;
     let targets = new Map();
     for (let token of [...workflow.hitTargets, ...(workflow.hitTargetsEC ?? [])]) {

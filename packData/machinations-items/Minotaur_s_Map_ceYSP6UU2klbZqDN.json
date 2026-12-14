@@ -39,7 +39,11 @@
             }
           ]
         },
-        "effects": []
+        "effects": [
+          {
+            "_id": "74aa972fceeec595"
+          }
+        ]
       }
     },
     "uses": {
@@ -94,67 +98,56 @@
     "chris-premades": {
       "info": {
         "identifier": "minotaursMap",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "mmmCommonMinotaursMap"
-          ]
-        }
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Read in Its City",
-        "seconds": 3600,
-        "granted": [
-          {
-            "activity": {
-              "_id": "c00c0bcda210ede0",
-              "name": "Navigate or Track in This City",
-              "type": "utility",
-              "activation": {
-                "type": "special",
-                "value": 1,
-                "override": true
-              },
-              "target": {
-                "override": true,
-                "prompt": false,
-                "affects": {
-                  "type": "self"
-                }
-              },
-              "range": {
-                "units": "self",
-                "override": true
-              },
-              "duration": {
-                "units": "inst",
-                "override": true
-              },
-              "consumption": {
-                "spellSlot": false,
-                "targets": []
-              },
-              "effects": []
-            },
-            "rule": {
-              "name": "Navigate or Track in This City",
-              "skill": "sur",
-              "extra": "2 * @prof",
-              "normal": true
-            }
-          }
-        ]
-      }
+      "preserveConsumableUses": true
     }
   },
   "img": "icons/svg/item-bag.svg",
   "folder": "2e0abee0c8ba9f3f",
   "sort": 100000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "74aa972fceeec595",
+      "name": "Minotaur's Map · Navigate or track in the mapped city",
+      "img": "icons/svg/item-bag.svg",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmMinotaursMap.label",
+          "value": "Navigate or track in the mapped city",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmMinotaursMap.skill.sur",
+          "value": "2 * @prof",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmMinotaursMap.count",
+          "value": "every",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!ceYSP6UU2klbZqDN.74aa972fceeec595"
+    }
+  ],
   "_key": "!items!ceYSP6UU2klbZqDN"
 }

@@ -1,13 +1,18 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
+import {ask, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemUse, choose} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, cure} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {ask, promptSession} from "../../prompts.mjs";
-import {choose, cure, mod, state} from "../../uncommon-consumables.mjs";
+let experienceSensationId = "utilitySensoSton";
+let recordSensationId = "e029d8f6b8ebd564";
+let siphonSensationId = "cbc9db3d8319f0f3";
 
 async function itemPreparationSensory(w, p) {
-    let {item, name} = p,
+    let {item, id} = p,
         actor = p.target ?? w.actor;
-    if (name === "Record Sensation") {
+    if (id === recordSensationId) {
         let a = await ask(promptSession(w.actor), {
             title: item.name,
             content: "Describe the sensation to record.",
@@ -17,7 +22,7 @@ async function itemPreparationSensory(w, p) {
         if (!a?.buttons || !a.sensation) return true;
         p.text = String(a.sensation);
     }
-    if (name === "Siphon Sensation") {
+    if (id === siphonSensationId) {
         p.choice = await choose(
             w.actor,
             item.name,
@@ -29,26 +34,21 @@ async function itemPreparationSensory(w, p) {
 }
 
 async function itemBenefitsSensory(w, p) {
-    let {item, name} = p,
+    let {item, id} = p,
         actor = p.target ?? w.actor;
 
-    if (name === "Record Sensation") await item.setFlag(mod, "sensation", p.text);
-    else if (name === "Siphon Sensation" && p.choice) await cure(actor, [p.choice]);
-    else if (name === "Experience Sensation")
+    if (id === recordSensationId) await item.setFlag(mod, "sensation", p.text);
+    else if (id === siphonSensationId && p.choice) await cure(actor, [p.choice]);
+    else if (id === experienceSensationId)
         ui.notifications.info(state(item).sensation || "The GM describes the stored sensation.");
 }
 
-export {itemBenefitsSensory, itemPreparationSensory};
-
-export let sensoryActivities = {beforeTargetCheck: itemPreparationSensory, rollFinished: itemBenefitsSensory};
+registerMedkitRule("sensoryStone", ["sensation"]);
 
 registerItemMacros({
     identifier: "mmmUncommonSensoryStone",
     name: "Sensory Stone",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({beforeTargetCheck: itemPreparationSensory, rollFinished: itemBenefitsSensory})
     }
 });

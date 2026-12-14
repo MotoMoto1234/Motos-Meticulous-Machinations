@@ -64,7 +64,8 @@
           "spellSlot": false,
           "targets": []
         },
-        "effects": []
+        "effects": [],
+        "useConditionText": "false"
       },
       "cbc9db3d8319f0f3": {
         "_id": "cbc9db3d8319f0f3",
@@ -156,7 +157,7 @@
     "chris-premades": {
       "info": {
         "identifier": "sensoryStone",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {

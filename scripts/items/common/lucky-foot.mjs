@@ -1,80 +1,100 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {dice, chat} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerD20Wrapper} from "../../lib/utilities/roll.mjs?mmm=2fbf96c57a942fd1079a";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {spendOne} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
 
-export function registerLuckyFoot(
-    registerD20Wrapper,
-    state,
-    pendingFoot,
-    offeredFoot,
-    buttons,
-    promptSession,
-    spendOne
-) {
-    registerD20Wrapper("luckyFoot", async function (wrapped, rolls, config = {}, message = {}) {
-        let result = await wrapped(rolls, config, message);
-        let names = (config.hookNames ?? []).map((n) => n.toLowerCase());
-        if (
-            config.simulate ||
-            config.evaluate === false ||
-            !names.some((n) => ["abilitycheck", "savingthrow", "deathsave", "concentration"].includes(n))
-        )
-            return result;
-        let actor = config.subject?.actor ?? config.subject;
-        if (!actor?.items) return result;
-        for (let roll of rolls) {
-            let old = roll.d20?.results.find((r) => r.active && !r.rerolled && !r.discarded);
-            let foot = actor.items.find(
-                (i) =>
-                    state(i).common?.special === "luckyFoot" &&
-                    i.system.quantity > 0 &&
-                    i.system.uses.spent < Number(i.system.uses.max)
-            );
-            if (
-                !foot ||
-                !roll.validD20Roll ||
-                old?.result !== 1 ||
-                pendingFoot.has(foot.uuid) ||
-                offeredFoot.has(roll)
-            )
-                continue;
-            offeredFoot.add(roll);
-            pendingFoot.add(foot.uuid);
-            try {
-                let answer = await buttons(
-                    promptSession(actor),
-                    "Lucky Foot",
-                    "Use the foot to replace this natural 1?",
-                    [
-                        ["Use Lucky Foot", "use"],
-                        ["Keep roll", "keep"]
-                    ]
-                );
-                if (answer !== "use" || !actor.items.has(foot.id) || !old.active) continue;
-                let die = await new CONFIG.Dice.D20Die({
-                    number: 1,
-                    modifiers: roll.d20.modifiers.filter((m) => /^(min|max)/.test(m))
-                }).evaluate();
-                await spendOne(foot);
-                old.rerolled = true;
-                old.active = false;
-                roll.d20.results.push(...die.results);
-                roll.resetFormula();
-                roll._total = await roll._evaluateASTAsync(CONFIG.Dice.parser.toAST(roll.terms));
-            } finally {
-                pendingFoot.delete(foot.uuid);
-            }
-        }
-        return result;
-    });
+let pending = new Set();
+let used = new WeakSet();
+
+function naturalOne(roll) {
+    if (!roll?.validD20Roll || used.has(roll)) return;
+    return roll.d20.results.find(die => die.active && !die.discarded && !die.rerolled && die.result === 1);
+}
+
+function availableFoot(actor) {
+    return actor?.items.find(item => item.flags["chris-premades"]?.info?.identifier === "luckyFoot" &&
+        item.system.quantity > 0 && item.system.uses.spent < Number(item.system.uses.max));
+}
+
+function eligible(message) {
+    let raw = message?.rolls?.[0];
+    if (!raw || message.flags?.["midi-qol"]?.obscureRoll || message.blind) return false;
+    try {
+        let roll = typeof raw === "string" ? Roll.fromJSON(raw) : raw instanceof Roll ? raw : Roll.fromData(raw);
+        return !!naturalOne(roll) && !!availableFoot(ChatMessage.implementation.getSpeakerActor(message.speaker));
+    } catch (error) {
+        console.warn("Machinations could not read the Lucky Foot roll", error);
+        return false;
+    }
+}
+
+async function replaceDie(actor, roll, foot) {
+    let old = naturalOne(roll);
+    if (!old || !foot || pending.has(foot.uuid)) return roll;
+    pending.add(foot.uuid);
+    try {
+        let die = await new CONFIG.Dice.D20Die({
+            number: 1, modifiers: roll.d20.modifiers.filter(modifier => /^(min|max)/.test(modifier))
+        }).evaluate();
+        if (availableFoot(actor) !== foot || naturalOne(roll) !== old) return roll;
+        await spendOne(foot);
+        used.add(roll);
+        old.rerolled = true;
+        old.active = false;
+        roll.d20.results.push(...die.results);
+        roll.resetFormula();
+        roll._total = await roll._evaluateASTAsync(CONFIG.Dice.parser.toAST(roll.terms));
+        return roll;
+    } finally {
+        pending.delete(foot.uuid);
+    }
+}
+
+async function offerOutsidePicker(wrapped, rolls, config = {}, message = {}) {
+    let result = await wrapped(rolls, config, message);
+    if (config.simulate || config.midiOptions?.simulate || config.evaluate === false) return result;
+    let names = config.hookNames ?? [];
+    if (!names.some(key => ["AbilityCheck", "abilityCheck", "SavingThrow", "deathSave"].includes(key))) return result;
+    let blind = message.rollMode === "blindroll" || message.data?.flags?.["midi-qol"]?.obscureRoll;
+    let outside = blind || names.includes("deathSave") || names.includes("initiativeDialog");
+    if (!outside && rolls.length < 2) return result;
+    let actor = config.subject?.actor ?? config.subject;
+    for (let [index, roll] of rolls.entries()) {
+        if ((!outside && index === 0) || !naturalOne(roll)) continue;
+        let foot = availableFoot(actor);
+        if (!foot || pending.has(foot.uuid)) continue;
+        let valid = () => availableFoot(actor) === foot && !!naturalOne(roll);
+        let session = promptSession(actor, valid);
+        session.rollMode = blind ? "blindroll" : message.rollMode ?? roll.options.rollMode;
+        if (session.rollMode === "blindroll") session.userId = game.users.activeGM?.id;
+        let answer = await buttons(session, "Lucky Foot", "Use the foot to replace this natural 1?",
+            [["Use Lucky Foot", "use"], ["Keep roll", "keep"]]);
+        if (answer === "use" && valid()) await replaceDie(actor, roll, foot);
+    }
+    return result;
+}
+
+Hooks.once("ready", () => {
+    CONFIG.MachinationsLuckyFoot = {
+        eligible,
+        reroll: ({actor, args}) => replaceDie(actor, args[0].roll, availableFoot(actor))
+    };
+    registerD20Wrapper("luckyFoot", offerOutsidePicker);
+});
+
+async function replaceOffSheetDie({workflow}) {
+    if (!takeItemUse(workflow)) return;
+    await dice(workflow, "1d20", "Lucky Foot · replacement die");
+    await chat(workflow, "Apply the original check or save modifiers to this die.");
 }
 
 registerItemMacros({
     identifier: "mmmCommonLuckyFoot",
     name: "Lucky Foot",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: stageItemUse},
+        {pass: "rollFinished", priority: 50, macro: replaceOffSheetDie}
+    ]}
 });

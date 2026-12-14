@@ -1,0 +1,101 @@
+{
+  "name": "Metamagic",
+  "type": "feat",
+  "system": {
+    "activities": {
+      "mmmMetamagicMenu": {
+        "_id": "mmmMetamagicMenu",
+        "name": "Metamagic Settings",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": ""
+          },
+          "template": {}
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [],
+        "midiProperties": {
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "metamagic",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 2,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": "metamagic"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "mmmMetamagic",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmMetamagic"
+          ]
+        }
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "img": "icons/magic/symbols/runes-star-blue.webp",
+  "folder": "d3b4d9f63ee6e657",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_id": "TomI1IyTKrrN6Iog",
+  "sort": 0,
+  "_key": "!items!TomI1IyTKrrN6Iog"
+}

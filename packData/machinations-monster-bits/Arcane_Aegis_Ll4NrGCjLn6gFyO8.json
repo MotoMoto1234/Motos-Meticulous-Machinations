@@ -1,0 +1,334 @@
+{
+  "name": "Arcane Aegis",
+  "type": "feat",
+  "img": "icons/magic/defensive/barrier-shield-dome-deflect-blue.webp",
+  "system": {
+    "activities": {
+      "ProjectBarrier01": {
+        "_id": "ProjectBarrier01",
+        "name": "Project Barrier",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "duration": {
+          "units": "perm",
+          "override": true,
+          "concentration": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "effects": [],
+        "midiProperties": {
+          "confirmTargets": "never",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": ""
+        },
+        "sort": 0,
+        "description": {},
+        "flags": {},
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "<p><span><em><strong>Arcane Aegis.</strong></em> At the start of combat and at the start of each of its turns, [[lookup @name]] gains [[/heal 25 type=temphp]] if it has at least 1 Hit Point.</span></p><p><span>While [[lookup @name]] has at least 1 Hit Point and any Temporary Hit Points, it projects a 15-foot Emanation. Whenever an ally in the Emanation takes damage, reduce the total damage that ally takes by 10, to a minimum of 0, regardless of damage type. This protection applies only to other creatures. The Emanation ends immediately if [[lookup @name]] drops to 0 Hit Points or loses its last Temporary Hit Point.</span></p>",
+      "chat": ""
+    },
+    "identifier": "aegis-barrier",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "AegisProjector01",
+      "name": "Aegis Barrier Projector",
+      "type": "base",
+      "img": "icons/magic/defensive/barrier-shield-dome-deflect-blue.webp",
+      "transfer": false,
+      "disabled": false,
+      "changes": [
+        {
+          "key": "macro.itemMacro",
+          "mode": 0,
+          "value": "",
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "aegisBarrierProjector"
+          }
+        },
+        "dae": {
+          "stackable": "noneName",
+          "disableCondition": "@attributes.hp.value <= 0 || @attributes.hp.temp <= 0"
+        },
+        "autoanimations": {
+          "isEnabled": false,
+          "isCustomized": false,
+          "fromAmmo": false,
+          "version": 5
+        }
+      },
+      "system": {},
+      "duration": {
+        "startTime": null,
+        "combat": null
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!Ll4NrGCjLn6gFyO8.AegisProjector01"
+    },
+    {
+      "_id": "AegisFieldCore01",
+      "name": "Aegis Barrier Field",
+      "type": "base",
+      "img": "icons/magic/defensive/barrier-shield-dome-deflect-blue.webp",
+      "transfer": false,
+      "disabled": false,
+      "changes": [],
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "aegisBarrierField"
+          },
+          "macros": {
+            "aura": [
+              "mmmArcaneAegis"
+            ]
+          },
+          "rules": "modern"
+        },
+        "autoanimations": {
+          "isEnabled": false,
+          "isCustomized": false,
+          "fromAmmo": false,
+          "version": 5
+        }
+      },
+      "system": {},
+      "duration": {
+        "startTime": null,
+        "combat": null
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!Ll4NrGCjLn6gFyO8.AegisFieldCore01"
+    }
+  ],
+  "folder": "63798fca5b07ef98",
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "aegisBarrier",
+        "version": "1.8",
+        "hasAnimation": true,
+        "rules": "modern"
+      },
+      "activityIdentifiers": {
+        "projectBarrier": "ProjectBarrier01"
+      },
+      "config": {
+        "playAnimation": true,
+        "barrierAnimation": "jb2a.wall_of_force.sphere.blue",
+        "opacity": 0.65,
+        "collapseSeconds": 2.5,
+        "collapsePuff": "jb2a.smoke.puff.centered.blue"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Show Animated Barrier",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "barrierAnimation",
+          "label": "Barrier Animation (Sequencer Database Key)",
+          "type": "text",
+          "default": "jb2a.wall_of_force.sphere.blue",
+          "category": "animation"
+        },
+        {
+          "value": "opacity",
+          "label": "Maximum Barrier Opacity (0–1)",
+          "type": "number",
+          "default": 0.65,
+          "category": "animation"
+        },
+        {
+          "value": "collapseSeconds",
+          "label": "Barrier Growth and Collapse Duration (seconds)",
+          "type": "number",
+          "default": 2.5,
+          "category": "animation"
+        },
+        {
+          "value": "collapsePuff",
+          "label": "Collapse Puff (Sequencer Database Key)",
+          "type": "text",
+          "default": "jb2a.smoke.puff.centered.blue",
+          "category": "animation"
+        }
+      ],
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmArcaneAegis"
+          ]
+        },
+        "combat": [
+          "mmmArcaneAegis"
+        ]
+      }
+    },
+    "dae": {
+      "macro": {
+        "type": "script",
+        "name": "Arcane Aegis",
+        "command": "let aegis = game.modules.get(\"motos-meticulous-machinations\").api.arcaneAegis;\nif (args[0] === \"onUpdateActor\") {\n    await aegis.updateOpacity(item, actor, lastArgValue.updates);\n} else {\n    await aegis.fieldLifecycle(args[0], item, actor, token, effect, lastArgValue.effectUuid);\n}"
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_id": "Ll4NrGCjLn6gFyO8",
+  "sort": 0,
+  "_key": "!items!Ll4NrGCjLn6gFyO8"
+}

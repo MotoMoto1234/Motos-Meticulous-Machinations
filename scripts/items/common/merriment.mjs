@@ -1,7 +1,8 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {applyPreparedEffect, mark, change} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {change, labels, pick} from "../shared/consumable-activity.mjs";
+import {labels, pick} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function prepareMerriment(w, p) {
     let options = labels(CONFIG.DND5E.skills);
@@ -13,33 +14,30 @@ async function prepareMerriment(w, p) {
     p.label = selected[0] + " expertise";
 }
 
-export {prepareMerriment};
-
-export function registerMerrimentAbilityCheck(marker, mark) {
-    Hooks.on("dnd5e.preRollAbilityCheck", (config) => {
-        let e = marker(config.subject, "merriment");
-        if (e && config.skill !== mark(e).expert)
-            for (let r of config.rolls ?? []) (r.options ??= {}).disadvantage = true;
-    });
+function applyMerriment(config) {
+    let effect = config.subject?.effects?.find(entry => !entry.disabled && mark(entry).kind === "merriment");
+    if (!effect || config.skill === mark(effect).expert) return;
+    for (let roll of config.rolls ?? []) (roll.options ??= {}).disadvantage = true;
 }
 
-export function registerMerrimentSkillRoll(marker, mark) {
-    Hooks.on("dnd5e.preRollSkill", (config) => {
-        let e = marker(config.subject, "merriment");
-        if (e && config.skill !== mark(e).expert)
-            for (let r of config.rolls ?? []) (r.options ??= {}).disadvantage = true;
-    });
+Hooks.on("dnd5e.preRollAbilityCheck", applyMerriment);
+Hooks.on("dnd5e.preRollSkill", applyMerriment);
+
+async function prepareUse(context) {
+    return stageItemUse(context, prepareMerriment);
 }
 
-export let merrimentActivities = {preItemRoll: prepareMerriment};
+async function finishUse({workflow}) {
+    let use = takeItemUse(workflow);
+    if (!use) return;
+    await applyPreparedEffect(workflow, use);
+}
 
 registerItemMacros({
     identifier: "mmmCommonMerriment",
     name: "Merriment",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareUse},
+        {pass: "rollFinished", priority: 50, macro: finishUse}
+    ]}
 });

@@ -93,19 +93,18 @@
     "chris-premades": {
       "info": {
         "identifier": "unbreakableEnergyCell",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
-      "embeddedActivityMacros": {
-        "6a621645274448ed": [
-          {
-            "type": "midi-item",
-            "name": "Retrieve Ammunition",
-            "pass": "rollFinished",
-            "priority": 50,
-            "macro": "return await game.modules.get(\"motos-meticulous-machinations\").api.unbreakableAmmunition.retrieve(workflow);"
-          }
-        ]
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUnbreakableAmmunition"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "retrieveAmmunition": "6a621645274448ed"
       }
     },
     "motos-meticulous-machinations": {

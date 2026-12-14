@@ -1,0 +1,119 @@
+{
+  "name": "Arcane Chatelaine",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "utilityArcanChat": {
+        "_id": "utilityArcanChat",
+        "type": "cast",
+        "name": "Touch a Key to Cast Arcane Lock",
+        "activation": {
+          "override": true,
+          "value": 1,
+          "type": "action"
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 2,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ]
+        }
+      }
+    },
+    "uses": {
+      "max": "6",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "arcane-chatelaine",
+    "source": {
+      "book": "AU",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "arcaneChatelaine",
+        "version": "1.3",
+        "rules": "modern"
+      },
+      "castActivities": [
+        {
+          "name": "Arcane Lock",
+          "activityId": "utilityArcanChat"
+        }
+      ],
+      "macros": {
+        "item": [
+          "mmmConfiguredCastSpells"
+        ]
+      }
+    },
+    "motos-meticulous-machinations": {
+      "useConfiguredSpells": true
+    }
+  },
+  "img": "icons/sundries/misc/key-ring-gold.webp",
+  "folder": "c030bc1936f2a23b",
+  "_id": "xhU3pnAEJNoOgkmS",
+  "_key": "!items!xhU3pnAEJNoOgkmS"
+}

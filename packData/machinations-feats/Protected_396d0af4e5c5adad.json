@@ -122,7 +122,7 @@
     "chris-premades": {
       "info": {
         "identifier": "protectedOrigin",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern",
         "hasAnimation": true
       },
@@ -146,15 +146,13 @@
         "playAnimation": true,
         "stabilizeAnimation": "jb2a.shield.02.complete.01.white"
       },
-      "embeddedMacros": [
-        {
-          "name": "Protected: Stabilize",
-          "type": "midi-actor",
-          "pass": "targetApplyDamage",
-          "priority": 90,
-          "macro": "const automation = game.modules.get(\"motos-meticulous-machinations\")?.api?.luckFeats;\nawait automation?.stabilize(trigger.entity, trigger.token, workflow, ditem);"
+      "macros": {
+        "midi": {
+          "actor": [
+            "protectedOrigin"
+          ]
         }
-      ]
+      }
     }
   },
   "img": "icons/magic/defensive/armor-stone-skin.webp",

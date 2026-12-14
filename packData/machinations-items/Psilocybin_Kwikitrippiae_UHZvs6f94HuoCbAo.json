@@ -1,0 +1,290 @@
+{
+  "_id": "UHZvs6f94HuoCbAo",
+  "name": "Psilocybin Kwikitrippiae",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "4ea6d165e0d48a24",
+      "name": "Mushroom Confusion",
+      "img": "icons/consumables/mushrooms/umbonate-brown.webp",
+      "type": "base",
+      "system": {},
+      "changes": [],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 600
+      },
+      "statuses": [],
+      "flags": {
+        "chris-premades": {
+          "macros": {
+            "combat": [
+              "mmmKwikitrippiaeConfusion"
+            ],
+            "effect": [
+              "mmmKwikitrippiaeConfusion"
+            ],
+            "midi": {
+              "actor": [
+                "mmmKwikitrippiaeConfusion"
+              ]
+            }
+          }
+        },
+        "motos-meticulous-machinations": {
+          "recovery": {
+            "name": "Resist Mushroom Confusion",
+            "type": "feat",
+            "img": "icons/consumables/mushrooms/umbonate-brown.webp",
+            "flags": {
+              "chris-premades": {
+                "macros": {
+                  "midi": {
+                    "item": [
+                      "mmmKwikitrippiaeRecovery"
+                    ]
+                  }
+                }
+              }
+            },
+            "system": {
+              "activities": {
+                "c66aa625a65e023b": {
+                  "_id": "c66aa625a65e023b",
+                  "type": "utility",
+                  "name": "End of minute · resist confusion",
+                  "activation": {
+                    "override": true,
+                    "type": "special",
+                    "value": 0
+                  },
+                  "range": {
+                    "units": "self",
+                    "override": true
+                  },
+                  "target": {
+                    "affects": {
+                      "type": "self"
+                    },
+                    "override": true
+                  },
+                  "consumption": {
+                    "targets": [],
+                    "spellSlot": false
+                  }
+                }
+              }
+            }
+          },
+          "wisdom": {
+            "name": "Mushroom Clarity",
+            "img": "icons/consumables/mushrooms/umbonate-brown.webp",
+            "type": "base",
+            "system": {},
+            "changes": [
+              {
+                "key": "flags.midi-qol.advantage.save.wis",
+                "mode": 5,
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "transfer": false,
+            "disabled": false,
+            "duration": {
+              "seconds": 3600
+            },
+            "statuses": [],
+            "flags": {},
+            "description": ""
+          }
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!UHZvs6f94HuoCbAo.4ea6d165e0d48a24"
+    }
+  ],
+  "system": {
+    "activities": {
+      "savePsilocKwikit": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "self",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "10",
+          "concentration": false
+        },
+        "_id": "savePsilocKwikit",
+        "type": "utility",
+        "name": "Eat Mushroom",
+        "effects": [
+          {
+            "_id": "4ea6d165e0d48a24"
+          }
+        ]
+      },
+      "876c2b5825483546": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "10",
+          "concentration": false
+        },
+        "_id": "876c2b5825483546",
+        "type": "utility",
+        "name": "Feed To Other",
+        "effects": [
+          {
+            "_id": "4ea6d165e0d48a24"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "psilocybin-kwikitrippiae",
+    "source": {
+      "book": "HGtMH2",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "food",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "psilocybinKwikitrippiae",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareKwikitrippiae"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true
+    }
+  },
+  "img": "icons/consumables/mushrooms/umbonate-brown.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!UHZvs6f94HuoCbAo"
+}

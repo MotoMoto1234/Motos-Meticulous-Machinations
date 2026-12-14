@@ -1,7 +1,8 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {chat, dice, owned, spendOne} from "../shared/consumable-activity.mjs";
+import {chat, dice, owned} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {spendOne} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function applyKey(w, p) {
     let source = owned(w);
@@ -13,15 +14,21 @@ async function applyKey(w, p) {
 
 export {applyKey};
 
-export let keyActivities = {rollFinished: applyKey};
+async function prepareUse(context) {
+    return stageItemUse(context);
+}
+
+async function finishUse({workflow}) {
+    let use = takeItemUse(workflow);
+    if (!use) return;
+    await applyKey(workflow, use);
+}
 
 registerItemMacros({
     identifier: "mmmCommonMysteryKey",
     name: "Mystery Key",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareUse},
+        {pass: "rollFinished", priority: 50, macro: finishUse}
+    ]}
 });

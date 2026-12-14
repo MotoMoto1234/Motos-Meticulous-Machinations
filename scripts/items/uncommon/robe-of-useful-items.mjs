@@ -1,6 +1,9 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {aimInScene} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {ask, buttons, promptSession} from "../../prompts.mjs";
+import {ask, buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {chooseScrollSpell} from "../../lib/utilities/inscription.mjs?mmm=2fbf96c57a942fd1079a";
+import {browserSourceEnabled} from "../../lib/utilities/spell-browser.mjs?mmm=2fbf96c57a942fd1079a";
 
 let mod = "motos-meticulous-machinations";
 let prefix = "flags." + mod + ".usefulRobe.";
@@ -121,30 +124,22 @@ async function choose(w) {
     let key=answer?.patch;
     if (!answer?.buttons || answer.buttons==="cancel" || !session.valid() || !choices.some(([,k])=>k===key)) return true;
     let plan={key,revision,points:[]};
-    let pack;
     try {
-        if (!terrain[key]) pack=configuredPack(figures[key]?"monster":key==="scroll"?"spell":"item");
+        if (!terrain[key] && key!=="scroll") configuredPack(figures[key]?"monster":"item");
         if (key==="horse") configuredPack("item");
     } catch (error) {return stop(error.message);}
     if (key==="scroll") {
-        let index;
-        try {index=await pack.getIndex({fields:["type","system.level"]});}
-        catch {return stop("Ask the GM to allow access to "+pack.title+" in CPR’s Spell Compendium setting.");}
-        let options=index.filter(i=>i.type==="spell" && i.system.level>=1 && i.system.level<=3)
-            .sort((a,b)=>a.system.level-b.system.level || a.name.localeCompare(b.name)).map(i=>({value:i._id,label:i.system.level+" · "+i.name}));
-        if (!options.length) return stop("No level 1–3 spells are visible in "+pack.title+". Ask the GM to check CPR’s Spell Compendium and its permissions.");
-        let answer=await ask(session,{title:"Unfold the Spell Scroll",content:panel("Choose the spell written on the parchment."),
-            inputs:[["selectOption",[{name:"spell",label:"Spell",options:{options,currentValue:options[0].value}}]]],buttons:"okCancel"});
-        if (!answer?.buttons || answer.buttons==="cancel" || !options.some(o=>o.value===answer.spell)) return true;
-        plan.spell=answer.spell;
-        plan.spellPack=pack.collection;
+        let spell = await chooseScrollSpell(session, "Unfold the Spell Scroll", 1, 3);
+        if (!spell || !session.valid()) return true;
+        plan.spell = spell.id;
+        plan.spellPack = spell.pack;
     }
     if (figures[key] || terrain[key]) {
         if (!w.token || w.token.document.parent!==canvas.scene) return stop("Place the wearer on the active scene first.");
         let scene=w.token.document.parent;
         plan.token=w.token.document.uuid;
         for (let i=0; i<(key==="mastiffs"?2:1); i++) {
-            let point=await chrisPremades.utils.crosshairUtils.aimCrosshair({token:w.token,maxRange:toSceneUnits(scene,key==="pit"?10:5),
+            let point=await aimInScene({token:w.token,maxRange:toSceneUnits(scene,key==="pit"?10:5),
                 crosshairsConfig:{label:key==="mastiffs"?"Place mastiff "+(i+1):labels[key][0],size:1,icon:item.img}});
             if (!point || point.cancelled || point.valid===false || !session.valid()) return true;
             plan.points.push({x:point.x,y:point.y,direction:point.direction??0});
@@ -158,6 +153,7 @@ async function inventory({key,spell:spellId,spellPack}) {
     if (key==="scroll") {
         let pack=configuredPack("spell");
         if (pack.collection!==spellPack) throw new Error("CPR’s Spell Compendium changed. Choose the spell again.");
+        if (!browserSourceEnabled(pack)) throw new Error("Enable CPR’s Spell Compendium in the D&D 5e Compendium Browser before detaching the patch.");
         let spell=await pack.getDocument(spellId);
         if (spell?.type!=="spell" || !(spell.system.level>=1 && spell.system.level<=3)) throw new Error("The chosen spell is unavailable in CPR’s Spell Compendium.");
         let scroll=await CONFIG.Item.documentClass.createScrollFromSpell(spell,{},{dialog:false});

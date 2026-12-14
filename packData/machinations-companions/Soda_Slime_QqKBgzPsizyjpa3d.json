@@ -1295,7 +1295,7 @@
                 "formula": "12"
               }
             },
-            "useConditionText": "",
+            "useConditionText": "false",
             "useConditionReason": "",
             "effectConditionText": "",
             "macroData": {

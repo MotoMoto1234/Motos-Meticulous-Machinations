@@ -1,7 +1,6 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {choose, remove, update, warn} from "../../uncommon-consumables.mjs";
+import {itemUse, choose, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {update, remove} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function extendedPreparationSpellPower(w, p) {
     return warn("Use this scroll from the damage roll of a spell of level 1 or higher.");
@@ -89,10 +88,6 @@ async function spellPower(w, scroll) {
     await w.setDamageRolls(w.damageRolls);
 }
 
-export {extendedPreparationSpellPower, spellPower};
-
-export let spellPowerActivities = {preItemRoll: extendedPreparationSpellPower};
-
 async function onSpellpower({workflow, trigger}) {
     await spellPower(workflow, trigger.entity);
 }
@@ -101,10 +96,7 @@ registerItemMacros({
     identifier: "mmmUncommonScrollOfSpellPower",
     name: "Scroll of Spell Power",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ],
+        item: itemUse({preItemRoll: extendedPreparationSpellPower}),
         actor: [
             {pass: "damageRollComplete", priority: 50, macro: onSpellpower}
         ]

@@ -1,32 +1,17 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {effect, grantAction, recipientActions, remove, useRange, warn} from "../../uncommon-consumables.mjs";
+import {itemUse, useRange, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function itemBenefitsLove(w, p) {
-    let {r, item} = p,
-        actor = p.target ?? w.actor,
-        mode = r.special;
-
-    let diners = [actor];
-    for (let diner of new Set(diners)) {
-        let parent = await effect(diner, item, item.name, 600);
-        let [label, feature] = recipientActions[mode];
-        if (parent)
-            await grantAction(
-                diner,
-                item,
-                parent,
-                label,
-                {activation: {type: "special", override: true}, ...useRange(0)},
-                feature
-            );
-    }
+    let {item} = p;
+    let actor = p.target ?? w.actor;
+    let parent = await effect(actor, item, item.name, 600);
+    if (parent) await grantAction(actor, item, parent, "First Creature Seen",
+        {activation: {type: "special", override: true}, ...useRange(0)}, "mmmGrantLove");
 }
 
-export {itemBenefitsLove};
-
-export async function useLoveGrant(w, parent) {
+async function useLoveGrant(w, parent) {
     let actor = w.actor;
 
     if (w.targets.size !== 1) return warn("Choose the first creature seen.");
@@ -37,15 +22,16 @@ export async function useLoveGrant(w, parent) {
     await remove(parent);
 }
 
-export let loveActivities = {rollFinished: itemBenefitsLove};
-
 registerItemMacros({
     identifier: "mmmUncommonPhilterOfLove",
     name: "Philter of Love",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({rollFinished: itemBenefitsLove})
     }
+});
+
+registerItemMacros({
+    identifier: "mmmGrantLove",
+    name: "First Creature Seen",
+    midi: {item: [{pass: "preItemRoll", priority: 50, macro: grantedAction(useLoveGrant)}]}
 });

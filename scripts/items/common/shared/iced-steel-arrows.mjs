@@ -1,4 +1,4 @@
-export function applyIcedSteel(workflow, ammo) {
+export function applyIcedSteel({workflow, macroItem: ammo}) {
     if (workflow.aborted || workflow.ammunition?.uuid !== ammo.uuid || !workflow.activity?.attack ||
         !(workflow.hitTargets?.size || workflow.hitTargetsEC?.size)) return;
     let base = workflow.damageRolls?.[0]?.options.type;

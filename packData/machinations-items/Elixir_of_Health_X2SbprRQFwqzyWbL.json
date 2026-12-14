@@ -1,0 +1,188 @@
+{
+  "_id": "X2SbprRQFwqzyWbL",
+  "name": "Elixir of Health",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "utilityEliOfHeaI": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "self",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "duration": {
+          "override": true,
+          "units": "inst",
+          "concentration": false
+        },
+        "_id": "utilityEliOfHeaI",
+        "type": "utility",
+        "name": "Drink Yourself",
+        "effects": []
+      },
+      "b914f73d1dd43314": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "duration": {
+          "override": true,
+          "units": "inst",
+          "concentration": false
+        },
+        "_id": "b914f73d1dd43314",
+        "type": "utility",
+        "name": "Feed To Other",
+        "effects": []
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "elixir-of-health",
+    "source": {
+      "book": "DMG 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "elixirOfHealth",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareElixirOfHealth"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/consumables/potions/potion-flask-stopped-red.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 6700000,
+  "_key": "!items!X2SbprRQFwqzyWbL"
+}

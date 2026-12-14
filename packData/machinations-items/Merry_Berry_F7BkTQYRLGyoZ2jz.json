@@ -130,7 +130,7 @@
     "chris-premades": {
       "info": {
         "identifier": "merryBerry",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -142,13 +142,13 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Eat Cooked Berry",
-        "seconds": 86400,
-        "special": "berry",
-        "granted": [
-          {
-            "activity": {
+      "grantedAction": {
+        "name": "Merry Berry · Actions",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "activities": {
+            "86c9bee32c6b57e4": {
               "_id": "86c9bee32c6b57e4",
               "name": "Intelligence or Wisdom Check · Smell or Taste",
               "type": "utility",
@@ -178,13 +178,7 @@
               },
               "effects": []
             },
-            "rule": {
-              "name": "Intelligence or Wisdom Check · Smell or Taste",
-              "skill": "mental"
-            }
-          },
-          {
-            "activity": {
+            "8110d9408126aebe": {
               "_id": "8110d9408126aebe",
               "name": "Check with Cook’s Utensils",
               "type": "utility",
@@ -213,19 +207,46 @@
                 "targets": []
               },
               "effects": []
-            },
-            "rule": {
-              "name": "Check with Cook’s Utensils",
-              "skill": "cook"
             }
           }
-        ]
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmMerryBerryAction"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   },
   "img": "icons/svg/item-bag.svg",
   "folder": "2e0abee0c8ba9f3f",
   "sort": 700000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "05c19b2b12e83e79",
+      "name": "Merry Berry",
+      "img": "icons/svg/item-bag.svg",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 86400
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!F7BkTQYRLGyoZ2jz.05c19b2b12e83e79"
+    }
+  ],
   "_key": "!items!F7BkTQYRLGyoZ2jz"
 }

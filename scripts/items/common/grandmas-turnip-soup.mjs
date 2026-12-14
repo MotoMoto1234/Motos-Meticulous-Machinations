@@ -1,7 +1,7 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {ask, promptSession} from "../../prompts.mjs";
-import {dice, warn} from "../shared/consumable-activity.mjs";
+import {ask, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {dice, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
 
 let mod = "motos-meticulous-machinations";
 let pending = new WeakSet();

@@ -54,26 +54,15 @@
     "chris-premades": {
       "info": {
         "identifier": "mmmIndomitable2024",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "modern",
         "hasAnimation": false
       },
-      "embeddedMacros": [
-        {
-          "name": "Indomitable: Failed Save",
-          "type": "save",
-          "pass": "bonus",
-          "priority": 90,
-          "macro": "return await game.modules.get(\"motos-meticulous-machinations\")?.api?.indomitable?.afterSave(trigger);"
-        },
-        {
-          "name": "Indomitable: Replace GPS",
-          "type": "item",
-          "pass": "itemMedkit",
-          "priority": 50,
-          "macro": "await game.modules.get(\"motos-meticulous-machinations\")?.api?.indomitable?.cleanGps(trigger.entity);"
-        }
-      ]
+      "macros": {
+        "item": [
+          "mmmIndomitable2024"
+        ]
+      }
     }
   },
   "effects": [
@@ -97,25 +86,13 @@
         },
         {
           "key": "flags.midi-qol.optional.mmmIndomitable.count",
-          "value": "every",
+          "value": "ItemUses.identifier.indomitable",
           "mode": 5,
           "priority": 20
         },
         {
           "key": "flags.midi-qol.optional.mmmIndomitable.save.fail.all",
-          "value": "function.CONFIG.MachinationsIndomitable.nativeReroll",
-          "mode": 5,
-          "priority": 20
-        },
-        {
-          "key": "flags.midi-qol.optional.mmmIndomitable.activation",
-          "value": "items.some(item => item.flags?.[\"chris-premades\"]?.info?.identifier === \"mmmIndomitable2024\" && item.uses?.value > 0) && (CONFIG.MachinationsIndomitable?.nativeEligible(options?.messageData) ?? false)",
-          "mode": 5,
-          "priority": 20
-        },
-        {
-          "key": "flags.midi-qol.optional.mmmIndomitable.force",
-          "value": "true",
+          "value": "function.CONFIG.MachinationsIndomitable.rerollSave",
           "mode": 5,
           "priority": 20
         }

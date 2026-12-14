@@ -1,0 +1,580 @@
+{
+  "_id": "ngtlcxrd6jVncwo3",
+  "name": "Wyrmling Wristlet",
+  "type": "equipment",
+  "effects": [],
+  "system": {
+    "activities": {
+      "utilityWyrmlWris": {
+        "_id": "utilityWyrmlWris",
+        "type": "utility",
+        "name": "Initialize Bead Colors",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        }
+      },
+      "edd3bf782a2ef952": {
+        "_id": "edd3bf782a2ef952",
+        "name": "Black",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true,
+          "concentration": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "effects": [],
+        "profiles": [],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        },
+        "sort": 1000,
+        "uses": {
+          "max": "0",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "8c7278a22e67f54f": {
+        "_id": "8c7278a22e67f54f",
+        "name": "Blue",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true,
+          "concentration": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "effects": [],
+        "profiles": [],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        },
+        "sort": 2000,
+        "uses": {
+          "max": "0",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "4490f20a2d6f32eb": {
+        "_id": "4490f20a2d6f32eb",
+        "name": "Brass",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true,
+          "concentration": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "effects": [],
+        "profiles": [],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        },
+        "sort": 3000,
+        "uses": {
+          "max": "0",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "2a3416a25fafb52e": {
+        "_id": "2a3416a25fafb52e",
+        "name": "Bronze",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true,
+          "concentration": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "effects": [],
+        "profiles": [],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        },
+        "sort": 4000,
+        "uses": {
+          "max": "0",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "bf15868e175f45f4": {
+        "_id": "bf15868e175f45f4",
+        "name": "Copper",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true,
+          "concentration": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "effects": [],
+        "profiles": [],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        },
+        "sort": 5000,
+        "uses": {
+          "max": "0",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "f2e12696bff799cb": {
+        "_id": "f2e12696bff799cb",
+        "name": "Gold",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true,
+          "concentration": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "effects": [],
+        "profiles": [],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        },
+        "sort": 6000,
+        "uses": {
+          "max": "0",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "84e12fe13a1cd667": {
+        "_id": "84e12fe13a1cd667",
+        "name": "Green",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true,
+          "concentration": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "effects": [],
+        "profiles": [],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        },
+        "sort": 7000,
+        "uses": {
+          "max": "0",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "083353ba5b2f81d1": {
+        "_id": "083353ba5b2f81d1",
+        "name": "Red",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true,
+          "concentration": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "effects": [],
+        "profiles": [],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        },
+        "sort": 8000,
+        "uses": {
+          "max": "0",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "28a1d208bfd2ded1": {
+        "_id": "28a1d208bfd2ded1",
+        "name": "Silver",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true,
+          "concentration": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "effects": [],
+        "profiles": [],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        },
+        "sort": 9000,
+        "uses": {
+          "max": "0",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "79c82bd887b1169a": {
+        "_id": "79c82bd887b1169a",
+        "name": "White",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": true
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true,
+          "concentration": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "effects": [],
+        "profiles": [],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        },
+        "sort": 10000,
+        "uses": {
+          "max": "0",
+          "spent": 0,
+          "recovery": []
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "wyrmling-wristlet",
+    "source": {
+      "book": "GSB2",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "required",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "wyrmlingWristlet",
+        "version": "1.0",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareWyrmlingWristlet"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true,
+      "wyrmlingWristlet": true
+    }
+  },
+  "img": "icons/equipment/wrist/bracelet-embossed-steel.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!ngtlcxrd6jVncwo3"
+}

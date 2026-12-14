@@ -1,6 +1,7 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {afterOtherWards} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {buttons,promptSession} from "../../prompts.mjs";
+import {buttons,promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
 
 let mod="motos-meticulous-machinations",cpr="chris-premades";
 let state=doc=>doc?.flags?.[mod]??{};
@@ -63,7 +64,7 @@ async function handle(sender,action,...args){
         if(ward?.parent!==actor||!canReact(ward,item)||!Number.isSafeInteger(second)||second<=0||item.system.uses.spent!==first)return;
         let pool=available(item),amount=Math.min(pool,second);
         let body='<section style="padding:12px;border-left:3px solid #ad82dd"><p>Speak the command word and spend your reaction?</p>'+
-            "<p>Incoming damage <strong>"+second+"</strong> · Ward HP <strong>"+pool+"/30</strong></p><p>The ward takes <strong>"+amount+
+            "<p>Incoming damage <strong>"+second+"</strong> · Ward HP <strong>"+pool+"/"+Number(item.system.uses.max)+"</strong></p><p>The ward takes <strong>"+amount+
             "</strong>. You take <strong>"+(second-amount)+"</strong>.</p>"+(amount===pool?"<p>The bracelet will become nonmagical.</p>":"")+"</section>";
         let ready=()=>valid()&&canReact(ward,item)&&item.system.uses.spent===first;
         let reply=await buttons(promptSession(actor,ready),"Abjurer’s Bangle",body,[["Speak the command word","absorb"],["Take the damage","decline"]]);
@@ -185,12 +186,6 @@ async function chooseWard(ward,token,incoming,stillValid){
     if(absorbed)void flash(item,token);
     return absorbed??0;
 }
-function afterOtherWards(actor,amount,options){
-    let fire=options?.mmmFireAbsorption;
-    if(fire&&actor.effects.has(fire.id))amount-=fire.amount+Math.floor(fire.amount/2);
-    let stone=actor.effects.find(e=>e.active&&state(e).stone==="juniper");
-    return Math.max(0,amount-(state(stone).ward??0));
-}
 async function offer(w,ward,token,row){
     if(!row||w.aborted||!token||ward.parent!==token.actor||row.targetUuid!==token.document.uuid||row.wasHit===false||!canReact(ward,source(ward)))return;
     let incoming=afterOtherWards(token.actor,row.healingAdjustedTotalDamage,row.calcDamageOptions);
@@ -249,10 +244,10 @@ Hooks.once("socketlib.ready",()=>{
 });
 Hooks.on("preUpdateItem",(item,changes)=>{
     let next=changes.flags?.[cpr]?.info,prior=item.flags?.[cpr]?.info;
-    if(!item.actor||!state(changes).bangle||!changes.system?.uses||prior?.identifier!=="abjurersBangleUncommon"||next?.identifier!==prior.identifier)return;
+    if(!item.actor||!state(changes).bangle||!changes.system?.uses||!["abjurersBangleUncommon","abjurersBangleRare"].includes(prior?.identifier)||next?.identifier!==prior.identifier)return;
     let spent=item.system.uses.spent;
     changes.system.uses.spent=spent;changes.system.quantity=item.system.quantity;
-    if(spent>=30)changes.system.properties=[...(changes.system.properties??item.system.properties)].filter(p=>p!=="mgc");
+    if(spent>=Number(changes.system.uses.max))changes.system.properties=[...(changes.system.properties??item.system.properties)].filter(p=>p!=="mgc");
     if(state(item).wearerEffect){
         changes.flags[mod].wearerEffect=state(item).wearerEffect;
         changes.system.equipped=item.system.equipped;
@@ -309,3 +304,5 @@ registerItemMacros({
         ]
     }
 });
+
+export {onClaspOrRemove, onClaspOrRemoveEvent, onSpeakTheCommandWord};

@@ -1,7 +1,7 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {effect, mod, selectDocument, update} from "../../uncommon-consumables.mjs";
+import {itemUse, selectDocument} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {update, resumeSuppressed, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function prepareSuppress(p, w, item) {
     p.suppressed = await selectDocument(
@@ -14,20 +14,22 @@ async function prepareSuppress(p, w, item) {
 }
 
 async function resolveSuppress(w, item, p) {
-    let controller = await effect(w.actor, item, item.name, 3600, {flags: {suppressed: p.suppressed.uuid}});
+    let controller = await effect(w.actor, item, item.name, 3600, {macros: cleanup, flags: {suppressed: p.suppressed.uuid}});
     if (controller)
         await update(p.suppressed, {disabled: true, ["flags." + mod + ".suspension"]: controller.uuid});
 }
-
-export {prepareSuppress, resolveSuppress};
 
 registerItemMacros({
     identifier: "mmmUncommonPotionOfReprieve",
     name: "Potion of Reprieve",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({
+            preItemRoll: (w, p) => prepareSuppress(p, w, p.item),
+            async rollFinished(w, p) {
+                if (w.actor.effects.has(p.suppressed.id) && !p.suppressed.disabled) await resolveSuppress(w, p.item, p);
+            }
+        })
     }
 });
+
+let cleanup = registerEffectEnd("mmmEndReprieve", "Potion of Reprieve", resumeSuppressed);

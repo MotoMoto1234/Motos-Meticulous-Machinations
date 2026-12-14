@@ -1,0 +1,362 @@
+{
+  "_id": "3okSmD5mqnVW6o0M",
+  "name": "Nightmare Flask",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "saveNightmFlaskI": {
+        "type": "save",
+        "_id": "saveNightmFlaskI",
+        "sort": 0,
+        "activation": {
+          "override": true,
+          "type": "action",
+          "value": 1
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "override": true,
+          "value": "30",
+          "units": "ft"
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature"
+          },
+          "template": {
+            "type": "radius",
+            "size": "20",
+            "units": "ft"
+          }
+        },
+        "uses": {
+          "spent": null,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "damage": {
+          "parts": [],
+          "onSave": "half"
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "13"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "Shatter Flask"
+      },
+      "RepelDreamSpell1": {
+        "type": "save",
+        "_id": "RepelDreamSpell1",
+        "sort": 0,
+        "activation": {
+          "override": true,
+          "type": "special",
+          "value": 0
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "override": true,
+          "units": "spec"
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "uses": {
+          "spent": null,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "damage": {
+          "parts": [],
+          "onSave": "half"
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "17"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "Repel Dream"
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "nightmare-flask",
+    "source": {
+      "book": "GSB2",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "nightmareFlask",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareNightmareFlask"
+          ]
+        },
+        "rest": [
+          "mmmRareNightmareFlask"
+        ]
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true,
+      "nightmareFlask": true,
+      "sleep": {
+        "name": "Nightmare Flask · Magical Sleep",
+        "img": "icons/consumables/potions/bottle-round-flask-fumes-purple.webp",
+        "type": "base",
+        "system": {},
+        "changes": [],
+        "transfer": false,
+        "disabled": false,
+        "duration": {
+          "seconds": 60
+        },
+        "statuses": [
+          "unconscious"
+        ],
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "combat": [
+                "mmmTrappedNightmare"
+              ]
+            }
+          },
+          "dae": {
+            "specialDuration": [
+              "isDamaged.acid",
+              "isDamaged.bludgeoning",
+              "isDamaged.cold",
+              "isDamaged.fire",
+              "isDamaged.force",
+              "isDamaged.lightning",
+              "isDamaged.necrotic",
+              "isDamaged.piercing",
+              "isDamaged.poison",
+              "isDamaged.radiant",
+              "isDamaged.slashing",
+              "isDamaged.thunder"
+            ]
+          }
+        },
+        "description": ""
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-round-flask-fumes-purple.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!3okSmD5mqnVW6o0M"
+}

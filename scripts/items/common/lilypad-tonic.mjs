@@ -1,58 +1,65 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {findConfiguredMonster} from "../../lib/utilities/compendium.mjs?mmm=2fbf96c57a942fd1079a";
+import {transformPotionToken, revertPotionForm} from "../../lib/utilities/polymorph.mjs?mmm=2fbf96c57a942fd1079a";
+import {pick, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {effect, warn} from "../shared/consumable-activity.mjs";
-
-async function prepareFrog(w, p) {
-    let {actor} = p;
-
-    p.frog = await fromUuid("Compendium.dnd5e.actors24.Actor.mmFrog0000000000");
-    if (
-        !p.frog ||
-        !game.user.can("ACTOR_CREATE") ||
-        (!game.user.isGM && !game.settings.get("dnd5e", "allowPolymorphing")) ||
-        !actor.isOwner ||
-        !actor.getActiveTokens().length
-    )
-        return warn("Use this tonic on a placed token with a GM or an owner who can transform and create actors.");
+let form = actor => actor?.effects.find(effect => effect.active && effect.flags[moduleId]?.lilypadForm);
+function selectedToken(workflow) {
+    return workflow.activity.target.affects.type === "self" ? workflow.token?.document : workflow.targets.first()?.document;
 }
-
-async function applyFrog(w, p) {
-    let {actor} = p;
-    let item = w.item;
-    let settings = new dnd5e.dataModels.settings.TransformationSetting({
-        keep: [],
-        merge: [],
-        effects: [],
-        other: [],
-        transformTokens: true
-    });
-    let result = await actor.transformInto(p.frog, settings, {renderSheet: false});
-    let form = (Array.isArray(result) ? result[0] : result)?.actor;
-    if (form?.isPolymorphed) await effect(form, item, "Lilypad Tonic · Frog", 3600, [], {kind: "frog"});
-    return true;
+async function chooseFrog(workflow, use) {
+    let actor = use.actor;
+    let token = selectedToken(workflow);
+    if (!token || token.actor !== actor || actor.isPolymorphed) return warn("Choose a placed creature in its original form.");
+    if (!game.user.isGM && (!actor.isOwner || !game.settings.get("dnd5e", "allowPolymorphing") || (!actor.isToken && !game.user.can("ACTOR_CREATE"))))
+        return warn("A GM or an owner with transformation permissions can use this dose.");
+    let frog = await findConfiguredMonster(workflow.item, "Frog", "Compendium.dnd5e.actors24.Actor.mmFrog0000000000");
+    if (!frog) return true;
+    let keepTemp = false;
+    if (actor.system.attributes.hp.temp) {
+        let choice = await pick(workflow, "Which temporary hit points do you keep?", [["Frog form", "form"], ["Current temporary HP", "current"]]);
+        if (!choice) return true;
+        keepTemp = choice === "current";
+    }
+    use.form = {actorUuid: actor.uuid, tokenUuid: token.uuid, formUuid: frog.uuid, keepTemp};
 }
-
-export {applyFrog, prepareFrog};
-
-export async function revertFrog(m, e) {
-    if (m.kind === "frog" && e.parent.isPolymorphed) await e.parent.revertOriginalForm({renderSheet: false});
+function prepare(context) {
+    return stageItemUse(context, chooseFrog);
 }
-
-export async function endFrogAtZero(marker, actor, remove) {
-    let e = marker(actor, "frog");
-    if (e) await remove(e);
+async function transform({workflow}) {
+    let use = takeItemUse(workflow);
+    let token = selectedToken(workflow);
+    if (use && token?.uuid === use.form.tokenUuid) await transformPotionToken(token, use.form, "lilypadForm", "mmmLilypadForm", "Lilypad Tonic · Frog");
 }
-
-export let frogActivities = {preItemRoll: prepareFrog, rollFinished: applyFrog};
+function revert(actor, state) {
+    if (state) return revertPotionForm(actor, state, "lilypadReplacedTemp");
+}
+Hooks.on("preUpdateActor", (actor, patch) => {
+    if (patch.system?.attributes?.hp?.temp > actor.system.attributes.hp.temp && form(actor))
+        foundry.utils.setProperty(patch, "flags." + moduleId + ".lilypadReplacedTemp", true);
+});
+Hooks.on("updateActor", (actor, patch) => {
+    let hp = patch.system?.attributes?.hp;
+    if (hp?.temp === 0 || hp?.value === 0) return revert(actor, form(actor)?.flags[moduleId].lilypadForm);
+});
+async function endForm({trigger}) {
+    return revert(trigger.entity.parent, trigger.entity.flags[moduleId]?.lilypadForm);
+}
+function blockSpell({workflow}) {
+    if (workflow.item.type === "spell" || workflow.activity.type === "cast") return warn("The frog form cannot cast spells.");
+}
 
 registerItemMacros({
     identifier: "mmmCommonLilypadTonic",
     name: "Lilypad Tonic",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepare},
+        {pass: "rollFinished", priority: 50, macro: transform}
+    ]}
 });
+
+registerItemMacros({identifier: "mmmLilypadForm", name: "Lilypad Tonic · Frog",
+    effect: [{pass: "deleted", priority: 50, macro: endForm}],
+    midi: {actor: [{pass: "preItemRoll", priority: 50, macro: blockSpell}]}});

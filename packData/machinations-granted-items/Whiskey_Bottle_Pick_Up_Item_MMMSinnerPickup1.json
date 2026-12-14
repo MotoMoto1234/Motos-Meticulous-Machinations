@@ -1,0 +1,88 @@
+{
+  "_id": "MMMSinnerPickup1",
+  "type": "feat",
+  "name": "Whiskey Bottle - Pick Up Item",
+  "img": "icons/containers/kitchenware/vase-bottle-brown.webp",
+  "folder": null,
+  "effects": [],
+  "system": {
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "activities": {
+      "sinnerPickup0001": {
+        "_id": "sinnerPickup0001",
+        "type": "save",
+        "name": "Pick Up Item",
+        "activation": {
+          "type": "special",
+          "value": 0,
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": [],
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "15"
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        },
+        "midiProperties": {
+          "confirmTargets": "never"
+        }
+      }
+    }
+  },
+  "flags": {
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "sinnerWhiskeyPickup",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmSinnerWhiskeyPickup"
+          ]
+        }
+      }
+    }
+  },
+  "_key": "!items!MMMSinnerPickup1"
+}

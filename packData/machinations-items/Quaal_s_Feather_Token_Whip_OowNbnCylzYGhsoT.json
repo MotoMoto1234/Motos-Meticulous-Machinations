@@ -1,0 +1,297 @@
+{
+  "_id": "OowNbnCylzYGhsoT",
+  "name": "Quaal's Feather Token (Whip)",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "325df03ee675ddde": {
+        "_id": "325df03ee675ddde",
+        "type": "utility",
+        "name": "Throw Feather Token",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "quaals-feather-token-whip",
+    "source": {
+      "book": "DMG 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "quaalsFeatherTokenWhip",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareFeatherWhip"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true,
+      "whip": {
+        "name": "Floating Whip",
+        "type": "feat",
+        "img": "icons/commodities/materials/feather-black-blue.webp",
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmFloatingWhipCommands"
+                ]
+              }
+            }
+          }
+        },
+        "system": {
+          "activities": {
+            "damageQuaaFeToWh": {
+              "type": "attack",
+              "_id": "damageQuaaFeToWh",
+              "sort": 0,
+              "activation": {
+                "override": true,
+                "value": 1,
+                "type": "bonus"
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "description": {
+                "value": "",
+                "chat": ""
+              },
+              "duration": {
+                "units": "inst",
+                "override": true,
+                "concentration": false
+              },
+              "effects": [],
+              "flags": {},
+              "range": {
+                "units": "spec",
+                "override": true
+              },
+              "target": {
+                "override": true,
+                "affects": {
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "uses": {
+                "spent": null,
+                "recovery": []
+              },
+              "visibility": {
+                "level": {},
+                "requireAttunement": false,
+                "requireIdentification": false,
+                "requireMagic": false
+              },
+              "damage": {
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 6,
+                    "bonus": "5",
+                    "types": [
+                      "force"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ],
+                "critical": {
+                  "allow": false,
+                  "bonus": ""
+                },
+                "includeBase": false
+              },
+              "useConditionText": "",
+              "useConditionReason": "",
+              "effectConditionText": "",
+              "macroData": {
+                "name": "",
+                "command": ""
+              },
+              "ignoreTraits": {
+                "idi": false,
+                "idr": false,
+                "idv": false,
+                "ida": false,
+                "idm": false
+              },
+              "midiProperties": {
+                "ignoreTraits": [],
+                "triggeredActivityId": "none",
+                "triggeredActivityConditionText": "",
+                "triggeredActivityTargets": "targets",
+                "triggeredActivityRollAs": "self",
+                "confirmTargets": "default",
+                "automationOnly": false,
+                "identifier": "",
+                "autoConsume": false,
+                "forceConsumeDialog": "default",
+                "forceRollDialog": "default",
+                "forceDamageDialog": "default",
+                "autoTargetType": "any",
+                "autoTargetAction": "default",
+                "otherActivityCompatible": true,
+                "otherActivityAsParentType": true,
+                "displayActivityName": false,
+                "rollMode": "default",
+                "chooseEffects": false,
+                "toggleEffect": false,
+                "ignoreFullCover": false,
+                "removeChatButtons": "default",
+                "magicEffect": false,
+                "magicDamage": false,
+                "noConcentrationCheck": false,
+                "skipConcentrationCheck": false,
+                "autoCEEffects": "default",
+                "triggeredActivityConsume": true,
+                "triggeredActivityConfigure": true
+              },
+              "isOverTimeFlag": false,
+              "overTimeProperties": {
+                "saveRemoves": true,
+                "preRemoveConditionText": "",
+                "postRemoveConditionText": "",
+                "rollAs": "target"
+              },
+              "otherActivityId": null,
+              "name": "Direct the Whip",
+              "attack": {
+                "flat": true,
+                "bonus": "9",
+                "ability": "none",
+                "type": {
+                  "value": "melee",
+                  "classification": "spell"
+                }
+              }
+            },
+            "edee870d3e619ec0": {
+              "_id": "edee870d3e619ec0",
+              "type": "utility",
+              "name": "Dismiss the Whip",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "override": true
+              },
+              "range": {
+                "units": "self",
+                "override": true
+              },
+              "target": {
+                "affects": {
+                  "type": "self"
+                },
+                "override": true
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/commodities/materials/feather-black-blue.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!OowNbnCylzYGhsoT"
+}

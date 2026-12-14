@@ -1,23 +1,24 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {createItemEffect, state} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {buttons, promptSession} from "../../prompts.mjs";
-import {effect, state, warn} from "../../legendary-consumables.mjs";
-
-async function drinkPotionOfDragonsMajesty(workflow, plan) {
-    let {actor} = plan;
-    let item = workflow.item;
-    await effect(
-        actor,
-        item,
-        item.name,
-        null,
-        {dragon: plan.dragon, gear: plan.gear},
-        [],
-        {effect: ["mmmTransformDragon"]}
-    );
+function prepare(context) {
+    return stageItemUse(context, chooseDragon);
 }
 
-async function chooseDragon(workflow, actor, plan) {
+async function drink({workflow}) {
+    let use = takeItemUse(workflow);
+    if (!use) return;
+    await createItemEffect(use.actor, workflow.item, {
+        flags: {dragon: use.dragon, gear: use.gear},
+        macros: {effect: ["mmmTransformDragon"]}
+    });
+}
+
+async function chooseDragon(workflow, plan) {
+    if (!game.users.activeGM) return warn("An active GM is needed to resolve this potion.");
     let choices = await dragons();
     if (!choices.length) return warn("No adult dragon stat blocks are available.");
     plan.dragon = await buttons(
@@ -27,16 +28,16 @@ async function chooseDragon(workflow, actor, plan) {
         choices
     );
     if (!plan.dragon) return true;
-    plan.gear = await buttons(promptSession(actor), workflow.item.name, "What happens to your equipment?", [
+    plan.gear = await buttons(promptSession(plan.actor), workflow.item.name, "What happens to your equipment?", [
         ["Meld into the dragon", "meld"],
         ["Drop at your feet", "drop"]
     ]);
     if (!plan.gear) return true;
 }
 
-async function endDragon(marker, options) {
-    if (state(marker).revertDragon && marker.parent.isPolymorphed)
-        await marker.parent.revertOriginalForm({renderSheet: false});
+async function revertDragon({trigger: {entity}}) {
+    let actor = entity.parent;
+    if (actor.isPolymorphed) await actor.revertOriginalForm({renderSheet: false});
 }
 
 async function dragons() {
@@ -45,19 +46,15 @@ async function dragons() {
         let index = await pack.getIndex();
         docs.push(...index);
     }
-    return docs
-        .filter((a) => /^Adult .+ Dragon$/i.test(a.name))
-        .map((a) => [a.name, a.uuid])
-        .filter((a, i, all) => a[1] && all.findIndex((b) => b[0] === a[0]) === i)
-        .sort((a, b) => a[0].localeCompare(b[0]));
+    let byName = new Map();
+    for (let {name, uuid} of docs) {
+        if (uuid && /^Adult .+ Dragon$/i.test(name) && !byName.has(name)) byName.set(name, uuid);
+    }
+    return [...byName].sort(([a], [b]) => a.localeCompare(b));
 }
 
-async function transformDragon(marker) {
-    let {dragon, gear} = state(marker);
-    let source = await fromUuid(dragon);
-    let actor = marker.parent;
-    if (!source || !/^Adult .+ Dragon$/i.test(source.name)) return;
-    let items = source.items
+function dragonItems(source) {
+    return source.items
         .filter((i) => !/change shape|shapechange|shape[- ]shift|legendary actions|lair actions/i.test(i.name))
         .flatMap((i) => {
             let copy = i.toObject(),
@@ -72,7 +69,14 @@ async function transformDragon(marker) {
                 copy.system.activities = Object.fromEntries(allowed.map((a) => [a._id, a]));
             return [copy];
         });
-    let form = source.clone({items}, {keepId: true});
+}
+
+async function transformDragon({trigger: {entity: marker}}) {
+    let {dragon, gear} = state(marker);
+    let source = await fromUuid(dragon);
+    let actor = marker.parent;
+    if (!source || !/^Adult .+ Dragon$/i.test(source.name)) return;
+    let form = source.clone({items: dragonItems(source)}, {keepId: true});
     let settings = new dnd5e.dataModels.settings.TransformationSetting({
         keep: ["languages"],
         merge: [],
@@ -85,7 +89,10 @@ async function transformDragon(marker) {
     let token = Array.isArray(result) ? result[0] : result;
     let changed = token?.actor;
     if (!changed?.isPolymorphed) return;
-    await effect(changed, form, "Dragon’s Majesty", 3600, {revertDragon: true});
+    await createItemEffect(changed, form, {
+        name: "Dragon’s Majesty", seconds: 3600,
+        macros: {effect: ["mmmRevertDragon"]}
+    });
     if (gear === "drop")
         await ChatMessage.create({
             speaker: ChatMessage.getSpeaker({actor: changed}),
@@ -94,28 +101,13 @@ async function transformDragon(marker) {
         });
 }
 
-export {chooseDragon, drinkPotionOfDragonsMajesty, endDragon, transformDragon};
-
-export let potionOfDragonsMajestyActivities = {
-    rollFinished: drinkPotionOfDragonsMajesty,
-    preItemRoll: chooseDragon
-};
-
-async function onPreparepotion({workflow}) {
-    return await game.modules.get("motos-meticulous-machinations").api.legendary.preparePotion(workflow);
-}
-
-async function onDrinkpotion({workflow}) {
-    return await game.modules.get("motos-meticulous-machinations").api.legendary.drinkPotion(workflow);
-}
-
 registerItemMacros({
     identifier: "mmmLegendaryPotionOfDragonsMajesty",
     name: "Potion of Dragon's Majesty",
     midi: {
         item: [
-            {pass: "preItemRoll", priority: 50, macro: onPreparepotion},
-            {pass: "rollFinished", priority: 50, macro: onDrinkpotion}
+            {pass: "preItemRoll", priority: 50, macro: prepare},
+            {pass: "rollFinished", priority: 50, macro: drink}
         ]
     }
 });
@@ -124,6 +116,12 @@ registerItemMacros({
     identifier: "mmmTransformDragon",
     name: "Dragon transformation",
     effect: [
-        {pass: "created", priority: 50, macro: async ({trigger}) => { await transformDragon(trigger.entity); }}
+        {pass: "created", priority: 50, macro: transformDragon}
     ]
+});
+
+registerItemMacros({
+    identifier: "mmmRevertDragon",
+    name: "Dragon's Majesty",
+    effect: [{pass: "deleted", priority: 50, macro: revertDragon}]
 });

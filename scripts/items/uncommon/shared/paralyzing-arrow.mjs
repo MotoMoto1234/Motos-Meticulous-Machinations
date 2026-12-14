@@ -1,11 +1,12 @@
-import {damagedTarget, finishDamage, observeDamage} from "../../shared/applied-ammunition-damage.mjs";
-import {riderSave} from "../../../uncommon-consumables.mjs";
+import {damagedAmmunitionTarget, finishAmmunitionRiders, queueAmmunitionRider} from "../../shared/selected-ammunition.mjs?mmm=2fbf96c57a942fd1079a";
+import {riderSave} from "../../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
 
-export async function resolveParalyzingAmmunitionAfterDamage(workflow, macroItem, pass) {
+export async function resolveParalyzingAmmunitionAfterDamage({workflow, macroItem, args}) {
+    let pass = args[0].macroPass;
     if (workflow.aborted || !workflow.activity?.attack || workflow.ammunition?.uuid !== macroItem.uuid) return;
-    if (pass === "postRollFinished") return finishDamage(workflow);
+    if (pass === "postRollFinished") return finishAmmunitionRiders(workflow);
     if (pass !== "preDamageApplication") return;
-    let target = damagedTarget(workflow);
+    let target = damagedAmmunitionTarget(workflow);
     if (!target || target.actor.type === "vehicle" || chrisPremades.utils.actorUtils.typeOrRace(target.actor) === "object") return;
     let macroActivity = macroItem.system.activities.get(macroItem.flags["chris-premades"].activityIdentifiers.paralyzingAmmunitionSave);
     if (!macroActivity) return;
@@ -16,7 +17,7 @@ export async function resolveParalyzingAmmunitionAfterDamage(workflow, macroItem
         ? {combatId: combat.id, round: combat.round, turn: combat.turn, sourceId: source.id,
             expireRound: combat.round + (sourceTurn <= combat.turn ? 1 : 0)}
         : {startTime: game.time.worldTime};
-    observeDamage(workflow, target, workflow.damageItem, () => resolveSave(workflow, macroItem, macroActivity, target, timing));
+    queueAmmunitionRider(workflow, target, () => resolveSave(workflow, macroItem, macroActivity, target, timing));
 }
 
 async function resolveSave(workflow, macroItem, macroActivity, target, timing) {

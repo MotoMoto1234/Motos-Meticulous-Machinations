@@ -136,7 +136,7 @@
     "chris-premades": {
       "info": {
         "identifier": "potionOfFog",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -148,15 +148,13 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "seconds": 3600,
-        "drink": true,
-        "special": "fog",
-        "feedId": "bb533a01a139c9ad",
-        "granted": [
-          {
-            "activity": {
+      "grantedAction": {
+        "name": "Expel Fog at Current Position",
+        "type": "feat",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "system": {
+          "activities": {
+            "df32994f06980ebf": {
               "_id": "df32994f06980ebf",
               "name": "Expel Fog at Current Position",
               "type": "utility",
@@ -185,19 +183,51 @@
                 "targets": []
               },
               "effects": []
-            },
-            "rule": {
-              "name": "Expel Fog at Current Position",
-              "special": "expel"
             }
           }
-        ]
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmPotionOfFogAction"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 10800000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "19ca65e7f317c372",
+      "name": "Potion of Fog",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "commonEffect": {
+            "kind": "fog"
+          }
+        }
+      },
+      "_key": "!items.effects!dtAhKVpUkYt9RDK3.19ca65e7f317c372"
+    }
+  ],
   "_key": "!items!dtAhKVpUkYt9RDK3"
 }

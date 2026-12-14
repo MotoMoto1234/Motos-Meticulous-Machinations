@@ -134,7 +134,7 @@
     "chris-premades": {
       "info": {
         "identifier": "elderElixir",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -145,23 +145,28 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "seconds": 0,
-        "drink": true,
-        "durationRoll": "1d12",
-        "unit": 2592000,
-        "label": "Apparent age doubled",
-        "message": "Each rolled month is tracked as 30 days.",
-        "feedId": "80c4bfe0a30ffa88",
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 700000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "0b0986de920681fb",
+      "name": "Elder Elixir (Age doubled)",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {},
+      "changes": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!rz5JrlJOzQ8ofxAd.0b0986de920681fb"
+    }
+  ],
   "_key": "!items!rz5JrlJOzQ8ofxAd"
 }

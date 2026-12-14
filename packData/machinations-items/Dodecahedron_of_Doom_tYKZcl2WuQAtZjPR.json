@@ -1,0 +1,471 @@
+{
+  "_id": "tYKZcl2WuQAtZjPR",
+  "name": "Dodecahedron of Doom",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "bff0d13dff557912": {
+        "_id": "bff0d13dff557912",
+        "type": "utility",
+        "name": "Throw the Die · roll at least 10 feet",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "roll": {
+          "visible": true,
+          "prompt": false,
+          "formula": "1d12",
+          "name": "1–2 Explosion · 3–4 Light · 5–6 Ray of Frost · 7–8 Shocking Grasp · 9–10 Darkness · 11–12 Temporary HP"
+        }
+      },
+      "saveDodeOfDoomII": {
+        "type": "save",
+        "_id": "saveDodeOfDoomII",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "ft",
+          "value": "60",
+          "override": true
+        },
+        "target": {
+          "prompt": true,
+          "affects": {
+            "count": "",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "radius",
+            "size": "20",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "override": true
+        },
+        "uses": {
+          "spent": null,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "damage": {
+          "parts": [
+            {
+              "number": 9,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "force"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ],
+          "onSave": "half",
+          "critical": {
+            "allow": false,
+            "bonus": ""
+          }
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "13"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "1–2 · Explode and destroy the die"
+      },
+      "57ac126d26dcd019": {
+        "_id": "57ac126d26dcd019",
+        "type": "cast",
+        "name": "3–4 · Light until touched",
+        "activation": {
+          "override": true,
+          "type": "special",
+          "value": 0
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 0,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material",
+            "concentration"
+          ],
+          "challenge": {
+            "override": true,
+            "attack": 5
+          }
+        }
+      },
+      "2c8e66c32b2637b6": {
+        "_id": "2c8e66c32b2637b6",
+        "type": "cast",
+        "name": "5–6 · Ray of Frost",
+        "activation": {
+          "override": true,
+          "type": "special",
+          "value": 0
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 0,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material",
+            "concentration"
+          ],
+          "challenge": {
+            "override": true,
+            "attack": 5
+          }
+        }
+      },
+      "45726a0999ed6391": {
+        "_id": "45726a0999ed6391",
+        "type": "cast",
+        "name": "7–8 · Shocking Grasp",
+        "activation": {
+          "override": true,
+          "type": "special",
+          "value": 0
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 0,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material",
+            "concentration"
+          ],
+          "challenge": {
+            "override": true,
+            "attack": 5
+          }
+        }
+      },
+      "2d82ef3417abe2ce": {
+        "_id": "2d82ef3417abe2ce",
+        "type": "cast",
+        "name": "9–10 · Darkness",
+        "activation": {
+          "override": true,
+          "type": "special",
+          "value": 0
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 2,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material",
+            "concentration"
+          ],
+          "challenge": {
+            "override": true,
+            "attack": 5
+          }
+        }
+      },
+      "40dfe6a9d969c60e": {
+        "_id": "40dfe6a9d969c60e",
+        "type": "heal",
+        "name": "11–12 · Grant temporary HP on touch",
+        "activation": {
+          "override": true,
+          "type": "special",
+          "value": 0
+        },
+        "range": {
+          "override": true,
+          "units": "touch"
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "healing": {
+          "number": 1,
+          "denomination": 10,
+          "types": [
+            "temphp"
+          ],
+          "bonus": "",
+          "custom": {
+            "enabled": false
+          },
+          "scaling": {
+            "mode": ""
+          }
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "dodecahedron-of-doom",
+    "source": {
+      "book": "WDotMM",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "dodecahedronOfDoom",
+        "version": "1.3",
+        "rules": "legacy"
+      },
+      "castActivities": [
+        {
+          "name": "Light",
+          "activityId": "57ac126d26dcd019"
+        },
+        {
+          "name": "Ray of Frost",
+          "activityId": "2c8e66c32b2637b6"
+        },
+        {
+          "name": "Shocking Grasp",
+          "activityId": "45726a0999ed6391"
+        },
+        {
+          "name": "Darkness",
+          "activityId": "2d82ef3417abe2ce"
+        }
+      ],
+      "macros": {
+        "item": [
+          "mmmConfiguredCastSpells"
+        ]
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true,
+      "useConfiguredSpells": true
+    }
+  },
+  "img": "icons/commodities/gems/gem-faceted-round-black.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!tYKZcl2WuQAtZjPR"
+}

@@ -1,15 +1,13 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-async function onSelecttitan({workflow}) {
-    return await game.modules.get("motos-meticulous-machinations").api.legendary.selectTitan(workflow);
-}
+import {checkSummonPermission} from "../shared/titan-summons.mjs?mmm=2fbf96c57a942fd1079a";
 
 registerItemMacros({
     identifier: "mmmLegendaryScrollOfTarrasqueSummoning",
     name: "Scroll of Tarrasque Summoning",
     midi: {
         item: [
-            {pass: "preItemRoll", priority: 50, macro: onSelecttitan}
+            {pass: "preItemRoll", priority: 50, macro: checkSummonPermission}
         ]
     }
 });

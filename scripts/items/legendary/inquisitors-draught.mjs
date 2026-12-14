@@ -1,42 +1,39 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {prepareIntake, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {createItemEffect, findItemEffect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {grantFeature} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {action, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {action, active, effect, feature, state, utils, warn} from "../../legendary-consumables.mjs";
-
-async function drinkInquisitorsDraught(workflow, plan) {
-    let {actor} = plan;
-    let item = workflow.item;
-    let parent = await effect(actor, item, item.name, 3600, {inquisitor: true});
-    await feature(
-        actor,
-        item,
-        parent,
-        "Sever All Attunements",
-        [action("SeverAttunements", "Sever All Attunements")],
-        {midi: {item: ["mmmSever"]}}
-    );
+async function drink({workflow}) {
+    let actor = takeDrinker(workflow);
+    if (!actor) return;
+    let parent = await createItemEffect(actor, workflow.item, {
+        seconds: 3600,
+        flags: {inquisitor: true},
+        macros: {effect: ["mmmInquisitorExpiry"]}
+    });
+    let sever = action("SeverAttunements", "Sever All Attunements");
+    await grantFeature(parent, [sever], {midi: {item: ["mmmSever"]}}, sever.name);
 }
 
-async function endInq(marker, options) {
-    if (
-        state(marker).inquisitor &&
-        options["expiry-reason"] === "times-up:expired" &&
-        marker.parent.items.some((i) => i.system.attuned)
-    ) {
-        await marker.parent.update({"system.attributes.hp.value": 0});
-        await marker.parent.toggleStatusEffect("dead", {active: true});
-    }
+async function onExpiry({trigger: {entity, options}}) {
+    if (options?.["expiry-reason"] !== "times-up:expired") return;
+    let actor = entity.parent;
+    if (!actor.items.some(item => item.system.attuned)) return;
+    await actor.update({"system.attributes.hp.value": 0});
+    await actor.toggleStatusEffect("dead", {active: true});
 }
 
-async function sever(workflow) {
-    if (!active(workflow.actor, "inquisitor")) return;
+async function sever({workflow}) {
+    if (workflow.aborted || !findItemEffect(workflow.actor, "inquisitor")) return;
     let updates = workflow.actor.items
         .filter((i) => i.system.attuned)
         .map((i) => ({_id: i.id, "system.attuned": false}));
-    if (updates.length) await utils().genericUtils.updateEmbeddedDocuments(workflow.actor, "Item", updates);
+    if (updates.length) await chrisPremades.utils.genericUtils.updateEmbeddedDocuments(workflow.actor, "Item", updates);
 }
 
 function blockAttunement(item, changes) {
-    if (changes.system?.attuned === true && !item.system.attuned && active(item.actor, "inquisitor")) {
+    if (changes.system?.attuned === true && !item.system.attuned && findItemEffect(item.actor, "inquisitor")) {
         warn("Inquisitor’s Draught prevents attunement.");
         return false;
     }
@@ -44,29 +41,17 @@ function blockAttunement(item, changes) {
 
 Hooks.on("preUpdateItem", blockAttunement);
 
-export {drinkInquisitorsDraught, endInq, sever};
-
-export function preventAttunement(item) {
-    if (item.system.attuned && active(item.actor, "inquisitor")) item.updateSource({"system.attuned": false});
-}
-
-export let inquisitorsDraughtActivities = {rollFinished: drinkInquisitorsDraught};
-
-async function onPreparepotion({workflow}) {
-    return await game.modules.get("motos-meticulous-machinations").api.legendary.preparePotion(workflow);
-}
-
-async function onDrinkpotion({workflow}) {
-    return await game.modules.get("motos-meticulous-machinations").api.legendary.drinkPotion(workflow);
-}
+Hooks.on("preCreateItem", item => {
+    if (item.system.attuned && findItemEffect(item.actor, "inquisitor")) item.updateSource({"system.attuned": false});
+});
 
 registerItemMacros({
     identifier: "mmmLegendaryInquisitorsDraught",
     name: "Inquisitor's Draught",
     midi: {
         item: [
-            {pass: "preItemRoll", priority: 50, macro: onPreparepotion},
-            {pass: "rollFinished", priority: 50, macro: onDrinkpotion}
+            {pass: "preItemRoll", priority: 50, macro: prepareIntake},
+            {pass: "rollFinished", priority: 50, macro: drink}
         ]
     }
 });
@@ -76,7 +61,13 @@ registerItemMacros({
     name: "Sever attunements",
     midi: {
         item: [
-            {pass: "rollFinished", priority: 50, macro: async ({workflow}) => { await sever(workflow); }}
+            {pass: "rollFinished", priority: 50, macro: sever}
         ]
     }
+});
+
+registerItemMacros({
+    identifier: "mmmInquisitorExpiry",
+    name: "Inquisitor's Draught",
+    effect: [{pass: "deleted", priority: 50, macro: onExpiry}]
 });

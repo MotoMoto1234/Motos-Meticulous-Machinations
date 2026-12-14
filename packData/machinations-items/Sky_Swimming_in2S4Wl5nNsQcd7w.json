@@ -39,7 +39,11 @@
             }
           ]
         },
-        "effects": []
+        "effects": [
+          {
+            "_id": "e52f63d44b2362bc"
+          }
+        ]
       },
       "dfdf6016147139a1": {
         "_id": "dfdf6016147139a1",
@@ -78,7 +82,11 @@
             }
           ]
         },
-        "effects": []
+        "effects": [
+          {
+            "_id": "e52f63d44b2362bc"
+          }
+        ]
       }
     },
     "uses": {
@@ -136,7 +144,7 @@
     "chris-premades": {
       "info": {
         "identifier": "skySwimming",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -147,34 +155,44 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "seconds": 600,
-        "drink": true,
-        "changes": [
-          {
-            "key": "system.attributes.movement.fly",
-            "value": "15",
-            "mode": 4,
-            "priority": 20
-          },
-          {
-            "key": "system.attributes.movement.hover",
-            "value": "true",
-            "mode": 5,
-            "priority": 20
-          }
-        ],
-        "label": "Flight with underwater combat restrictions",
-        "feedId": "dfdf6016147139a1",
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 12400000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "e52f63d44b2362bc",
+      "name": "Sky Swimming · Flight with underwater combat restrictions",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 600
+      },
+      "changes": [
+        {
+          "key": "system.attributes.movement.fly",
+          "value": "15",
+          "mode": 4,
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.movement.hover",
+          "value": "true",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!in2S4Wl5nNsQcd7w.e52f63d44b2362bc"
+    }
+  ],
   "_key": "!items!in2S4Wl5nNsQcd7w"
 }

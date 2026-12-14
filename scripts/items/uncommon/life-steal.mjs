@@ -1,22 +1,24 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {itemUse, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {mod, state, warn} from "../../uncommon-consumables.mjs";
+let drainACreatureId = "damageLifeStealI";
 
 async function itemPreparationLifeSteal(w, p) {
-    let {item, name} = p;
+    let {item, id} = p;
 
     if (!p.target) return warn("Choose one creature.");
     p.hp = state(item).storedHealing;
-    if (name === "Drain a Creature" ? p.hp != null : p.hp == null)
+    if (id === drainACreatureId ? p.hp != null : p.hp == null)
         return warn("Drain once before using the transformed healing elixir.");
 }
 
 async function itemBenefitsLifeSteal(w, p) {
-    let {item, name} = p,
+    let {item, id} = p,
         actor = p.target ?? w.actor;
 
-    if (name === "Drain a Creature") {
+    if (id === drainACreatureId) {
         let amount = w.damageList
             ?.find((d) => d.actorUuid === actor.uuid || d.targetUuid === w.targets.first()?.document.uuid)
             ?.damageDetail?.filter((d) => d.type === "necrotic")
@@ -31,20 +33,10 @@ async function itemBenefitsLifeSteal(w, p) {
     } else await actor.applyDamage(-p.hp);
 }
 
-export {itemBenefitsLifeSteal, itemPreparationLifeSteal};
-
-export let lifeStealActivities = {
-    beforeTargetCheck: itemPreparationLifeSteal,
-    rollFinished: itemBenefitsLifeSteal
-};
-
 registerItemMacros({
     identifier: "mmmUncommonLifeSteal",
     name: "Life-Steal",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({beforeTargetCheck: itemPreparationLifeSteal, rollFinished: itemBenefitsLifeSteal})
     }
 });

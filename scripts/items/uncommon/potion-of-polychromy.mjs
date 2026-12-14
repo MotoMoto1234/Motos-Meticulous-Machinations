@@ -1,52 +1,38 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {change, effect, grantAction, recipientActions, remove, state, utils} from "../../uncommon-consumables.mjs";
+import {itemUse} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, change, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function itemBenefitsPolychromy(w, p) {
-    let {r, item} = p,
-        actor = p.target ?? w.actor,
-        mode = r.special;
-
-    let diners = [actor];
-    for (let diner of new Set(diners)) {
-        let parent = await effect(diner, item, item.name, 3600);
-        let [label, feature] = recipientActions[mode];
-        if (parent)
-            await grantAction(
-                diner,
-                item,
-                parent,
-                label,
-                {activation: {type: "bonus", override: true}, ...{}},
-                feature
-            );
-    }
+    let {item} = p;
+    let actor = p.target ?? w.actor;
+    let parent = await effect(actor, item, item.name, 3600);
+    if (parent) await grantAction(actor, item, parent, "Change or Match Colors",
+        {activation: {type: "bonus", override: true}}, "mmmGrantCamouflage");
 }
 
-export {itemBenefitsPolychromy};
-
-export async function useCamouflageGrant(w, parent) {
+async function useCamouflageGrant(w, parent) {
     let actor = w.actor;
 
     let existing = actor.effects.find((e) => state(e).toggleParent === parent.uuid);
     if (existing) await remove(existing);
     else {
-        let changes = [change("system.skills.ste.roll.mode", 1)];
+        let changes = [change("flags.midi-qol.advantage.skill.ste", 1, 0)];
         let e = await effect(actor, w.item, w.item.name, null, {changes, flags: {toggleParent: parent.uuid}});
-        if (e) await utils().effectUtils.addDependent(parent, [e]);
+        if (e) await chrisPremades.utils.effectUtils.addDependent(parent, [e]);
     }
 }
-
-export let polychromyActivities = {rollFinished: itemBenefitsPolychromy};
 
 registerItemMacros({
     identifier: "mmmUncommonPotionOfPolychromy",
     name: "Potion of Polychromy",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({rollFinished: itemBenefitsPolychromy})
     }
+});
+
+registerItemMacros({
+    identifier: "mmmGrantCamouflage",
+    name: "Change or Match Colors",
+    midi: {item: [{pass: "preItemRoll", priority: 50, macro: grantedAction(useCamouflageGrant)}]}
 });

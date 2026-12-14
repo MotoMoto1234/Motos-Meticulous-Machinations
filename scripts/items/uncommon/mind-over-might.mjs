@@ -1,7 +1,12 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {itemUse, choose} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, change, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {change, effect} from "../../uncommon-consumables.mjs";
+async function chooseAbility(w, p) {
+    let {question, choices} = state(p.item).uncommon.prompt;
+    p.choice = await choose(w.actor, p.item.name, question, choices.map(x => [x, x]));
+    return !p.choice;
+}
 
 async function itemBenefitsMind(w, p) {
     let {item} = p,
@@ -17,17 +22,10 @@ async function itemBenefitsMind(w, p) {
     await effect(actor, item, item.name, 86400, {changes});
 }
 
-export {itemBenefitsMind};
-
-export let mindActivities = {rollFinished: itemBenefitsMind};
-
 registerItemMacros({
     identifier: "mmmUncommonMindOverMight",
     name: "Mind Over Might",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({beforeTargetCheck: chooseAbility, rollFinished: itemBenefitsMind})
     }
 });

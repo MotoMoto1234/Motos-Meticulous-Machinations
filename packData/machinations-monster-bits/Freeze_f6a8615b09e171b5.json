@@ -30,7 +30,6 @@
       "subtype": ""
     }
   },
-  "effects": [],
   "flags": {
     "dnd5e": {
       "riders": {
@@ -41,7 +40,14 @@
       "info": {
         "identifier": "waterElementalFreeze",
         "rules": "modern",
-        "version": "1.0"
+        "version": "1.1"
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "mmmWaterElementalFreeze"
+          ]
+        }
       }
     }
   },
@@ -54,5 +60,6 @@
     "systemVersion": "5.2.5"
   },
   "sort": 0,
+  "effects": [],
   "_key": "!items!f6a8615b09e171b5"
 }

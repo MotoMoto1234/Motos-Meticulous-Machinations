@@ -1,26 +1,25 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {effect, mod, remove, update, utils} from "../../uncommon-consumables.mjs";
+import {itemUse} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, update, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {manualStock} from "../../lib/utilities/stock.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function resolveSunlight(w, item) {
     let template =
         (w.templateUuid && (await fromUuid(w.templateUuid))) || canvas.scene?.templates.get(w.templateId);
     if (template) {
-        let [light] = await utils().genericUtils.createEmbeddedDocuments(template.parent, "AmbientLight", [
+        let [light] = await chrisPremades.utils.genericUtils.createEmbeddedDocuments(template.parent, "AmbientLight", [
             {x: template.x, y: template.y, config: {bright: 5, dim: 0, color: "#ffe49e"}}
         ]);
         let parent = await effect(w.actor, item, item.name + " · Sunlight", 6, {
-            flags: {sunlight: {template: template.uuid, light: light?.uuid}},
+            macros: cleanup, flags: {sunlight: {template: template.uuid, light: light?.uuid}},
             expires: ["turnStart"]
         });
         if (parent) await update(template, {["flags." + mod + ".sunlightParent"]: parent.uuid});
     }
 }
 
-export {resolveSunlight};
-
-export async function removeSunlight(flags) {
+async function removeSunlight(flags) {
     for (let uuid of Object.values(flags.sunlight).filter(Boolean)) {
         let doc = await fromUuid(uuid);
         if (doc) await remove(doc);
@@ -31,9 +30,18 @@ registerItemMacros({
     identifier: "mmmUncommonBagOfSundrops",
     name: "Bag of Sundrops",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({
+            stock: manualStock("d087f676e8f5490e"),
+            rollFinished: (w, {item}) => resolveSunlight(w, item)
+        })
+    }
+});
+
+let cleanup = registerEffectEnd("mmmEndSunlight", "Bag of Sundrops", e => removeSunlight(state(e)));
+
+Hooks.on("deleteMeasuredTemplate", async (template) => {
+    if (game.users.activeGM?.id === game.user.id && state(template).sunlightParent) {
+        let parent = await fromUuid(state(template).sunlightParent);
+        if (parent) await remove(parent);
     }
 });

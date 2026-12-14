@@ -1,0 +1,252 @@
+{
+  "_id": "IA59xYnXvWOiK28z",
+  "name": "Succulent Water of Life",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "ffe33dad305d57fa",
+      "name": "Succulent Water of Life",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "flags.midi-qol.OverTime",
+          "mode": 0,
+          "value": "turn=start,damageRoll=1d10,damageType=healing,label=Succulent Water of Life,applyCondition=@attributes.hp.value > 0",
+          "priority": 20
+        }
+      ],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "statuses": [],
+      "flags": {},
+      "description": "",
+      "_key": "!items.effects!IA59xYnXvWOiK28z.ffe33dad305d57fa"
+    }
+  ],
+  "system": {
+    "activities": {
+      "healHealingIIIII": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "self",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "healHealingIIIII",
+        "type": "heal",
+        "name": "Drink Yourself",
+        "effects": [
+          {
+            "_id": "ffe33dad305d57fa"
+          }
+        ],
+        "healing": {
+          "number": 1,
+          "denomination": 10,
+          "bonus": "",
+          "types": [
+            "healing"
+          ],
+          "custom": {
+            "enabled": false,
+            "formula": ""
+          },
+          "scaling": {
+            "mode": "",
+            "number": null,
+            "formula": ""
+          }
+        }
+      },
+      "1681dd4af8c73dcd": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "1681dd4af8c73dcd",
+        "type": "heal",
+        "name": "Feed To Other",
+        "effects": [
+          {
+            "_id": "ffe33dad305d57fa"
+          }
+        ],
+        "healing": {
+          "number": 1,
+          "denomination": 10,
+          "bonus": "",
+          "types": [
+            "healing"
+          ],
+          "custom": {
+            "enabled": false,
+            "formula": ""
+          },
+          "scaling": {
+            "mode": "",
+            "number": null,
+            "formula": ""
+          }
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "succulent-water-of-life",
+    "source": {
+      "book": "FGFD",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "succulentWaterOfLife",
+        "version": "1.1",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!IA59xYnXvWOiK28z"
+}

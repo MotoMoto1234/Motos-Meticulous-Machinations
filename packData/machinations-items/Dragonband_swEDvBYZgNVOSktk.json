@@ -1,0 +1,354 @@
+{
+  "_id": "swEDvBYZgNVOSktk",
+  "name": "Dragonband",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "saveDragonbandII": {
+        "_id": "saveDragonbandII",
+        "type": "save",
+        "name": "Brass · Fire",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature"
+          },
+          "template": {
+            "type": "radius",
+            "size": "20",
+            "units": "ft"
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "formula": "15",
+            "calculation": ""
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "number": 10,
+              "denomination": 6,
+              "types": [
+                "fire"
+              ]
+            }
+          ],
+          "onSave": "half"
+        }
+      },
+      "4813a60679609884": {
+        "_id": "4813a60679609884",
+        "type": "save",
+        "name": "Bronze · Lightning",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature"
+          },
+          "template": {
+            "type": "radius",
+            "size": "20",
+            "units": "ft"
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "formula": "15",
+            "calculation": ""
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "number": 10,
+              "denomination": 6,
+              "types": [
+                "lightning"
+              ]
+            }
+          ],
+          "onSave": "half"
+        }
+      },
+      "cfeb3d477c2a84d2": {
+        "_id": "cfeb3d477c2a84d2",
+        "type": "save",
+        "name": "Copper · Acid",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature"
+          },
+          "template": {
+            "type": "radius",
+            "size": "20",
+            "units": "ft"
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "formula": "15",
+            "calculation": ""
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "number": 10,
+              "denomination": 6,
+              "types": [
+                "acid"
+              ]
+            }
+          ],
+          "onSave": "half"
+        }
+      },
+      "741e16186cb5af58": {
+        "_id": "741e16186cb5af58",
+        "type": "save",
+        "name": "Gold · Fire",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature"
+          },
+          "template": {
+            "type": "radius",
+            "size": "20",
+            "units": "ft"
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "formula": "15",
+            "calculation": ""
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "number": 10,
+              "denomination": 6,
+              "types": [
+                "fire"
+              ]
+            }
+          ],
+          "onSave": "half"
+        }
+      },
+      "fe9d6df0e581f8f4": {
+        "_id": "fe9d6df0e581f8f4",
+        "type": "save",
+        "name": "Silver · Cold",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature"
+          },
+          "template": {
+            "type": "radius",
+            "size": "20",
+            "units": "ft"
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "formula": "15",
+            "calculation": ""
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "number": 10,
+              "denomination": 6,
+              "types": [
+                "cold"
+              ]
+            }
+          ],
+          "onSave": "half"
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "dragonband",
+    "source": {
+      "book": "GSB2",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "dragonband",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareDragonband"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {}
+  },
+  "img": "icons/equipment/wrist/bracer-yellow-fancy.webp",
+  "folder": "c030bc1936f2a23b",
+  "_key": "!items!swEDvBYZgNVOSktk"
+}

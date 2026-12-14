@@ -161,50 +161,22 @@
       "info": {
         "identifier": "waterElementalHideInPlainSight",
         "rules": "modern",
-        "version": "1.0"
+        "version": "1.1"
       },
-      "embeddedActivityMacros": {
-        "WaterHidePuddle1": [
-          {
-            "name": "Hide as a Puddle",
-            "type": "midi-item",
-            "pass": "rollFinished",
-            "priority": 50,
-            "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.hide(workflow, \"puddle\");"
-          }
-        ],
-        "WaterHideIce0001": [
-          {
-            "name": "Hide as an Ice Patch",
-            "type": "midi-item",
-            "pass": "rollFinished",
-            "priority": 50,
-            "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.hide(workflow, \"ice\");"
-          }
-        ],
-        "WaterHideReveal1": [
-          {
-            "name": "Reveal",
-            "type": "midi-item",
-            "pass": "rollFinished",
-            "priority": 50,
-            "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.hide(workflow, \"reveal\");"
-          }
-        ]
-      },
-      "embeddedMacros": [
-        {
-          "name": "Reveal on Verbal Spell",
-          "type": "midi-actor",
-          "pass": "rollFinished",
-          "priority": 50,
-          "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.revealOnVocalSpell(workflow);"
-        }
-      ],
       "activityIdentifiers": {
         "puddle": "WaterHidePuddle1",
         "ice": "WaterHideIce0001",
         "reveal": "WaterHideReveal1"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmHideInPlainSight"
+          ],
+          "actor": [
+            "mmmHideInPlainSight"
+          ]
+        }
       }
     }
   },

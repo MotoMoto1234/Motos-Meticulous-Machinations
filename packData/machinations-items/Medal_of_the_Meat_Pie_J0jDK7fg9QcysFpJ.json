@@ -102,28 +102,12 @@
     "chris-premades": {
       "info": {
         "identifier": "medalOfTheMeatPie",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "mmmCommonMedalOfTheMeatPie"
-          ]
-        }
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Press Medal to Mouth",
-        "seconds": 0,
-        "primary": {
-          "name": "Press Medal to Mouth",
-          "formula": "2d4+2",
-          "type": "temphp"
-        },
-        "granted": []
-      }
+      "preserveConsumableUses": true
     }
   },
   "img": "icons/equipment/neck/collar-carved-bone-teeth-yellow.webp",

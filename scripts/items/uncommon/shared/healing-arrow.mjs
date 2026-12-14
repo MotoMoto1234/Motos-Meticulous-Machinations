@@ -1,5 +1,4 @@
-import {registerPostAttackWrapper} from "../../../shared-roll-wrappers.mjs";
-import {buttons, promptSession} from "../../../prompts.mjs";
+import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
 
 let moduleId = "motos-meticulous-machinations";
 let marker = "healingAmmunition";
@@ -147,10 +146,6 @@ export function registerHealingAmmunition() {
         if (isHealingShot(workflow)) return false;
     });
     Hooks.on("midi-qol.preCleanup", cleanHealingShot);
-    registerPostAttackWrapper("healingAmmunition", function (wrapped, ...args) {
-        // Finish the shot without walking the weapon's damage, save, or effects stages.
-        return isHealingShot(this) && !this.aborted ? this.WorkflowState_RollFinished : wrapped(...args);
-    });
     libWrapper.register(moduleId, "MidiQOL.Workflow.prototype.callCancellableHooks", function (wrapped, hook) {
         // Midi dispatches CPR's premades hooks from these same state transitions.
         if (postAttackStages.has(hook) && isHealingShot(this)) return true;
@@ -173,4 +168,5 @@ export function registerHealingAmmunition() {
         if (remaining.length) return wrapped(remaining);
     }, "MIXED");
     registered = true;
+    return true;
 }

@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {buttons,promptSession} from "../../prompts.mjs";
+import {buttons,promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
 
 let mod="motos-meticulous-machinations",plans=new WeakMap(),busy=new Set(),socket;
 let spentName="Spent Arcane Battery";

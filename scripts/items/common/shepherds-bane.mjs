@@ -1,7 +1,8 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {applyPreparedEffect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {utils} from "../shared/consumable-activity.mjs";
+let utils = () => chrisPremades.utils;
 
 async function grantClaws(actor, item, parent, list) {
     let attack = structuredClone(list[0].activity);
@@ -25,13 +26,23 @@ async function grantClaws(actor, item, parent, list) {
 
 export {grantClaws};
 
+async function prepareUse(context) {
+    return stageItemUse(context);
+}
+
+async function finishUse({workflow}) {
+    let use = takeItemUse(workflow);
+    if (!use) return;
+    let parent = await applyPreparedEffect(workflow, use);
+    if (!parent) return;
+    await grantClaws(use.actor, workflow.item, parent, [{activity: workflow.item.flags["motos-meticulous-machinations"].clawActivity}]);
+}
+
 registerItemMacros({
     identifier: "mmmCommonShepherdsBane",
     name: "Shepherd's Bane",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareUse},
+        {pass: "rollFinished", priority: 50, macro: finishUse}
+    ]}
 });

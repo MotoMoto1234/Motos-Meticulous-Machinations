@@ -1,3 +1,4 @@
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
 let moduleId = "motos-meticulous-machinations";
 let hits = new WeakMap();
 let pending = new WeakMap();
@@ -107,3 +108,5 @@ function registerPunchCard() {
 
 Hooks.once("cprReady", registerPunchCard);
 Hooks.once("ready", registerPunchCard);
+
+registerMedkitRule("punchCard", ["punches"]);

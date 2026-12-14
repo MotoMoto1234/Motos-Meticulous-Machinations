@@ -2,6 +2,7 @@
   "_id": "5hmgIAkuEbDzUomt",
   "name": "Book of Clothier's Croquis",
   "type": "equipment",
+  "effects": [],
   "system": {
     "activities": {
       "utilityBooOfClCr": {
@@ -123,7 +124,7 @@
     "chris-premades": {
       "info": {
         "identifier": "bookOfClothiersCroquis",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {
@@ -135,18 +136,11 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Draw and Charge a Page",
-        "stock": "2d6+8",
-        "action": "minute",
-        "seconds": 0,
-        "granted": []
-      }
+      "stockFormula": "2d6+8"
     }
   },
   "img": "icons/svg/item-bag.svg",
   "folder": "c030bc1936f2a23b",
   "sort": 14500000,
-  "effects": [],
   "_key": "!items!5hmgIAkuEbDzUomt"
 }

@@ -1,0 +1,172 @@
+{
+  "_id": "nfAV42NXrbsWNVkK",
+  "name": "Acidlight Sling Bullet",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "f64d19700db0a09e",
+      "type": "base",
+      "name": "Lodged",
+      "img": "icons/weapons/ammunition/shot-round-brown.webp",
+      "transfer": false,
+      "disabled": false,
+      "changes": [
+        {
+          "key": "system.traits.ci.value",
+          "mode": 2,
+          "value": "invisible",
+          "priority": 20
+        }
+      ],
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "acidlightTemplate": "lodged"
+        },
+        "chris-premades": {
+          "macros": {
+            "effect": [
+              "mmmAcidlightLodged"
+            ]
+          }
+        },
+        "dae": {
+          "stackable": "multi"
+        }
+      },
+      "_key": "!items.effects!nfAV42NXrbsWNVkK.f64d19700db0a09e"
+    },
+    {
+      "_id": "87dc45085d79cdae",
+      "type": "base",
+      "name": "Lit",
+      "img": "icons/weapons/ammunition/shot-round-brown.webp",
+      "transfer": false,
+      "disabled": false,
+      "changes": [
+        {
+          "key": "flags.midi-qol.OverTime",
+          "mode": 0,
+          "value": "turn=start,allowIncapacitated=true,damageRoll=1d4,damageType=acid,label=Acidlight",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.disadvantage.skill.ste",
+          "mode": 0,
+          "value": "1",
+          "priority": 20
+        }
+      ],
+      "duration": {
+        "seconds": 60
+      },
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "acidlightTemplate": "burning"
+        },
+        "chris-premades": {
+          "macros": {
+            "effect": [
+              "mmmAcidlightBurning"
+            ],
+            "time": [
+              "mmmAcidlightBurning"
+            ],
+            "combat": [
+              "mmmAcidlightBurning"
+            ]
+          }
+        },
+        "dae": {
+          "stackable": "multi"
+        }
+      },
+      "_key": "!items.effects!nfAV42NXrbsWNVkK.87dc45085d79cdae"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "acidlight-sling-bullet",
+    "source": {
+      "book": "GSB1",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "replace": false,
+      "base": {
+        "number": null,
+        "denomination": null,
+        "bonus": "",
+        "types": [],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "slingBullet"
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "acidlightSlingBullet",
+        "version": "1.1",
+        "rules": "modern"
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postActiveEffects]function.CONFIG.MachinationsAmmunition.acidlight"
+    }
+  },
+  "img": "icons/weapons/ammunition/shot-round-brown.webp",
+  "folder": "38b8d37c4bbf979f",
+  "sort": -200000,
+  "_key": "!items!nfAV42NXrbsWNVkK"
+}

@@ -38,7 +38,7 @@
         "effects": [],
         "spell": {
           "uuid": "Compendium.dnd5e.spells24.Item.phbsplWish000000",
-          "spellbook": false,
+          "spellbook": true,
           "properties": [
             "vocal",
             "somatic",
@@ -170,7 +170,7 @@
     "chris-premades": {
       "info": {
         "identifier": "queensToken",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {

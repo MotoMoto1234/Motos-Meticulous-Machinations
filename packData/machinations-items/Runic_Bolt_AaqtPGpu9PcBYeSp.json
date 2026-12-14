@@ -1,0 +1,84 @@
+{
+  "_id": "AaqtPGpu9PcBYeSp",
+  "name": "Runic Bolt",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "runic-bolt",
+    "source": {
+      "book": "GSB1",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "magicalBonus": 1,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "bolt"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "runicBolt",
+        "version": "1.1",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "runic": true
+    },
+    "midi-qol": {
+      "onUseMacroName": "[preDamageApplication]function.CONFIG.MachinationsAmmunition.runic"
+    }
+  },
+  "img": "icons/weapons/ammunition/arrow-simple-brown.webp",
+  "folder": "dab87871ed839126",
+  "sort": 0,
+  "_key": "!items!AaqtPGpu9PcBYeSp"
+}

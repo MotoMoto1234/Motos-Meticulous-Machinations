@@ -1,0 +1,375 @@
+{
+  "_id": "IPZVNeY26G32Mdw7",
+  "name": "Elixir of Fogwalking",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "38b2abbbaa5f99fc",
+      "name": "Fogwalking · See Through Fog and Smoke",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "system": {},
+      "changes": [],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "statuses": [],
+      "flags": {
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmRareFogwalkingEffect"
+              ]
+            }
+          }
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!IPZVNeY26G32Mdw7.38b2abbbaa5f99fc"
+    }
+  ],
+  "system": {
+    "activities": {
+      "utilityEliOfFogI": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "self",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "hour",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "utilityEliOfFogI",
+        "type": "utility",
+        "name": "Drink Yourself",
+        "effects": []
+      },
+      "castFogCloElOfFo": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "hour",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "castFogCloElOfFo",
+        "type": "utility",
+        "name": "Feed To Other",
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "elixir-of-fogwalking",
+    "source": {
+      "book": "TCMP1",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "elixirOfFogwalking",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareElixirOfFogwalking"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "spellFeature": {
+        "name": "Elixir of Fogwalking · Spells",
+        "type": "feat",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "system": {
+          "activities": {
+            "CastFogCloud0001": {
+              "_id": "CastFogCloud0001",
+              "type": "cast",
+              "name": "Fog Cloud",
+              "activation": {
+                "override": false
+              },
+              "range": {
+                "override": false
+              },
+              "target": {
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "activityUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "spellSlot": false
+              },
+              "duration": {
+                "override": false
+              },
+              "spell": {
+                "uuid": null,
+                "level": 1,
+                "spellbook": true,
+                "properties": [
+                  "vocal",
+                  "somatic",
+                  "material",
+                  "concentration"
+                ]
+              },
+              "uses": {
+                "max": "3",
+                "spent": 0,
+                "recovery": []
+              }
+            },
+            "MistyFogStep0001": {
+              "_id": "MistyFogStep0001",
+              "type": "cast",
+              "name": "Misty Step · Start or End in Fog",
+              "activation": {
+                "override": false
+              },
+              "range": {
+                "override": false
+              },
+              "target": {
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "activityUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "spellSlot": false
+              },
+              "duration": {
+                "override": false
+              },
+              "spell": {
+                "uuid": null,
+                "level": 2,
+                "spellbook": true,
+                "properties": [
+                  "vocal",
+                  "somatic",
+                  "material",
+                  "concentration"
+                ]
+              },
+              "uses": {
+                "max": "3",
+                "spent": 0,
+                "recovery": []
+              }
+            }
+          },
+          "source": {
+            "rules": "2024"
+          }
+        },
+        "flags": {
+          "motos-meticulous-machinations": {
+            "fogwalking": true,
+            "stepResistance": {
+              "name": "Fogwalking · Misty Step Resistance",
+              "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+              "duration": {
+                "seconds": 6
+              },
+              "transfer": false,
+              "changes": [
+                {
+                  "key": "system.traits.dr.value",
+                  "mode": 2,
+                  "value": "bludgeoning",
+                  "priority": 20
+                },
+                {
+                  "key": "system.traits.dr.value",
+                  "mode": 2,
+                  "value": "piercing",
+                  "priority": 20
+                },
+                {
+                  "key": "system.traits.dr.value",
+                  "mode": 2,
+                  "value": "slashing",
+                  "priority": 20
+                }
+              ],
+              "flags": {
+                "dae": {
+                  "specialDuration": [
+                    "turnStart"
+                  ]
+                }
+              }
+            },
+            "useConfiguredSpells": true
+          },
+          "chris-premades": {
+            "castActivities": [
+              {
+                "name": "Fog Cloud",
+                "activityId": "CastFogCloud0001"
+              },
+              {
+                "name": "Misty Step",
+                "activityId": "MistyFogStep0001"
+              }
+            ],
+            "macros": {
+              "item": [
+                "mmmConfiguredCastSpells"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!IPZVNeY26G32Mdw7"
+}

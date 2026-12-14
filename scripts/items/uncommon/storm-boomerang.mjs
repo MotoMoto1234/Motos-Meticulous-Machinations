@@ -1,23 +1,19 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemUse} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {riderSave, confirmed, recordProtection, realDamage} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {
-    confirmed,
-    effect,
-    mod,
-    plans,
-    realDamage,
-    recordProtection,
-    riderSave,
-    state,
-    utils
-} from "../../uncommon-consumables.mjs";
+let rechargeAtAirNodeId = "2643bffe2b8a8977";
+
+let plans = new WeakMap();
 
 async function extendedBenefitsStorm(w, p) {
-    let {item, name} = p,
+    let {item, id} = p,
         f = state(item);
 
-    if (name.startsWith("Recharge")) await item.setFlag(mod, "stormSpent", false);
+    if (id === rechargeAtAirNodeId) await item.setFlag(mod, "stormSpent", false);
     else if (!f.stormSpent && w.activity.hasAttack) {
         let hits = [...confirmed(w)].filter((t) => t.actor);
         if (hits.some((t) => realDamage(p.stormRows?.get(t.document.uuid), "thunder")))
@@ -37,7 +33,6 @@ async function stormRoll(w) {
     let p = plans.get(w);
     if (
         !p ||
-        p.r.special !== "storm" ||
         state(p.item).stormSpent ||
         w.aborted ||
         !w.activity.hasAttack ||
@@ -47,7 +42,7 @@ async function stormRoll(w) {
     )
         return;
     p.stormRows = new Map();
-    await utils().workflowUtils.bonusDamage(w, "3d4", {damageType: "thunder"});
+    await chrisPremades.utils.workflowUtils.bonusDamage(w, "3d4", {damageType: "thunder"});
 }
 
 function stormDamage(w, row) {
@@ -56,10 +51,6 @@ function stormDamage(w, row) {
     recordProtection(row, [...confirmed(w)].find((t) => t.document.uuid === row.targetUuid)?.actor);
     p.stormRows.set(row.targetUuid, row);
 }
-
-export {extendedBenefitsStorm, stormDamage, stormRoll};
-
-export let stormActivities = {rollFinished: extendedBenefitsStorm};
 
 async function onStormroll({workflow}) {
     return await stormRoll(workflow);
@@ -74,10 +65,11 @@ registerItemMacros({
     name: "Storm Boomerang",
     midi: {
         item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger},
+            ...itemUse({plans, rollFinished: extendedBenefitsStorm}),
             {pass: "damageRollComplete", priority: 50, macro: onStormroll, activities: ["mmmThrowBoomerang"]},
             {pass: "applyDamage", priority: 50, macro: onStormdamage, activities: ["mmmThrowBoomerang"]}
         ]
     }
 });
+
+registerMedkitRule("stormBoomerang", ["stormSpent"]);

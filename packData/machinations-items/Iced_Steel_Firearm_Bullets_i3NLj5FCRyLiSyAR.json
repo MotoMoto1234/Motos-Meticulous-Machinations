@@ -60,7 +60,7 @@
     "chris-premades": {
       "info": {
         "identifier": "icedSteelFirearmBullets",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       }
     },
@@ -71,15 +71,8 @@
         "granted": []
       }
     },
-    "dae": {
-      "macro": {
-        "name": "Iced Steel Firearm Bullets",
-        "type": "script",
-        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.icedSteel(workflow, macroItem);"
-      }
-    },
     "midi-qol": {
-      "onUseMacroName": "[postDamageRoll]ItemMacro"
+      "onUseMacroName": "[postDamageRoll]function.CONFIG.MachinationsAmmunition.icedSteel"
     }
   },
   "img": "icons/svg/item-bag.svg",

@@ -136,7 +136,7 @@
     "chris-premades": {
       "info": {
         "identifier": "potionOfPsionicFortitude",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {
@@ -148,14 +148,13 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "drink": true,
-        "seconds": 3600,
-        "feedId": "737fd085eadbee97",
-        "granted": [
-          {
-            "activity": {
+      "grantedAction": {
+        "name": "Save against Charm or Stun",
+        "type": "feat",
+        "img": "icons/consumables/potions/bottle-round-empty-glass.webp",
+        "system": {
+          "activities": {
+            "dd31bd86bde9f1a2": {
               "_id": "dd31bd86bde9f1a2",
               "name": "Save against Charm or Stun",
               "type": "utility",
@@ -184,19 +183,53 @@
                 "targets": []
               },
               "effects": []
-            },
-            "rule": {
-              "name": "Save against Charm or Stun",
-              "skill": "saving"
             }
           }
-        ]
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmPsionicFortitudeSave"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   },
   "img": "icons/consumables/potions/bottle-round-empty-glass.webp",
   "folder": "84731b040ecbf018",
   "sort": 5200000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "d1d5af241623b88c",
+      "name": "Potion of Psionic Fortitude",
+      "img": "icons/consumables/potions/bottle-round-empty-glass.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.advantage.save.all",
+          "value": "typeof riderStatuses !== \"undefined\" && !!(riderStatuses.charmed || riderStatuses.stunned)",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!QFRCH1wwKCH5pU96.d1d5af241623b88c"
+    }
+  ],
   "_key": "!items!QFRCH1wwKCH5pU96"
 }

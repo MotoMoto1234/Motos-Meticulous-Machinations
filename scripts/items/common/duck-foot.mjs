@@ -1,5 +1,5 @@
-import {checkFeedTarget as checkFeedRecipient} from "../shared/consumable-triggers.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {checkFeedTarget as checkFeedRecipient} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 registerItemMacros({
     identifier: "mmmCommonDuckFoot",

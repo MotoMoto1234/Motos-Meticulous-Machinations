@@ -1,46 +1,47 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {identifier, spendOne} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {warn} from "../shared/consumable-activity.mjs";
+let resolved = new WeakSet();
+let payment = new WeakMap();
 
-async function prepareHel(w, p) {
-    return warn("Carry this coin. Its magic resolves when you roll a death save on the sheet.");
+function carryCoin() {
+    return warn("Carry the coin and roll a death save from the sheet.");
 }
 
-export {prepareHel};
+Hooks.on("dnd5e.rollDeathSaveV2", ([roll], details) => {
+    if (!roll || resolved.has(roll)) return;
+    let actor = details.subject;
+    let coins = actor.items.filter(item => identifier(item) === "helsCoin" && item.system.quantity > 0);
+    let count = coins.reduce((sum, item) => sum + item.system.quantity, 0);
+    let succeeded = roll.total >= (roll.options.target ?? 10);
+    if (!count || succeeded !== (count > 1)) return;
+    resolved.add(roll);
+    let death = actor.system.attributes.death;
+    if (succeeded) {
+        let failure = Math.min(3, death.failure + 1);
+        details.updates = {"system.attributes.death.failure": failure};
+        details.chatString = failure === 3 ? "DND5E.DeathSaveFailure" : null;
+    } else if (death.success >= 2) {
+        details.updates = {"system.attributes.death.failure": 0, "system.attributes.death.success": 0};
+        details.chatString = "DND5E.DeathSaveSuccess";
+    } else {
+        details.updates = {"system.attributes.death.success": death.success + 1};
+        details.chatString = null;
+    }
+    payment.set(roll, coins[0]);
+});
 
-export function registerHelsCoinDeathSave(state, spendOne) {
-    Hooks.on("dnd5e.rollDeathSave", (rolls, details) => {
-        let actor = details.subject,
-            coins = actor.items.filter((i) => state(i).common?.special === "hel" && i.system.quantity > 0);
-        let count = coins.reduce((n, i) => n + i.system.quantity, 0),
-            success = rolls[0].total >= (rolls[0].options.target ?? 10);
-        if (!count || success !== count > 1) return;
-        let d = actor.system.attributes.death;
-        details.updates = success
-            ? {"system.attributes.death.failure": Math.min(3, d.failure + 1)}
-            : d.success >= 2
-              ? {"system.attributes.death.success": 0, "system.attributes.death.failure": 0}
-              : {"system.attributes.death.success": d.success + 1};
-        details.chatString =
-            success && d.failure >= 2
-                ? "DND5E.DeathSaveFailure"
-                : !success && d.success >= 2
-                  ? "DND5E.DeathSaveSuccess"
-                  : null;
-        void spendOne(coins[0]);
-    });
-}
-
-export let helActivities = {preItemRoll: prepareHel};
+Hooks.on("dnd5e.postRollDeathSave", ([roll]) => {
+    let coin = payment.get(roll);
+    payment.delete(roll);
+    if (coin) return spendOne(coin);
+});
 
 registerItemMacros({
     identifier: "mmmCommonHelsCoin",
     name: "Hel's Coin",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: carryCoin}
+    ]}
 });

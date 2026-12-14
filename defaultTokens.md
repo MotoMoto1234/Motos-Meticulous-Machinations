@@ -1,13 +1,14 @@
 # CPR summon token defaults
 
-These are the **38 distinct CPR summon actor names** across the 2014 and 2024 packs. The shared `CPR - ` prefix is omitted. **Premium** marks optional JB2A art. [JB2A Premium filepath database](https://github.com/Jules-Bens-Aa/jb2a-databases/blob/main/jb2a_patreon/json/animations-object.json)
+These are the **38 distinct CPR summon actor names** across the 2014 and 2024 packs. The shared `CPR - ` prefix is omitted. Bundled art is the default. The animation option uses the installed [JB2A edition](https://github.com/Jules-Bens-Aa/jb2a-databases) and falls back to bundled art if the animation cannot load. Keys shared by both editions are listed once.
 
 - **Aberrant Spirit** — `systems/dnd5e/tokens/aberration/Mindwitness.webp`
 - **Animated Object** — `systems/dnd5e/tokens/construct/AnimatedArmor.webp`
 - **Bestial Spirit** — `systems/dnd5e/tokens/beast/Wolf.webp` (land and default)
   - Air — `systems/dnd5e/tokens/beast/GiantEagle.webp`
   - Water — `systems/dnd5e/tokens/beast/Octopus.webp`
-- **Bigby’s Hand** — `modules/jb2a_patreon/Library/5th_Level/Arcane_Hand/ArcaneHand_Human_01_Idle_Blue_400x400.webm` (Premium)
+- **Bigby’s Hand** — `icons/magic/lightning/fist-unarmed-strike-blue.webp`
+  - Patreon and Free — `jb2a.arcane_hand.blue`
 - **Celestial Spirit** — `systems/dnd5e/tokens/celestial/Deva.webp` (defender and default)
   - Avenger — `systems/dnd5e/tokens/celestial/SolarBow.webp`
 - **Construct Spirit** — `systems/dnd5e/tokens/construct/StoneGolem.webp` (stone and default)
@@ -18,8 +19,11 @@ These are the **38 distinct CPR summon actor names** across the 2014 and 2024 pa
 - **Draconic Spirit** — `systems/dnd5e/tokens/dragon/YoungGoldDragon.webp`
 - **Drake Companion** — `systems/dnd5e/tokens/dragon/Pseudodragon.webp`
 - **Dust Devil** — `systems/dnd5e/tokens/elemental/DustMephit.webp`
-  - Premium — `modules/jb2a_patreon/Library/7th_Level/Whirlwind/Whirlwind_01_BlueWhite_400x400.webm`
-- **Earthen Hand** — `modules/jb2a_patreon/Library/5th_Level/Arcane_Hand/ArcaneHand_Human_01_Idle_Rock01_400x400.webm` (Premium)
+  - Patreon — `jb2a.whirlwind.bluewhite`
+  - Free — `jb2a.whirlwind.bluegrey`
+- **Earthen Hand** — `icons/magic/earth/strike-fist-stone.webp`
+  - Patreon — `jb2a.arcane_hand.rock`
+  - Free — `jb2a.arcane_hand.green`
 - **Echo Knight** — The caster’s current token filepath, supplied by CPR
 - **Eldritch Cannon** — `systems/dnd5e/tokens/construct/SteelSpider.webp`
 - **Elemental Spirit** — `systems/dnd5e/tokens/elemental/WindElemental.webp` (air and default)
@@ -34,28 +38,33 @@ These are the **38 distinct CPR summon actor names** across the 2014 and 2024 pa
   - Demon — `systems/dnd5e/tokens/fiend/Vrock.webp`
   - Yugoloth — `systems/dnd5e/tokens/fiend/Rakshasa.webp`
 - **Flaming Sphere** — `systems/dnd5e/tokens/elemental/Magmin.webp`
-  - Premium — `modules/jb2a_patreon/Library/2nd_Level/Flaming_Sphere/FlamingSphere_02_Orange_400x400.webm`
-- **Force Sculpture** — `modules/jb2a_patreon/Library/2nd_Level/Spiritual_Weapon/SpiritualWeapon_Mace01_01_Spectral_Blue_200x200.webm` (Premium)
+  - Patreon and Free — `jb2a.flaming_sphere.400px.orange.02`
+- **Force Sculpture** — `icons/weapons/maces/mace-round-ornate-purple.webp`
+  - Patreon and Free — `jb2a.spiritual_weapon.mace.spectral.blue`
 - **Forest Guard** — `systems/dnd5e/tokens/plant/Treant.webp`
 - **Guardian of Faith** — `systems/dnd5e/tokens/celestial/Planetar.webp`
 - **Healing Spirit** — `systems/dnd5e/tokens/celestial/Unicorn.webp`
 - **Homunculus Servant** — `systems/dnd5e/tokens/construct/Homonculus.webp`
 - **Intangible Spirit** — `systems/dnd5e/tokens/undead/WilloWisp.webp`
 - **Invoke Duplicity** — The caster’s current token filepath, mirrored horizontally by MMM
-- **Mage Hand** — `modules/jb2a_patreon/Library/5th_Level/Arcane_Hand/ArcaneHand_Human_01_Idle_Blue_400x400.webm` (Premium)
-- **Manifest Mind** — `modules/jb2a_patreon/Library/2nd_Level/Moonbeam/Moonbeam_01_Regular_Blue_400x400.webm` (Premium)
+- **Mage Hand** — `icons/magic/light/hand-sparks-smoke-teal.webp`
+  - Patreon and Free — `jb2a.arcane_hand.blue`
+- **Manifest Mind** — `icons/sundries/books/book-symbol-spiral-silver-blue.webp`
+  - Patreon and Free — `jb2a.moonbeam.01.loop.blue`
 - **Primal Companion** — `systems/dnd5e/tokens/beast/Wolf.webp` (land and default)
   - Sea — `systems/dnd5e/tokens/beast/Octopus.webp`
   - Sky — `systems/dnd5e/tokens/beast/GiantEagle.webp`
 - **Reaper Spirit** — `systems/dnd5e/tokens/undead/Wraith.webp`
 - **Shadow Spirit** — `systems/dnd5e/tokens/undead/Shadow.webp`
 - **Spectral Animals** — `systems/dnd5e/tokens/beast/SwarmRavens.webp`
-- **Spectral Tentacle** (Tentacle of the Deeps) — `modules/jb2a_patreon/Library/Generic/Nature/VineVoidLoop01_01_Dark_PinkPurple_300x300.webm` (Premium)
+- **Spectral Tentacle** (Tentacle of the Deeps) — `icons/creatures/tentacles/tentacles-octopus-black-pink.webp`
+  - Patreon — `modules/jb2a_patreon/Library/Generic/Nature/VineVoidLoop01_01_Dark_PinkPurple_300x300.webm`
+  - Free — `jb2a.vine.loop.nature.single.01.green`
 - **Spirit Totem** — `systems/dnd5e/tokens/beast/BrownBear.webp` (bear and default)
   - Hawk — `systems/dnd5e/tokens/beast/HawkPerched.webp`
   - Unicorn — `systems/dnd5e/tokens/celestial/Unicorn.webp`
 - **Spiritual Weapon** — `systems/dnd5e/tokens/construct/FlyingSword.webp`
-  - Premium — `modules/jb2a_patreon/Library/2nd_Level/Spiritual_Weapon/SpiritualWeapon_Mace01_01_Spectral_Blue_200x200.webm`
+  - Patreon and Free — `jb2a.spiritual_weapon.mace.spectral.blue`
 - **Steel Defender** — `systems/dnd5e/tokens/construct/SteelSpider.webp`
 - **Undead Spirit** — `systems/dnd5e/tokens/undead/Ghost.webp` (ghostly and default)
   - Putrid — `systems/dnd5e/tokens/undead/Zombie.webp`

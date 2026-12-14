@@ -1,0 +1,106 @@
+{
+  "_id": "QYBNbGNA4OuI9CUh",
+  "name": "Talisman of the Phoenix",
+  "type": "equipment",
+  "effects": [],
+  "system": {
+    "activities": {
+      "ReadTalismanUses": {
+        "_id": "ReadTalismanUses",
+        "type": "utility",
+        "name": "Inspect Talisman Charges",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        }
+      }
+    },
+    "uses": {
+      "max": "4",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "talisman-of-the-phoenix",
+    "source": {
+      "book": "OTTG",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "talismanOfThePhoenix",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRarePhoenixTalisman"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/equipment/neck/pendant-faceted-red.webp",
+  "folder": "c030bc1936f2a23b",
+  "_key": "!items!QYBNbGNA4OuI9CUh"
+}

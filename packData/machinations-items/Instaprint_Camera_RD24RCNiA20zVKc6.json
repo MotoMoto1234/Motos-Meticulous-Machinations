@@ -75,7 +75,7 @@
       "max": "1",
       "spent": 0,
       "recovery": [],
-      "autoDestroy": true
+      "autoDestroy": false
     },
     "description": {
       "value": "",
@@ -126,7 +126,7 @@
     "chris-premades": {
       "info": {
         "identifier": "instaprintCamera",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -138,12 +138,7 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Take Photograph",
-        "stock": "1d12+4",
-        "seconds": 0,
-        "granted": []
-      }
+      "stockFormula": "1d12+4"
     }
   },
   "img": "icons/svg/item-bag.svg",

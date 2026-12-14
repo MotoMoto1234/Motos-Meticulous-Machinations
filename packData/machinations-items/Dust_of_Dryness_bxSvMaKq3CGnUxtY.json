@@ -188,7 +188,7 @@
     "chris-premades": {
       "info": {
         "identifier": "dustOfDryness",
-        "version": "1.1",
+        "version": "1.3",
         "rules": "modern"
       },
       "macros": {
@@ -200,19 +200,68 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Dust a Water Elemental",
-        "stock": "1d6+4",
-        "seconds": 0,
-        "primary": {
-          "save": "con",
-          "dc": 13,
-          "range": 5,
-          "formula": "10d6",
-          "type": "necrotic",
-          "half": true
-        },
-        "granted": []
+      "stockFormula": "1d6+4",
+      "waterPellet": {
+        "name": "Water Pellet",
+        "type": "consumable",
+        "img": "icons/magic/air/air-wave-gust-smoke-yellow.webp",
+        "system": {
+          "type": {
+            "value": "wondrous"
+          },
+          "quantity": 1,
+          "weight": {
+            "value": 0,
+            "units": "lb"
+          },
+          "uses": {
+            "max": "1",
+            "spent": 0,
+            "autoDestroy": true,
+            "recovery": []
+          },
+          "activities": {
+            "34cc1cdf423142cf": {
+              "_id": "34cc1cdf423142cf",
+              "name": "Smash Water Pellet",
+              "type": "utility",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "override": true
+              },
+              "target": {
+                "affects": {
+                  "type": "space"
+                },
+                "override": true
+              },
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": true
+              },
+              "duration": {
+                "units": "inst",
+                "override": true
+              },
+              "consumption": {
+                "spellSlot": false,
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ]
+              },
+              "effects": [],
+              "description": {
+                "chatFlavor": ""
+              }
+            }
+          }
+        }
       }
     }
   },

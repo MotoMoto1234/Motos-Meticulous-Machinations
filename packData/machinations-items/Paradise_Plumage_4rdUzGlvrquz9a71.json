@@ -136,7 +136,7 @@
     "chris-premades": {
       "info": {
         "identifier": "paradisePlumage",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -148,14 +148,13 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "seconds": 86400,
-        "drink": true,
-        "feedId": "256d68c6b90f0d20",
-        "granted": [
-          {
-            "activity": {
+      "grantedAction": {
+        "name": "Distract or Amaze with Plumage",
+        "type": "feat",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "system": {
+          "activities": {
+            "5750b84160ee8614": {
               "_id": "5750b84160ee8614",
               "name": "Distract or Amaze with Plumage",
               "type": "utility",
@@ -184,19 +183,46 @@
                 "targets": []
               },
               "effects": []
-            },
-            "rule": {
-              "name": "Distract or Amaze with Plumage",
-              "skill": "prf"
             }
           }
-        ]
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmParadisePlumageAction"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 9300000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "514a6903446c8cf6",
+      "name": "Paradise Plumage",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 86400
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!4rdUzGlvrquz9a71.514a6903446c8cf6"
+    }
+  ],
   "_key": "!items!4rdUzGlvrquz9a71"
 }

@@ -95,7 +95,7 @@
     "chris-premades": {
       "info": {
         "identifier": "eldritchSmite2024",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern",
         "hasAnimation": true
       },
@@ -205,36 +205,16 @@
         "impactAnimation": "jb2a.impact.009.purple",
         "screenEffect": "off"
       },
-      "embeddedMacros": [
-        {
-          "name": "Offer Eldritch Smite on confirmed hit",
-          "type": "midi-actor",
-          "pass": "attackRollComplete",
-          "priority": 160,
-          "macro": "const smite = game.modules.get(\"motos-meticulous-machinations\")?.api?.eldritchSmite;\nawait smite?.offerSmite(trigger.entity, workflow);"
-        },
-        {
-          "name": "Add Force damage to the selected hit",
-          "type": "midi-actor",
-          "pass": "damageRollComplete",
-          "priority": 220,
-          "macro": "const smite = game.modules.get(\"motos-meticulous-machinations\")?.api?.eldritchSmite;\nawait smite?.addSmiteDamage(trigger.entity, workflow);"
-        },
-        {
-          "name": "Resolve Eldritch Smite rider",
-          "type": "midi-actor",
-          "pass": "rollFinished",
-          "priority": 220,
-          "macro": "const smite = game.modules.get(\"motos-meticulous-machinations\")?.api?.eldritchSmite;\nawait smite?.finishSmite(trigger.entity, workflow);"
-        },
-        {
-          "name": "Resolve Manual Smite",
-          "type": "midi-item",
-          "pass": "rollFinished",
-          "priority": 160,
-          "macro": "const smite = game.modules.get(\"motos-meticulous-machinations\")?.api?.eldritchSmite;\nawait smite?.manualSmite(trigger.entity, workflow);"
+      "macros": {
+        "midi": {
+          "actor": [
+            "eldritchSmite2024"
+          ],
+          "item": [
+            "eldritchSmite2024"
+          ]
         }
-      ]
+      }
     }
   },
   "img": "icons/magic/unholy/beam-impact-purple.webp",

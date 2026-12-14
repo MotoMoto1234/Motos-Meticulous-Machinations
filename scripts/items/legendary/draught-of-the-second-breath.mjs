@@ -1,23 +1,21 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-import {active, idOf, moduleId, state, utils} from "../../legendary-consumables.mjs";
-import {buttons, promptSession} from "../../prompts.mjs";
-import {registerRequest, requestUser} from "../../user-requests.mjs";
-import {confirmGMAction} from "../../spend-permissions.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {findItemEffect, state} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {identifier, moduleId} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerRequest, requestUser} from "../../lib/utilities/user-requests.mjs?mmm=2fbf96c57a942fd1079a";
+import {confirmGMAction} from "../../lib/utilities/spend-permissions.mjs?mmm=2fbf96c57a942fd1079a";
 
-async function endBreath(marker, options) {
-    if (state(marker).secondBreath && state(marker).saves > 0)
-        await marker.parent.update({
-            "system.attributes.exhaustion": Math.min(
-                6,
-                (marker.parent.system.attributes.exhaustion ?? 0) + state(marker).saves
-            )
-        });
-}
+Hooks.on("deleteActiveEffect", async marker => {
+    if (!game.users.activeGM?.isSelf || !marker.parent) return;
+    let {secondBreath, saves = 0} = state(marker);
+    if (!secondBreath || saves <= 0) return;
+    let actor = marker.parent;
+    await actor.update({"system.attributes.exhaustion": Math.min(6, (actor.system.attributes.exhaustion ?? 0) + saves)});
+});
 
 let breathClaims = new Set();
-
 let spendingBreath = new Set();
-
 let breathDamage = new WeakSet();
 
 function lethal(token, damage) {
@@ -56,28 +54,30 @@ function replaceBreathDamage(damage, hp, temp) {
     });
 }
 
+function canDrink(actor, item) {
+    return identifier(item) === "draughtOfTheSecondBreath" &&
+        item.system.uses.value > 0 &&
+        !findItemEffect(actor, "secondBreath") &&
+        !chrisPremades.utils.actorUtils.hasUsedReaction(actor) &&
+        !MidiQOL.checkIncapacitated(actor, false, false);
+}
+
 async function spendBreath(sender, tokenUuid, itemId, oldHP, oldTempHP) {
     let doc = await fromUuid(tokenUuid);
-    let actor = doc?.actor,
-        item = actor?.items.get(itemId);
-    if (
-        !actor?.isOwner ||
-        idOf(item) !== "draughtOfTheSecondBreath" ||
-        spendingBreath.has(actor.uuid) ||
-        actor.system.attributes.hp.value !== oldHP ||
-        (actor.system.attributes.hp.temp ?? 0) !== (oldTempHP ?? 0) ||
-        item.system.uses.value < 1 ||
-        active(actor, "secondBreath") ||
-        utils().actorUtils.hasUsedReaction(actor) ||
-        MidiQOL.checkIncapacitated(actor, false, false)
-    )
-        return false;
+    let actor = doc?.actor;
+    let item = actor?.items.get(itemId);
+    let available = () => actor?.isOwner && actor.items.get(itemId) === item &&
+        actor.system.attributes.hp.value === oldHP &&
+        (actor.system.attributes.hp.temp ?? 0) === (oldTempHP ?? 0) &&
+        canDrink(actor, item);
+    if (!available() || spendingBreath.has(actor.uuid)) return false;
     spendingBreath.add(actor.uuid);
     try {
-        if (sender.id !== game.user.id && !await confirmGMAction(sender, actor, "Run the Draught of the Second Breath activity as GM and spend its use and Reaction")) return false;
-        if (actor.system.attributes.hp.value !== oldHP || (actor.system.attributes.hp.temp ?? 0) !== (oldTempHP ?? 0) ||
-            !item.system.uses.value || active(actor, "secondBreath") || utils().actorUtils.hasUsedReaction(actor)) return false;
-        let result = await utils().workflowUtils.completeActivityUse(
+        if (sender.id !== game.user.id) {
+            let message = "Run the Draught of the Second Breath activity as GM and spend its use and Reaction";
+            if (!await confirmGMAction(sender, actor, message) || !available()) return false;
+        }
+        let result = await chrisPremades.utils.workflowUtils.completeActivityUse(
             item.system.activities.contents[0],
             {
                 midiOptions: {
@@ -89,22 +89,16 @@ async function spendBreath(sender, tokenUuid, itemId, oldHP, oldTempHP) {
             {configure: false}
         );
         if (!result || result.aborted) return false;
-        if (game.combat?.started) await utils().actorUtils.setReactionUsed(actor);
+        if (game.combat?.started) await chrisPremades.utils.actorUtils.setReactionUsed(actor);
         return true;
     } finally {
         spendingBreath.delete(actor.uuid);
     }
 }
 
-async function offerBreath(item, token, workflow, damage) {
+async function offerBreath({trigger: {entity: item, token}, workflow, ditem: damage}) {
     let actor = token.actor;
-    let available = () =>
-        lethal(token, damage) &&
-        !workflow.aborted &&
-        !active(actor, "secondBreath") &&
-        !utils().actorUtils.hasUsedReaction(actor) &&
-        !MidiQOL.checkIncapacitated(actor, false, false) &&
-        actor.items.get(item.id)?.system.uses.value > 0;
+    let available = () => lethal(token, damage) && !workflow.aborted && canDrink(actor, actor.items.get(item.id));
     if (!available() || breathClaims.has(actor.uuid) || breathDamage.has(damage)) return;
     breathClaims.add(actor.uuid);
     try {
@@ -144,30 +138,21 @@ async function offerBreath(item, token, workflow, damage) {
     }
 }
 
-async function holdBreath(marker, token, damage) {
+async function holdBreath({trigger: {entity: marker, token}, ditem: damage}) {
     if (!lethal(token, damage) || breathDamage.has(damage)) return;
     breathDamage.add(damage);
     let dc = 5 + Math.floor(damage.healingAdjustedTotalDamage);
-    let rolls = await utils().rollUtils.requestRoll(token, "save", "con", {target: dc});
+    let rolls = await chrisPremades.utils.rollUtils.requestRoll(token, "save", "con", {target: dc});
     if (!(rolls?.[0]?.total >= dc)) return;
     replaceBreathDamage(damage, 1, 0);
-    await utils().genericUtils.setFlag(marker, moduleId, "saves", (state(marker).saves ?? 0) + 1);
+    await chrisPremades.utils.genericUtils.setFlag(marker, moduleId, "saves", (state(marker).saves ?? 0) + 1);
 }
 
 registerRequest("secondBreath", (sender, args) => game.user.id === game.users.activeGM?.id && spendBreath(sender, ...args));
 
-export {endBreath, holdBreath, offerBreath};
-
-async function onOfferSecondBreath({workflow, trigger, ditem}) {
-    await offerBreath(trigger.entity,trigger.token,workflow,ditem);
-}
-
-async function onRequireLethalDamage({workflow}) {
-    if (!workflow.workflowOptions?.mmmSecondBreath) { ui.notifications.warn("Second Breath is offered when incoming damage would reduce you to zero."); return true; }
-}
-
-async function onHoldAtOneHitPoint({trigger, ditem}) {
-    await holdBreath(trigger.entity,trigger.token,ditem);
+function requireLethalDamage({workflow}) {
+    if (!workflow.workflowOptions?.mmmSecondBreath)
+        return warn("Second Breath is offered when incoming damage would reduce you to zero.");
 }
 
 registerItemMacros({
@@ -175,10 +160,10 @@ registerItemMacros({
     name: "Draught of the Second Breath",
     midi: {
         actor: [
-            {pass: "targetApplyDamage", priority: 95, macro: onOfferSecondBreath}
+            {pass: "targetApplyDamage", priority: 95, macro: offerBreath}
         ],
         item: [
-            {pass: "preItemRoll", priority: 10, macro: onRequireLethalDamage}
+            {pass: "preItemRoll", priority: 10, macro: requireLethalDamage}
         ]
     }
 });
@@ -188,7 +173,7 @@ registerItemMacros({
     name: "Draught of the Second Breath",
     midi: {
         actor: [
-            {pass: "targetApplyDamage", priority: 96, macro: onHoldAtOneHitPoint}
+            {pass: "targetApplyDamage", priority: 96, macro: holdBreath}
         ]
     }
 });

@@ -1,10 +1,8 @@
-import {dispel} from "./liquid-dispel.mjs";
+import {dispelLowLevelSpellEffects} from "../../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {choose} from "../../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function applyDispelHit(w, ammo, t, actor) {
-    await dispel(actor, ammo);
-    return;
+    await dispelLowLevelSpellEffects(actor, ammo, choose);
 }
-
-export {applyDispelHit};
 
 export let dispelAmmunition = {damage: true, postRollFinished: applyDispelHit};

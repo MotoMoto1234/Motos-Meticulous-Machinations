@@ -54,23 +54,15 @@
     "chris-premades": {
       "info": {
         "identifier": "voidFirearmBullet",
-        "version": "1.2",
+        "version": "1.3",
         "rules": "modern"
       }
     },
     "motos-meticulous-machinations": {
       "uncommonAmmo": "void"
     },
-    "dae": {
-      "macro": {
-        "name": "Void Firearm Bullet",
-        "type": "script",
-        "scope": "global",
-        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.selected(workflow, macroItem, midiData.macroPass);"
-      }
-    },
     "midi-qol": {
-      "onUseMacroName": "[postDamageRoll]ItemMacro"
+      "onUseMacroName": "[postDamageRoll]function.CONFIG.MachinationsAmmunition.selected"
     }
   },
   "img": "icons/svg/item-bag.svg",

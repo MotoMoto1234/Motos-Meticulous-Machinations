@@ -126,7 +126,7 @@
     "chris-premades": {
       "info": {
         "identifier": "paperBirdLegacy",
-        "version": "1.2",
+        "version": "1.3",
         "rules": "legacy",
         "aliases": [
           "Paper Bird (Legacy)"
@@ -141,12 +141,7 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Send Written Message",
-        "stock": "1d6+3",
-        "seconds": 0,
-        "granted": []
-      }
+      "stockFormula": "1d6+3"
     }
   },
   "img": "icons/svg/item-bag.svg",

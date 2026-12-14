@@ -1,0 +1,160 @@
+{
+  "_id": "GhqdxoD6Z10lnbVx",
+  "name": "Red Chromatic Rose",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "SNje5Rj8lNVEzVDz",
+      "name": "Red Chromatic Rose",
+      "img": "icons/commodities/flowers/rosaecia-red.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "fire",
+          "priority": 20
+        }
+      ],
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "statuses": [],
+      "flags": {},
+      "description": "",
+      "_key": "!items.effects!GhqdxoD6Z10lnbVx.SNje5Rj8lNVEzVDz"
+    }
+  ],
+  "system": {
+    "activities": {
+      "saveRedChroRoseI": {
+        "_id": "saveRedChroRoseI",
+        "type": "save",
+        "name": "Blow Petals",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature"
+          },
+          "template": {
+            "type": "cone",
+            "size": "20",
+            "units": "ft"
+          },
+          "prompt": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "15"
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "number": 3,
+              "denomination": 10,
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "red-chromatic-rose",
+    "source": {
+      "book": "TWBtW",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "redChromaticRose",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareChromaticRose"
+          ],
+          "actor": [
+            "mmmRareChromaticRose"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "chromaticRose": "fire"
+    }
+  },
+  "img": "icons/commodities/flowers/rosaecia-red.webp",
+  "folder": "c030bc1936f2a23b",
+  "_key": "!items!GhqdxoD6Z10lnbVx"
+}

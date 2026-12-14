@@ -1,4 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {withinFeet, feetLabel} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function onCheckRecipient({workflow}) {
     let {genericUtils} = chrisPremades.utils;
@@ -68,9 +69,10 @@ async function onConfirmLifeSharing({trigger, workflow}) {
         ui.notifications.warn("Target exactly one creature and use a caster token on the scene.");
         return true;
     }
-    let distance = tokenUtils.getDistance(workflow.token, targetToken, {wallsBlock: false});
-    if (distance < 0 || distance > 30) {
-        ui.notifications.warn("The recipient must be within 30 feet.");
+    let inRange = () => workflow.targets.size === 1 && workflow.targets.first() === targetToken && workflow.token &&
+        withinFeet(tokenUtils.getDistance(workflow.token, targetToken, {wallsBlock: false}), 30);
+    if (!inRange()) {
+        ui.notifications.warn(`The recipient must be within ${feetLabel(30)}.`);
         return true;
     }
     let escape = value => String(value).replace(/[&<>]/g, character => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"})[character]);
@@ -81,7 +83,7 @@ async function onConfirmLifeSharing({trigger, workflow}) {
     <p>You take Necrotic damage equal to the <strong>HP actually restored</strong>. Temporary HP absorbs it first; resistance, immunity, and damage reduction cannot reduce the cost.</p>
     <p style="color:#f4d298;">Confirm that you can <strong>see or hear</strong> this creature. This costs a Bonus Action and can reduce you to 0 HP.</p>
 </section>`, [["Share Life - I can see or hear them", "share"], ["Keep my strength", "cancel"]]);
-    if (choice !== "share") return true;
+    if (choice !== "share" || !inRange()) return true;
 }
 
 async function onShareLife({trigger, workflow}) {

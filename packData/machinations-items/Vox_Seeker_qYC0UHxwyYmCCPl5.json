@@ -168,7 +168,7 @@
     "chris-premades": {
       "info": {
         "identifier": "voxSeeker",
-        "version": "1.3",
+        "version": "1.4",
         "rules": "legacy"
       },
       "macros": {
@@ -180,14 +180,11 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Release Vox Seeker",
+      "companion": {
         "seconds": 0,
         "actorName": "Vox Seeker",
-        "action": "special",
         "reusable": true,
-        "retainSummon": true,
-        "granted": []
+        "retainSummon": true
       }
     }
   },

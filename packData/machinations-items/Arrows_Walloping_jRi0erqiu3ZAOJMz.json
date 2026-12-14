@@ -128,19 +128,15 @@
     "chris-premades": {
       "info": {
         "identifier": "arrowsWalloping",
-        "version": "1.2",
+        "version": "1.3",
         "rules": "modern"
+      },
+      "activityIdentifiers": {
+        "wallopingImpact": "saveArrowsWallop"
       }
     },
     "midi-qol": {
-      "onUseMacroName": "[postRollFinished]ItemMacro"
-    },
-    "dae": {
-      "macro": {
-        "name": "Arrows, Walloping",
-        "type": "script",
-        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.walloping(workflow, macroItem, \"saveArrowsWallop\");"
-      }
+      "onUseMacroName": "[postRollFinished]function.CONFIG.MachinationsAmmunition.walloping"
     }
   },
   "img": "icons/skills/ranged/arrow-flying-broadhead-metal.webp",

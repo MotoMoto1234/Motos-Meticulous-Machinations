@@ -1,4 +1,4 @@
-import {ask, promptSession} from "../../../prompts.mjs";
+import {ask, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
 
 let announced = new WeakSet();
 
@@ -11,7 +11,7 @@ export async function prepareFanfare(roll, workflow, ammo) {
     roll.options.mmmFanfareSound = String(response.sound ?? "").trim();
 }
 
-export async function announceFanfare(workflow, ammo) {
+export async function announceFanfare({workflow, macroItem: ammo}) {
     if (workflow.aborted || workflow.ammunition?.uuid !== ammo.uuid || announced.has(workflow) ||
         !(workflow.hitTargets?.size || workflow.hitTargetsEC?.size)) return;
     announced.add(workflow);
@@ -21,9 +21,3 @@ export async function announceFanfare(workflow, ammo) {
             " Listeners can identify the illusion with DC 10 Investigation."});
 }
 
-export function registerFanfare(registerPostAttackWrapper) {
-    registerPostAttackWrapper("fanfare", function (wrapped, ...args) {
-        return this.ammunition?.flags?.["motos-meticulous-machinations"]?.common?.ammo === "fanfare" && !this.aborted
-            ? this.WorkflowState_RollFinished : wrapped(...args);
-    });
-}

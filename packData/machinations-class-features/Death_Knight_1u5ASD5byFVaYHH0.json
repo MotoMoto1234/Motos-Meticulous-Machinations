@@ -369,25 +369,9 @@
       "info": {
         "identifier": "barrowGuardDeathKnight",
         "rules": "modern",
-        "version": "1.0",
+        "version": "1.1",
         "hasAnimation": true
       },
-      "embeddedMacros": [
-        {
-          "name": "Barrow Guard Activities",
-          "type": "midi-item",
-          "pass": "rollFinished",
-          "priority": 50,
-          "macro": "await game.modules.get(\"motos-meticulous-machinations\")?.api?.barrowGuard?.itemUse(workflow);"
-        },
-        {
-          "name": "Grave Guard",
-          "type": "midi-actor",
-          "pass": "targetApplyDamage",
-          "priority": 65,
-          "macro": "await game.modules.get(\"motos-meticulous-machinations\")?.api?.barrowGuard?.graveGuard({trigger,workflow,ditem});"
-        }
-      ],
       "customConfig": [
         {
           "value": "playAnimation",
@@ -423,6 +407,16 @@
         "riderAnimation": "jb2a.particles.outward.purple.01.03",
         "guardAnimation": "jb2a.shield.02.complete.01.white",
         "soulAnimation": "jb2a.impact.009.purple"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmBarrowGuardDeathKnight"
+          ],
+          "actor": [
+            "mmmBarrowGuardDeathKnight"
+          ]
+        }
       }
     }
   },

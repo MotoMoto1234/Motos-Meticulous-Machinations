@@ -1,40 +1,18 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {change, effect} from "../shared/consumable-activity.mjs";
-
-async function applyWarrior(w, p) {
-    let {actor} = p;
-    let item = w.item;
-    await effect(
-        actor,
-        item,
-        "Warrior Honey · Initiative",
-        3600,
-        [change("system.attributes.init.roll.mode", 1)],
-        {},
-        ["isInitiative"]
-    );
-    p.label = "First melee attack";
-    p.changes = ["mwak", "msak"].map((t) => change("flags.midi-qol.advantage.attack." + t, 1));
+async function endMelee({workflow, trigger}) {
+    if (workflow.attackRoll && ["msak", "mwak"].includes(workflow.activity.actionType))
+        await chrisPremades.utils.genericUtils.remove(trigger.entity);
 }
-
-export {applyWarrior};
-
-export async function endFirstAttack(marker, w, remove) {
-    let warrior = marker(w.actor, "warrior");
-    if (warrior && w.attackRoll && ["msak", "mwak"].includes(w.activity.actionType)) await remove(warrior);
-}
-
-export let warriorActivities = {rollFinished: applyWarrior};
 
 registerItemMacros({
     identifier: "mmmCommonWarriorHoney",
     name: "Warrior Honey",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: checkIntake}
+    ]}
 });
+
+registerItemMacros({identifier: "mmmWarriorHoneyMelee", name: "Warrior Honey · First melee attack",
+    midi: {actor: [{pass: "rollFinished", priority: 50, macro: endMelee}]}});

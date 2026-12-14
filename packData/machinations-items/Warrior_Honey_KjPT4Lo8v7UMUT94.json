@@ -39,7 +39,14 @@
             }
           ]
         },
-        "effects": []
+        "effects": [
+          {
+            "_id": "c4c2595bfaec171b"
+          },
+          {
+            "_id": "ae8f8e65ec13401d"
+          }
+        ]
       },
       "ZCrDpGMSvF2xZySO": {
         "_id": "ZCrDpGMSvF2xZySO",
@@ -78,7 +85,14 @@
             }
           ]
         },
-        "effects": []
+        "effects": [
+          {
+            "_id": "c4c2595bfaec171b"
+          },
+          {
+            "_id": "ae8f8e65ec13401d"
+          }
+        ]
       }
     },
     "uses": {
@@ -136,7 +150,7 @@
     "chris-premades": {
       "info": {
         "identifier": "warriorHoney",
-        "version": "1.2",
+        "version": "1.3",
         "rules": "modern"
       },
       "macros": {
@@ -147,20 +161,87 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "seconds": 3600,
-        "drink": true,
-        "special": "warrior",
-        "feedId": "ZCrDpGMSvF2xZySO",
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 10750000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "c4c2595bfaec171b",
+      "name": "Warrior Honey · First melee attack",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.advantage.attack.mwak",
+          "value": "1",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.advantage.attack.msak",
+          "value": "1",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "commonEffect": {
+            "kind": "warrior"
+          }
+        },
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmWarriorHoneyMelee"
+              ]
+            }
+          }
+        }
+      },
+      "_key": "!items.effects!KjPT4Lo8v7UMUT94.c4c2595bfaec171b"
+    },
+    {
+      "_id": "ae8f8e65ec13401d",
+      "name": "Warrior Honey · First initiative check",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [
+        {
+          "key": "flags.dnd5e.initiativeAdv",
+          "value": "1",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly",
+          "specialDuration": [
+            "isInitiative"
+          ]
+        }
+      },
+      "_key": "!items.effects!KjPT4Lo8v7UMUT94.ae8f8e65ec13401d"
+    }
+  ],
   "_key": "!items!KjPT4Lo8v7UMUT94"
 }

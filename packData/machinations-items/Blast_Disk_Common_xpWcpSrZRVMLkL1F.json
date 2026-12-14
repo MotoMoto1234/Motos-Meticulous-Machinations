@@ -2,6 +2,7 @@
   "_id": "xpWcpSrZRVMLkL1F",
   "name": "Blast Disk (Common)",
   "type": "equipment",
+  "effects": [],
   "system": {
     "activities": {
       "saveBlasDiskComm": {
@@ -226,7 +227,7 @@
     "chris-premades": {
       "info": {
         "identifier": "blastDiskCommon",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -237,26 +238,10 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Detonate Explosive Disk",
-        "special": "disk",
-        "primary": {
-          "save": "dex",
-          "dc": 13,
-          "formula": "2d10",
-          "type": "force",
-          "radius": 20,
-          "half": true,
-          "includeSelf": true
-        },
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/svg/item-bag.svg",
   "folder": "2e0abee0c8ba9f3f",
   "sort": 3800000,
-  "effects": [],
   "_key": "!items!xpWcpSrZRVMLkL1F"
 }

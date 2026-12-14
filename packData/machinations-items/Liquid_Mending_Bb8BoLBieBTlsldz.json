@@ -34,8 +34,8 @@
         },
         "effects": [],
         "spell": {
-          "uuid": "Compendium.dnd5e.spells24.Item.phbsplMending000",
-          "spellbook": false,
+          "uuid": "",
+          "spellbook": true,
           "properties": [
             "vocal",
             "somatic",
@@ -99,7 +99,7 @@
     "chris-premades": {
       "info": {
         "identifier": "liquidMending",
-        "version": "1.1",
+        "version": "1.3",
         "rules": "modern"
       },
       "macros": {
@@ -107,16 +107,20 @@
           "item": [
             "mmmCommonLiquidMending"
           ]
+        },
+        "item": [
+          "mmmConfiguredCastSpells"
+        ]
+      },
+      "castActivities": [
+        {
+          "name": "Mending",
+          "activityId": "utilityLiquiMend"
         }
-      }
+      ]
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Mend a Break",
-        "seconds": 0,
-        "spell": "phbsplMending000",
-        "granted": []
-      }
+      "useConfiguredSpells": true
     }
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",

@@ -136,7 +136,7 @@
     "chris-premades": {
       "info": {
         "identifier": "wispySourUncommon",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {
@@ -148,22 +148,13 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "drink": true,
-        "seconds": 60,
-        "changes": [
-          {
-            "key": "system.attributes.movement.fly",
-            "value": "10",
-            "mode": 4,
-            "priority": 20
-          }
-        ],
-        "feedId": "dd3a94c826b1b9f8",
-        "granted": [
-          {
-            "activity": {
+      "grantedAction": {
+        "name": "Recover after Defeating a Hostile Creature",
+        "type": "feat",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "system": {
+          "activities": {
+            "167730b0ca95f65d": {
               "_id": "167730b0ca95f65d",
               "name": "Recover after Defeating a Hostile Creature",
               "type": "heal",
@@ -201,21 +192,53 @@
                   "healing"
                 ]
               }
-            },
-            "rule": {
-              "name": "Recover after Defeating a Hostile Creature",
-              "formula": "1d8+2",
-              "type": "healing",
-              "onceTurn": true
             }
           }
-        ]
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmWispySourUncommonAction"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 12300000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "0fd54e2f1fb5b3ce",
+      "name": "Wispy Sour · Hover within 1 ft of ground",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [
+        {
+          "key": "system.attributes.movement.fly",
+          "value": "10",
+          "mode": 4,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!hYCpsIrZGmh6xRgR.0fd54e2f1fb5b3ce"
+    }
+  ],
   "_key": "!items!hYCpsIrZGmh6xRgR"
 }

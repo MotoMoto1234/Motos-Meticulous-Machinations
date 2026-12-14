@@ -1,0 +1,249 @@
+{
+  "_id": "faj8YLAPGJT5UQ3d",
+  "name": "Blessing of the Moon Spirit",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "sTNIQOr6s5ps1NEk": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "self",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "inst",
+          "concentration": false
+        },
+        "_id": "sTNIQOr6s5ps1NEk",
+        "type": "utility",
+        "name": "Drink Yourself",
+        "effects": []
+      },
+      "ocBOX3q5sW1ThABy": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "inst",
+          "concentration": false
+        },
+        "_id": "ocBOX3q5sW1ThABy",
+        "type": "utility",
+        "name": "Feed To Other",
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "blessing-of-the-moon-spirit",
+    "source": {
+      "book": "OTTG",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "blessingOfTheMoonSpirit",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareMoonSpirit"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "moonlight": {
+        "type": "feat",
+        "name": "Blessing of the Moon Spirit · Moonlit Recovery",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "system": {
+          "activities": {
+            "MoonlightHitDice": {
+              "_id": "MoonlightHitDice",
+              "type": "utility",
+              "name": "Spend Three Hit Dice in Moonlight",
+              "activation": {
+                "type": "bonus",
+                "value": 1,
+                "override": true
+              },
+              "range": {
+                "units": "self",
+                "override": true
+              },
+              "target": {
+                "affects": {
+                  "type": "self"
+                },
+                "override": true
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "activityUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "spellSlot": false
+              },
+              "uses": {
+                "max": "1",
+                "spent": 0,
+                "recovery": [
+                  {
+                    "period": "lr",
+                    "type": "recoverAll"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmRareMoonSpiritHitDice"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!faj8YLAPGJT5UQ3d"
+}

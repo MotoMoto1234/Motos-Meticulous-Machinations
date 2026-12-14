@@ -1,0 +1,149 @@
+{
+  "_id": "BHiUeaQPkkH5VdLd",
+  "name": "Forest Seed",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "0795ed087da477cb": {
+        "_id": "0795ed087da477cb",
+        "type": "check",
+        "name": "Throw · Nature",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "check": {
+          "ability": "int",
+          "associated": [
+            "nat"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": ""
+          }
+        }
+      },
+      "9243b65ca9293721": {
+        "_id": "9243b65ca9293721",
+        "type": "check",
+        "name": "Throw · Survival",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "check": {
+          "ability": "wis",
+          "associated": [
+            "sur"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": ""
+          }
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "forest-seed",
+    "source": {
+      "book": "BoET",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "forestSeed",
+        "version": "1.1",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true
+    }
+  },
+  "img": "icons/magic/nature/seed-acorn-glowing-green.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "_key": "!items!BHiUeaQPkkH5VdLd"
+}

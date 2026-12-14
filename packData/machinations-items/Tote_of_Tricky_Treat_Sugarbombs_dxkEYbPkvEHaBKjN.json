@@ -124,7 +124,7 @@
     "chris-premades": {
       "info": {
         "identifier": "toteOfTrickyTreatSugarbombs",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -136,18 +136,44 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Eat a Sugarbomb",
-        "seconds": 60,
-        "stock": "5d8+10",
-        "special": "treat",
-        "granted": []
-      }
+      "stockFormula": "5d8+10"
     }
   },
   "img": "icons/svg/item-bag.svg",
   "folder": "2e0abee0c8ba9f3f",
   "sort": 300000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "5922333587a9c542",
+      "name": "Tote of Tricky Treat Sugarbombs",
+      "img": "icons/svg/item-bag.svg",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "commonEffect": {
+            "kind": "treat"
+          }
+        },
+        "chris-premades": {
+          "macros": {
+            "effect": [
+              "mmmSugarbombLight"
+            ]
+          }
+        }
+      },
+      "_key": "!items.effects!dxkEYbPkvEHaBKjN.5922333587a9c542"
+    }
+  ],
   "_key": "!items!dxkEYbPkvEHaBKjN"
 }

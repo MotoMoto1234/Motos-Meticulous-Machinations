@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 let fired = new WeakSet();
 
-export async function applyAcidlight(workflow, item) {
+export async function applyAcidlight({workflow, macroItem: item}) {
     if (workflow.aborted || !workflow.activity?.attack || workflow.ammunition?.uuid !== item.uuid || fired.has(workflow)) return;
     fired.add(workflow);
     let effectUtils = chrisPremades.utils.effectUtils;

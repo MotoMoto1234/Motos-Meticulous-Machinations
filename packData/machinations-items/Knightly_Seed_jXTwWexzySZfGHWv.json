@@ -164,7 +164,7 @@
     "chris-premades": {
       "info": {
         "identifier": "knightlySeed",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {
@@ -176,16 +176,14 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Call Knight or Steed",
+      "companion": {
         "summon": "actors24.mmKnight00000000",
         "range": 5,
         "seconds": 691200,
         "knight": true,
         "multiple": true,
         "friendly": true,
-        "retainSummon": true,
-        "granted": []
+        "retainSummon": true
       }
     }
   },

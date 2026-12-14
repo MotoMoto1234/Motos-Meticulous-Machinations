@@ -1,9 +1,15 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {prepareSugarbomb, resolveSugarbomb} from "../shared/sugarbombs.mjs?mmm=2fbf96c57a942fd1079a";
+import {roll} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {strikeDamage, unarmed} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {update, remove} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {grantAction, grantedAction, moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {embedded, mod, remove, roll, unarmed, update, utils} from "../../uncommon-consumables.mjs";
+function grantCrunchCandy(actor, item, parent) {
+    return grantAction(actor, item, parent, "Crunch Candy", {activation: {type: "bonus", override: true}}, "mmmGrantCrunch");
+}
 
-export async function useCrunchGrant(w, parent) {
+async function useCrunchGrant(w, parent) {
     let actor = w.actor;
 
     await actor.applyDamage([{type: "piercing", value: await roll("1d6", w.item.name, actor)}]);
@@ -15,18 +21,14 @@ export async function useCrunchGrant(w, parent) {
     await remove(w.item);
 }
 
-export async function applyCrunchedDamage(w, e, base, f) {
+async function applyCrunchedDamage(w, e, base, f) {
     if (
         !f.crunched ||
         (w.item.type !== "weapon" && !unarmed(w)) ||
         !["piercing", "slashing"].includes(base.options.type)
     )
         return;
-    await utils().workflowUtils.bonusDamage(w, "2", {damageType: base.options.type});
-}
-
-export function pepperminceTriggers(macros, select = embedded) {
-    macros.push(select("midi-actor", "damageRollComplete", "strikeDamage", "workflow, trigger.entity"));
+    await chrisPremades.utils.workflowUtils.bonusDamage(w, "2", {damageType: base.options.type});
 }
 
 registerItemMacros({
@@ -34,8 +36,8 @@ registerItemMacros({
     name: "Peppermince Sugarbomb",
     midi: {
         item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
+            {pass: "preItemRoll", priority: 50, macro: prepareSugarbomb},
+            {pass: "rollFinished", priority: 50, macro: context => resolveSugarbomb(context, {peppermince: true}, grantCrunchCandy, {midi: {actor: ["mmmEffectStrikeDamage"]}})}
         ]
     }
 });
@@ -45,7 +47,13 @@ registerItemMacros({
     name: "Peppermince Sugarbomb",
     midi: {
         actor: [
-            {pass: "damageRollComplete", priority: 50, macro: ({workflow, trigger}) => game.modules.get("motos-meticulous-machinations").api.uncommon.strikeDamage(workflow, trigger.entity)}
+            {pass: "damageRollComplete", priority: 50, macro: ({workflow, trigger}) => strikeDamage(workflow, trigger.entity, applyCrunchedDamage)}
         ]
     }
+});
+
+registerItemMacros({
+    identifier: "mmmGrantCrunch",
+    name: "Crunch Candy",
+    midi: {item: [{pass: "preItemRoll", priority: 50, macro: grantedAction(useCrunchGrant)}]}
 });

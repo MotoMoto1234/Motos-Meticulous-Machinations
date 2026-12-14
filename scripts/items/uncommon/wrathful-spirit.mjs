@@ -1,31 +1,14 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {
-    active,
-    choose,
-    claim,
-    effect,
-    embedded,
-    recordProtection,
-    remainingDamage,
-    roll,
-    state,
-    utils
-} from "../../uncommon-consumables.mjs";
+import {itemUse, roll, choose} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {recordProtection, remainingDamage} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {claim, state, active, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function itemBenefitsWrath(w, p) {
-    let {r, item} = p,
-        actor = p.target ?? w.actor,
-        mode = r.special;
-
-    let flags = {uncommonKind: mode};
-    flags.force = await roll("2d8", item.name, actor);
-    let changes = [];
-    await effect(actor, item, item.name, {wrath: 60, jinx: 3600, fireShield: 86400, invulnerable: 6}[mode], {
-        changes,
-        flags,
-        expires: []
+    let {item} = p;
+    let actor = p.target ?? w.actor;
+    await effect(actor, item, item.name, 60, {
+        flags: {uncommonKind: "wrath", force: await roll("2d8", item.name, actor)},
+        macros: {midi: {actor: ["mmmEffectRecordSpellDamage", "mmmEffectWrathDamage"]}}
     });
 }
 
@@ -53,26 +36,14 @@ async function wrathDamage(w, wrath) {
         ["Skip", "skip"]
     ]);
     let t = victims.find((t) => t.id === id);
-    if (t && active(wrath, w.actor)) await utils().workflowUtils.applyDamage([t], state(wrath).force, "force");
+    if (t && active(wrath, w.actor)) await chrisPremades.utils.workflowUtils.applyDamage([t], state(wrath).force, "force");
 }
-
-export {itemBenefitsWrath, recordSpellDamage, wrathDamage};
-
-export function wrathTriggers(macros, select = embedded) {
-    macros.push(select("midi-actor", "applyDamage", "recordSpellDamage", "workflow, trigger.entity, ditem"));
-    macros.push(select("midi-actor", "rollFinished", "wrathDamage", "workflow, trigger.entity"));
-}
-
-export let wrathActivities = {rollFinished: itemBenefitsWrath};
 
 registerItemMacros({
     identifier: "mmmUncommonWrathfulSpirit",
     name: "Wrathful Spirit",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({rollFinished: itemBenefitsWrath})
     }
 });
 

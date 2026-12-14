@@ -1,15 +1,15 @@
-import {registerItemMacros} from "./register-item-macros.mjs";
-import {abolethRamenLegendary, abolethRamenLegendaryTrigger} from "../legendary/shared/aboleth-ramen.mjs";
-import {buttons, promptSession} from "../../prompts.mjs";
-import {dumpleyengsLegendary} from "../legendary/shared/dumpleyengs.mjs";
-import {gainSosigTempHP, skrapyardSosigLegendary} from "../legendary/shared/skrapyard-sosig.mjs";
-import {jelloShotLegendary} from "../legendary/shared/jello-shot.mjs";
-import {magnetiteCurryLegendary, magnetiteCurryLegendaryTrigger} from "../legendary/shared/magnetite-curry.mjs";
-import {mushroomMelangeLegendary} from "../legendary/shared/mushroom-melange.mjs";
-import {rakoyakiLegendary, rakoyakiLegendaryTrigger} from "../legendary/shared/rakoyaki.mjs";
-import {mealEnd, suneaterSteakAndEggsLegendary} from "../legendary/shared/suneater-steak-and-eggs.mjs";
-import {tarRasqueMarrowBrothLegendary} from "../legendary/shared/tar-rasque-marrow-broth.mjs";
-import {tongueTwisterTartLegendary} from "../legendary/shared/tongue-twister-tart.mjs";
+import {data, mealValue, recipes} from "./monster-meals/recipes.mjs?mmm=2fbf96c57a942fd1079a";
+import {fallbackSpiceFeature, spiceDice} from "./monster-meals/fiend-spice.mjs?mmm=2fbf96c57a942fd1079a";
+import "./monster-meals/aboleth-ramen.mjs?mmm=2fbf96c57a942fd1079a";
+import "./monster-meals/magnetite-curry.mjs?mmm=2fbf96c57a942fd1079a";
+import "./monster-meals/rakoyaki.mjs?mmm=2fbf96c57a942fd1079a";
+import {gainSosigTempHP} from "./monster-meals/skrapyard-sosig.mjs?mmm=2fbf96c57a942fd1079a";
+import {mealEnd} from "./monster-meals/suneater-steak-and-eggs.mjs?mmm=2fbf96c57a942fd1079a";
+import {changeFurnitureForm} from "./monster-meals/tongue-twister-tart.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "./register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {workflowDamageReaction, qualifiedDamageTotal} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {findConfiguredSpell} from "../../lib/utilities/compendium.mjs?mmm=2fbf96c57a942fd1079a";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
 
 let mod = "motos-meticulous-machinations";
 
@@ -33,23 +33,10 @@ let mealDamageTypes = [
     "thunder"
 ];
 
-let recipes = {
-    abolethRamenLegendary,
-    dumpleyengsLegendary,
-    jelloShotLegendary,
-    magnetiteCurryLegendary,
-    mushroomMelangeLegendary,
-    rakoyakiLegendary,
-    skrapyardSosigLegendary,
-    suneaterSteakAndEggsLegendary,
-    tarRasqueMarrowBrothLegendary,
-    tongueTwisterTartLegendary
-};
-
 let mealTriggers = {
-    abolethRamenLegendary: abolethRamenLegendaryTrigger,
-    magnetiteCurryLegendary: magnetiteCurryLegendaryTrigger,
-    rakoyakiLegendary: rakoyakiLegendaryTrigger
+    abolethRamenLegendary: "mmmRamenReach",
+    magnetiteCurryLegendary: "mmmFerrousHit",
+    rakoyakiLegendary: "mmmRefuseSpell"
 };
 
 let choices = {
@@ -64,9 +51,6 @@ let claim = new WeakMap();
 
 let pendingLiver = new WeakSet();
 
-let when = new WeakMap();
-
-let data = (e) => e?.flags?.[mod]?.meal;
 
 let escape = (value) => foundry.utils.escapeHTML(String(value));
 
@@ -92,7 +76,7 @@ function servings(actors) {
     return actors.reduce((n, a) => n + ([1, 1, 1, 4][utils().actorUtils.getSize(a)] ?? Infinity), 0);
 }
 
-export async function prepareMeal(workflow) {
+export async function prepareMealTrigger({workflow}) {
     let actors = targets(workflow);
     if (!actors.length || servings(actors) > 4) {
         ui.notifications.warn("Target one Large diner or up to four Medium or smaller diners.");
@@ -104,7 +88,17 @@ export async function prepareMeal(workflow) {
         flags?.mealRecipe ??
         (flags?.jelloDamageType ? "jelloShotLegendary" : workflow.item.flags[cpr].info.identifier);
     let recipe = recipes[id];
+    if (!recipe) {
+        ui.notifications.warn("No monster meal recipe is configured for " + workflow.item.name + ".");
+        return true;
+    }
     let plan = {id, ...recipe};
+    if (flags?.rareMeal) {
+        plan.rare = true;
+        if (id === "dumpleyengsLegendary") plan.senses = "Detect Magic 20 ft; sense matching hearts within 240 ft";
+        if (id === "mushroomMelangeLegendary") plan.senses = "Sense corpses within 240 ft; Speak with Plants";
+    }
+    if (workflow.item.system?.rarity === "veryRare") plan.veryRare = true;
     if (flags?.uncommonMeal) {
         plan.uncommon = true;
         if (id === "dumpleyengsLegendary") plan.senses = "Detect Magic 10 ft; sense matching hearts within 60 ft";
@@ -113,15 +107,14 @@ export async function prepareMeal(workflow) {
     let session = promptSession(workflow.actor);
     if (plan.fatReduction) {
         let options = mealDamageTypes.map((type) => [title(type), type]);
-        if (plan.uncommon)
-            options.push(
-                ["Roll among a dragon or giant's associated types", "random"],
-                ["Fat with no associated damage type", "none"]
-            );
+        options.push(
+            ["Roll among a dragon or giant's associated types", "random"],
+            ["Fat with no associated damage type", "none"]
+        );
         let selected =
             fixedType ??
             (await buttons(session, workflow.item.name, "Which damage type does this serving reduce?", options));
-        if (plan.uncommon && selected === "random") {
+        if (selected === "random") {
             let pool = [];
             while (pool.length < mealDamageTypes.length) {
                 let choices = mealDamageTypes
@@ -142,7 +135,7 @@ export async function prepareMeal(workflow) {
             selected = pool[roll.total - 1];
         }
         if (mealDamageTypes.includes(selected)) plan.damageType = selected;
-        else if (selected !== "none" || !plan.uncommon) return true;
+        else if (selected !== "none") return true;
     }
     for (let ingredient of recipe.pick ?? []) {
         let available = choices[ingredient] ?? Object.keys(CONFIG.DND5E.creatureTypes);
@@ -162,6 +155,12 @@ export async function prepareMeal(workflow) {
         ];
         await roll.toMessage({flavor: "Elemental spice cantrip: " + plan.spell});
     }
+    if (plan.rare && plan.id === "tarRasqueMarrowBrothLegendary" && plan.spice === "fey") plan.spell = "Detect Thoughts";
+    if (plan.spell) {
+        let spell = await findConfiguredSpell(workflow.item, plan.spell);
+        if (!spell) return true;
+        plan.spellUuid = spell.uuid;
+    }
     if (plan.brain === "humanoid") {
         let skills = Object.keys(CONFIG.DND5E.skills);
         plan.skill = await buttons(
@@ -179,30 +178,22 @@ export async function prepareMeal(workflow) {
     plans.set(workflow, plan);
 }
 
-async function spellDocument(name) {
-    for (let pack of game.packs.filter((p) => p.documentName === "Item" && p.visible)) {
-        let index = await pack.getIndex();
-        let match = index.find((i) => i.type === "spell" && i.name.toLowerCase() === name.toLowerCase());
-        if (match) return match.uuid;
-    }
-    return game.items.find((i) => i.type === "spell" && i.name.toLowerCase() === name.toLowerCase())?.uuid;
-}
-
 function benefits(plan) {
     let changes = [];
     let notes = plan.senses ? [plan.senses] : [];
+    if (plan.spell === "Daydream") notes.push("After one hour, manually restore Daydream’s spent use on the granted feature.");
     if (plan.damageType)
         notes.push("Reduce incoming " + plan.damageType + " damage by " + fatDie(plan) + " before resistance");
     if (plan.heart)
         notes.push(
             "Sense the direction of " +
                 plan.heart +
-                (plan.uncommon ? " hearts within 60 feet" : " hearts within one mile")
+                (mealValue(plan, " hearts within 60 feet", " hearts within 240 feet", " hearts within one mile"))
         );
     if (plan.egg === "aberration")
         notes.push(
             "Extra grappling tentacle (Strength modifier " +
-                (plan.uncommon || plan.id === "skrapyardSosigLegendary" ? "+0" : "+6") +
+                mealValue(plan, "+0", "+2", plan.id === "skrapyardSosigLegendary" ? "+0" : "+6") +
                 ")"
         );
     if (plan.egg === "beast") notes.push("Advantage on GM-designated environmental saves");
@@ -211,34 +202,34 @@ function benefits(plan) {
             "Chameleon Skin grants bonus-action Hide in light obscurement. Standing still on your last turn hinders sight-based Perception."
         );
     if (plan.egg === "monstrosity")
-        changes.push(edit("system.attributes.ac.min", (plan.uncommon ? "12" : "15") + " + @abilities.dex.mod", 4));
+        changes.push(edit("system.attributes.ac.min", (mealValue(plan, "12", "13", "15")) + " + @abilities.dex.mod", 4));
     if (plan.egg === "humanoid")
-        changes.push(edit("system.attributes.movement." + (plan.uncommon ? "swim" : "fly"), 30, 4));
+        changes.push(edit("system.attributes.movement." + (plan.uncommon || plan.rare ? "swim" : "fly"), plan.rare ? 45 : 30, 4));
     if (plan.brain === "aberration")
-        notes.push("Telepathy " + (plan.uncommon ? 30 : 900) + " ft with a visible creature sharing a language");
+        notes.push("Telepathy " + (mealValue(plan, 30, 90, 900)) + " ft with a visible creature sharing a language");
     let ability = {celestial: "cha", construct: "int", fey: "wis", fiend: "cha"}[plan.brain];
     if (ability)
-        changes.push(edit("system.abilities." + ability + ".bonuses.check", plan.uncommon ? "1" : "4", 2));
+        changes.push(edit("system.abilities." + ability + ".bonuses.check", mealValue(plan, "1", "2", "4"), 2));
     if (plan.skill)
-        changes.push(edit("system.skills." + plan.skill + ".bonuses.check", plan.uncommon ? "1" : "4", 2));
+        changes.push(edit("system.skills." + plan.skill + ".bonuses.check", mealValue(plan, "1", "2", "4"), 2));
     if (plan.spice === "celestial") {
         notes.push("Continuous Feather Fall");
-        if (!plan.uncommon) changes.push(edit("system.attributes.movement.fly", 60, 4));
+        if (!plan.uncommon) changes.push(edit("system.attributes.movement.fly", plan.rare ? 15 : 60, 4));
     }
     if (plan.spice === "fey")
-        notes.push(plan.uncommon ? "Detect Evil and Good" : "Detect Evil and Good; Detect Thoughts (DC 17)");
+        notes.push(mealValue(plan, "Detect Evil and Good", "Detect Evil and Good; Detect Thoughts (DC 15)", "Detect Evil and Good; Detect Thoughts (DC 17)"));
     if (plan.spice === "plant") notes.push("Speak with Plants");
     if (plan.spice === "fiend")
         notes.push(
-            "Gain " + (plan.uncommon ? "2d4" : "8d4") + " temporary hit points at the start of each minute"
+            "Fiend Spice grants " + spiceDice(plan) + "d4 temporary hit points. Use Fallback Spice Roll outside combat. Combat starts with the best of ten rolls, then grants one roll per minute."
         );
     if (!plan.uncommon && plan.spice === "elemental" && plan.id === "tarRasqueMarrowBrothLegendary")
-        notes.push("Cast " + plan.spell + " at will as a 17th-level caster");
+        notes.push("Cast " + plan.spell + " at will as a level " + mealValue(plan,1,5,17) + " caster");
     if (plan.id === "rakoyakiLegendary")
         notes.push(
-            plan.uncommon
-                ? "Cantrips cannot affect or detect you without your consent"
-                : "Spells of level 3 or lower cannot detect you without your consent"
+            mealValue(plan, "Cantrips cannot affect or detect you without your consent",
+                "Spells of level 1 or lower cannot affect or detect you without your consent",
+                "Spells of level 3 or lower cannot affect or detect you without your consent")
         );
     return {changes, notes};
 }
@@ -253,7 +244,7 @@ async function grantActions(actor, parent, item, plan) {
             attack: {ability: "str", type: {value: "melee", classification: "unarmed"}},
             damage: {
                 includeBase: false,
-                parts: [{number: 1, denomination: plan.uncommon ? 6 : 12, bonus: "@mod", types: ["piercing"]}]
+                parts: [{number: 1, denomination: mealValue(plan, 6, 8, 12), bonus: "@mod", types: ["piercing"]}]
             }
         });
         list.push(bite);
@@ -262,58 +253,54 @@ async function grantActions(actor, parent, item, plan) {
     if (plan.heart) list.push(activity("Sense Matching Hearts"));
     if (plan.id === "mushroomMelangeLegendary") list.push(activity("Sense Corpses"));
     if (plan.spell) {
-        let uuid =
-            plan.spell === "Daydream"
-                ? "Compendium.motos-meticulous-machinations.machinations-spells.Item.OnA11mGnKrxGHGnL"
-                : await spellDocument(plan.spell);
-        if (uuid) {
-            let cast = activity(plan.spell, "cast");
-            Object.assign(cast, {
-                activation: {override: false},
-                duration: {override: false},
-                target: {override: false},
-                range: {override: false},
-                spell: {
-                    uuid,
-                    spellbook: false,
-                    properties: ["vocal", "somatic", "material"],
-                    challenge: {override: plan.spell === "Daydream", save: plan.uncommon ? 13 : 17}
-                }
-            });
-            if (plan.spell === "Daydream") {
-                cast.spell.level = 1;
-                cast.consumption.targets = [{type: "activityUses", value: "1"}];
-                cast.uses = {max: "1", spent: 0, recovery: []};
+        let cast = activity(plan.spell, "cast");
+        Object.assign(cast, {
+            activation: {override: false},
+            duration: {override: false},
+            target: {override: false},
+            range: {override: false},
+            spell: {
+                uuid: plan.spellUuid,
+                spellbook: true,
+                properties: plan.spice === "fey" ? [] : ["vocal", "somatic", "material"],
+                challenge: {override: plan.spell === "Daydream" || plan.spice === "fey", save: mealValue(plan, 13, 15, 17)}
             }
-            list.push(cast);
-        } else
-            ui.notifications.warn(
-                "No accessible spell item for " + plan.spell + ". Resolve this meal’s spell at the table."
-            );
+        });
+        if (plan.spell === "Daydream") {
+            cast.spell.level = 1;
+            cast.consumption.targets = [{type: "activityUses", value: "1"}];
+            cast.uses = {max: "1", spent: 0, recovery: []};
+        }
+        list.push(cast);
     }
-    if (!list.length) return;
+    let grants = [];
+    if (plan.spice === "fiend") grants.push(fallbackSpiceFeature(item, plan));
+    if (!list.length) {
+        if (grants.length) await utils().itemUtils.createItems(actor, grants, {parentEntity: parent});
+        return;
+    }
     let flags = {
         [mod]: {mealFeature: parent.uuid},
         [cpr]: {macros: {midi: {item: ["mmmMealAction"]}}}
     };
     if (plan.id === "tarRasqueMarrowBrothLegendary" && plan.spice === "elemental")
-        flags[mod].cantripLevel = plan.uncommon ? 1 : 17;
-    await utils().itemUtils.createItems(
-        actor,
-        [
-            {
-                name: item.name,
-                type: "feat",
-                img: item.img,
-                system: {activities: Object.fromEntries(list.map((a) => [a._id, a]))},
-                flags
-            }
-        ],
-        {parentEntity: parent}
-    );
+        flags[mod].cantripLevel = mealValue(plan,1,5,17);
+    if (plan.spell) {
+        flags[mod].useConfiguredSpells = true;
+        flags[cpr].castActivities = [{name:plan.spell,activityId:list.find(a=>a.type === "cast")._id}];
+        flags[cpr].macros.item = ["mmmConfiguredCastSpells"];
+    }
+    grants.push({
+        name: item.name,
+        type: "feat",
+        img: item.img,
+        system: {activities: Object.fromEntries(list.map((a) => [a._id, a]))},
+        flags
+    });
+    await utils().itemUtils.createItems(actor, grants, {parentEntity: parent});
 }
 
-export async function serveMeal(workflow) {
+export async function serveMealTrigger({workflow}) {
     let plan = plans.get(workflow);
     plans.delete(workflow);
     if (!plan || workflow.aborted) return;
@@ -332,9 +319,9 @@ export async function serveMeal(workflow) {
         let bonuses = [...changes];
         let hpBonus = 0;
         if (plan.spice === "undead") {
-            let roll = await new Roll(plan.uncommon ? "2d4" : "8d4").evaluate();
+            let roll = await new Roll(mealValue(plan, "2d4", "4d4", "8d4")).evaluate();
             hpBonus = roll.total;
-            if (plan.uncommon || plan.id === "tarRasqueMarrowBrothLegendary") flags.undeadIncrease = hpBonus;
+            flags.undeadIncrease = hpBonus;
             bonuses.push(edit("system.attributes.hp.tempmax", hpBonus, 2));
             await roll.toMessage({speaker: ChatMessage.getSpeaker({actor}), flavor: "Undead spice"});
         }
@@ -346,7 +333,7 @@ export async function serveMeal(workflow) {
         let macros = {midi: {actor: ["mmmMealBenefit"]}, combat: ["mmmMealBenefit"]};
         let recipe = mealTriggers[plan.id];
         if (recipe) macros.midi.actor.push(recipe);
-        if (plan.uncommon && flags.undeadIncrease) macros.effect = ["mmmUndeadSpice"];
+        if (flags.undeadIncrease) macros.effect = ["mmmUndeadSpice"];
         let mealFlags = {meal: flags};
         if (plan.egg === "fey" && workflow.item.flags[mod]?.feyEggSpell)
             mealFlags.chameleonSkin = workflow.item.flags[mod].feyEggSpell;
@@ -384,15 +371,9 @@ export async function serveMeal(workflow) {
     }
 }
 
-Hooks.on("deleteActiveEffect", (effect, options, userId) => {
-    if (userId !== game.user.id || effect.flags?.[cpr]?.macros?.effect?.includes("mmmUndeadSpice") || effect.flags?.[cpr]?.embeddedMacros?.some((m) => m.name === "endUndeadSpice"))
-        return;
-    return endUndeadSpice(effect);
-});
-
 let expiredSpice = new WeakSet();
 
-export function endUndeadSpice(effect) {
+function endUndeadSpice(effect) {
     let amount = data(effect)?.undeadIncrease;
     if (!amount || expiredSpice.has(effect)) return;
     expiredSpice.add(effect);
@@ -430,21 +411,32 @@ async function bonus(effect, workflow, target, key, formula, type) {
     await utils().workflowUtils.applyDamage([target], roll.total, type);
 }
 
-export async function mealAttack(effect, workflow) {
-    if (!workflow.activity?.hasAttack && workflow.activity?.type !== "attack") return;
-    let target = workflow.hitTargets.first();
-    if (!target) return;
+let spendingMarrow = new WeakSet();
+let spentMarrowAttacks = new WeakSet();
+
+async function mealAttack(effect, workflow) {
+    if (workflow.aborted || (!workflow.activity?.hasAttack && workflow.activity?.type !== "attack")) return;
     let meal = data(effect);
-    if (meal.flesh) await bonus(effect, workflow, target, "flesh", meal.uncommon ? "1" : "4", meal.flesh);
+    let hits = meal.id === "tarRasqueMarrowBrothLegendary" && workflow.hitTargetsEC?.size
+        ? new Set([...workflow.hitTargets, ...workflow.hitTargetsEC]) : workflow.hitTargets;
+    let target = hits.values().next().value;
+    if (!target) return;
+    if (meal.flesh) await bonus(effect, workflow, target, "flesh", mealValue(meal, "1", "2", "4"), meal.flesh);
     let blood = [...workflow.hitTargets].find((t) => utils().actorUtils.typeOrRace(t.actor) === meal.blood);
     let type = workflow.damageRolls[0]?.options.type;
     if (meal.blood && blood && type)
-        await bonus(effect, workflow, blood, "blood", meal.uncommon ? "1d4" : "1d10", type);
-    let empower = effect.parent.effects.find((e) => e.flags[mod]?.empowered === effect.uuid && !e.disabled);
-    if (empower) {
-        await utils().genericUtils.remove(empower);
-        if (workflow.hitTargets.size === 1)
-            await utils().workflowUtils.bonusDamage(workflow, meal.uncommon ? "1d4" : "4d4", {
+        await bonus(effect, workflow, blood, "blood", mealValue(meal, "1d4", "1d6", "1d10"), type);
+    let empower = effect.parent.effects.find((e) => e.flags[mod]?.empowered === effect.uuid && activeMealEffect(e));
+    if (empower && !spendingMarrow.has(empower) && !spentMarrowAttacks.has(workflow)) {
+        spendingMarrow.add(empower);
+        try {
+            await utils().genericUtils.remove(empower);
+            spentMarrowAttacks.add(workflow);
+        } finally {
+            spendingMarrow.delete(empower);
+        }
+        if (hits.size === 1)
+            await utils().workflowUtils.bonusDamage(workflow, mealValue(meal,"1d4","2d4","4d4"), {
                 damageType: "necrotic"
             });
         else
@@ -452,7 +444,7 @@ export async function mealAttack(effect, workflow) {
                 [target],
                 (
                     await new Roll(
-                        meal.uncommon ? (workflow.isCritical ? "2d4" : "1d4") : workflow.isCritical ? "8d4" : "4d4"
+                        workflow.isCritical ? mealValue(meal,"2d4","4d4","8d4") : mealValue(meal,"1d4","2d4","4d4")
                     ).evaluate()
                 ).total,
                 "necrotic"
@@ -476,7 +468,7 @@ async function child(parent, name, seconds, flags, changes = []) {
     );
 }
 
-export async function mealDamaged(effect, workflow, token) {
+async function mealDamaged(effect, workflow, token) {
     let meal = data(effect);
     if (
         !meal.liver ||
@@ -492,7 +484,7 @@ export async function mealDamaged(effect, workflow, token) {
         await utils().genericUtils.setFlag(effect, mod, "meal.liverSpent", true);
         await utils().workflowUtils.applyDamage(
             [workflow.token],
-            (await new Roll(meal.uncommon ? "1d4" : "1d10").evaluate()).total,
+            (await new Roll(mealValue(meal, "1d4", "1d6", "1d10")).evaluate()).total,
             "necrotic"
         );
     } finally {
@@ -507,10 +499,10 @@ async function afterMealDamage(effect, types, magical) {
         if (old) await utils().genericUtils.remove(old);
         await child(effect, "Empowered Marrow", 60, {empowered: effect.uuid});
     }
-    if (meal.id !== "jelloShotLegendary") return;
-    let existing = effect.parent.effects.filter((e) => e.flags[mod]?.jello === effect.uuid && !e.disabled);
+    if (meal.id !== "jelloShotLegendary" || !activeMealEffect(effect)) return;
+    let existing = effect.parent.effects.filter((e) => e.flags[mod]?.jello === effect.uuid && activeMealEffect(e));
     for (let e of existing) types.delete(e.flags[mod].damageType);
-    let room = (meal.uncommon ? 1 : 2) - existing.length;
+    let room = mealValue(meal, 1, 1, 2) - existing.length;
     while (room > 0 && types.size) {
         let type =
             types.size <= room
@@ -521,7 +513,7 @@ async function afterMealDamage(effect, types, magical) {
                       "Choose a damage type to resist.",
                       [...types].map((t) => [title(t), t])
                   );
-        if (!types.has(type)) return;
+        if (!types.has(type) || effect.parent.effects.get(effect.id) !== effect || !activeMealEffect(effect)) return;
         types.delete(type);
         await child(effect, "Jello Shot · " + title(type), 60, {jello: effect.uuid, damageType: type}, [
             edit("system.traits.dr.value", type, 2)
@@ -532,23 +524,44 @@ async function afterMealDamage(effect, types, magical) {
 
 let damageQueue = new Map();
 
+function activeMealEffect(effect) {
+    return !effect.disabled && !effect.isSuppressed && (effect.duration?.remaining == null || effect.duration.remaining > 0);
+}
+
+function isLegendaryMeal(effect, recipe) {
+    let meal = data(effect);
+    return meal?.id === recipe && !meal.uncommon && !meal.rare && !meal.veryRare;
+}
+
+function queueMealDamage(effect, types, magical) {
+    let actor = effect.parent;
+    let previous = damageQueue.get(actor.uuid) ?? Promise.resolve();
+    let next = previous.then(async () => {
+        if (actor.effects.get(effect.id) === effect && activeMealEffect(effect)) await afterMealDamage(effect, types, magical);
+    }).catch(error => console.warn("Machinations could not apply a meal benefit", error));
+    damageQueue.set(actor.uuid, next);
+    return next.finally(() => {
+        if (damageQueue.get(actor.uuid) === next) damageQueue.delete(actor.uuid);
+    });
+}
+
+let jelloAfterHit = workflowDamageReaction("legendaryJelloShot",
+    effect => isLegendaryMeal(effect, "jelloShotLegendary") && activeMealEffect(effect), mealDamageTypes,
+    (effect, hit) => queueMealDamage(effect, new Set(hit.types.filter(type => mealDamageTypes.includes(type)))));
+
+function magicalDamage(parts) {
+    return qualifiedDamageTotal(parts.filter(part => part.properties?.has?.("mgc"))) > 0;
+}
+
+let marrowAfterHit = workflowDamageReaction("legendaryMarrowBroth",
+    effect => isLegendaryMeal(effect, "tarRasqueMarrowBrothLegendary") && activeMealEffect(effect), null,
+    effect => queueMealDamage(effect, undefined, true));
+
 let hitGroups = new WeakMap();
 
-let oldFatTypes = {
-    aberration: "psychic",
-    beast: "cold",
-    celestial: "radiant",
-    construct: "lightning",
-    fey: "poison",
-    fiend: "fire",
-    monstrosity: "thunder",
-    ooze: "acid",
-    plant: "poison",
-    undead: "necrotic"
-};
-
 function fatDie(meal) {
-    return meal.uncommon ? "1d4" : "1d10";
+    if (meal.veryRare) return "1d8";
+    return mealValue(meal, "1d4", "1d6", "1d10");
 }
 
 function mealReduction(actor) {
@@ -557,8 +570,7 @@ function mealReduction(actor) {
             (effect) => !effect.disabled && !effect.isSuppressed && recipes[data(effect)?.id]?.fatReduction
         )
     );
-    let type = meal?.damageType ?? oldFatTypes[meal?.fat];
-    if (type) return {type, die: fatDie(meal), mealName: recipes[meal.id].fatReduction};
+    if (meal?.damageType) return {type: meal.damageType, die: fatDie(meal), mealName: recipes[meal.id].fatReduction};
 }
 
 Hooks.on("midi-qol.preAllRollsComplete", (workflow) => {
@@ -602,8 +614,8 @@ function calculateMealDamage(wrapped, parts, options = {}) {
         let result = (options.mmmJelloRoll = {
             type,
             face: hit.face,
-            die: benefit.die ?? "1d10",
-            mealName: benefit.mealName ?? "Jello Shot"
+            die: benefit.die,
+            mealName: benefit.mealName
         });
         if (incoming) (part.mmmJello ??= {})[this.uuid] = {...result, reduction};
         let adjustedPart = {...part, value: Math.max(0, part.value - reduction)};
@@ -640,15 +652,31 @@ Hooks.once("ready", () => {
     );
 });
 
-function rememberTypes(actor, details, options) {
-    let marker = actor.effects.find(
-        (e) => !e.disabled && ["jelloShotLegendary", "tarRasqueMarrowBrothLegendary"].includes(data(e)?.id)
-    );
+function magicalActivityDamage(workflow, row) {
+    if (!workflow) return false;
+    if (workflow.item.type === "spell" || workflow.item.system.properties?.has("mgc")) return true;
+    let main = !!workflow.activity.midiProperties?.magicEffect;
+    if (!workflow.otherActivity) return main;
+    let other = !!workflow.otherActivity.midiProperties?.magicEffect;
+    if (row.damageSelector === "otherDamage") return other;
+    if (main === other || !MidiQOL.configSettings().singleConcentrationRoll) return main;
+    let buckets = row.damageDetails;
+    let parts = main ? [...buckets.defaultDamage, ...buckets.bonusDamage] : buckets.otherDamage;
+    return qualifiedDamageTotal(parts) > 0;
+}
+
+function rememberTypes(actor, details, options, workflow) {
+    let marker = actor.effects.find(effect => {
+        let meal = data(effect);
+        return !effect.disabled && (meal?.uncommon || meal?.rare || meal?.veryRare) &&
+            ["jelloShotLegendary", "tarRasqueMarrowBrothLegendary"].includes(meal.id);
+    });
     if (!marker || !options) return;
     options.mmmMealDamage = {
         id: marker.id,
         types: details.filter((d) => d.value > 0 && mealDamageTypes.includes(d.type)).map((d) => d.type),
-        magical: options.midi?.itemType === "spell" || details.some((d) => d.properties?.has?.("mgc"))
+        magical: options.midi?.itemType === "spell" || details.some((d) => d.properties?.has?.("mgc")) ||
+            workflow?.item.system.properties?.has("mgc") || workflow?.activity.midiProperties?.magicEffect
     };
 }
 
@@ -656,11 +684,11 @@ Hooks.on("dnd5e.calculateDamage", rememberTypes);
 
 function mealRollLabel(roll) {
     return (
-        escape(roll.mealName ?? "Jello Shot") +
+        escape(roll.mealName) +
         " · " +
         escape(title(roll.type)) +
         " reduction (" +
-        escape(roll.die ?? "1d10") +
+        escape(roll.die) +
         "): " +
         Number(roll.face)
     );
@@ -681,8 +709,8 @@ function recordMealRoll(actorId, damageItem) {
     let result = {
         type: roll.type,
         face: roll.face,
-        die: roll.die ?? "1d10",
-        mealName: roll.mealName ?? "Jello Shot"
+        die: roll.die,
+        mealName: roll.mealName
     };
     damageItem.calcDamageOptions.mmmJelloRoll = result;
     damageItem.details.push(mealRollLabel(result));
@@ -704,10 +732,7 @@ function recordMealRoll(actorId, damageItem) {
 
 Hooks.on("midi-qol.preTargetDamageApplication", (token, {workflow, damageItem}) => {
     if (mealReduction(token.actor)) recordMealRoll(token.actor.uuid, damageItem);
-    rememberTypes(token.actor, damageItem.damageDetail, damageItem.calcDamageOptions);
-    let details = damageItem.calcDamageOptions?.mmmMealDamage;
-    if (details && (workflow.item.system.properties?.has("mgc") || workflow.activity.midiProperties?.magicEffect))
-        details.magical = true;
+    rememberTypes(token.actor, damageItem.damageDetail, damageItem.calcDamageOptions, workflow);
 });
 
 Hooks.on("dnd5e.preApplyDamage", (actor, amount, updates, options) => {
@@ -725,26 +750,18 @@ Hooks.on("dnd5e.applyDamage", (actor, amount, options) => {
     let hit = options?.mmmMealDamage;
     if (!hit?.lostHP) return;
     hit.lostHP = false;
-    let previous = damageQueue.get(actor.uuid) ?? Promise.resolve();
-    let next = previous
-        .then(async () => {
-            let marker = actor.effects.get(hit.id);
-            if (marker && !marker.disabled) await afterMealDamage(marker, new Set(hit.types), hit.magical);
-        })
-        .catch((e) => console.warn("Machinations could not apply a meal benefit", e));
-    damageQueue.set(actor.uuid, next);
-    void next.finally(() => {
-        if (damageQueue.get(actor.uuid) === next) damageQueue.delete(actor.uuid);
-    });
+    let marker = actor.effects.get(hit.id);
+    if (marker && !isLegendaryMeal(marker, "jelloShotLegendary") && !isLegendaryMeal(marker, "tarRasqueMarrowBrothLegendary"))
+        return queueMealDamage(marker, new Set(hit.types), hit.magical);
 });
 
-export async function mealStart(effect) {
+async function mealStart(effect) {
     let plan = data(effect);
     if (plan.liverSpent) await utils().genericUtils.setFlag(effect, mod, "meal.liverSpent", false);
     await gainSosigTempHP(effect, plan);
 }
 
-export async function mealAction(workflow) {
+async function mealAction(workflow) {
     let parent = await fromUuid(workflow.item.flags[mod].mealFeature);
     if (!parent || parent.disabled) return;
     let name = workflow.activity.name;
@@ -766,7 +783,7 @@ export async function mealAction(workflow) {
                 .toLowerCase()
                 .replace(/^feet$/, "ft");
             let feet = CONFIG.DND5E.movementUnits[unit] ? dnd5e.utils.convertLength(distance, unit, "ft") : null;
-            if (distance < 0 || (Number.isFinite(feet) && feet > (data(parent).uncommon ? 60 : 5280))) continue;
+            if (distance < 0 || (Number.isFinite(feet) && feet > (mealValue(data(parent), 60, 240, 5280)))) continue;
             let dx = doc.object.center.x - visitor.center.x;
             let dy = doc.object.center.y - visitor.center.y;
             let bearing =
@@ -799,66 +816,9 @@ export async function mealAction(workflow) {
         });
         return;
     }
-    if (name !== "Change Furniture Form") return;
-    let old = workflow.actor.effects.find((e) => e.flags[mod]?.furniture === parent.uuid);
-    if (old) await utils().genericUtils.remove(old);
-    else
-        await child(
-            parent,
-            "Furniture Form · Investigation DC " + (data(parent).uncommon ? 13 : 17),
-            null,
-            {furniture: parent.uuid},
-            [edit("system.attributes.movement.walk", 5)]
-        );
+    if (name === "Change Furniture Form") await changeFurnitureForm(workflow, parent, child);
 }
 
-Hooks.on("preUpdateItem", (item, changes) => {
-    if (!item.flags?.[mod]?.mealFeature) return;
-    let cast = item.system.activities.find((a) => a.type === "cast" && a.name === "Daydream");
-    if (!cast || cast.uses.spent) return;
-    let spent = foundry.utils.getProperty(
-        foundry.utils.expandObject(changes),
-        "system.activities." + cast.id + ".uses.spent"
-    );
-    if (spent === 1)
-        foundry.utils.setProperty(changes, "flags." + mod + ".daydreamAt", game.time.worldTime + 3600);
-});
-
-Hooks.on("updateWorldTime", async (time) => {
-    if (game.users.activeGM?.id !== game.user.id) return;
-    let actors = new Set([
-        ...game.actors,
-        ...[...game.scenes].flatMap((s) =>
-            s.tokens
-                .filter((t) => !t.actorLink)
-                .map((t) => t.actor)
-                .filter(Boolean)
-        )
-    ]);
-    for (let actor of actors) {
-        for (let item of actor.items.filter((i) => i.flags[mod]?.daydreamAt && i.flags[mod].daydreamAt <= time)) {
-            let act = item.system.activities.find((a) => a.name === "Daydream");
-            if (act)
-                await item.update({
-                    ["system.activities." + act.id + ".uses.spent"]: 0,
-                    ["flags." + mod + ".-=daydreamAt"]: null
-                });
-        }
-        for (let e of actor.effects.filter((e) => !e.disabled && !e.isSuppressed && data(e)?.spice === "fiend")) {
-            let minute = Math.floor((time - e.duration.startTime) / 60);
-            let previous = when.get(e) ?? data(e).minute ?? 0;
-            if (!Number.isFinite(minute) || minute <= previous || minute >= 480) continue;
-            when.set(e, minute);
-            let hp = actor.system.attributes.hp.temp ?? 0;
-            for (let tick = previous; tick < minute && hp < (data(e).uncommon ? 8 : 32); tick++)
-                hp = Math.max(hp, (await new Roll(data(e).uncommon ? "2d4" : "8d4").evaluate()).total);
-            if (hp > (actor.system.attributes.hp.temp ?? 0)) await actor.update({"system.attributes.hp.temp": hp});
-            await utils().genericUtils.setFlag(e, mod, "meal.minute", minute);
-        }
-    }
-});
-
-export {data, mod, utils};
 
 registerItemMacros({
     identifier: "mmmMealAction",
@@ -876,6 +836,13 @@ registerItemMacros({
     midi: {
         actor: [
             {pass: "damageRollComplete", priority: 50, macro: async ({trigger, workflow}) => { await mealAttack(trigger.entity, workflow); }},
+            {pass: "targetApplyDamage", priority: 50, macro: ({trigger, workflow, ditem}) => {
+                let effect = trigger.entity;
+                let recipe = data(effect)?.id;
+                if (recipe === "jelloShotLegendary") jelloAfterHit(workflow, ditem, effect);
+                if (recipe === "tarRasqueMarrowBrothLegendary")
+                    marrowAfterHit(workflow, ditem, effect, row => magicalActivityDamage(workflow, row) || magicalDamage(row.damageDetail));
+            }},
             {pass: "targetRollFinished", priority: 50, macro: async ({trigger, workflow}) => { await mealDamaged(trigger.entity, workflow, trigger.token); }}
         ]
     },
@@ -893,10 +860,3 @@ registerItemMacros({
     ]
 });
 
-export function prepareMealTrigger({workflow}) {
-    return prepareMeal(workflow);
-}
-
-export function serveMealTrigger({workflow}) {
-    return serveMeal(workflow);
-}

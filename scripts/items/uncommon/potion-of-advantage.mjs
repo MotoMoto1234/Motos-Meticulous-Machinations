@@ -1,7 +1,7 @@
-import {prepareConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {buttons, promptSession} from "../../prompts.mjs";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
 
 let mod = "motos-meticulous-machinations";
 let offered = new WeakSet();
@@ -39,6 +39,7 @@ async function offer(effect, roll, label, validRoll, rollMode) {
     let actor = effect.parent;
     let escape = foundry.utils.escapeHTML;
     let session = promptSession(actor, valid);
+    session.rollMode = rollMode;
     if (rollMode === "blindroll") session.userId = game.users.activeGM?.id ?? game.user.id;
     if (rollMode === "selfroll") session.userId = game.user.id;
     let content = `<section style="padding:14px 16px;border:1px solid #b99b59;border-radius:10px;background:#292419;color:#fff4d7">
@@ -108,11 +109,9 @@ async function onPotionOfAdvantageEventEventEventEvent({workflow, trigger}) {
 registerItemMacros({
     identifier: "mmmUncommonPotionOfAdvantage",
     name: "Potion of Advantage",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: checkIntake}
+    ]}
 });
 
 registerItemMacros({

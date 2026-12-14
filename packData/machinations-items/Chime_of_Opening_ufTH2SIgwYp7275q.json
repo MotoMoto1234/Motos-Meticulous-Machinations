@@ -1,0 +1,119 @@
+{
+  "_id": "ufTH2SIgwYp7275q",
+  "name": "Chime of Opening",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "castKnoChiOfOpeI": {
+        "_id": "castKnoChiOfOpeI",
+        "type": "cast",
+        "name": "Strike the Chime",
+        "activation": {
+          "override": true,
+          "value": 1,
+          "type": "action"
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 2,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ]
+        }
+      }
+    },
+    "uses": {
+      "max": "10",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "chime-of-opening",
+    "source": {
+      "book": "DMG 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "chimeOfOpening",
+        "version": "1.3",
+        "rules": "modern"
+      },
+      "castActivities": [
+        {
+          "name": "Knock",
+          "activityId": "castKnoChiOfOpeI"
+        }
+      ],
+      "macros": {
+        "item": [
+          "mmmConfiguredCastSpells"
+        ]
+      }
+    },
+    "motos-meticulous-machinations": {
+      "useConfiguredSpells": true
+    }
+  },
+  "img": "icons/tools/instruments/bell-silver.webp",
+  "folder": "c030bc1936f2a23b",
+  "_key": "!items!ufTH2SIgwYp7275q"
+}

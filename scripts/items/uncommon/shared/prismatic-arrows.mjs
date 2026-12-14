@@ -1,4 +1,7 @@
-import {choose, effect, mod, state, update} from "../../../uncommon-consumables.mjs";
+import {choose} from "../../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, update, timedEffect as effect} from "../../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerEffectEnd} from "../../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function applyPrismaticHit(w, ammo, t, actor) {
     if (
@@ -8,19 +11,22 @@ async function applyPrismaticHit(w, ammo, t, actor) {
         ])) === "yes"
     ) {
         let e = await effect(actor, ammo, "Banished to Home Plane", 6, {
-            flags: {banishedToken: t.document.uuid, wasHidden: t.document.hidden}
+            macros: cleanup, flags: {banishedToken: t.document.uuid, wasHidden: t.document.hidden}
         });
         if (e && !t.document.hidden)
             await update(t.document, {hidden: true, ["flags." + mod + ".banishedBy"]: e.uuid});
     }
 }
 
-export {applyPrismaticHit};
-
-export async function returnBanishedToken(e, flags) {
+async function returnBanishedToken(e, flags) {
     let token = await fromUuid(flags.banishedToken);
     if (token && state(token).banishedBy === e.uuid)
         await update(token, {hidden: false, ["flags." + mod + ".-=banishedBy"]: null});
 }
 
 export let prismaticAmmunition = {ranged: true, creature: true, postRollFinished: applyPrismaticHit};
+
+let cleanup = registerEffectEnd("mmmEndBanishment", "Prismatic Arrows", e => {
+    let flags = state(e);
+    if (!flags.wasHidden) return returnBanishedToken(e, flags);
+});

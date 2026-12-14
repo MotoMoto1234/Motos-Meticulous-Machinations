@@ -1,5 +1,5 @@
-import {prepareMealTrigger, serveMealTrigger} from "../shared/monster-meals.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {prepareMealTrigger, serveMealTrigger} from "../shared/monster-meals.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 registerItemMacros({
     identifier: "mmmUncommonAbolethRamen",

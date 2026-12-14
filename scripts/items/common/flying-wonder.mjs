@@ -1,20 +1,11 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-export function prepareFlyingWonder(r, config, mod, a) {
-    if (r.actorName === "Flying Wonder") {
-        config.tokenUpdates["flags." + mod + ".clockworkItem"] = a.item.uuid;
-        config.tokenUpdates["flags." + mod + ".windUpWonder"] = true;
-    }
-}
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {useWonder, turnKey} from "../shared/wound-wonders.mjs?mmm=2fbf96c57a942fd1079a";
 
 registerItemMacros({
     identifier: "mmmCommonFlyingWonder",
     name: "Flying Wonder",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: useWonder},
+        {pass: "rollFinished", priority: 50, macro: turnKey}
+    ]}
 });

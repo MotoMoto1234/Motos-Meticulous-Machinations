@@ -1,0 +1,78 @@
+{
+  "_id": "HZyeNT88LaBIJc4q",
+  "name": "Adder Stone",
+  "type": "equipment",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "adder-stone",
+    "source": {
+      "book": "GHCG",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "adderStone",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "effect": [
+          "mmmRareAdderStone"
+        ]
+      }
+    }
+  },
+  "img": "icons/magic/nature/seed-acorn-glowing-green.webp",
+  "folder": "c030bc1936f2a23b",
+  "_key": "!items!HZyeNT88LaBIJc4q"
+}

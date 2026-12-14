@@ -1,0 +1,198 @@
+{
+  "_id": "iQObBRCpYqcQXFpd",
+  "name": "Scroll of Protection (Beasts)",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "ScrollWardEffect",
+      "name": "Scroll of Protection (Beasts)",
+      "img": "icons/sundries/scrolls/scroll-bound-sealed-red-gold.webp",
+      "type": "base",
+      "system": {},
+      "changes": [],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 300
+      },
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "protectionWard": {
+            "creatureType": "beast"
+          }
+        },
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmRareScrollOfProtection"
+              ]
+            },
+            "movement": [
+              "mmmRareScrollOfProtection"
+            ]
+          }
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!iQObBRCpYqcQXFpd.ScrollWardEffect"
+    }
+  ],
+  "system": {
+    "activities": {
+      "ReadWardScroll01": {
+        "_id": "ReadWardScroll01",
+        "type": "utility",
+        "name": "Read Scroll of Protection",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "duration": {
+          "value": "5",
+          "units": "minute",
+          "override": true
+        }
+      },
+      "saveScrOfProBeaI": {
+        "_id": "saveScrOfProBeaI",
+        "type": "save",
+        "name": "Resolve Challenger’s Magic Action",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": 10,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "save": {
+          "ability": [
+            "cha"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "15"
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        },
+        "midiProperties": {
+          "automationOnly": true
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "scroll-of-protection-beasts",
+    "source": {
+      "book": "DMG 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "scroll",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "scrollOfProtectionBeasts",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareScrollOfProtection"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/sundries/scrolls/scroll-bound-sealed-red-gold.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "_key": "!items!iQObBRCpYqcQXFpd"
+}

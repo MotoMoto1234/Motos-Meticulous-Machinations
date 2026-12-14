@@ -1,7 +1,6 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {effect, roll} from "../../uncommon-consumables.mjs";
+import {itemUse, roll} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function itemBenefitsCandle(w, p) {
     let {item} = p,
@@ -9,17 +8,10 @@ async function itemBenefitsCandle(w, p) {
     await effect(actor, item, item.name, 60 * (await roll("1d4+3", item.name, actor)), {statuses: ["invisible"]});
 }
 
-export {itemBenefitsCandle};
-
-export let candleActivities = {rollFinished: itemBenefitsCandle};
-
 registerItemMacros({
     identifier: "mmmUncommonBaffledCandle",
     name: "Baffled Candle",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({rollFinished: itemBenefitsCandle})
     }
 });

@@ -97,7 +97,7 @@
     "chris-premades": {
       "info": {
         "identifier": "kineticPop",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -108,18 +108,45 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Coat Nonmagical Weapon",
-        "seconds": 3600,
-        "special": "kinetic",
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 6500000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "94636bcf07d4f29d",
+      "name": "Kinetic Pop",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "commonEffect": {
+            "kind": "kinetic"
+          }
+        },
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmKineticWeaponDamage"
+              ]
+            }
+          }
+        }
+      },
+      "_key": "!items.effects!MWbrhtz7WqSzwuzi.94636bcf07d4f29d"
+    }
+  ],
   "_key": "!items!MWbrhtz7WqSzwuzi"
 }

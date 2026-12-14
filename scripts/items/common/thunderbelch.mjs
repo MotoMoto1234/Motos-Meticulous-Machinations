@@ -1,4 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {withinFeet, feetLabel} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 export async function checkThunderbelchRecipient(workflow) {
     let recipient = workflow.targets.first()?.actor;
@@ -183,7 +184,7 @@ async function onCheckBelchTiming({trigger, workflow, token}) {
     let targets = canvas.tokens.placeables.filter(token => {
         if (!token.actor || token.actor.uuid === workflow.actor.uuid || !["character", "npc"].includes(token.actor.type)) return false;
         let distance = tokenUtils.getDistance(workflow.token, token, {wallsBlock: true});
-        return distance >= 0 && distance <= 10;
+        return withinFeet(distance, 10);
     });
     await workflowUtils.updateTargets(workflow, targets);
 }
@@ -239,7 +240,7 @@ async function onThunderbelchDueTurn({trigger}) {
     <h2 style="color:#fff0cd;border:0;"><i class="fas fa-bolt"></i> Something Has to Give</h2>
     <p>The pressure in your stomach has reached legendary proportions.</p>
     <p><strong>You must use your Action to release the belch this turn.</strong></p>
-    <p>Everyone else within 10 feet faces a <strong>DC 14 Constitution save</strong>: 3d8 Thunder damage and Deafened on a failure; half damage on a success.</p>
+    <p>Everyone else within ${feetLabel(10)} faces a <strong>DC 14 Constitution save</strong>: 3d8 Thunder damage and Deafened on a failure; half damage on a success.</p>
 </section>`, [["Release the Belch - Action", "release"], ["I'll resolve it from my sheet", "sheet"]], {userId: owner.id});
     if (choice !== "release") return;
     await workflowUtils.syntheticActivityRoll(trigger.entity.system.activities.get("thunderRelease01"), [], {
@@ -272,7 +273,7 @@ async function onThunderbelchDueTime({trigger}) {
     <h2 style="color:#fff0cd;border:0;"><i class="fas fa-bolt"></i> Something Has to Give</h2>
     <p>The pressure in your stomach has reached legendary proportions.</p>
     <p><strong>You must use your Action to release the belch this turn.</strong></p>
-    <p>Everyone else within 10 feet faces a <strong>DC 14 Constitution save</strong>: 3d8 Thunder damage and Deafened on a failure; half damage on a success.</p>
+    <p>Everyone else within ${feetLabel(10)} faces a <strong>DC 14 Constitution save</strong>: 3d8 Thunder damage and Deafened on a failure; half damage on a success.</p>
 </section>`, [["Release the Belch - Action", "release"], ["I'll resolve it from my sheet", "sheet"]], {userId: owner.id});
     if (choice !== "release") return;
     await workflowUtils.syntheticActivityRoll(trigger.entity.system.activities.get("thunderRelease01"), [], {

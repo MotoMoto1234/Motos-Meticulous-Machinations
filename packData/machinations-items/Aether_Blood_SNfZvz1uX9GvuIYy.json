@@ -1,0 +1,324 @@
+{
+  "_id": "SNfZvz1uX9GvuIYy",
+  "name": "Aether Blood",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "5ea3d7f7a1e599cc",
+      "name": "Aether Blood · Enhanced Spellcasting",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.bonuses.spell.dc",
+          "mode": 2,
+          "value": "1",
+          "priority": 20
+        }
+      ],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "aetherCasting": true
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!SNfZvz1uX9GvuIYy.5ea3d7f7a1e599cc"
+    }
+  ],
+  "system": {
+    "activities": {
+      "utilityAetheBloo": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "self",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "utilityAetheBloo",
+        "type": "utility",
+        "name": "Drink Yourself",
+        "effects": [
+          {
+            "_id": "5ea3d7f7a1e599cc"
+          }
+        ]
+      },
+      "5703ce3b6a25dd23": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "5703ce3b6a25dd23",
+        "type": "utility",
+        "name": "Feed To Other",
+        "effects": [
+          {
+            "_id": "5ea3d7f7a1e599cc"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "aether-blood",
+    "source": {
+      "book": "GHCG",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "aetherBlood",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareAetherBlood"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "addiction": {
+        "name": "Aether Blood Addiction",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "type": "base",
+        "system": {},
+        "changes": [
+          {
+            "key": "flags.midi-qol.disadvantage.check.str",
+            "mode": 5,
+            "value": "1",
+            "priority": 20
+          },
+          {
+            "key": "flags.midi-qol.disadvantage.check.con",
+            "mode": 5,
+            "value": "1",
+            "priority": 20
+          },
+          {
+            "key": "flags.midi-qol.disadvantage.save.str",
+            "mode": 5,
+            "value": "1",
+            "priority": 20
+          },
+          {
+            "key": "flags.midi-qol.disadvantage.save.con",
+            "mode": 5,
+            "value": "1",
+            "priority": 20
+          },
+          {
+            "key": "flags.midi-qol.grants.advantage.attack.all",
+            "mode": 5,
+            "value": "1",
+            "priority": 20
+          }
+        ],
+        "transfer": false,
+        "disabled": false,
+        "duration": {
+          "seconds": 2592000
+        },
+        "statuses": [],
+        "flags": {
+          "motos-meticulous-machinations": {
+            "aetherAddiction": true
+          }
+        },
+        "description": ""
+      },
+      "lethargy": {
+        "name": "Aether Blood · Lethargy",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "type": "base",
+        "system": {},
+        "changes": [
+          {
+            "key": "system.attributes.movement.walk",
+            "mode": 2,
+            "value": "-20",
+            "priority": 20
+          },
+          {
+            "key": "system.attributes.movement.climb",
+            "mode": 2,
+            "value": "-20",
+            "priority": 20
+          },
+          {
+            "key": "system.attributes.movement.swim",
+            "mode": 2,
+            "value": "-20",
+            "priority": 20
+          },
+          {
+            "key": "system.attributes.movement.fly",
+            "mode": 2,
+            "value": "-20",
+            "priority": 20
+          },
+          {
+            "key": "system.attributes.movement.burrow",
+            "mode": 2,
+            "value": "-20",
+            "priority": 20
+          }
+        ],
+        "transfer": false,
+        "disabled": false,
+        "duration": {
+          "seconds": 60
+        },
+        "statuses": [],
+        "flags": {},
+        "description": ""
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!SNfZvz1uX9GvuIYy"
+}

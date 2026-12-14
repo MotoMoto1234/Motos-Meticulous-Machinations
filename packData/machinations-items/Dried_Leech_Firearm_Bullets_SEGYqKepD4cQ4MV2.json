@@ -54,23 +54,15 @@
     "chris-premades": {
       "info": {
         "identifier": "driedLeechFirearmBullets",
-        "version": "1.3",
+        "version": "1.4",
         "rules": "legacy"
       }
     },
     "motos-meticulous-machinations": {
       "uncommonAmmo": "leech"
     },
-    "dae": {
-      "macro": {
-        "name": "Dried Leech, Firearm Bullets",
-        "type": "script",
-        "scope": "global",
-        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.selected(workflow, macroItem, midiData.macroPass);"
-      }
-    },
     "midi-qol": {
-      "onUseMacroName": "[postRollFinished]ItemMacro"
+      "onUseMacroName": "[postRollFinished]function.CONFIG.MachinationsAmmunition.selected"
     }
   },
   "img": "icons/containers/ammunition/bullets-belt.webp",

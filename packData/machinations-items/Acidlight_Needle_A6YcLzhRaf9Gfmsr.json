@@ -162,18 +162,11 @@
     "chris-premades": {
       "info": {
         "identifier": "acidlightNeedle",
-        "version": "1.2"
+        "version": "1.3"
       }
     },
     "midi-qol": {
-      "onUseMacroName": "[postActiveEffects]ItemMacro"
-    },
-    "dae": {
-      "macro": {
-        "name": "Acidlight Needle",
-        "type": "script",
-        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.acidlight(workflow, macroItem);"
-      }
+      "onUseMacroName": "[postActiveEffects]function.CONFIG.MachinationsAmmunition.acidlight"
     }
   },
   "img": "icons/magic/acid/projectile-needles-salvo-green.webp",

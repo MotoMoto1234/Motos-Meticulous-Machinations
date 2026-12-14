@@ -1,12 +1,15 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {ask, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {chat, owned, pick, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {ask, promptSession} from "../../prompts.mjs";
-import {chat, mod, owned, pick, state, warn} from "../shared/consumable-activity.mjs";
+let completed = new WeakSet();
 
-async function prepareDisk(w, p) {
+async function prepareDisk({workflow: w}) {
     let item = owned(w);
 
+    if (!item || w.aborted) return true;
     if (w.activity.name === "Arm Disk") {
         let trigger = await pick(w, "Select the manufacturer's trigger.", [
             ["Impact", "impact"],
@@ -23,10 +26,10 @@ async function prepareDisk(w, p) {
                 inputs: [["number", [{name: "seconds", label: "Delay"}]]],
                 buttons: "okCancel"
             });
-            if (!reply?.buttons || Number(reply.seconds) < 0 || Number(reply.seconds) > 600) return true;
+            if (!reply?.buttons || String(reply.seconds ?? "").trim() === "" || !Number.isFinite(Number(reply.seconds)) || Number(reply.seconds) < 0 || Number(reply.seconds) > 600) return true;
             time += Number(reply.seconds);
         } else if (trigger === "proximity") time += 30;
-        await item.setFlag(mod, "armed", {trigger, time});
+        await item.setFlag(moduleId, "armed", {trigger, time});
         await chat(w, "Disk armed. Use Detonate Explosive Disk when the trigger occurs.");
         return true;
     }
@@ -42,11 +45,13 @@ async function prepareDisk(w, p) {
         else if (roll.total <= 8) await chat(w, "The disk triggers. Use Detonate Explosive Disk at its location.");
         return true;
     }
-    if ((state(item).armed?.time ?? 0) > game.time.worldTime)
+    if ((item.flags[moduleId]?.armed?.time ?? 0) > game.time.worldTime)
         return warn("The disk’s arming delay has not elapsed.");
 }
 
-async function applyDisk(w, p) {
+async function applyDisk({workflow: w}) {
+    if (w.aborted || completed.has(w) || w.activity.type !== "save" || !w.damageRolls?.length) return;
+    completed.add(w);
     let total = w.damageRolls?.reduce((sum, roll) => sum + roll.total, 0);
     if (Number.isFinite(total))
         await chat(
@@ -55,17 +60,13 @@ async function applyDisk(w, p) {
         );
 }
 
-export {applyDisk, prepareDisk};
-
-export let diskActivities = {preItemRoll: prepareDisk, rollFinished: applyDisk};
-
 registerItemMacros({
     identifier: "mmmCommonBlastDisk",
     name: "Blast Disk",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareDisk},
+        {pass: "rollFinished", priority: 50, macro: applyDisk}
+    ]}
 });
+
+registerMedkitRule("blastDiskCommon", ["armed"]);

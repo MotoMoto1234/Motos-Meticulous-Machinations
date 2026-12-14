@@ -1,0 +1,153 @@
+{
+  "_id": "8JQUSt0yqsuI7I6R",
+  "name": "Soulbond Stone",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "BindSoulFragment": {
+        "_id": "BindSoulFragment",
+        "type": "utility",
+        "name": "Capture Soul Fragment",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "override": true,
+          "units": "touch"
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        }
+      }
+    },
+    "uses": {
+      "max": "3",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "soulbond-stone",
+    "source": {
+      "book": "GHCG",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "soulbondStone",
+        "version": "1.3",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareSoulbondStone"
+          ]
+        },
+        "item": [
+          "mmmConfiguredCastSpells"
+        ]
+      },
+      "castActivities": [
+        {
+          "name": "Speak with Dead",
+          "activityId": "castSpeaWiDeSoSt"
+        }
+      ]
+    },
+    "motos-meticulous-machinations": {
+      "speakWithSoul": {
+        "_id": "castSpeaWiDeSoSt",
+        "type": "cast",
+        "name": "Speak with Dead",
+        "activation": {
+          "override": true,
+          "value": 1,
+          "type": "action"
+        },
+        "range": {
+          "override": true,
+          "units": "self"
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 3,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ]
+        }
+      },
+      "useConfiguredSpells": true
+    }
+  },
+  "img": "icons/commodities/gems/gem-faceted-rough-purple.webp",
+  "folder": "c030bc1936f2a23b",
+  "_key": "!items!8JQUSt0yqsuI7I6R"
+}

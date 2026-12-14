@@ -1,0 +1,181 @@
+{
+  "_id": "xKC5pxLZEdg89Du0",
+  "name": "Shape of the Wild",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "sort": 5000,
+  "folder": "mmmPrimalPath001",
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "shapeOfTheWild",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmPrimalGift"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Change Form Animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "spiritVisual",
+          "label": "Change Form • Sequencer key, file or URL",
+          "type": "text",
+          "default": "jb2a.swirling_leaves.outburst.01.greenorange",
+          "category": "animation"
+        },
+        {
+          "value": "spiritOpacity",
+          "label": "Opacity (0–1)",
+          "type": "number",
+          "default": 0.9,
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "spiritVisual": "jb2a.swirling_leaves.outburst.01.greenorange",
+        "spiritOpacity": 0.9
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "utilityBonuclNe0": {
+        "_id": "utilityBonuclNe0",
+        "name": "Shape of the Wild",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "primalGiftRefill": {
+        "_id": "primalGiftRefill",
+        "name": "Restore Use (1 Rage)",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "shape-of-the-wild",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 14,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "_key": "!items!xKC5pxLZEdg89Du0"
+}

@@ -1,0 +1,79 @@
+{
+  "_id": "dOJKAyirbn2T0LWR",
+  "name": "Deathloop Watch",
+  "type": "equipment",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "3",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "deathloop-watch",
+    "source": {
+      "book": "GSB2",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "required",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "deathloopWatch",
+        "version": "1.0",
+        "rules": "legacy"
+      },
+      "macros": {
+        "death": [
+          "mmmRareDeathloopWatch"
+        ]
+      }
+    }
+  },
+  "img": "icons/magic/time/hourglass-tilted-glowing-gold.webp",
+  "folder": "c030bc1936f2a23b",
+  "_key": "!items!dOJKAyirbn2T0LWR"
+}

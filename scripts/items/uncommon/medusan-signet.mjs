@@ -1,13 +1,14 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {itemUse, roll, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, kind, update, remove, tempHP, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {effect, kind, remove, roll, tempHP, update, warn} from "../../uncommon-consumables.mjs";
+let turnToStoneAtZeroHPId = "utilityMedusSign";
 
 async function extendedPreparationSignet(w, p) {
-    let {name, target} = p;
+    let {id, target} = p;
     let actor = target ?? w.actor;
     if (
-        name.startsWith("Turn")
+        id === turnToStoneAtZeroHPId
             ? actor.system.attributes.hp.value !== 0 || kind(actor, "signet")
             : !kind(actor, "signet") || actor.system.attributes.hp.value < 1
     )
@@ -15,10 +16,10 @@ async function extendedPreparationSignet(w, p) {
 }
 
 async function extendedBenefitsSignet(w, p) {
-    let {item, name} = p,
+    let {item, id} = p,
         actor = p.target ?? w.actor;
 
-    if (name.startsWith("Turn"))
+    if (id === turnToStoneAtZeroHPId)
         await effect(actor, item, "Stone Form", null, {
             statuses: ["petrified"],
             flags: {uncommonKind: "signet"}
@@ -28,26 +29,23 @@ async function extendedBenefitsSignet(w, p) {
         let value = await roll("2d6+3", item.name, actor);
         await tempHP(actor, value);
         await effect(actor, item, "Lingering Stone Protection", 60, {
-            flags: {uncommonKind: "stoneTemp", value}
+            macros: cleanup, flags: {uncommonKind: "stoneTemp", value}
         });
     }
 }
 
-export {extendedBenefitsSignet, extendedPreparationSignet};
-
-export async function endStoneTempHP(actor) {
+async function endStoneTempHP(actor) {
     await update(actor, {"system.attributes.hp.temp": 0});
 }
-
-export let signetActivities = {preItemRoll: extendedPreparationSignet, rollFinished: extendedBenefitsSignet};
 
 registerItemMacros({
     identifier: "mmmUncommonMedusanSignet",
     name: "Medusan Signet",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({preItemRoll: extendedPreparationSignet, rollFinished: extendedBenefitsSignet})
     }
+});
+
+let cleanup = registerEffectEnd("mmmEndStoneTemp", "Medusan Signet", e => {
+    if (e.parent.system.attributes.hp.temp <= state(e).value) return endStoneTempHP(e.parent);
 });

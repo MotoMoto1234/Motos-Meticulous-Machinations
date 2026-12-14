@@ -87,7 +87,7 @@
     "chris-premades": {
       "info": {
         "identifier": "mysteryKey",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -98,15 +98,7 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Try a Lock",
-        "seconds": 0,
-        "noSpend": true,
-        "special": "key",
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/sundries/misc/key-jeweled-gold-purple.webp",
   "folder": "2e0abee0c8ba9f3f",

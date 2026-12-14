@@ -1,0 +1,238 @@
+{
+  "_id": "5vwQwtMdNmEimZGW",
+  "name": "Potion of Maximum Power",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "e27e3377a17d6401",
+      "name": "Potion of Maximum Power",
+      "type": "base",
+      "img": "icons/consumables/potions/bottle-round-corked-yellow.webp",
+      "system": {},
+      "duration": {
+        "seconds": 60
+      },
+      "disabled": false,
+      "transfer": false,
+      "statuses": [],
+      "changes": [],
+      "description": "",
+      "flags": {
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmRareMaximumPowerCast"
+              ]
+            }
+          }
+        },
+        "midi-qol": {
+          "optional": {
+            "mmmMaximumPower": {
+              "label": "Potion of Maximum Power: maximize spell damage",
+              "damage": {
+                "all": "function.CONFIG.MachinationsMaximumPower.choose"
+              },
+              "count": "every"
+            }
+          }
+        }
+      },
+      "_key": "!items.effects!5vwQwtMdNmEimZGW.e27e3377a17d6401"
+    }
+  ],
+  "system": {
+    "activities": {
+      "dnd5eactivity000": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "self",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "dnd5eactivity000",
+        "type": "utility",
+        "name": "Drink Yourself",
+        "effects": [
+          {
+            "_id": "e27e3377a17d6401"
+          }
+        ]
+      },
+      "6b1b4b7352d558d4": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "6b1b4b7352d558d4",
+        "type": "utility",
+        "name": "Feed To Other",
+        "effects": [
+          {
+            "_id": "e27e3377a17d6401"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "autoDestroy": true,
+      "spent": 0,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "potion-of-maximum-power",
+    "source": {
+      "book": "EGtW",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "number": null,
+        "denomination": null,
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    },
+    "magicalBonus": null
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "potionOfMaximumPower",
+        "version": "1.0",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareMaximumPower"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-round-corked-yellow.webp",
+  "folder": "84731b040ecbf018",
+  "sort": 0,
+  "_key": "!items!5vwQwtMdNmEimZGW"
+}

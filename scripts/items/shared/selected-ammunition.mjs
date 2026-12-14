@@ -1,18 +1,47 @@
-import {dispelAmmunition} from "../uncommon/shared/dispelling-arrows.mjs";
-import {goadAmmunition} from "../uncommon/shared/goading-arrows.mjs";
-import {anchorAmmunition} from "../uncommon/arrow-of-anchoring.mjs";
-import {leechAmmunition} from "../uncommon/shared/dried-leech-arrows.mjs";
-import {treantAmmunition} from "../uncommon/treant-arrow.mjs";
-import {prismaticAmmunition} from "../uncommon/shared/prismatic-arrows.mjs";
-import {rustAmmunition} from "../uncommon/rust-arrow.mjs";
-import {voidAmmunition} from "../uncommon/shared/void-arrow.mjs";
-import {claim, confirmed, state, utils} from "../../uncommon-consumables.mjs";
-
-import {damagedTarget, finishDamage, observeDamage} from "./applied-ammunition-damage.mjs";
+import {dispelAmmunition} from "../uncommon/shared/dispelling-arrows.mjs?mmm=2fbf96c57a942fd1079a";
+import {goadAmmunition} from "../uncommon/shared/goading-arrows.mjs?mmm=2fbf96c57a942fd1079a";
+import {anchorAmmunition} from "../uncommon/arrow-of-anchoring.mjs?mmm=2fbf96c57a942fd1079a";
+import {leechAmmunition} from "../uncommon/shared/dried-leech-arrows.mjs?mmm=2fbf96c57a942fd1079a";
+import {treantAmmunition} from "../uncommon/treant-arrow.mjs?mmm=2fbf96c57a942fd1079a";
+import {prismaticAmmunition} from "../uncommon/shared/prismatic-arrows.mjs?mmm=2fbf96c57a942fd1079a";
+import {rustAmmunition} from "../uncommon/rust-arrow.mjs?mmm=2fbf96c57a942fd1079a";
+import {voidAmmunition} from "../uncommon/shared/void-arrow.mjs?mmm=2fbf96c57a942fd1079a";
+import {hasAttackDamagePart, confirmed} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {claim, state} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
 
 let rules;
+let riders = new WeakMap();
 
-export async function ammunition(workflow, ammo, pass) {
+export function damagedAmmunitionTarget(workflow, hits = confirmed(workflow)) {
+    let row = workflow.damageItem;
+    if (row?.damageSelector !== "combinedDamage" || !row.wasHit || !(row.totalDamage > 0) ||
+        !(row.healingAdjustedTotalDamage > 0) || !hasAttackDamagePart(row)) return;
+    for (let token of hits) {
+        if (token.actor && token.document.uuid === row.targetUuid) return token;
+    }
+}
+
+export function queueAmmunitionRider(workflow, target, resolve) {
+    let targets = riders.get(workflow);
+    if (!targets) {
+        targets = new Map();
+        riders.set(workflow, targets);
+    }
+    if (!targets.has(target.actor.uuid)) targets.set(target.actor.uuid, resolve);
+}
+
+export async function finishAmmunitionRiders(workflow) {
+    let targets = riders.get(workflow);
+    if (!targets) return;
+    riders.delete(workflow);
+    for (let resolve of targets.values()) {
+        if (workflow.aborted) return;
+        await resolve();
+    }
+}
+
+export async function ammunition({workflow, macroItem: ammo, args}) {
+    let pass = args[0].macroPass;
     if (workflow.aborted || !workflow.activity?.attack || !ammo?.uuid || workflow.ammunition?.uuid !== ammo.uuid)
         return;
     rules ??= {
@@ -29,14 +58,14 @@ export async function ammunition(workflow, ammo, pass) {
     let hits = confirmed(workflow);
     if (!rule || !hits.size || (rule.ranged && workflow.activity.attack.type?.value !== "ranged")) return;
     if (pass === "preDamageApplication") {
-        let target = rule.damage && damagedTarget(workflow);
+        let target = rule.damage && damagedAmmunitionTarget(workflow, hits);
         if (target && eligible(rule, target.actor))
-            observeDamage(workflow, target, workflow.damageItem, () => rule.postRollFinished(workflow, ammo, target, target.actor));
+            queueAmmunitionRider(workflow, target, () => rule.postRollFinished(workflow, ammo, target, target.actor));
         return;
     }
     if (!Object.hasOwn(rule, pass) || typeof rule[pass] !== "function" || !claim(workflow, "ammo:" + pass)) return;
     if (pass !== "postRollFinished") return rule[pass](workflow, hits);
-    if (rule.damage) return finishDamage(workflow);
+    if (rule.damage) return finishAmmunitionRiders(workflow);
     for (let target of hits) {
         let actor = target.actor;
         if (!actor || !eligible(rule, actor)) continue;
@@ -45,5 +74,5 @@ export async function ammunition(workflow, ammo, pass) {
 }
 
 function eligible(rule, actor) {
-    return !rule.creature || (actor.type !== "vehicle" && utils().actorUtils.typeOrRace(actor) !== "object");
+    return !rule.creature || (actor.type !== "vehicle" && chrisPremades.utils.actorUtils.typeOrRace(actor) !== "object");
 }

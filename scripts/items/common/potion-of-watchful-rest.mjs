@@ -1,29 +1,32 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {applyPreparedEffect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {pick} from "../shared/consumable-activity.mjs";
+import {pick} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function prepareWatch(w, p) {
-    if (
-        (await pick(w, "Does this creature require sleep?", [
-            ["Requires sleep", "yes"],
-            ["Does not require sleep", "no"]
-        ])) !== "yes"
-    )
-        p.seconds = 0;
+    let answer = await pick(w, "Does this creature require sleep?", [["Requires sleep", "yes"], ["Does not require sleep", "no"]]);
+    if (!answer) return true;
+    if (answer === "no") p.seconds = 0;
 }
 
 export {prepareWatch};
 
-export let watchActivities = {preItemRoll: prepareWatch};
+async function prepareUse(context) {
+    return stageItemUse(context, prepareWatch);
+}
+
+async function finishUse({workflow}) {
+    let use = takeItemUse(workflow);
+    if (!use) return;
+    await applyPreparedEffect(workflow, use);
+}
 
 registerItemMacros({
     identifier: "mmmCommonPotionOfWatchfulRest",
     name: "Potion of Watchful Rest",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareUse},
+        {pass: "rollFinished", priority: 50, macro: finishUse}
+    ]}
 });

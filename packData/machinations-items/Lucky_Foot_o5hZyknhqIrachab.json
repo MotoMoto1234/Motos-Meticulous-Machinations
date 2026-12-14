@@ -1,7 +1,64 @@
 {
   "_id": "o5hZyknhqIrachab",
   "name": "Lucky Foot",
-  "type": "equipment",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "mmmLuckyFootRoll",
+      "name": "Lucky Foot",
+      "img": "icons/commodities/flowers/clover.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "description": "",
+      "duration": {},
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmLuckyFoot.label",
+          "value": "Lucky Foot — Replace a natural 1",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmLuckyFoot.count",
+          "value": "every",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmLuckyFoot.activation",
+          "value": "CONFIG.MachinationsLuckyFoot?.eligible(options?.messageData) ?? false",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmLuckyFoot.check.all",
+          "value": "function.CONFIG.MachinationsLuckyFoot.reroll",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmLuckyFoot.skill.all",
+          "value": "function.CONFIG.MachinationsLuckyFoot.reroll",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmLuckyFoot.save.all",
+          "value": "function.CONFIG.MachinationsLuckyFoot.reroll",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!o5hZyknhqIrachab.mmmLuckyFootRoll"
+    }
+  ],
   "system": {
     "activities": {
       "utilityLuckyFoot": {
@@ -45,7 +102,7 @@
       "max": "1",
       "spent": 0,
       "recovery": [],
-      "autoDestroy": false
+      "autoDestroy": true
     },
     "description": {
       "value": "",
@@ -72,28 +129,19 @@
     "attunement": "",
     "attuned": false,
     "equipped": false,
-    "crew": {
-      "value": []
-    },
-    "armor": {
-      "value": null,
-      "dex": null
-    },
-    "proficient": null,
     "properties": [
       "mgc"
     ],
-    "strength": 0,
     "type": {
-      "value": "trinket",
-      "baseItem": ""
+      "value": "wondrous",
+      "subtype": ""
     }
   },
   "flags": {
     "chris-premades": {
       "info": {
         "identifier": "luckyFoot",
-        "version": "1.1",
+        "version": "1.3",
         "rules": "modern"
       },
       "macros": {
@@ -104,21 +152,10 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Reroll a Natural 1 on a Check or Save",
-        "seconds": 0,
-        "action": "special",
-        "special": "luckyFoot",
-        "roll": "1d20",
-        "message": "For an off-sheet check or save, replace the original die and retain its modifiers.",
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/commodities/flowers/clover.webp",
   "folder": "2e0abee0c8ba9f3f",
   "sort": 150000,
-  "effects": [],
   "_key": "!items!o5hZyknhqIrachab"
 }

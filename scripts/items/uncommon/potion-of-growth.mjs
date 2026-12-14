@@ -1,5 +1,5 @@
-import {prepareConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 let mod = "motos-meticulous-machinations";
 let cpr = "chris-premades";
@@ -69,9 +69,7 @@ Hooks.on("preUpdateItem", (item,changes,options) => {
 registerItemMacros({
     identifier: "mmmUncommonPotionOfGrowth",
     name: "Potion of Growth",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: checkIntake}
+    ]}
 });

@@ -1,33 +1,34 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {chat, dice, owned, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {chat, dice, mod, owned, state, warn} from "../shared/consumable-activity.mjs";
+let drinks = new WeakSet();
 
-async function prepareCoffee(w, p) {
-    let item = owned(w);
-    if ((state(item).cooldown ?? 0) > game.time.worldTime)
+function prepareCoffee({workflow}) {
+    let bottle = owned(workflow);
+    if (!bottle || workflow.aborted) return true;
+    if (bottle.flags[moduleId]?.cooldown > game.time.worldTime)
         return warn("The bottle is still refusing to dispense coffee.");
+    drinks.add(workflow);
 }
 
-async function applyCoffee(w, p) {
-    let source = owned(w);
-    if ((await dice(w, "1d20")) === 1) {
-        await source.setFlag(mod, "cooldown", game.time.worldTime + 3600);
-        await chat(w, "The stopper closes for one hour.");
+async function drinkCoffee({workflow}) {
+    if (!drinks.delete(workflow) || workflow.aborted) return;
+    let bottle = owned(workflow);
+    if (bottle && await dice(workflow, "1d20") === 1) {
+        await bottle.setFlag(moduleId, "cooldown", game.time.worldTime + 3600);
+        await chat(workflow, "The stopper closes for one hour.");
     }
 }
-
-export {applyCoffee, prepareCoffee};
-
-export let coffeeActivities = {preItemRoll: prepareCoffee, rollFinished: applyCoffee};
 
 registerItemMacros({
     identifier: "mmmCommonBottleOfBoundlessCoffee",
     name: "Bottle of Boundless Coffee",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareCoffee},
+        {pass: "rollFinished", priority: 50, macro: drinkCoffee}
+    ]}
 });
+
+registerMedkitRule("bottleOfBoundlessCoffee", ["cooldown"]);

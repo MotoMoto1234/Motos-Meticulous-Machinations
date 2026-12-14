@@ -1,0 +1,349 @@
+{
+  "_id": "HzMVEjzmOLQgHkRu",
+  "name": "Potion of Dragon's Breath (Rare)",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "b81086380efa94d1",
+      "name": "Draconic Exhalation",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "system": {},
+      "changes": [],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "statuses": [],
+      "flags": {},
+      "description": "",
+      "_key": "!items.effects!HzMVEjzmOLQgHkRu.b81086380efa94d1"
+    }
+  ],
+  "system": {
+    "activities": {
+      "utilityPotioODBR": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "self",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "utilityPotioODBR",
+        "type": "utility",
+        "name": "Drink Yourself",
+        "effects": []
+      },
+      "d90a8ae7658c1e40": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "d90a8ae7658c1e40",
+        "type": "utility",
+        "name": "Feed To Other",
+        "effects": []
+      },
+      "SetBreathType001": {
+        "_id": "SetBreathType001",
+        "type": "utility",
+        "name": "Determine Dragon Ancestry",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "potion-of-dragons-breath-rare",
+    "source": {
+      "book": "GSB1",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "potionOfDragonsBreathRare",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRarePotionOfDragonsBreath"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "exhalations": {
+        "5ecb9b86156c5bd3": {
+          "_id": "5ecb9b86156c5bd3",
+          "type": "save",
+          "name": "Exhale · Line",
+          "activation": {
+            "type": "special",
+            "value": 1,
+            "override": true
+          },
+          "range": {
+            "units": "self",
+            "override": true
+          },
+          "target": {
+            "override": true,
+            "affects": {
+              "type": "creature"
+            },
+            "template": {
+              "type": "line",
+              "size": "30",
+              "units": "ft",
+              "width": "5"
+            }
+          },
+          "consumption": {
+            "targets": [
+              {
+                "type": "itemUses",
+                "target": "",
+                "value": "1"
+              }
+            ],
+            "spellSlot": false
+          },
+          "save": {
+            "ability": [
+              "dex"
+            ],
+            "dc": {
+              "formula": "15",
+              "calculation": ""
+            }
+          },
+          "damage": {
+            "parts": [
+              {
+                "number": 3,
+                "denomination": 10,
+                "types": [
+                  "fire"
+                ]
+              }
+            ],
+            "onSave": "half"
+          }
+        },
+        "c2096302ed69b82f": {
+          "_id": "c2096302ed69b82f",
+          "type": "save",
+          "name": "Exhale · Cone",
+          "activation": {
+            "type": "special",
+            "value": 1,
+            "override": true
+          },
+          "range": {
+            "units": "self",
+            "override": true
+          },
+          "target": {
+            "override": true,
+            "affects": {
+              "type": "creature"
+            },
+            "template": {
+              "type": "cone",
+              "size": "15",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "consumption": {
+            "targets": [
+              {
+                "type": "itemUses",
+                "target": "",
+                "value": "1"
+              }
+            ],
+            "spellSlot": false
+          },
+          "save": {
+            "ability": [
+              "dex"
+            ],
+            "dc": {
+              "formula": "15",
+              "calculation": ""
+            }
+          },
+          "damage": {
+            "parts": [
+              {
+                "number": 3,
+                "denomination": 10,
+                "types": [
+                  "fire"
+                ]
+              }
+            ],
+            "onSave": "half"
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!HzMVEjzmOLQgHkRu"
+}

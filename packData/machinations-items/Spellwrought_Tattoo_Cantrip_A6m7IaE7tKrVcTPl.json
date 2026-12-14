@@ -90,7 +90,7 @@
     "chris-premades": {
       "info": {
         "identifier": "spellwroughtTattooCantrip",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {
@@ -102,13 +102,8 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Choose Inscribed Spell",
-        "seconds": 0,
-        "noSpend": true,
-        "special": "inscribe",
-        "level": 0,
-        "granted": []
+      "inscriptionRules": {
+        "level": 0
       }
     }
   },

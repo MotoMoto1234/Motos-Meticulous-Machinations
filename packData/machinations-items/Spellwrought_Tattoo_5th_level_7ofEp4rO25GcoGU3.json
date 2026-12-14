@@ -1,0 +1,109 @@
+{
+  "_id": "7ofEp4rO25GcoGU3",
+  "name": "Spellwrought Tattoo, 5th level",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "ChooseRareSpell1": {
+        "_id": "ChooseRareSpell1",
+        "type": "utility",
+        "name": "Choose Inscribed Spell",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "spellwrought-tattoo-5th-level",
+    "source": {
+      "book": "TCoE",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "tattoo",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "spellwroughtTattoo5thLevel",
+        "version": "1.0",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareSpellwroughtTattoo5thLevel"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/magic/light/explosion-star-small-orange.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "_key": "!items!7ofEp4rO25GcoGU3"
+}

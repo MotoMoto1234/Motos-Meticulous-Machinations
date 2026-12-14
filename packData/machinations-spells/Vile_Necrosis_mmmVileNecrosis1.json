@@ -369,7 +369,7 @@
     "chris-premades": {
       "info": {
         "identifier": "vileNecrosis",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "modern",
         "hasAnimation": true
       },
@@ -393,15 +393,13 @@
           "category": "animation"
         }
       ],
-      "embeddedMacros": [
-        {
-          "name": "Vile Necrosis - Resolve Rider",
-          "pass": "rollFinished",
-          "type": "midi-item",
-          "priority": 50,
-          "macro": "await game.modules.get(\"motos-meticulous-machinations\")?.api?.necromancy?.finishSpell(workflow);"
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmVileNecrosis"
+          ]
         }
-      ]
+      }
     }
   },
   "img": "icons/magic/death/blood-corruption-vomit-red.webp",

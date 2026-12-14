@@ -1,64 +1,33 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {
-    actionType,
-    area,
-    change,
-    effect,
-    failed,
-    grantAction,
-    lightEffect,
-    makeFeature,
-    mod,
-    remove,
-    saveData,
-    state,
-    update,
-    utils
-} from "../../uncommon-consumables.mjs";
+import {itemUse, failed, area, actionType, saveData} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, change, update, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {lightEffect, restoreLights} from "../../lib/utilities/token.mjs?mmm=2fbf96c57a942fd1079a";
+import {grantAction, makeFeature, grantedAction, grantedActivity, moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function extendedBenefitsGlowskin(w, p) {
-    let {item, r} = p,
-        actor = p.target ?? w.actor,
-        mode = r.special;
-    {
-        let [duration, feature, activation] = {
-            dragonBreath: [60, "Exhale Dragon Breath", "special"],
-            silence: [600, "Spit Ink", "bonus"],
-            pumpkin: [60, "Illuminate Creatures in Cone", "special"],
-            glowskin: [28800, "Intensify or Dim Glow", "bonus"],
-            withdraw: [60, "Teleport after Hostile Damage", "reaction"],
-            shifter: [3600, "Take 10 on Charisma Check", "special"]
-        }[mode];
-        let useNative = false;
-        let parent = useNative
-            ? await effect(actor, item, item.name, duration, {flags: {uncommonKind: mode}})
-            : await makeFeature(actor, item, duration, feature, mode, {activity: actionType(activation)});
+    let {item} = p;
+    let actor = p.target ?? w.actor;
+    let parent = await makeFeature(actor, item, 28800, "Intensify or Dim Glow", "glowskin", actionType("bonus"), "mmmGrantGlowskin");
 
-        if (parent) {
-            let light = await lightEffect(actor, item, "Glowskin Light", null, 0, 10);
-            if (light) await utils().effectUtils.addDependent(parent, [light]);
-            await grantAction(
-                actor,
-                item,
-                parent,
-                "Release Blinding Flare",
-                {type: "save", ...area("sphere", 30), save: saveData("con", 16)},
-                null,
-                "flare"
-            );
-        }
+    if (parent) {
+        let light = await lightEffect(actor, item, "Glowskin Light", null, 0, 10, lightCleanup);
+        if (light) await chrisPremades.utils.effectUtils.addDependent(parent, [light]);
+        await grantAction(
+            actor,
+            item,
+            parent,
+            "Release Blinding Flare",
+            {type: "save", ...area("sphere", 30), save: saveData("con", 16)},
+            "mmmUseGlowskin"
+        );
     }
 }
 
-export {extendedBenefitsGlowskin};
-
-export async function useGlowskinGrant(w, parent) {
+async function useGlowskinGrant(w, parent) {
     let actor = w.actor;
 
     let old = actor.effects.find(
-        (e) => (e.origin === parent.origin || e.origin === parent.uuid) && e.name === "Glowskin Light"
+        (e) => (e.origin === parent.origin || e.origin === parent.uuid) && e.flags?.["chris-premades"]?.macros?.effect?.includes("mmmEndGlowskinLight")
     );
     let intensified = state(parent).intensified ?? false;
     if (old) await remove(old);
@@ -68,15 +37,16 @@ export async function useGlowskinGrant(w, parent) {
         "Glowskin Light",
         null,
         intensified ? 0 : 10,
-        intensified ? 10 : 20
+        intensified ? 10 : 20,
+        lightCleanup
     );
     if (light) {
-        await utils().effectUtils.addDependent(parent, [light]);
+        await chrisPremades.utils.effectUtils.addDependent(parent, [light]);
         await update(parent, {["flags." + mod + ".intensified"]: !intensified});
     }
 }
 
-export async function applyFlare(w) {
+async function applyFlare(w) {
     for (let t of failed(w)) {
         if (t.actor.uuid === w.actor.uuid) continue;
         await effect(t.actor, w.item, "Glowskin Flare", 60, {
@@ -92,15 +62,24 @@ export async function applyFlare(w) {
     }
 }
 
-export let glowskinActivities = {rollFinished: extendedBenefitsGlowskin};
-
 registerItemMacros({
     identifier: "mmmUncommonRatatamsGlowskinElixir",
     name: "Ratatam's Glowskin Elixir",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({rollFinished: extendedBenefitsGlowskin})
     }
 });
+
+registerItemMacros({
+    identifier: "mmmGrantGlowskin",
+    name: "Intensify or Dim Glow",
+    midi: {item: [{pass: "preItemRoll", priority: 50, macro: grantedAction(useGlowskinGrant)}]}
+});
+
+registerItemMacros({
+    identifier: "mmmUseGlowskin",
+    name: "Release Blinding Flare",
+    midi: {item: grantedActivity({finish: applyFlare, consume: true})}
+});
+
+let lightCleanup = registerEffectEnd("mmmEndGlowskinLight", "Ratatam's Glowskin Elixir", e => restoreLights(state(e).commonEffect.lights, update));

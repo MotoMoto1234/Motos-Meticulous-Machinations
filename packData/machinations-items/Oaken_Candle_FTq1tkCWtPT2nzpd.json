@@ -93,7 +93,7 @@
     "chris-premades": {
       "info": {
         "identifier": "oakenCandle",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {
@@ -104,34 +104,56 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Light Candle",
-        "seconds": 0,
-        "durationRoll": "1d8+4",
-        "unit": 3600,
-        "changes": [
-          {
-            "key": "ATL.light.bright",
-            "value": "5",
-            "mode": 4,
-            "priority": 20
-          },
-          {
-            "key": "ATL.light.dim",
-            "value": "10",
-            "mode": 4,
-            "priority": 20
-          }
-        ],
-        "message": "At burnout, an oak grows in ten minutes if there is solid ground and enough room.",
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/svg/item-bag.svg",
   "folder": "2e0abee0c8ba9f3f",
   "sort": 9000000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "60a17db948833799",
+      "name": "Oaken Candle",
+      "img": "icons/svg/item-bag.svg",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 0
+      },
+      "changes": [
+        {
+          "key": "ATL.light.bright",
+          "value": "5",
+          "mode": 4,
+          "priority": 20
+        },
+        {
+          "key": "ATL.light.dim",
+          "value": "10",
+          "mode": 4,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "commonEffect": {
+            "kind": "oakenCandle"
+          }
+        },
+        "chris-premades": {
+          "macros": {
+            "effect": [
+              "mmmOakenCandleLight"
+            ]
+          }
+        }
+      },
+      "_key": "!items.effects!FTq1tkCWtPT2nzpd.60a17db948833799"
+    }
+  ],
   "_key": "!items!FTq1tkCWtPT2nzpd"
 }

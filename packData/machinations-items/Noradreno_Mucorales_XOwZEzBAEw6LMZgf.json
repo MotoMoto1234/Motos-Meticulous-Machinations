@@ -1,0 +1,269 @@
+{
+  "_id": "XOwZEzBAEw6LMZgf",
+  "name": "Noradreno Mucorales",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "e91eb12b81fdb716",
+      "name": "Noradreno Mucorales",
+      "img": "icons/consumables/mushrooms/ovate-thin-blue.webp",
+      "type": "base",
+      "system": {},
+      "changes": [],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "statuses": [],
+      "flags": {
+        "chris-premades": {
+          "macros": {
+            "combat": [
+              "mmmNoradrenoTurn"
+            ]
+          }
+        },
+        "motos-meticulous-machinations": {
+          "lethargy": {
+            "name": "Mushroom Lethargy",
+            "img": "icons/consumables/mushrooms/ovate-thin-blue.webp",
+            "type": "base",
+            "system": {},
+            "changes": [
+              {
+                "key": "system.attributes.movement.walk",
+                "mode": 5,
+                "value": "0",
+                "priority": 20
+              },
+              {
+                "key": "system.attributes.movement.fly",
+                "mode": 5,
+                "value": "0",
+                "priority": 20
+              },
+              {
+                "key": "system.attributes.movement.swim",
+                "mode": 5,
+                "value": "0",
+                "priority": 20
+              },
+              {
+                "key": "system.attributes.movement.climb",
+                "mode": 5,
+                "value": "0",
+                "priority": 20
+              },
+              {
+                "key": "system.attributes.movement.burrow",
+                "mode": 5,
+                "value": "0",
+                "priority": 20
+              }
+            ],
+            "transfer": false,
+            "disabled": false,
+            "duration": {
+              "seconds": 6
+            },
+            "statuses": [],
+            "flags": {
+              "dae": {
+                "specialDuration": [
+                  "turnStart"
+                ]
+              },
+              "chris-premades": {
+                "macros": {
+                  "midi": {
+                    "actor": [
+                      "mmmNoradrenoLethargy"
+                    ]
+                  }
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!XOwZEzBAEw6LMZgf.e91eb12b81fdb716"
+    }
+  ],
+  "system": {
+    "activities": {
+      "saveNoradrMucora": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "self",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "saveNoradrMucora",
+        "type": "utility",
+        "name": "Eat Mushroom",
+        "effects": []
+      },
+      "756231ba9aa63764": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "756231ba9aa63764",
+        "type": "utility",
+        "name": "Feed To Other",
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "noradreno-mucorales",
+    "source": {
+      "book": "HGtMH1",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "food",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "noradrenoMucorales",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareNoradrenoMucorales"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true
+    }
+  },
+  "img": "icons/consumables/mushrooms/ovate-thin-blue.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!XOwZEzBAEw6LMZgf"
+}

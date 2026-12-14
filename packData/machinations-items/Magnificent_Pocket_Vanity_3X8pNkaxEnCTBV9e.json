@@ -133,7 +133,7 @@
     "chris-premades": {
       "info": {
         "identifier": "magnificentPocketVanity",
-        "version": "1.3",
+        "version": "1.4",
         "rules": "legacy"
       },
       "customConfig": [
@@ -203,10 +203,15 @@
     "motos-meticulous-machinations": {
       "vanity": {
         "self": "vanityApplySelf1",
-        "other": "vanityApplyOther",
-        "granted": [
-          {
-            "activity": {
+        "other": "vanityApplyOther"
+      },
+      "grantedAction": {
+        "name": "Dismiss Disguise",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "activities": {
+            "9bbaac8ed6af5a91": {
               "_id": "9bbaac8ed6af5a91",
               "name": "Dismiss Disguise",
               "type": "utility",
@@ -235,14 +240,20 @@
                 "targets": []
               },
               "effects": []
-            },
-            "rule": {
-              "name": "Dismiss Disguise",
-              "end": true,
-              "action": "action"
             }
           }
-        ]
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmVanityDismiss"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   },

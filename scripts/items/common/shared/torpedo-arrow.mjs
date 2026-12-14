@@ -1,4 +1,6 @@
-import {buttons, promptSession} from "../../../prompts.mjs";
+import {distanceInFeet, rangeInFeet} from "../../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {hasEagleVision} from "../eagles-vision.mjs?mmm=2fbf96c57a942fd1079a";
+import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
 
 export async function prepareTorpedo(roll, w, ammo) {
     let answer = await buttons(promptSession(w.actor), ammo.name, "Where is this shot being fired?", [
@@ -8,17 +10,16 @@ export async function prepareTorpedo(roll, w, ammo) {
     if (!answer) return false;
     if (answer === "water") return;
     let range = w.activity.range;
-    let distance = Math.max(
-        0,
-        ...[...w.targets].map((t) => chrisPremades.utils.tokenUtils.getDistance(w.token, t))
-    );
-    if (distance > (range.long || range.value) / 2) {
+    let distances = [...w.targets].map(target => distanceInFeet(chrisPremades.utils.tokenUtils.getDistance(w.token, target), w.token.document.parent));
+    if (distances.some(distance => !(distance >= 0))) return false;
+    let distance = Math.max(0, ...distances);
+    if (distance > rangeInFeet(range, 0, true) / 2) {
         ui.notifications.warn("Target exceeds the torpedo ammunition’s halved range.");
         return false;
     }
-    if (distance > range.value / 2) {
+    if (distance > rangeInFeet(range, 0) / 2) {
         w.longRangeAttack = true;
-        if (!w.actor.effects.some(e => !e.disabled && e.flags["motos-meticulous-machinations"]?.commonEffect?.kind === "eagle")) {
+        if (!hasEagleVision(w.actor)) {
             let tracker = w.attackRollModifierTracker;
             tracker.disadvantage.add("range", "Torpedo ammunition at long range in air");
             let modes = CONFIG.Dice.D20Roll.ADV_MODE;

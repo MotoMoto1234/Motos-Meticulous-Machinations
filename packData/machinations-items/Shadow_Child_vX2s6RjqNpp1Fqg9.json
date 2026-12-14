@@ -142,7 +142,7 @@
     "chris-premades": {
       "info": {
         "identifier": "shadowChild",
-        "version": "1.2",
+        "version": "1.3",
         "rules": "modern"
       },
       "macros": {
@@ -154,14 +154,11 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
+      "companion": {
         "seconds": 3600,
-        "drink": true,
         "summon": "actors24.phbsplUnseenServ",
         "range": 5,
-        "retainSummon": true,
-        "granted": []
+        "retainSummon": true
       }
     }
   },

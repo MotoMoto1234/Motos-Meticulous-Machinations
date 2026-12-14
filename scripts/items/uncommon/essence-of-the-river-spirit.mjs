@@ -1,27 +1,28 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemUse, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {mod, state, warn} from "../../uncommon-consumables.mjs";
+let openHealingPoolId = "108e7fd94052a62b";
 
-async function preparePool(name, item) {
-    if (name === "Open Healing Pool") {
+async function preparePool(w, {id, item, target}) {
+    if (id === openHealingPoolId) {
         if (state(item).opened != null) return warn("This vial has already been opened.");
         await item.setFlag(mod, "opened", game.time.worldTime);
         return true;
     }
+    if (!target) return warn("Choose one recipient.");
     if (state(item).opened == null || game.time.worldTime - state(item).opened >= 3600)
         return warn("A healing pool must be open and less than one hour old.");
 }
-
-export {preparePool};
 
 registerItemMacros({
     identifier: "mmmUncommonEssenceOfTheRiverSpirit",
     name: "Essence of the River Spirit",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({preItemRoll: preparePool})
     }
 });
+
+registerMedkitRule("essenceOfTheRiverSpirit", ["opened"]);

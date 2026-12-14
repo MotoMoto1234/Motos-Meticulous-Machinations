@@ -1,14 +1,16 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {itemUse, roll, choose, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, update} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {choose, mod, roll, state, update, warn} from "../../uncommon-consumables.mjs";
+let determineBrewStrengthId = "azgDWpxpHFhsmna3";
 
 async function itemPreparationSlot(w, p) {
-    let {item, name} = p,
+    let {item, id} = p,
         actor = p.target ?? w.actor;
 
     let cap = state(item).slotCap;
-    if (name === "Determine Brew Strength")
+    if (id === determineBrewStrengthId)
         return cap != null ? warn("The brew strength is already set.") : undefined;
     if (!cap) return warn("Determine the brew strength first.");
     let entries = Object.entries(actor.system.spells).filter(
@@ -25,10 +27,10 @@ async function itemPreparationSlot(w, p) {
 }
 
 async function itemBenefitsSlot(w, p) {
-    let {item, name} = p,
+    let {item, id} = p,
         actor = p.target ?? w.actor;
 
-    if (name === "Determine Brew Strength")
+    if (id === determineBrewStrengthId)
         await item.setFlag(mod, "slotCap", await roll("1d4", item.name, w.actor));
     else {
         let slot = actor.system.spells[p.slot];
@@ -37,17 +39,10 @@ async function itemBenefitsSlot(w, p) {
     }
 }
 
-export {itemBenefitsSlot, itemPreparationSlot};
-
-export let slotActivities = {beforeTargetCheck: itemPreparationSlot, rollFinished: itemBenefitsSlot};
-
 registerItemMacros({
     identifier: "mmmUncommonLiquidArcana",
     name: "Liquid Arcana",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({beforeTargetCheck: itemPreparationSlot, rollFinished: itemBenefitsSlot})
     }
 });

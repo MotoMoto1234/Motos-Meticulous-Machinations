@@ -199,7 +199,7 @@
     "chris-premades": {
       "info": {
         "identifier": "flyingWonder",
-        "version": "1.3",
+        "version": "1.4",
         "rules": "modern"
       },
       "macros": {
@@ -211,14 +211,10 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Wind with Key",
-        "seconds": 86400,
+      "companion": {
         "actorName": "Flying Wonder",
-        "action": "minute",
-        "reusable": true,
         "retainSummon": true,
-        "granted": []
+        "windDays": 1
       }
     }
   },

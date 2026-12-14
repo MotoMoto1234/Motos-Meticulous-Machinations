@@ -1,0 +1,293 @@
+{
+  "_id": "OTUgMAmezNB0HS7R",
+  "name": "Potion of Mind Control (Humanoid)",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "5fffbfb9299c10e6",
+      "name": "Potion of Mind Control (Humanoid) · Cast Before End of Next Turn",
+      "img": "icons/consumables/potions/potion-bottle-skull-label-poison-teal.webp",
+      "type": "base",
+      "system": {},
+      "changes": [],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 12
+      },
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "turnEnd"
+          ]
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!OTUgMAmezNB0HS7R.5fffbfb9299c10e6"
+    }
+  ],
+  "system": {
+    "activities": {
+      "utilityPotioOMCH": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "self",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "inst",
+          "concentration": false
+        },
+        "_id": "utilityPotioOMCH",
+        "type": "utility",
+        "name": "Drink Yourself",
+        "effects": []
+      },
+      "e5403c2ab2a8e308": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "inst",
+          "concentration": false
+        },
+        "_id": "e5403c2ab2a8e308",
+        "type": "utility",
+        "name": "Feed To Other",
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "potion-of-mind-control-humanoid",
+    "source": {
+      "book": "TftYP",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "potionOfMindControlHumanoid",
+        "version": "1.2",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareMindControlHumanoid"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "spellFeature": {
+        "name": "Potion of Mind Control (Humanoid) · Spells",
+        "type": "feat",
+        "img": "icons/consumables/potions/potion-bottle-skull-label-poison-teal.webp",
+        "system": {
+          "activities": {
+            "CastDomination01": {
+              "_id": "CastDomination01",
+              "type": "cast",
+              "name": "Dominate Person",
+              "activation": {
+                "override": false
+              },
+              "range": {
+                "override": false
+              },
+              "target": {
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "activityUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "spellSlot": false
+              },
+              "duration": {
+                "override": true,
+                "units": "hour",
+                "value": "1",
+                "concentration": false
+              },
+              "spell": {
+                "uuid": null,
+                "level": 5,
+                "spellbook": true,
+                "properties": [
+                  "vocal",
+                  "somatic",
+                  "material",
+                  "concentration"
+                ],
+                "challenge": {
+                  "override": true,
+                  "save": 15
+                }
+              },
+              "uses": {
+                "max": "1",
+                "spent": 0,
+                "recovery": []
+              }
+            }
+          },
+          "source": {
+            "rules": "2014"
+          }
+        },
+        "flags": {
+          "chris-premades": {
+            "castActivities": [
+              {
+                "name": "Dominate Person",
+                "activityId": "CastDomination01"
+              }
+            ],
+            "macros": {
+              "item": [
+                "mmmConfiguredCastSpells"
+              ]
+            }
+          },
+          "motos-meticulous-machinations": {
+            "useConfiguredSpells": true
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/consumables/potions/potion-bottle-skull-label-poison-teal.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!OTUgMAmezNB0HS7R"
+}

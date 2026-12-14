@@ -39,7 +39,11 @@
             }
           ]
         },
-        "effects": []
+        "effects": [
+          {
+            "_id": "62d5582a98ebc13d"
+          }
+        ]
       }
     },
     "uses": {
@@ -94,37 +98,44 @@
     "chris-premades": {
       "info": {
         "identifier": "medalOfTheMaze",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "mmmCommonMedalOfTheMaze"
-          ]
-        }
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Trace Maze",
-        "seconds": 3600,
-        "changes": [
-          {
-            "key": "flags.midi-qol.advantage.check.wis",
-            "value": "1",
-            "mode": 5,
-            "priority": 20
-          }
-        ],
-        "label": "Advantage on Wisdom checks · sense quickest way out",
-        "granted": []
-      }
+      "preserveConsumableUses": true
     }
   },
   "img": "icons/svg/item-bag.svg",
   "folder": "2e0abee0c8ba9f3f",
   "sort": 400000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "62d5582a98ebc13d",
+      "name": "Medal of the Maze · Advantage on Wisdom checks · sense quickest way out",
+      "img": "icons/svg/item-bag.svg",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.advantage.check.wis",
+          "value": "1",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!60VmPgBnWWjKnNQ5.62d5582a98ebc13d"
+    }
+  ],
   "_key": "!items!60VmPgBnWWjKnNQ5"
 }

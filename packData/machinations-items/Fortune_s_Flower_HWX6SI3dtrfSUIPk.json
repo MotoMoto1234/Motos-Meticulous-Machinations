@@ -1,7 +1,7 @@
 {
   "_id": "HWX6SI3dtrfSUIPk",
   "name": "Fortune's Flower",
-  "type": "equipment",
+  "type": "consumable",
   "system": {
     "activities": {
       "utilityFortuFlow": {
@@ -45,7 +45,7 @@
       "max": "5",
       "spent": 0,
       "recovery": [],
-      "autoDestroy": false
+      "autoDestroy": true
     },
     "description": {
       "value": "",
@@ -72,28 +72,19 @@
     "attunement": "",
     "attuned": false,
     "equipped": false,
-    "crew": {
-      "value": []
-    },
-    "armor": {
-      "value": null,
-      "dex": null
-    },
-    "proficient": null,
     "properties": [
       "mgc"
     ],
-    "strength": 0,
     "type": {
-      "value": "trinket",
-      "baseItem": ""
+      "value": "wondrous",
+      "subtype": ""
     }
   },
   "flags": {
     "chris-premades": {
       "info": {
         "identifier": "fortunesFlower",
-        "version": "1.1",
+        "version": "1.4",
         "rules": "legacy"
       },
       "macros": {
@@ -105,12 +96,83 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Pluck a Petal",
-        "seconds": 0,
-        "uses": 5,
-        "special": "flower",
-        "granted": []
+      "omenPetal": {
+        "name": "Fortune's Flower (Omen Petal)",
+        "type": "consumable",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "type": {
+            "value": "wondrous"
+          },
+          "quantity": 1,
+          "uses": {
+            "max": "1",
+            "spent": 0,
+            "autoDestroy": true,
+            "recovery": []
+          },
+          "activities": {
+            "378dc399dcb8a44c": {
+              "_id": "378dc399dcb8a44c",
+              "type": "cast",
+              "name": "Cast Augury",
+              "activation": {
+                "override": true,
+                "type": "special"
+              },
+              "target": {
+                "override": false
+              },
+              "duration": {
+                "override": false
+              },
+              "range": {
+                "override": false
+              },
+              "spell": {
+                "uuid": null,
+                "level": 2,
+                "spellbook": true,
+                "properties": [
+                  "vocal",
+                  "somatic",
+                  "material"
+                ]
+              },
+              "consumption": {
+                "spellSlot": false,
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ]
+              }
+            }
+          },
+          "properties": [
+            "mgc"
+          ]
+        },
+        "flags": {
+          "motos-meticulous-machinations": {
+            "useConfiguredSpells": true
+          },
+          "chris-premades": {
+            "castActivities": [
+              {
+                "name": "Augury",
+                "activityId": "378dc399dcb8a44c"
+              }
+            ],
+            "macros": {
+              "item": [
+                "mmmConfiguredCastSpells"
+              ]
+            }
+          }
+        }
       }
     }
   },

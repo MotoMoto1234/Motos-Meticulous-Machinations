@@ -1,4 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {withinFeet, lengthUnit, feetLabel} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 export async function validatePixieDustRecipient(workflow, tokenUtils) {
     if (!["utilityPixieDust", "pixieDustOther01"].includes(workflow.activity?.id)) return;
@@ -13,8 +14,8 @@ export async function validatePixieDustRecipient(workflow, tokenUtils) {
             return true;
         }
         let distance = tokenUtils.getDistance(workflow.token, target, {wallsBlock: true, checkCover: true});
-        if (distance < 0 || distance > 5 || !tokenUtils.canSee(workflow.token, target)) {
-            ui.notifications.warn("The recipient must be visible and within 5 feet.");
+        if (!withinFeet(distance, 5) || !tokenUtils.canSee(workflow.token, target)) {
+            ui.notifications.warn(`The recipient must be visible and within ${feetLabel(5)}.`);
             return true;
         }
     }
@@ -94,10 +95,11 @@ async function onPixieDustSafeLanding({trigger}) {
     let tokenDocument = await fromUuid(trigger.entity.flags["chris-premades"].pixieDust.tokenUuid);
     if (!tokenDocument) return;
     let response = await DialogApp.dialog("Pixie Dust: Safe Landing", "If the creature is airborne, enter the elevation of the ground beneath it and confirm. It lands on its feet without falling damage. Cancel if no landing is needed. On a multi-level map, use that floor's elevation.", [
-        ["number", [{label: "Landing elevation", name: "elevation", options: {}}]]
+        ["text", [{label: "Landing elevation (" + lengthUnit(tokenDocument.parent.grid?.units) + ")", name: "elevation", options: {currentValue: 0}}]]
     ], "okCancel");
-    if (!response?.buttons || response.elevation === "" || response.elevation == null || !Number.isFinite(Number(response.elevation))) return;
-    await genericUtils.update(tokenDocument, {elevation: Number(response.elevation)});
+    let elevation = String(response?.elevation ?? "").trim().replace(",", ".");
+    if (!response?.buttons || !elevation || !Number.isFinite(Number(elevation))) return;
+    await genericUtils.update(tokenDocument, {elevation: Number(elevation)});
     await ChatMessage.implementation.create({
         speaker: ChatMessage.implementation.getSpeaker({token: tokenDocument.object}),
         content: "<p>Pixie Dust ends: the creature lands safely on its feet, taking no falling damage.</p>"

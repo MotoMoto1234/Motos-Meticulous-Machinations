@@ -2,6 +2,58 @@
   "_id": "QTrvocipdz9FZ1MD",
   "name": "Alluring Dye",
   "type": "consumable",
+  "effects": [
+    {
+      "_id": "AlluringDyeSave1",
+      "name": "Alluring Dye",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 86400
+      },
+      "changes": [
+        {
+          "key": "system.abilities.cha.bonuses.save",
+          "value": "2",
+          "mode": 2,
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!QTrvocipdz9FZ1MD.AlluringDyeSave1"
+    },
+    {
+      "_id": "AlluringDyeShock",
+      "name": "Shocking yellow dye",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 86400
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.disadvantage.check.cha",
+          "mode": 5,
+          "value": "1",
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!QTrvocipdz9FZ1MD.AlluringDyeShock"
+    }
+  ],
   "system": {
     "activities": {
       "utilityAllurDyeI": {
@@ -97,7 +149,7 @@
     "chris-premades": {
       "info": {
         "identifier": "alluringDye",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {
@@ -108,26 +160,10 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Apply a Color",
-        "seconds": 86400,
-        "special": "dye",
-        "changes": [
-          {
-            "key": "system.abilities.cha.bonuses.save",
-            "value": "2",
-            "mode": 2,
-            "priority": 20
-          }
-        ],
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 4300000,
-  "effects": [],
   "_key": "!items!QTrvocipdz9FZ1MD"
 }

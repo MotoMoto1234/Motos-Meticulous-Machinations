@@ -127,7 +127,7 @@
     "chris-premades": {
       "info": {
         "identifier": "orosteadIcedTeaCommon",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {
@@ -139,18 +139,37 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Take a Sip",
-        "seconds": 60,
-        "stock": "1d4+6",
-        "special": "tea",
-        "granted": []
-      }
+      "stockFormula": "1d4+6"
     }
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 9200000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "fe768d3cc457b1cc",
+      "name": "Orostead Iced Tea (Common)",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "commonEffect": {
+            "kind": "tea"
+          }
+        }
+      },
+      "_key": "!items.effects!4HzPgNDk2V6OB1pS.fe768d3cc457b1cc"
+    }
+  ],
   "_key": "!items!4HzPgNDk2V6OB1pS"
 }

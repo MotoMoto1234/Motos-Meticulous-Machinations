@@ -15,15 +15,21 @@
           "priority": 3
         },
         {
-          "key": "system.abilities.int.save.roll.mode",
-          "value": "-1",
-          "mode": 2,
+          "key": "flags.midi-qol.disadvantage.save.int",
+          "value": "1",
+          "mode": 0,
           "priority": 8
         },
         {
-          "key": "system.abilities.int.check.roll.mode",
-          "value": "-1",
-          "mode": 2,
+          "key": "flags.midi-qol.disadvantage.check.int",
+          "value": "1",
+          "mode": 0,
+          "priority": 8
+        },
+        {
+          "key": "flags.midi-qol.disadvantage.skill.int",
+          "value": "1",
+          "mode": 0,
           "priority": 8
         }
       ],
@@ -397,7 +403,7 @@
     "chris-premades": {
       "info": {
         "identifier": "gristaline",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "modern"
       }
     }

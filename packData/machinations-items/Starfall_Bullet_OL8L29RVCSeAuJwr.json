@@ -490,19 +490,12 @@
   "folder": "31e9da14a1a0a8be",
   "flags": {
     "midi-qol": {
-      "onUseMacroName": "[preDamageRoll]ItemMacro,[postActiveEffects]ItemMacro"
-    },
-    "dae": {
-      "macro": {
-        "type": "script",
-        "name": "Starfall Bullet",
-        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.starfall(args, macroItem, workflow);"
-      }
+      "onUseMacroName": "[preDamageRoll]function.CONFIG.MachinationsAmmunition.starfall,[postActiveEffects]function.CONFIG.MachinationsAmmunition.starfall"
     },
     "chris-premades": {
       "info": {
         "identifier": "starfallBullet",
-        "version": "1.4",
+        "version": "1.5",
         "rules": "modern"
       }
     }

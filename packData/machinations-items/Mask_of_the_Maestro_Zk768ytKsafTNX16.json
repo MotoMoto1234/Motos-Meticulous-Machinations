@@ -44,7 +44,7 @@
         "effects": [],
         "spell": {
           "uuid": "Compendium.dnd5e.spells24.Item.phbsplPolymorph0",
-          "spellbook": false,
+          "spellbook": true,
           "properties": [
             "vocal",
             "somatic",
@@ -105,7 +105,7 @@
     "chris-premades": {
       "info": {
         "identifier": "maskOfTheMaestro",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "modern"
       }
     },

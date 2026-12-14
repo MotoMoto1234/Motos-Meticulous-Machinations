@@ -39,7 +39,11 @@
             }
           ]
         },
-        "effects": []
+        "effects": [
+          {
+            "_id": "dc8a613eafed25f2"
+          }
+        ]
       }
     },
     "uses": {
@@ -94,7 +98,7 @@
     "chris-premades": {
       "info": {
         "identifier": "mythallarBracelet",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -105,26 +109,41 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Pluck a Bead",
-        "seconds": 60,
-        "uses": 3,
-        "changes": [
-          {
-            "key": "flags.midi-qol.advantage.skill.ath",
-            "value": "1",
-            "mode": 5,
-            "priority": 20
-          }
-        ],
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/svg/item-bag.svg",
   "folder": "2e0abee0c8ba9f3f",
   "sort": 16600000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "dc8a613eafed25f2",
+      "name": "Mythallar Bracelet",
+      "img": "icons/svg/item-bag.svg",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.advantage.skill.ath",
+          "value": "typeof mmmSkillAbility !== \"undefined\" && mmmSkillAbility === \"str\"",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "mythallarBead": true
+        }
+      },
+      "_key": "!items.effects!02bRBu9SuiN2SjhT.dc8a613eafed25f2"
+    }
+  ],
   "_key": "!items!02bRBu9SuiN2SjhT"
 }

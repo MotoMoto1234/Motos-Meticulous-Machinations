@@ -408,25 +408,16 @@
     "chris-premades": {
       "info": {
         "identifier": "sandStructure",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "modern"
       },
-      "embeddedMacros": [
-        {
-          "type": "midi-item",
-          "name": "Sand Structure prepare",
-          "priority": 50,
-          "pass": "preItemRoll",
-          "macro": "return await game.modules.get(\"motos-meticulous-machinations\").api.sandStructure.prepare(workflow);"
-        },
-        {
-          "type": "midi-item",
-          "name": "Sand Structure resolve",
-          "priority": 50,
-          "pass": "rollFinished",
-          "macro": "return await game.modules.get(\"motos-meticulous-machinations\").api.sandStructure.resolve(workflow);"
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmSandStructure"
+          ]
         }
-      ]
+      }
     },
     "motos-meticulous-machinations": {
       "structureActor": "Compendium.motos-meticulous-machinations.machinations-companions.Actor.mmmSandWall00001"

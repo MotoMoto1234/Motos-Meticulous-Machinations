@@ -39,7 +39,11 @@
             }
           ]
         },
-        "effects": []
+        "effects": [
+          {
+            "_id": "a64759cdb86e4611"
+          }
+        ]
       }
     },
     "uses": {
@@ -94,42 +98,50 @@
     "chris-premades": {
       "info": {
         "identifier": "medalOfMuscle",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "mmmCommonMedalOfMuscle"
-          ]
-        }
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Squeeze Medal",
-        "seconds": 3600,
-        "changes": [
-          {
-            "key": "flags.midi-qol.advantage.check.str",
-            "value": "1",
-            "mode": 5,
-            "priority": 20
-          },
-          {
-            "key": "flags.midi-qol.advantage.save.str",
-            "value": "1",
-            "mode": 5,
-            "priority": 20
-          }
-        ],
-        "granted": []
-      }
+      "preserveConsumableUses": true
     }
   },
   "img": "icons/commodities/treasure/medal-ribbon-gold-orange.webp",
   "folder": "2e0abee0c8ba9f3f",
   "sort": 100000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "a64759cdb86e4611",
+      "name": "Medal of Muscle",
+      "img": "icons/commodities/treasure/medal-ribbon-gold-orange.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.advantage.check.str",
+          "value": "1",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.advantage.save.str",
+          "value": "1",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!WLl7CF0P866gYF57.a64759cdb86e4611"
+    }
+  ],
   "_key": "!items!WLl7CF0P866gYF57"
 }

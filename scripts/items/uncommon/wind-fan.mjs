@@ -1,13 +1,15 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {itemUse, roll, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {mod, roll, state, warn} from "../../uncommon-consumables.mjs";
+let resetAtDawnId = "4f5c548654299cf3";
 
 async function extendedPreparationFan(w, p) {
-    let {item, name, target} = p;
+    let {item, id, target} = p;
     let actor = target ?? w.actor,
         flags = state(item);
-    if (name !== "Reset at Dawn") {
+    if (id !== resetAtDawnId) {
         if (flags.broken) return warn("The fan has torn.");
         if (flags.fanUses && (await roll("1d100", item.name, actor)) <= 20 * flags.fanUses) {
             await item.setFlag(mod, "broken", true);
@@ -17,22 +19,15 @@ async function extendedPreparationFan(w, p) {
 }
 
 async function extendedBenefitsFan(w, p) {
-    let {item, name} = p,
+    let {item, id} = p,
         f = state(item);
-    await item.setFlag(mod, "fanUses", name === "Reset at Dawn" ? 0 : (f.fanUses ?? 0) + 1);
+    await item.setFlag(mod, "fanUses", id === resetAtDawnId ? 0 : (f.fanUses ?? 0) + 1);
 }
-
-export {extendedBenefitsFan, extendedPreparationFan};
-
-export let fanActivities = {preItemRoll: extendedPreparationFan, rollFinished: extendedBenefitsFan};
 
 registerItemMacros({
     identifier: "mmmUncommonWindFan",
     name: "Wind Fan",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({preItemRoll: extendedPreparationFan, rollFinished: extendedBenefitsFan})
     }
 });

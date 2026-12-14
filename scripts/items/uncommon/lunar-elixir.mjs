@@ -1,7 +1,9 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {ask} from "../../prompts.mjs";
-import {available,feetInPixels,sceneFeet,spendPlacedDose} from "../../placement-resources.mjs";
+import {ask} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {
+    canSpendPlacedItem, distanceFromTokenInPixels, feetInPixels, requirePlacementActivity, sceneFeet, spendPlacedItem
+} from "../shared/placement-resources.mjs?mmm=2fbf96c57a942fd1079a";
 
 let mod = "motos-meticulous-machinations";
 let packItem = "Compendium."+mod+".machinations-items.Item.ulqfXi8oQL4L8qOJ";
@@ -15,9 +17,7 @@ let warn = message => {ui.notifications.warn(message); return true;};
 function withinReach(token,point) {
     let scene = token.parent;
     if (!Number.isFinite(point?.x) || !Number.isFinite(point.y) || !scene.dimensions.sceneRect.contains(point.x,point.y)) return false;
-    let centers = token.getOccupiedGridSpaceOffsets().map(offset => scene.grid.getCenterPoint(offset));
-    if (!centers.length) centers.push(token.getCenterPoint());
-    return centers.some(p => Math.hypot(p.x-point.x,p.y-point.y) <= feetInPixels(scene,5)+1e-6);
+    return distanceFromTokenInPixels(token, point) <= feetInPixels(scene, 5) + 1e-6;
 }
 
 async function choose(workflow) {
@@ -27,7 +27,7 @@ async function choose(workflow) {
     if (plans.has(workflow)) return true;
     let plan = {itemUuid:item.uuid,tokenUuid:token.uuid,quantity:item.system.quantity,elevation:token.elevation};
     plans.set(workflow,plan);
-    if (!available(item,plan.quantity)) return warn("There is no dose available in this stack.");
+    if (!canSpendPlacedItem(item, plan.quantity)) return warn("There is no dose available in this stack.");
     let scene = token.parent;
     let point = await chrisPremades.utils.crosshairUtils.aimCrosshair({token:workflow.token,trackDistance:false,
         crosshairsConfig:{size:feetInPixels(scene,40)/scene.grid.size,icon:item.img,lockSize:true,
@@ -49,8 +49,10 @@ async function place(sender,plan) {
             || token.actor?.uuid !== item.actor.uuid) return "The pourer or bottle is no longer available.";
         let scene = token.parent;
         let valid = () => activeGM() && scene.tokens.get(token.id) === token && token.elevation === plan.elevation
-            && withinReach(token,plan.point) && available(item,plan.quantity);
+            && withinReach(token, plan.point) && canSpendPlacedItem(item, plan.quantity);
         if (!valid()) return "The pour point or stack changed. Choose it again.";
+        let spendId = controls(item).spend;
+        requirePlacementActivity(item, spendId);
         let master = await fromUuid(packItem), marker = master?.effects.get(controls(master)?.marker);
         if (!marker) return "Lunar Elixir’s marker is missing from MMM Items.";
         let data = {name:"Lunar Gravity",color:"#cdd5ef",visibility:CONST.REGION_VISIBILITY.ALWAYS,
@@ -62,7 +64,7 @@ async function place(sender,plan) {
                     source:'await game.modules.get("'+mod+'").api.lunarElixir.regionEvent(region,event);'}}]};
         [region] = await scene.createEmbeddedDocuments("Region",[data]);
         if (!region || !valid()) throw new Error("This dose could not be placed at the chosen point.");
-        await spendPlacedDose(item,item.system.activities.get(controls(item).spend),plan.quantity);
+        await spendPlacedItem(item, spendId, plan.quantity);
     } catch (error) {
         if (region) await region.delete();
         return error.message;

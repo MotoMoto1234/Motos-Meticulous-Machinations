@@ -1,4 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {withinFeet, sceneFeet, pushInScene, feetLabel} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function onDjinnTonicCheck({workflow}) {
     if (workflow.item.flags["chris-premades"]?.djinnVariant !== "rare") return;
@@ -54,10 +55,10 @@ async function onDjinnTonicRematerialization({trigger}) {
         return;
     }
     let targets = source.document.parent.tokens.filter(document => document.actor && document.actor.uuid !== recipient.uuid && ["tiny", "sm", "med", "lg"].includes(document.actor.system.traits.size))
-        .map(document => document.object).filter(token => token && tokenUtils.getDistance(source, token, {wallsBlock: true}) >= 0 && tokenUtils.getDistance(source, token, {wallsBlock: true}) <= 30);
+        .map(document => document.object).filter(token => token && withinFeet(tokenUtils.getDistance(source, token, {wallsBlock: true}), 30, source.document.parent));
     let owner = socketUtils.firstOwner(recipient);
     if (owner?.active) {
-        let content = `<section style="padding:18px;border-radius:14px;border:1px solid #91c7b4;background:linear-gradient(145deg,#182e32,#354e59,#344337);color:#edf8f1;line-height:1.6;"><div style="font-size:10px;letter-spacing:3px;color:#b9ddbd;">DJINN AND TONIC · REMATERIALIZATION</div><h2 style="border:0;color:#daf1db;">A Most Dramatic Return</h2><p>Your mist gathers into solid form with a roaring rush of air!</p><p><strong>${targets.length} nearby creature${targets.length === 1 ? "" : "s"}</strong> must make a <strong>DC 15 Strength save</strong>. On a failure, each is pushed <strong>10 feet away</strong> and knocked <strong>Prone</strong>.</p><p>Large and smaller creatures are affected, including allies. Walls limit the burst and forced movement. Your one-hour dramatic breeze continues for its remaining duration.</p></section>`;
+        let content = `<section style="padding:18px;border-radius:14px;border:1px solid #91c7b4;background:linear-gradient(145deg,#182e32,#354e59,#344337);color:#edf8f1;line-height:1.6;"><div style="font-size:10px;letter-spacing:3px;color:#b9ddbd;">DJINN AND TONIC · REMATERIALIZATION</div><h2 style="border:0;color:#daf1db;">A Most Dramatic Return</h2><p>Your mist gathers into solid form with a roaring rush of air!</p><p><strong>${targets.length} nearby creature${targets.length === 1 ? "" : "s"}</strong> must make a <strong>DC 15 Strength save</strong>. On a failure, each is pushed <strong>${feetLabel(10)} away</strong> and knocked <strong>Prone</strong>.</p><p>Large and smaller creatures are affected, including allies. Walls limit the burst and forced movement. Your one-hour dramatic breeze continues for its remaining duration.</p></section>`;
         dialogUtils.buttonDialog("Djinn and Tonic — A Rush of Air", content, [["A spectacular entrance", "ok"]], {userId: owner.id}).catch(error => console.error("Djinn and Tonic notice failed", error));
     }
     if (!targets.length) return;
@@ -65,7 +66,7 @@ async function onDjinnTonicRematerialization({trigger}) {
     if (!result || result.aborted) return ui.notifications.warn("Rematerialization saves were cancelled. Resolve the burst manually.");
     for (let target of result.failedSaves) {
         await effectUtils.applyConditions(target.actor, ["prone"]);
-        await tokenUtils.pushToken(source, target, 10);
+        await pushInScene(source, target, sceneFeet(source.document.parent, 10));
     }
 
 }

@@ -38,7 +38,7 @@
         "effects": [],
         "spell": {
           "uuid": "Compendium.dnd5e.spells24.Item.phbsplMajorImage",
-          "spellbook": false,
+          "spellbook": true,
           "properties": [
             "vocal",
             "somatic",
@@ -107,7 +107,7 @@
     "chris-premades": {
       "info": {
         "identifier": "illusionInABottle",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "modern"
       }
     },

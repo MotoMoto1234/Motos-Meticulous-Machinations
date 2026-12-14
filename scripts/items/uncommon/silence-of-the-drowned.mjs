@@ -1,50 +1,25 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {
-    actionType,
-    effect,
-    failed,
-    grantAction,
-    makeFeature,
-    saveData,
-    useRange
-} from "../../uncommon-consumables.mjs";
+import {itemUse, failed, actionType, useRange, saveData, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {grantAction, grantedActivity} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function extendedBenefitsSilence(w, p) {
-    let {item, r} = p,
-        actor = p.target ?? w.actor,
-        mode = r.special;
-    {
-        let [duration, feature, activation] = {
-            dragonBreath: [60, "Exhale Dragon Breath", "special"],
-            silence: [600, "Spit Ink", "bonus"],
-            pumpkin: [60, "Illuminate Creatures in Cone", "special"],
-            glowskin: [28800, "Intensify or Dim Glow", "bonus"],
-            withdraw: [60, "Teleport after Hostile Damage", "reaction"],
-            shifter: [3600, "Take 10 on Charisma Check", "special"]
-        }[mode];
-        let useNative = true;
-        let parent = useNative
-            ? await effect(actor, item, item.name, duration, {flags: {uncommonKind: mode}})
-            : await makeFeature(actor, item, duration, feature, mode, {activity: actionType(activation)});
+    let {item} = p;
+    let actor = p.target ?? w.actor;
+    let parent = await effect(actor, item, item.name, 600, {flags: {uncommonKind: "silence"}});
 
-        if (parent)
-            await grantAction(
-                actor,
-                item,
-                parent,
-                feature,
-                {type: "save", ...actionType("bonus"), ...useRange(30), save: saveData("dex", 13)},
-                null,
-                mode
-            );
-    }
+    if (parent)
+        await grantAction(
+            actor,
+            item,
+            parent,
+            "Spit Ink",
+            {type: "save", ...actionType("bonus"), ...useRange(30), save: saveData("dex", 13)},
+            "mmmUseSilence"
+        );
 }
 
-export {extendedBenefitsSilence};
-
-export async function applyInk(w) {
+async function applyInk(w) {
     for (let t of failed(w))
         await effect(t.actor, w.item, "Blinded by Ink", 6, {statuses: ["blinded"], expires: ["turnStartSource"]});
     for (let t of w.saves ?? [])
@@ -53,15 +28,21 @@ export async function applyInk(w) {
         });
 }
 
-export let silenceActivities = {rollFinished: extendedBenefitsSilence};
-
 registerItemMacros({
     identifier: "mmmUncommonSilenceOfTheDrowned",
     name: "Silence of the Drowned",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({rollFinished: extendedBenefitsSilence})
     }
+});
+
+function checkInk(w) {
+    if (w.targets.size !== 1 || w.targets.first().actor.effects.some(e => !e.disabled && state(e).inkSource === w.actor.uuid))
+        return warn("Choose one creature without immunity to this ink.");
+}
+
+registerItemMacros({
+    identifier: "mmmUseSilence",
+    name: "Spit Ink",
+    midi: {item: grantedActivity({check: checkInk, finish: applyInk})}
 });

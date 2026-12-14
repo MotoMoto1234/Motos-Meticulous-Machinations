@@ -1,0 +1,146 @@
+{
+  "_id": "YPHEkE9p07oBqHJM",
+  "name": "Grenade of Remorse",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "saveGrenOfRemoII": {
+        "type": "save",
+        "_id": "saveGrenOfRemoII",
+        "damage": {
+          "parts": [
+            {
+              "number": 8,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "psychic"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ],
+          "onSave": "half",
+          "critical": {
+            "allow": false,
+            "bonus": ""
+          }
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "17"
+          }
+        },
+        "activation": {
+          "override": true,
+          "type": "action",
+          "value": 1
+        },
+        "range": {
+          "override": true,
+          "value": 30,
+          "units": "ft"
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "effects": [],
+        "name": "Throw Grenade",
+        "target": {
+          "override": true,
+          "template": {
+            "type": "sphere",
+            "size": "20",
+            "units": "ft"
+          },
+          "affects": {
+            "type": "creature"
+          }
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "grenade-of-remorse",
+    "source": {
+      "book": "GHCG",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "grenadeOfRemorse",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareGrenadeOfRemorse"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {}
+  },
+  "img": "icons/weapons/thrown/bomb-spiked-purple.webp",
+  "folder": "4877ae68f9556497",
+  "_key": "!items!YPHEkE9p07oBqHJM"
+}

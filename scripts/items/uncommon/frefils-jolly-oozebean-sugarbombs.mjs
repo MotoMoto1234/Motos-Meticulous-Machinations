@@ -1,18 +1,8 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {
-    change,
-    choose,
-    effect,
-    kind,
-    mod,
-    remove,
-    resist,
-    roll,
-    state,
-    tempHP
-} from "../../uncommon-consumables.mjs";
+import {itemUse, roll, choose} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, kind, change, remove, resist, tempHP, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {manualStock} from "../../lib/utilities/stock.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function extendedPreparationOoze(w, p) {
     let {item} = p;
@@ -62,17 +52,14 @@ async function extendedBenefitsOoze(w, p) {
 
 let beanColors = ["White", "Black", "Blue", "Gray", "Gold", "Red", "Green", "Yellow"];
 
-export {extendedBenefitsOoze, extendedPreparationOoze};
-
-export let oozeActivities = {preItemRoll: extendedPreparationOoze, rollFinished: extendedBenefitsOoze};
-
 registerItemMacros({
     identifier: "mmmUncommonFrefilsJollyOozebeanSugarbombs",
     name: "Frefil's Jolly Oozebean Sugarbombs",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({
+            stock: manualStock("445018ecdb314eb2"),
+            preItemRoll: extendedPreparationOoze,
+            rollFinished: extendedBenefitsOoze
+        })
     }
 });

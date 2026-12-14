@@ -259,15 +259,11 @@
           "stackable": "noneNameOnly"
         },
         "chris-premades": {
-          "embeddedMacros": [
-            {
-              "name": "Grave Grasp - Turn Escape Offer",
-              "pass": "turnStart",
-              "type": "combat",
-              "priority": 50,
-              "macro": "await game.modules.get(\"motos-meticulous-machinations\")?.api?.necromancy?.graveTurn(trigger);"
-            }
-          ]
+          "macros": {
+            "combat": [
+              "mmmGraveGraspBound"
+            ]
+          }
         }
       },
       "duration": {
@@ -291,7 +287,7 @@
     "chris-premades": {
       "info": {
         "identifier": "graveGrasp",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "modern",
         "hasAnimation": true
       },
@@ -315,15 +311,13 @@
           "category": "animation"
         }
       ],
-      "embeddedMacros": [
-        {
-          "name": "Grave Grasp - Resolve Rider",
-          "pass": "rollFinished",
-          "type": "midi-item",
-          "priority": 50,
-          "macro": "await game.modules.get(\"motos-meticulous-machinations\")?.api?.necromancy?.finishSpell(workflow);"
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmGraveGrasp"
+          ]
         }
-      ]
+      }
     }
   },
   "img": "icons/magic/death/hand-withered-gray.webp",

@@ -28,7 +28,7 @@
             "allowed": false,
             "max": ""
           },
-          "spellSlot": true
+          "spellSlot": false
         },
         "description": {
           "value": ""
@@ -52,9 +52,11 @@
             "units": "ft"
           },
           "affects": {
+            "type": "creatureOrObject",
+            "count": "1",
             "choice": false
           },
-          "override": false,
+          "override": true,
           "prompt": true
         },
         "uses": {
@@ -98,9 +100,9 @@
         },
         "midiProperties": {
           "ignoreTraits": [],
-          "triggeredActivityId": "none",
-          "triggeredActivityConditionText": "",
-          "triggeredActivityTargets": "targets",
+          "triggeredActivityId": "attackRestricte1",
+          "triggeredActivityConditionText": "workflow.isCritical && workflow.hitTargets.size === 1 && workflow.item.system.equipped && isAttuned && !workflow.mmmScytheRendHandled && ![\"construct\", \"undead\"].includes(target.typeOrRace)",
+          "triggeredActivityTargets": "hitTargets",
           "triggeredActivityRollAs": "self",
           "confirmTargets": "default",
           "automationOnly": false,
@@ -124,8 +126,8 @@
           "noConcentrationCheck": false,
           "skipConcentrationCheck": false,
           "autoCEEffects": "default",
-          "triggeredActivityConsume": true,
-          "triggeredActivityConfigure": true
+          "triggeredActivityConsume": false,
+          "triggeredActivityConfigure": false
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
@@ -134,9 +136,9 @@
           "postRemoveConditionText": "",
           "rollAs": "target"
         },
-        "otherActivityId": "",
+        "otherActivityId": "attackRestricteI",
         "otherActivityAsParentType": true,
-        "attackMode": "oneHanded",
+        "attackMode": "twoHanded",
         "ammunition": "",
         "otherActivityUuid": "",
         "attackRollPerTarget": "default",
@@ -187,11 +189,14 @@
         "roll": {
           "prompt": false,
           "visible": false
-        }
+        },
+        "useConditionText": "workflow.item.system.equipped && isAttuned && !workflow.actor.effects.some(e => e.active && e.flags[\"motos-meticulous-machinations\"]?.soulSearingFlame === workflow.item.uuid)",
+        "useConditionReason": "Equip and attune the scythe. It must be unlit.",
+        "otherActivityId": "none"
       },
       "ScytheQuench0001": {
         "_id": "ScytheQuench0001",
-        "name": "Quench the Scythe",
+        "name": "Extinguish the Scythe",
         "type": "utility",
         "description": {
           "value": ""
@@ -233,7 +238,10 @@
         "roll": {
           "prompt": false,
           "visible": false
-        }
+        },
+        "useConditionText": "workflow.actor.effects.some(e => e.active && e.flags[\"motos-meticulous-machinations\"]?.soulSearingFlame === workflow.item.uuid)",
+        "useConditionReason": "The scythe is already extinguished.",
+        "otherActivityId": "none"
       },
       "attackRestricte1": {
         "_id": "attackRestricte1",
@@ -281,7 +289,8 @@
           "confirmTargets": "never",
           "otherActivityCompatible": false,
           "magicDamage": true,
-          "magicEffect": true
+          "magicEffect": true,
+          "forceDamageDialog": "never"
         },
         "save": {
           "ability": [
@@ -314,7 +323,8 @@
               }
             }
           ]
-        }
+        },
+        "otherActivityId": "none"
       },
       "attackRestricteI": {
         "_id": "attackRestricteI",
@@ -330,7 +340,7 @@
         },
         "target": {
           "affects": {
-            "type": "creature",
+            "type": "creatureOrObject",
             "count": "",
             "choice": true
           },
@@ -354,16 +364,13 @@
         "midiProperties": {
           "automationOnly": true,
           "confirmTargets": "never",
-          "otherActivityCompatible": false,
+          "otherActivityCompatible": true,
           "magicDamage": true,
-          "ignoreTraits": [
-            "idi.fire",
-            "idr.fire"
-          ]
+          "forceDamageDialog": "never"
         },
         "damage": {
           "critical": {
-            "allow": false
+            "allow": true
           },
           "parts": [
             {
@@ -382,203 +389,9 @@
               }
             }
           ]
-        }
-      },
-      "ScytheNecrot0001": {
-        "_id": "ScytheNecrot0001",
-        "name": "Soul-Searing Flames (Necrotic)",
-        "type": "damage",
-        "description": {
-          "value": ""
         },
-        "activation": {
-          "type": "special",
-          "value": 1,
-          "override": true
-        },
-        "target": {
-          "affects": {
-            "type": "creature",
-            "count": "",
-            "choice": true
-          },
-          "prompt": false,
-          "template": {},
-          "override": true
-        },
-        "range": {
-          "units": "any",
-          "override": true
-        },
-        "duration": {
-          "units": "inst",
-          "override": true
-        },
-        "effects": [],
-        "consumption": {
-          "spellSlot": false,
-          "targets": []
-        },
-        "midiProperties": {
-          "automationOnly": true,
-          "confirmTargets": "never",
-          "otherActivityCompatible": false,
-          "magicDamage": true
-        },
-        "damage": {
-          "critical": {
-            "allow": false
-          },
-          "parts": [
-            {
-              "number": 3,
-              "denomination": 4,
-              "bonus": "",
-              "types": [
-                "necrotic"
-              ],
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              },
-              "scaling": {
-                "mode": ""
-              }
-            }
-          ]
-        }
-      },
-      "ScytheFireCrit01": {
-        "_id": "ScytheFireCrit01",
-        "name": "Soul-Searing Flames",
-        "type": "damage",
-        "description": {
-          "value": ""
-        },
-        "activation": {
-          "type": "special",
-          "value": 1,
-          "override": true
-        },
-        "target": {
-          "affects": {
-            "type": "creature",
-            "count": "",
-            "choice": true
-          },
-          "prompt": false,
-          "template": {},
-          "override": true
-        },
-        "range": {
-          "units": "any",
-          "override": true
-        },
-        "duration": {
-          "units": "inst",
-          "override": true
-        },
-        "effects": [],
-        "consumption": {
-          "spellSlot": false,
-          "targets": []
-        },
-        "midiProperties": {
-          "automationOnly": true,
-          "confirmTargets": "never",
-          "otherActivityCompatible": false,
-          "magicDamage": true,
-          "ignoreTraits": [
-            "idi.fire",
-            "idr.fire"
-          ]
-        },
-        "damage": {
-          "critical": {
-            "allow": false
-          },
-          "parts": [
-            {
-              "number": 6,
-              "denomination": 4,
-              "bonus": "",
-              "types": [
-                "fire"
-              ],
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              },
-              "scaling": {
-                "mode": ""
-              }
-            }
-          ]
-        }
-      },
-      "ScytheNecrCrit01": {
-        "_id": "ScytheNecrCrit01",
-        "name": "Soul-Searing Flames (Necrotic)",
-        "type": "damage",
-        "description": {
-          "value": ""
-        },
-        "activation": {
-          "type": "special",
-          "value": 1,
-          "override": true
-        },
-        "target": {
-          "affects": {
-            "type": "creature",
-            "count": "",
-            "choice": true
-          },
-          "prompt": false,
-          "template": {},
-          "override": true
-        },
-        "range": {
-          "units": "any",
-          "override": true
-        },
-        "duration": {
-          "units": "inst",
-          "override": true
-        },
-        "effects": [],
-        "consumption": {
-          "spellSlot": false,
-          "targets": []
-        },
-        "midiProperties": {
-          "automationOnly": true,
-          "confirmTargets": "never",
-          "otherActivityCompatible": false,
-          "magicDamage": true
-        },
-        "damage": {
-          "critical": {
-            "allow": false
-          },
-          "parts": [
-            {
-              "number": 6,
-              "denomination": 4,
-              "bonus": "",
-              "types": [
-                "necrotic"
-              ],
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              },
-              "scaling": {
-                "mode": ""
-              }
-            }
-          ]
-        }
+        "useConditionText": "workflow.item.system.equipped && isAttuned && workflow.actor.effects.some(e => e.active && e.flags[\"motos-meticulous-machinations\"]?.soulSearingFlame === workflow.item.uuid)",
+        "otherActivityId": "none"
       }
     },
     "uses": {
@@ -673,14 +486,19 @@
     "chris-premades": {
       "info": {
         "identifier": "soulSearingScythe",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy",
         "hasAnimation": true
       },
       "config": {
         "playAnimation": true,
         "flameAnimation": "jb2a.impact.fire.01.orange",
-        "criticalAnimation": "jb2a.impact.009.purple"
+        "criticalAnimation": "jb2a.impact.009.purple",
+        "ringAnimation": "jb2a.fire_ring.500px.red",
+        "ringOpacity": 0.45,
+        "hitAnimation": "jb2a.impact.fire.01.orange",
+        "absorptionAnimation": "jb2a.impact.001.dark_purple",
+        "confirmDestruction": false
       },
       "customConfig": [
         {
@@ -703,6 +521,41 @@
           "type": "text",
           "default": "jb2a.impact.009.purple",
           "category": "animation"
+        },
+        {
+          "value": "ringAnimation",
+          "label": "Ablaze ring key or filepath",
+          "type": "text",
+          "default": "jb2a.fire_ring.500px.red",
+          "category": "animation"
+        },
+        {
+          "value": "ringOpacity",
+          "label": "Ablaze ring opacity (0 to 1)",
+          "type": "number",
+          "default": 0.45,
+          "category": "animation"
+        },
+        {
+          "value": "hitAnimation",
+          "label": "Flame impact key or filepath",
+          "type": "text",
+          "default": "jb2a.impact.fire.01.orange",
+          "category": "animation"
+        },
+        {
+          "value": "absorptionAnimation",
+          "label": "Necrotic impact key or filepath",
+          "type": "text",
+          "default": "jb2a.impact.001.dark_purple",
+          "category": "animation"
+        },
+        {
+          "value": "confirmDestruction",
+          "label": "Ask the GM before destroying body and soul",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
         }
       ],
       "macros": {
@@ -715,6 +568,12 @@
           ]
         }
       }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
     }
   },
   "effects": [
@@ -742,6 +601,12 @@
             "turnStartSource",
             "combatEnd"
           ]
+        },
+        "autoanimations": {
+          "isEnabled": false,
+          "isCustomized": false,
+          "fromAmmo": false,
+          "version": 5
         }
       },
       "_stats": {
@@ -750,6 +615,68 @@
         "systemVersion": "5.2.5"
       },
       "_key": "!items.effects!7t4vCrvulbijprZ7.ScytheStunned001"
+    },
+    {
+      "_id": "ScytheAblaze0001",
+      "name": "Soul-Searing Scythe: Ablaze",
+      "img": "icons/weapons/sickles/scythe-wrapped-yellow.webp",
+      "type": "base",
+      "description": "",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "changes": [
+        {
+          "key": "ATL.light.bright",
+          "mode": 4,
+          "value": "40",
+          "priority": 20
+        },
+        {
+          "key": "ATL.light.dim",
+          "mode": 4,
+          "value": "80",
+          "priority": 20
+        },
+        {
+          "key": "ATL.light.color",
+          "mode": 5,
+          "value": "#ff8838",
+          "priority": 20
+        },
+        {
+          "key": "ATL.light.alpha",
+          "mode": 5,
+          "value": "0.22",
+          "priority": 20
+        },
+        {
+          "key": "ATL.light.animation",
+          "mode": 5,
+          "value": "{\"type\":\"torch\",\"speed\":3,\"intensity\":4}",
+          "priority": 20
+        }
+      ],
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "showIcon": true,
+          "stackable": "multi"
+        },
+        "autoanimations": {
+          "isEnabled": false,
+          "isCustomized": false,
+          "fromAmmo": false,
+          "version": 5
+        }
+      },
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!7t4vCrvulbijprZ7.ScytheAblaze0001"
     }
   ],
   "_key": "!items!7t4vCrvulbijprZ7"

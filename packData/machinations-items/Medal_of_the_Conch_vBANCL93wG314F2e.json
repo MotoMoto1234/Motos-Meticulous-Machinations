@@ -39,7 +39,11 @@
             }
           ]
         },
-        "effects": []
+        "effects": [
+          {
+            "_id": "8ddf2a275ecde489"
+          }
+        ]
       }
     },
     "uses": {
@@ -94,36 +98,44 @@
     "chris-premades": {
       "info": {
         "identifier": "medalOfTheConch",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "mmmCommonMedalOfTheConch"
-          ]
-        }
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Rub Medal",
-        "seconds": 3600,
-        "changes": [
-          {
-            "key": "system.attributes.movement.swim",
-            "value": "@attributes.movement.walk",
-            "mode": 4,
-            "priority": 20
-          }
-        ],
-        "granted": []
-      }
+      "preserveConsumableUses": true
     }
   },
   "img": "icons/equipment/neck/necklace-shell-purple.webp",
   "folder": "2e0abee0c8ba9f3f",
   "sort": 200000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "8ddf2a275ecde489",
+      "name": "Medal of the Conch",
+      "img": "icons/equipment/neck/necklace-shell-purple.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [
+        {
+          "key": "system.attributes.movement.swim",
+          "value": "@attributes.movement.walk",
+          "mode": 4,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!vBANCL93wG314F2e.8ddf2a275ecde489"
+    }
+  ],
   "_key": "!items!vBANCL93wG314F2e"
 }

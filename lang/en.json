@@ -1,5 +1,9 @@
 {
   "MMM": {
+    "PreferMMM": {
+      "Name": "Prefer MMM before all others",
+      "Hint": "Give enabled MMM automation packs first priority in CPR’s Additional Compendiums. Turn this off to restore their previous priorities. Packs you uncheck in CPR stay off."
+    },
     "CombatAmmunitionReminder": {
       "Name": "Combat Ammunition Reminder",
       "Hint": "At combat start, remind players whose participating characters own an ammunition weapon, even if it is unequipped. The GM sees all participating player characters."
@@ -7,12 +11,6 @@
     "PointBlankCones": {
       "Name": "Point-Blank Volumetric Cones",
       "Hint": "On gridless scenes, include nearby tokens when both edges of a caster-anchored Midi-QOL cone cross their footprint and the cone reaches their height. The nearby check uses Midi-QOL's gridless fudge factor. Levels' collision checks still apply."
-    },
-    "CombatRecharge": {
-      "NPCName": "Refill NPC Recharges at Combat Start",
-      "NPCHint": "Refill spent item and activity uses marked with a numbered recharge, such as Recharge 5–6, when combat starts.",
-      "CharacterName": "Automatically Roll PC Recharges",
-      "CharacterHint": "Extend the D&D 5e automatic recharge setting to player character turns. Uses the system's existing chat or silent option."
     },
     "MidiDialogs": {
       "Decline": "Decline",
@@ -23,21 +21,31 @@
     },
     "SummonArt": {
       "Name": "CPR Summon Token Art",
-      "Hint": "Supply art for supported CPR summons whose token image is still the default placeholder. Changes apply to future summons.",
+      "Hint": "Replace placeholder art on future CPR summons. Animated art uses the installed JB2A edition (Patreon or Free) and falls back to bundled art. Custom token art takes priority.",
       "Off": "CPR defaults",
-      "System": "Bundled D&D 5e tokens",
-      "Premium": "Prefer JB2A Premium"
+      "System": "Bundled D&D 5e tokens and Foundry icons",
+      "Premium": "Prefer JB2A animations (Patreon or Free)"
     },
     "WeaponMastery": {
       "Title": "Weapon Mastery Enhancements",
       "Button": "Configure Weapon Masteries",
-      "Hint": "Configure Machinations enhancements to CPR's weapon masteries.",
+      "Hint": "Choose Vex markers and configure homebrew and third-party weapon masteries.",
+      "homebrewLegend": "Homebrew Weapon Masteries",
+      "homebrewEnabled": "Enable Homebrew Weapon Masteries",
+      "thirdPartyLegend": "Third-Party Weapon Masteries",
+      "thirdPartyEnabled": "Enable Third-Party Weapon Masteries",
+      "attrition": "Attrition",
+      "brutal": "Brutal",
+      "ethereal": "Ethereal",
+      "scatter": "Scatter",
+      "homebrewHint": "Disable the matching standalone world script before enabling Attrition or Ethereal in MMM.",
+      "thirdPartyHint": "Disable the matching standalone world script before enabling Brutal or Scatter in MMM.",
       "VexLegend": "Vex",
       "VexMode": "Pending Vex markers",
       "VexPaired": "Paired tinted icons (default)",
       "VexPrivate": "Private pulse and marker (requires Sequencer)",
       "VexOff": "CPR default",
-      "VexHint": "Paired icons use the same reticle color for the attacker and target. The private mode shows a brief pulse to the attacker and a marker while they control their token. Changes apply to new Vexes.",
+      "VexHint": "Paired icons use the same reticle color for the attacker and target. Private mode shows the attacker a brief pulse and a marker while they control their token. CPR’s target icon remains visible. Changes apply to new Vexes. Leaving private mode immediately hides existing private markers.",
       "SequencerInactive": "Sequencer is disabled. Private mode uses paired icons until Sequencer is enabled.",
       "VexAgainst": "Vex against {name}",
       "VexFrom": "Vex from {name}",

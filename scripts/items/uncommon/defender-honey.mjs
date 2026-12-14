@@ -1,4 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {sceneFeet} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function requestDefenderHoneyProtection(
     workflow,
@@ -23,12 +24,6 @@ async function requestDefenderHoneyProtection(
     let phase = workflow.currentAction;
     let escape = (value) =>
         String(value).replace(/[&<>]/g, (character) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"})[character]);
-    let panel = (
-        title,
-        body
-    ) => `<section style="background:linear-gradient(135deg,#362417,#624122);border:1px solid #e2b65b;border-radius:14px;padding:22px;color:#fff1d0;line-height:1.6;">
-    <div style="font-size:11px;letter-spacing:3px;color:#f6cf78;">DEFENDER HONEY &bull; A SWEET PROMISE</div>
-    <h2 style="border:0;color:#fff1d0;"><i class="fas fa-shield-alt"></i> ${title}</h2>${body}</section>`;
     let honeyEffect = (defender) =>
         actorUtils
             .getEffects(defender.actor)
@@ -48,32 +43,28 @@ async function requestDefenderHoneyProtection(
         !actorUtils.hasUsedReaction(defender.actor) &&
         !tokenUtils.checkIncapacitated(defender) &&
         tokenUtils
-            .findNearby(victim, 5, "ally", {includeIncapacitated: false})
+            .findNearby(victim, sceneFeet(canvas.scene, 5), "ally", {includeIncapacitated: false})
             .some((token) => token.document.uuid === defender.document.uuid);
     for (let victim of Array.from(workflow.hitTargets)) {
         let defenders = tokenUtils
-            .findNearby(victim, 5, "ally", {includeIncapacitated: false})
+            .findNearby(victim, sceneFeet(canvas.scene, 5), "ally", {includeIncapacitated: false})
             .map((defender) => ({defender, honey: honeyEffect(defender)}))
             .filter(({defender, honey}) => eligible(defender, victim, honey));
         if (!defenders.length) continue;
         let valid = () => !workflow.aborted && workflow.currentAction === phase && workflow.hitTargets.has(victim);
-        let content = panel(
-            "Someone Can Stand With You",
-            `<p>An attack is about to hit <strong>${escape(victim.name)}</strong>.</p>
-        <p>${defenders.map(({defender}) => "<strong>" + escape(defender.name) + "</strong>").join(", ")} ${defenders.length === 1 ? "has" : "have"} Defender Honey active and can protect you from within 5 feet.</p>
-        <p>Ask a defender to take the attack instead? <strong>They must agree and spend their Reaction.</strong> The same attack roll will be checked against their AC, so it might miss them.</p>`
-        );
+        let content = `<p>An attack is about to hit <strong>${escape(victim.name)}</strong>. A nearby defender can <strong>take the attack instead</strong>. The same roll is checked against their AC.</p>
+            <p>The defender decides whether to spend their Reaction.</p>`;
         let choice = await prompts.buttons(
             prompts.promptSession(victim.actor, valid),
             "Defender Honey - Request Protection",
             content,
             [
                 ...defenders.map(({defender}) => [
-                    "Ask " + defender.name + " to protect me",
-                    defender.document.uuid
+                    "Ask " + defender.name,
+                    defender.document.uuid, {image: defender.document.texture?.src}
                 ]),
                 ["Face the attack myself", "decline"]
-            ]
+            ], {reaction: {feature: "defenderHoney", stage: "request", img: defenders[0].honey.img}}
         );
         let selected = defenders.find(({defender}) => defender.document.uuid === choice);
         if (!selected || workflow.aborted || !workflow.hitTargets.has(victim)) continue;
@@ -84,16 +75,13 @@ async function requestDefenderHoneyProtection(
         let approval = await prompts.buttons(
             prompts.promptSession(defender.actor, ready),
             "Defender Honey - Answer the Call",
-            panel(
-                "Stand Between Them and Harm",
-                `<p><strong>${escape(victim.name)}</strong> has asked for your protection.</p>
+            `<p><strong>${escape(victim.name)}</strong> has asked for your protection.</p>
         <p>Spend <strong>your Reaction</strong> to make this attack target <strong>${escape(defender.name)}</strong> instead?</p>
-        <p>The existing attack roll is checked against your AC. If it hits, you receive the attack's damage and effects. No new attack roll is made.</p>`
-            ),
+        <p>The existing attack roll is checked against your AC. If it hits, you receive the attack's damage and effects. No new attack roll is made.</p>`,
             [
                 ["Protect them - spend my Reaction", "protect"],
                 ["I cannot intervene", "decline"]
-            ], {spend: authorization}
+            ], {spend: authorization, reaction: {feature: "defenderHoney", stage: "owner", img: honey.img}}
         );
         if (approval !== "protect" || !ready()) continue;
         let originalTargets = new Set(workflow.targets);

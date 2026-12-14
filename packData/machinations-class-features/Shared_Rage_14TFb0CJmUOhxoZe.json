@@ -1,0 +1,55 @@
+{
+  "_id": "14TFb0CJmUOhxoZe",
+  "name": "Shared Rage",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "sort": 2000,
+  "folder": "mmmPrimalPath001",
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "sharedRage",
+        "version": "1.0",
+        "rules": "modern"
+      }
+    }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "shared-rage",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "_key": "!items!14TFb0CJmUOhxoZe"
+}

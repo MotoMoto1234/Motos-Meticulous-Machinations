@@ -1,0 +1,17 @@
+{
+  "_id": "mmmBarbarian0001",
+  "name": "Barbarian",
+  "folder": null,
+  "type": "Item",
+  "sorting": "a",
+  "sort": 1000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!mmmBarbarian0001"
+}

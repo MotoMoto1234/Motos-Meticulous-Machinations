@@ -2,6 +2,26 @@
   "_id": "Owy8IYm5P4XsCmv4",
   "name": "Bottled Torch",
   "type": "consumable",
+  "effects": [
+    {
+      "_id": "0264d4435e8cfac5",
+      "name": "Bottled Torch · Fiery Blade",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!Owy8IYm5P4XsCmv4.0264d4435e8cfac5"
+    }
+  ],
   "system": {
     "activities": {
       "damageBottlTorch": {
@@ -97,7 +117,7 @@
     "chris-premades": {
       "info": {
         "identifier": "bottledTorch",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -109,12 +129,13 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Uncork Fiery Blade",
-        "seconds": 60,
-        "granted": [
-          {
-            "activity": {
+      "blade": {
+        "type": "weapon",
+        "name": "Fiery Blade",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "system": {
+          "activities": {
+            "0de18ef90931d793": {
               "_id": "0de18ef90931d793",
               "name": "Strike with Fiery Blade",
               "type": "attack",
@@ -147,8 +168,8 @@
               "effects": [],
               "attack": {
                 "ability": "str",
-                "bonus": "@abilities.str.mod",
-                "flat": true,
+                "bonus": "",
+                "flat": false,
                 "type": {
                   "value": "melee",
                   "classification": "weapon"
@@ -170,16 +191,7 @@
                 "onSave": "none"
               }
             },
-            "rule": {
-              "name": "Strike with Fiery Blade",
-              "formula": "2d4",
-              "type": "fire",
-              "attack": "melee",
-              "improvised": true
-            }
-          },
-          {
-            "activity": {
+            "b2a2dab5d5a073c2": {
               "_id": "b2a2dab5d5a073c2",
               "name": "Submerge Blade",
               "type": "utility",
@@ -208,19 +220,32 @@
                 "targets": []
               },
               "effects": []
-            },
-            "rule": {
-              "name": "Submerge Blade",
-              "end": true
+            }
+          },
+          "type": {
+            "value": "improv",
+            "baseItem": ""
+          },
+          "equipped": true,
+          "proficient": null,
+          "quantity": 1
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmBottledTorchBlade"
+                ]
+              }
             }
           }
-        ]
+        }
       }
     }
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 2600000,
-  "effects": [],
   "_key": "!items!Owy8IYm5P4XsCmv4"
 }

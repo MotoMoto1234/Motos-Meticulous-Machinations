@@ -128,19 +128,15 @@
     "chris-premades": {
       "info": {
         "identifier": "crossbowBoltsWalloping",
-        "version": "1.2",
+        "version": "1.3",
         "rules": "modern"
+      },
+      "activityIdentifiers": {
+        "wallopingImpact": "saveCrosBoltWall"
       }
     },
     "midi-qol": {
-      "onUseMacroName": "[postRollFinished]ItemMacro"
-    },
-    "dae": {
-      "macro": {
-        "name": "Crossbow Bolts, Walloping",
-        "type": "script",
-        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.walloping(workflow, macroItem, \"saveCrosBoltWall\");"
-      }
+      "onUseMacroName": "[postRollFinished]function.CONFIG.MachinationsAmmunition.walloping"
     }
   },
   "img": "icons/magic/lightning/strike-arrow-spear-red.webp",

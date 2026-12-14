@@ -141,7 +141,7 @@
     "chris-premades": {
       "info": {
         "identifier": "featherTokenRaven",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -153,15 +153,12 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Release Raven",
+      "companion": {
         "summon": "actors24.mmRaven000000000",
-        "range": 5,
         "seconds": 3600,
         "friendly": true,
         "raven": true,
-        "retainSummon": true,
-        "granted": []
+        "retainSummon": true
       }
     }
   },

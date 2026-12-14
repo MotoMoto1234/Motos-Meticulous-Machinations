@@ -7,7 +7,7 @@
       "bf770f6b8c1953ac": {
         "_id": "bf770f6b8c1953ac",
         "name": "Cast One-Hour Disguise",
-        "type": "utility",
+        "type": "cast",
         "activation": {
           "type": "action",
           "value": 1,
@@ -25,9 +25,9 @@
           "override": true
         },
         "duration": {
+          "override": true,
           "units": "hour",
-          "value": "1",
-          "override": true
+          "value": "1"
         },
         "consumption": {
           "spellSlot": false,
@@ -39,12 +39,26 @@
             }
           ]
         },
-        "effects": []
+        "effects": [],
+        "spell": {
+          "uuid": "",
+          "spellbook": true,
+          "level": 1,
+          "challenge": {
+            "override": true,
+            "save": 13
+          },
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ]
+        }
       },
       "338896179b17f566": {
         "_id": "338896179b17f566",
         "name": "Cast Six-Hour Disguise",
-        "type": "utility",
+        "type": "cast",
         "activation": {
           "type": "action",
           "value": 1,
@@ -62,8 +76,9 @@
           "override": true
         },
         "duration": {
-          "units": "inst",
-          "override": true
+          "override": true,
+          "units": "hour",
+          "value": "6"
         },
         "consumption": {
           "spellSlot": false,
@@ -75,7 +90,21 @@
             }
           ]
         },
-        "effects": []
+        "effects": [],
+        "spell": {
+          "uuid": "",
+          "spellbook": true,
+          "level": 1,
+          "challenge": {
+            "override": true,
+            "save": 13
+          },
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ]
+        }
       }
     },
     "uses": {
@@ -135,26 +164,39 @@
     "chris-premades": {
       "info": {
         "identifier": "masqueCharm",
-        "version": "1.1",
+        "version": "1.4",
         "rules": "legacy"
       },
       "macros": {
         "midi": {
-          "item": [
+          "actor": [
             "mmmCommonMasqueCharm"
           ]
+        },
+        "item": [
+          "mmmConfiguredCastSpells",
+          "mmmCommonMasqueCharm"
+        ]
+      },
+      "castActivities": [
+        {
+          "name": "Disguise Self",
+          "activityId": "bf770f6b8c1953ac"
+        },
+        {
+          "name": "Disguise Self",
+          "activityId": "338896179b17f566"
         }
-      }
+      ]
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Cast One-Hour Disguise",
-        "seconds": 3600,
-        "special": "masque",
-        "recovery": "dusk",
-        "granted": [
-          {
-            "activity": {
+      "grantedAction": {
+        "name": "Remove Charm or End Disguise",
+        "type": "feat",
+        "img": "icons/commodities/metal/clasp-steel.webp",
+        "system": {
+          "activities": {
+            "63c525008ceb7baa": {
               "_id": "63c525008ceb7baa",
               "name": "Remove Charm or End Disguise",
               "type": "utility",
@@ -183,19 +225,52 @@
                 "targets": []
               },
               "effects": []
-            },
-            "rule": {
-              "name": "Remove Charm or End Disguise",
-              "end": true
             }
           }
-        ]
-      }
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmMasqueCharmAction"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "useConfiguredSpells": true
     }
   },
   "img": "icons/commodities/metal/clasp-steel.webp",
   "folder": "2e0abee0c8ba9f3f",
   "sort": 16400000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "eb713166306943c0",
+      "name": "Masque Charm",
+      "img": "icons/commodities/metal/clasp-steel.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        },
+        "motos-meticulous-machinations": {
+          "commonEffect": {
+            "kind": "masque"
+          }
+        }
+      },
+      "_key": "!items.effects!hZk97zJeO7TBLSmT.eb713166306943c0"
+    }
+  ],
   "_key": "!items!hZk97zJeO7TBLSmT"
 }

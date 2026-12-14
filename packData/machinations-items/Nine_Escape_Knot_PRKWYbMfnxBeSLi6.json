@@ -1,0 +1,519 @@
+{
+  "name": "Nine-Escape Knot",
+  "type": "equipment",
+  "effects": [],
+  "system": {
+    "activities": {
+      "4ec937dfdd1fe45e": {
+        "_id": "4ec937dfdd1fe45e",
+        "type": "cast",
+        "name": "Unravel · Calm Emotions",
+        "activation": {
+          "override": true,
+          "value": 1,
+          "type": "action"
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 2,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "ability": "cha"
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "f5d235de356913f5": {
+        "_id": "f5d235de356913f5",
+        "type": "cast",
+        "name": "Unravel · Charm Person",
+        "activation": {
+          "override": true,
+          "value": 1,
+          "type": "action"
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 1,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "ability": "cha"
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "6d7c6cbb38fd2d75": {
+        "_id": "6d7c6cbb38fd2d75",
+        "type": "cast",
+        "name": "Unravel · Confusion",
+        "activation": {
+          "override": true,
+          "value": 1,
+          "type": "action"
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 4,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "ability": "cha"
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "ff61526d9bbefc93": {
+        "_id": "ff61526d9bbefc93",
+        "type": "cast",
+        "name": "Unravel · Disguise Self",
+        "activation": {
+          "override": true,
+          "value": 1,
+          "type": "action"
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 1,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "ability": "cha"
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "cdf6ed7cf772e246": {
+        "_id": "cdf6ed7cf772e246",
+        "type": "cast",
+        "name": "Unravel · Enthrall",
+        "activation": {
+          "override": true,
+          "value": 1,
+          "type": "action"
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 2,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "ability": "cha"
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "3e73531fa137be34": {
+        "_id": "3e73531fa137be34",
+        "type": "cast",
+        "name": "Unravel · Greater Invisibility",
+        "activation": {
+          "override": true,
+          "value": 1,
+          "type": "action"
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 4,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "ability": "cha"
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "67116a4750d2032d": {
+        "_id": "67116a4750d2032d",
+        "type": "cast",
+        "name": "Unravel · Mirror Image",
+        "activation": {
+          "override": true,
+          "value": 1,
+          "type": "action"
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 2,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "ability": "cha"
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "9984dcf3f8abfb69": {
+        "_id": "9984dcf3f8abfb69",
+        "type": "cast",
+        "name": "Unravel · Misty Step",
+        "activation": {
+          "override": true,
+          "value": 1,
+          "type": "action"
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 2,
+          "spellbook": true,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "ability": "cha"
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "BindMissingKnot1": {
+        "_id": "BindMissingKnot1",
+        "type": "utility",
+        "name": "Unravel · Feign Death",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": []
+        }
+      }
+    },
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "nine-escape-knot",
+    "source": {
+      "book": "NWB",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "nineEscapeKnot",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareNineEscapeKnot"
+          ]
+        },
+        "item": [
+          "mmmConfiguredCastSpells"
+        ]
+      },
+      "castActivities": [
+        {
+          "name": "Calm Emotions",
+          "activityId": "4ec937dfdd1fe45e"
+        },
+        {
+          "name": "Charm Person",
+          "activityId": "f5d235de356913f5"
+        },
+        {
+          "name": "Confusion",
+          "activityId": "6d7c6cbb38fd2d75"
+        },
+        {
+          "name": "Disguise Self",
+          "activityId": "ff61526d9bbefc93"
+        },
+        {
+          "name": "Enthrall",
+          "activityId": "cdf6ed7cf772e246"
+        },
+        {
+          "name": "Greater Invisibility",
+          "activityId": "3e73531fa137be34"
+        },
+        {
+          "name": "Mirror Image",
+          "activityId": "67116a4750d2032d"
+        },
+        {
+          "name": "Misty Step",
+          "activityId": "9984dcf3f8abfb69"
+        },
+        {
+          "name": "Feign Death",
+          "activityId": "CastFeignDeath01"
+        }
+      ]
+    },
+    "motos-meticulous-machinations": {
+      "useConfiguredSpells": true
+    }
+  },
+  "img": "icons/sundries/survival/rope-wrapped-purple.webp",
+  "folder": "c030bc1936f2a23b",
+  "_id": "PRKWYbMfnxBeSLi6",
+  "_key": "!items!PRKWYbMfnxBeSLi6"
+}

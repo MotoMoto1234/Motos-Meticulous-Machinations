@@ -1,23 +1,21 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {dice} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {grantConsumableAction, moduleId} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {dice} from "../shared/consumable-activity.mjs";
+let resolved = new WeakSet();
 
-async function applyBonfire(w, p) {
-    p.seconds = 3600 * (await dice(w, "1d4", "Bonfire duration in hours"));
+async function lightBonfire({workflow}) {
+    if (workflow.aborted || resolved.has(workflow)) return;
+    resolved.add(workflow);
+    let hours = await dice(workflow, "1d4", "Bonfire duration in hours");
+    let feature = foundry.utils.deepClone(workflow.item.flags[moduleId].bonfireAction);
+    await grantConsumableAction(workflow.actor, workflow.item, feature, {duration: {seconds: hours * 3600}});
 }
-
-export {applyBonfire};
-
-export let bonfireActivities = {rollFinished: applyBonfire};
 
 registerItemMacros({
     identifier: "mmmCommonBonfireSeed",
     name: "Bonfire Seed",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "rollFinished", priority: 50, macro: lightBonfire}
+    ]}
 });

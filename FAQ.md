@@ -1,24 +1,34 @@
 # Moto’s Meticulous Machinations FAQ
 
+[V13 wiki](wiki/Home.md) · [Find an automation](wiki/Catalog.md) · [First session walkthrough](wiki/Getting-Started.md)
+
 ## What do I need to install?
 
 Enable **Moto’s Meticulous Machinations**, **Cauldron of Plentiful Resources (CPR)**, **Midi-QOL**, **Dynamic Active Effects (DAE)**, **Times Up**, **SocketLib**, and **libWrapper** in your D&D 5e world. Keep **Enable Times Up** checked in the Times Up settings so timed effects expire. Keep an active GM connected during play so automations can update actors that players do not own.
 
-These instructions use the English labels from Foundry **13.351**, D&D 5e **5.2.5**, Midi-QOL **13.0.73**, CPR **1.5.51**, DAE **13.0.32**, and Times Up **13.1.9**.
+The 1.0.0 development versions are Foundry **13.351**, D&D 5e **5.2.5**, Midi-QOL **13.0.74**, CPR **1.5.55**, DAE **13.0.34**, and Times Up **13.1.9**. D&D 5e **5.3.3** is untested. See [compatibility](README.md#compatibility) for the minimum versions.
 
 ## How do I get the automations into my game?
 
-1. Open **Configure Settings → Cauldron of Plentiful Resources → Compendium Options**. Click **Configure** next to **Additional Compendiums** and check **Machinations Items**, **Machinations Spells**, **Machinations Class & Subclass Features**, **Machinations Feats**, and **Monster Bits** as needed.
-2. Set the source priority you want. Lower numbers come first. Give a Machinations pack a lower number than competing sources if you want CPR to prefer it during bulk updates. You can still choose the source individually.
+1. When a GM opens the world, MMM registers **Machinations Items**, **Machinations Spells**, **Machinations Class & Subclass Features**, **Machinations Species Traits**, and **Machinations Feats** in CPR. Newly registered packs follow existing sources. MMM leaves **Machinations Companions**, **Monster Bits**, and **Machinations Granted Items** alone.
+2. To put the five automation packs first, enable **Configure Settings → Moto’s Meticulous Machinations → Prefer MMM before all others**. This world setting starts off. CPR searches lower numbers first, so you may see zero or negative priorities. Turning the setting off restores the previous priorities. To disable a pack, uncheck it under **Cauldron of Plentiful Resources → Compendium Options → Additional Compendiums**. It stays unchecked on reload.
 3. Open an existing item, spell, or feature on an actor’s sheet. Click its **CPR Medkit**, choose the Machinations entry under **Selected Automation**, and click **Apply**. Use the Medkit’s update button when it reports a newer automation.
 
 Monster Bits entries include their item descriptions. The other packs ship with blank descriptions. Applying automation through the Medkit keeps the existing item’s description and replaces its activities and effects, so save a copy first if you want to keep your changes to those fields.
 
 If the Medkit cannot find a match, check the item’s name, document type, and **2014/2024** rules in its source details. The Medkit can also report a match under the other rules version. If the source is visible but the player cannot apply it, have the GM apply it or check CPR’s **Medkit Apply Automation Permissions** and **Medkit Update Automation Permissions**.
 
+## Why does Touch of Death have no update button?
+
+Older copies can still point to Machinations Class & Subclass Features. CPR checks the saved pack for updates. On the actor’s **Touch of Death**, open the Medkit, change **Selected Automation** to **Machinations Feats**, then click **Apply**. Reopen it and check for version **1.2**. If Feats is missing, have a GM enable that pack in CPR’s **Additional Compendiums**. [Full upgrade instructions](wiki/Getting-Started.md#upgrade-from-a-playtest-build)
+
+## How do distances work on metric scenes?
+
+MMM uses D&D 5e’s conversion of **5 ft to 1.5 m**. A 30 ft effect reaches 9 m, or six squares on a 1.5 m grid. Use the unit shown in the prompt. Some metric placement tools show the maximum range and check the destination when you place it, without a live color change.
+
 ## I found descriptions in MMM. Where did they come from?
 
-I create the features in **Monster Bits** and write their descriptions. Some use rules from the D&D System Reference Document 5.2. I share my original material under [MMM’s MIT license](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/blob/main/LICENSE). SRD material comes from [Wizards of the Coast’s SRD 5.2](https://www.dndbeyond.com/srd) and is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+I create the features in **Monster Bits** and write their descriptions. Some use rules from the D&D System Reference Document 5.2. I share my original material under [MMM’s MIT license](LICENSE). See the [SRD 5.2 attribution and CC BY 4.0 license](NOTICE.md) for the adapted material.
 
 Some automations also write short instructions and reminders during play. **Acidlight** explains how to target the temporary **Snuff Out** action, **Maelfa’s Quickened Class** shows when a lesson expires, and **Shielding Word** shows how many temporary hit points the ward granted and when they expire. These messages explain what to do in Foundry or show the outcome of an automation. I write them in my own words based on the underlying rules.
 
@@ -28,14 +38,17 @@ If you spot wording that appears to reproduce published text, please open an iss
 
 Start with **Enable roll automation support** in Midi-QOL’s main settings. It is a client setting, so check it on the GM client and each player’s client. The rest are in **Workflow Settings**.
 
+For spells granted by items, MMM also requires **Display in Spellbook** on the granting item’s D&D 5e **Cast** activity. Use the resulting entry under **Spells → Additional Spells**.
+
 | Tab | Setting | Suggested value |
 | --- | --- | --- |
 | Misc | **Add item on use macro to sheet** and **Add actor on use macro to sheet** | Enable both for macro execution. |
 | Player and GM | **Auto roll attack** | Enable it in both tabs. |
 | Player and GM | **Auto roll damage** | Set both to **Damage Roll Needed** so Midi rolls damage when the workflow calls for it. |
-| Workflow | **Auto check if attack hits target** | Pick a **Check** option. Choose who sees the result to suit your table. |
+| Workflow | **Require targets to be selected** | **Required.** Select **Always** for targeted activities both in and out of combat. |
+| Workflow | **Auto check if attack hits target** | **Required.** Pick a **Check** option. Choose who sees the result to suit your table. |
 | Workflow | **Auto check Saves** | Pick an enabled **Save** option so automations can distinguish failed and successful saves. You can still prompt players to roll their saves. |
-| Workflow | **Auto apply damage to target** | Use **Yes + damage card** for automatic application or **No + damage card** to apply damage and healing from Midi’s card yourself. |
+| Workflow | **Auto apply damage to target** | **Required.** Use **Yes + damage card** for automatic application or **No + damage card** to apply damage and healing from Midi’s card yourself. For example, Paralyzing Ammunition requests its save during the weapon workflow in both modes. |
 | Workflow | **Add damage buttons to chat message** | Set to **None** to suppress the extra damage application buttons on Midi roll messages. |
 | Workflow | **Auto apply item effects** | Set to **Apply effects do not show button**. Midi applies the effects and hides the D&D 5e effect tray on its item cards. |
 | Mechanics | **Wait for damage application** | Enable it so follow-up automation sees the applied HP changes. |
@@ -73,12 +86,6 @@ MMM offers Counterspell in active combat when a creature of opposing disposition
 
 Enable **Free Counterspell Against Spell Attacks** in MMM’s world settings to cover spell attacks from weapons and features. Free offers require opposing Friendly and Hostile tokens. The attempt skips spell-slot consumption and spends the Reaction when it stops the attack. Limited innate uses still apply. The setting starts off.
 
-## Can numbered NPC recharges reset at the start of combat?
-
-Enable **Refill NPC Recharges at Combat Start** in MMM’s world settings. Starting combat silently refills spent item and activity uses that have a numbered recharge, such as **Recharge 5–6**, on participating NPCs. Rest, daily, and other use recovery still follow their normal rules.
-
-Enable **Automatically Roll PC Recharges** to give player characters the same turn-start recharge rolls as NPCs. This follows D&D 5e’s **Configure Combat → NPCs → Recharge Abilities** setting, including silent mode. Both MMM options default to off.
-
 ## How do I show pending Vex targets?
 
 Open **Configure Settings → Moto’s Meticulous Machinations → Configure Weapon Masteries**. CPR’s weapon mastery automation must be enabled for the attacker.
@@ -87,7 +94,23 @@ Open **Configure Settings → Moto’s Meticulous Machinations → Configure Wea
 - **Private pulse and marker** requires Sequencer. The attacking player sees a short pulse over a visible target and a steady reticle while controlling the attacker’s token. A GM sees this visual for Vex attacks they make with GM-controlled creatures. If Sequencer is disabled, this mode uses paired icons.
 - **CPR default** uses CPR’s usual display.
 
-The setting applies to new Vexes. CPR continues to grant, spend, and expire the pending advantage.
+The setting applies to new Vexes. Leaving private mode hides existing private markers immediately. CPR continues to grant, spend, and expire the pending advantage.
+
+## How do I configure optional weapon masteries?
+
+Open **Configure Weapon Masteries**. Homebrew covers Attrition and Ethereal. Third-party covers Brutal and Scatter. Each group starts off with both choices checked. Turning a group off keeps its selections. Vex markers work independently.
+
+**Disable the matching standalone world script before enabling a mastery in MMM.** Enable the group, keep the individual mastery checked and save. Open the weapon sheet and select the mastery. Existing weapons keep their data.
+
+Attrition reduces maximum HP by half the HP and temporary HP damage calculated for each target, rounded down. The reduction happens at roll completion, even before a GM applies a manual damage card. Reductions stack until a long rest. Reaching zero maximum HP causes death. A long rest clears the reductions without removing Dead.
+
+Brutal lowers the critical threshold by one, to a minimum of 2. On a critical hit it adds one weapon die. For example, if you normally score a critical hit on a 19 or 20, Brutal adds 18 to that range.
+
+Ethereal deals cold damage to the first target when the attack misses every target. The damage equals twice the target’s Charisma modifier, with a minimum of 1. A glancing hit counts as a hit. With manual hit checking, choose **Miss** when prompted to create the damage card. Choosing **Hit** or closing the prompt skips it. A fumble already establishes a miss. Ice Shard has its own Ethereal activity that uses the attacker’s Charisma.
+
+Scatter ignores the disadvantage Midi applies for a nearby enemy. Midi’s proximity settings still determine which enemies count. Long range and other sources of disadvantage still apply. Selecting another mastery in the attack dialog restores the nearby-enemy penalty for that roll.
+
+CPR’s **Weapon Mastery Automation** controls which attackers use CPR masteries. For Tactical Master, choose **Player Only** or **Player & NPC (Homebrew)**. You keep Brutal when it made the attack a critical hit. You keep Scatter when it improved the roll from disadvantage to normal or from normal to advantage. If another penalty still imposed disadvantage, Tactical Master remains available on an eligible hit. Choosing a replacement skips Attrition or Brutal’s extra die.
 
 ## How does Severed Reaction track the extra Reaction?
 
@@ -95,19 +118,18 @@ Drinking the potion adds **Boon: Severed Reaction** to the recipient’s sheet. 
 
 ## Should I turn off Midi-QOL’s automatic 0 HP status?
 
-Only if you want Machinations to run your Bleeding Out rules. **Manage Bleeding Out** defaults to off. With it off, keep your current Midi-QOL or CPR dying setup. Noble Sacrifice can still offer its reaction on a drop to 0 HP or a third recorded failure, and it defers to legacy hooks that already offer it.
+Only if you enable **Manage Bleeding Out**. It defaults to off. Noble Sacrifice can still trigger when a creature drops to 0 HP or reaches three death-save failures.
 
-To switch to the Machinations system:
+1. In **Midi-QOL → Workflow Settings → Mechanics**, set the rightmost **Add effect when HP = 0** dropdown to **Do Not Update**.
+2. In **Configure Settings → Moto’s Meticulous Machinations**, enable **Manage Bleeding Out** and reload.
 
-1. If you registered a custom **Bleeding Out** in CPR, open the **Effects** sidebar, right-click its definition, and choose **Remove from Status Effects**.
-2. In **Midi-QOL → Workflow Settings → Mechanics**, find **Add effect when HP = 0**. Set the rightmost dropdown to **Do Not Update**. The **Player Controlled** and **GM Controlled** dropdowns select status names.
-3. In **Configure Settings → Moto’s Meticulous Machinations**, enable **Manage Bleeding Out** and reload. Make the switch between encounters so effects already applied by the old setup can finish under that setup.
+Machinations applies Bleeding Out and Prone when a creature drops to 0 HP. The owner or GM rolls death saves at the start of the creature’s turn. If a roll leaves the counters and HP unchanged, the GM gets a warning and the turn stays open for manual resolution.
 
-Machinations applies Bleeding Out when a creature drops to 0 HP and prompts the owner or GM for turn-start death saves. Use **Yes + damage card** if you want Machinations to count damage-caused failures automatically. With **No + damage card**, adjudicate those failures at the table. If the legacy CPR status is still registered or Midi’s automatic status is still active, Machinations warns the GM and stays in compatibility mode.
+Use **Yes + damage card** to count damage-caused failures automatically. With **No + damage card**, adjudicate those failures at the table. If Midi’s automatic status is active or another module has registered the same Bleeding Out status, Machinations warns the GM and leaves its rule off.
 
 ## How do I change the Bleeding Out icon?
 
-Open **Configure Settings → Moto’s Meticulous Machinations → Bleeding Out Image** and select an image with the file picker. Save and reload. The icon appears on newly applied Machinations Bleeding Out effects. Leave the field blank to use Foundry’s blood icon. If your world uses a custom CPR Bleeding Out status, edit its image in CPR’s Effects sidebar.
+Open **Configure Settings → Moto’s Meticulous Machinations → Bleeding Out Image** and select an image with the file picker. Save and reload. The icon appears on newly applied Machinations Bleeding Out effects. Leave the field blank to use Foundry’s blood icon.
 
 With **Active Token Effects** enabled, check **Use Bleeding Out Image as Token Art** to use that same image as the token’s texture. Newly applied Bleeding Out effects set both texture scales to 1.6 and release the overrides when the effect ends.
 
@@ -117,4 +139,10 @@ Supported prompts such as Weavebend, Corrupting Ichor, Marrow Transplant, Guardi
 
 ## How do I set up a permanent companion?
 
-Import the matching actor from **Machinations Companions** into the world’s **Actors** sidebar. Use **Bind Permanent Drake**, **Bind Permanent Defender**, or **Bind Permanent Steed** on the character’s automated feature, then select the imported actor. Place linked tokens from that same sidebar actor in each scene where you need the companion. Use **Refresh Bond** for manual synchronization. Enable **Rideable** for supported mount and dismount activities.
+Import the matching actor from **Machinations Companions** into the world’s **Actors** sidebar. Use **Bind Permanent Drake**, **Bind Permanent Defender**, **Bind Permanent Steed**, or **Bind Permanent Spirit** on the character’s automated feature, then select the imported actor. Place linked tokens from that same sidebar actor in each scene where you need the companion. Use **Refresh Bond** for manual synchronization. Enable **Rideable** for supported mount and dismount activities.
+
+See [Permanent companions](wiki/Companions.md) for the matching character features and the Primal Spirit’s commands, revival, and replacement.
+
+## How do I stop seeing Metamagic on every cast?
+
+Open the character’s **Metamagic Settings**, uncheck **Prompt when casting**, and click **Save settings**. Use **Use on next spell** to request the chooser once. To skip just one opening prompt, hold **B** by default when starting the cast. Seeking and Empowered Spell have their own switches. See [Metamagic](wiki/Metamagic.md) for the timing of each option.

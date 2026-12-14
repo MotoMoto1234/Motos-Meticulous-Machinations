@@ -1,0 +1,144 @@
+{
+  "_id": "vrdSKQ0ASjorbgRW",
+  "name": "Sizzling Serum",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "saveSizzliSerumI": {
+        "type": "save",
+        "_id": "saveSizzliSerumI",
+        "damage": {
+          "parts": [
+            {
+              "number": 10,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "fire"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ],
+          "onSave": "half",
+          "critical": {
+            "allow": false,
+            "bonus": ""
+          }
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "15"
+          }
+        },
+        "activation": {
+          "override": true,
+          "type": "action",
+          "value": 1
+        },
+        "range": {
+          "override": true,
+          "value": 30,
+          "units": "ft"
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "effects": [],
+        "name": "Hurl Sizzling Serum",
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creatureOrObject",
+            "count": "1",
+            "choice": true,
+            "special": "Construct or object"
+          }
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "sizzling-serum",
+    "source": {
+      "book": "GHCG",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "sizzlingSerum",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareSizzlingSerum"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {}
+  },
+  "img": "icons/weapons/thrown/bomb-spiked-purple.webp",
+  "folder": "4877ae68f9556497",
+  "_key": "!items!vrdSKQ0ASjorbgRW"
+}

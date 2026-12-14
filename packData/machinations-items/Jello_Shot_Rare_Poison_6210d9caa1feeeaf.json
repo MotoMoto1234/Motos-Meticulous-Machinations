@@ -1,0 +1,128 @@
+{
+  "_id": "6210d9caa1feeeaf",
+  "name": "Jello Shot (Rare, Poison)",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "damageJellShoRar": {
+        "_id": "damageJellShoRar",
+        "name": "Share Meal",
+        "type": "utility",
+        "activation": {
+          "type": "minute",
+          "value": 10,
+          "override": true
+        },
+        "range": {
+          "override": true,
+          "units": "touch"
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature"
+          }
+        },
+        "duration": {
+          "override": true,
+          "value": "8",
+          "units": "hour"
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "jello-shot-rare-poison",
+    "source": {
+      "book": "HGtMH1",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "food",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "jelloShotRarePoison",
+        "version": "1.0",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareJelloShot"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "mealRecipe": "jelloShotLegendary",
+      "rareMeal": true,
+      "mealDamageType": "poison"
+    }
+  },
+  "img": "icons/svg/item-bag.svg",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 9100000,
+  "_key": "!items!6210d9caa1feeeaf"
+}

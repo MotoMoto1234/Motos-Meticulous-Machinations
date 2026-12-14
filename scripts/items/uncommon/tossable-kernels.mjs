@@ -1,6 +1,8 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {withinFeet, feetLabel} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {workflowDamageReaction} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {ask, buttons, promptSession} from "../../prompts.mjs";
+import {ask, buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
 
 let mod = "motos-meticulous-machinations";
 let packItem = "Compendium." + mod + ".machinations-items.Item.PAUdZuIrBT1RKRwf";
@@ -11,6 +13,76 @@ let held = item => state(item) && item.actor?.items.get(item.id) === item && ite
 let remaining = activity => Number(activity?.uses.max || 0) - Number(activity?.uses.spent || 0);
 let busy = new Set(), processed = new WeakMap(), socket;
 let menus = new WeakSet(), finished = new WeakSet();
+let waking = new WeakSet();
+
+let cloudRoute = "mmmUncommonTossableKernels";
+let exposing = new Set();
+
+async function placeYellowGas(workflow) {
+    let {actor, item, template} = workflow;
+    if (template.flags?.[mod]?.cloudArea) return;
+    let {genericUtils, effectUtils} = chrisPremades.utils;
+    let {seconds, exposure, packItem} = item.flags[mod].cloud;
+    let lifetime = template.flags?.dnd5e?.dependentOn;
+    let timer;
+    try {
+        if (!lifetime) {
+            timer = await effectUtils.createEffect(actor, {
+                name: item.name, img: item.img, origin: item.uuid, transfer: false, duration: {seconds},
+                flags: {dae: {stackable: "multi"}, [mod]: {cloudTemplate: template.uuid}}
+            }, {animate: false});
+            if (!timer) throw new Error("Could not start the Tossable Kernels timer.");
+            lifetime = timer.uuid;
+        }
+        let routes = template.flags?.["chris-premades"]?.macros?.template ?? [];
+        await genericUtils.update(template, {
+            ["flags." + mod + ".cloudArea"]: {actor: actor.uuid, item: item.uuid, packItem, exposure, lifetime},
+            "flags.dnd5e.dependentOn": lifetime,
+            "flags.chris-premades.template.name": item.name + " " + template.id,
+            "flags.chris-premades.template.visibility.obscured": true,
+            "flags.chris-premades.macros.template": [...new Set([...routes, cloudRoute])]
+        });
+    } catch (error) {
+        if (timer) await genericUtils.remove(timer);
+        if (template.parent.templates.has(template.id)) await genericUtils.remove(template);
+        throw error;
+    }
+}
+
+async function breatheYellowGas({trigger: {entity: template, token}}) {
+    let area = template.flags?.[mod]?.cloudArea;
+    if (!area || !token?.actor || !template.parent.templates.has(template.id)) return;
+    if (token.actor.system.traits?.ci?.value?.has("poisoned")) return;
+    let combat = game.combat;
+    let stamp = combat?.started && (!combat.scene || combat.scene.id === template.parent.id)
+        ? [combat.id, combat.round, combat.turn].join(".") : token.document.movement?.id;
+    let key = [template.uuid, token.id, "start", stamp].join("/");
+    if (exposing.has(key) || (stamp && area.seen?.[token.id]?.start === stamp)) return;
+    exposing.add(key);
+    try {
+        let source = await fromUuid(area.item) ?? await fromUuid(area.packItem);
+        let activity = source?.system.activities.get(area.exposure);
+        let timer = await fromUuid(area.lifetime);
+        if (!activity || !timer?.active || timer.parent?.uuid !== area.actor || !timer.parent.effects.has(timer.id) ||
+            !template.parent.templates.has(template.id)) return;
+        let data = activity.toObject();
+        data.target = {override: true, prompt: false, affects: {type: "creature", count: "1"}};
+        let result = await chrisPremades.utils.workflowUtils.syntheticActivityDataRoll(data, source, timer.parent, [token]);
+        if (result && !result.aborted && stamp && template.parent.templates.has(template.id)) {
+            await chrisPremades.utils.genericUtils.update(template, {["flags." + mod + ".cloudArea.seen." + token.id + ".start"]: stamp});
+        }
+    } finally {
+        exposing.delete(key);
+    }
+}
+
+async function endYellowGas({trigger: {entity: template}}) {
+    let lifetime = template.flags?.[mod]?.cloudArea?.lifetime;
+    let timer = lifetime && await fromUuid(lifetime);
+    if (timer?.flags?.[mod]?.cloudTemplate === template.uuid && timer.parent.effects.has(timer.id)) {
+        await chrisPremades.utils.genericUtils.remove(timer);
+    }
+}
 
 function summary(item) {
     return state(item).colors.map(id => item.system.activities.get(id)).filter(a => remaining(a) > 0)
@@ -116,7 +188,7 @@ async function pouch(w) {
     if (!choices.length) {ui.notifications.info("The kernel pouch is empty."); return true;}
     let valid = () => !w.aborted && held(item);
     let id = await buttons(promptSession(w.actor, valid), "Throw a Kernel",
-        "<p>Choose a kernel from the velvet pouch, then place its burst within 20 feet.</p>", [...choices, ["Cancel","cancel"]]);
+        `<p>Choose a kernel from the velvet pouch, then place its burst within ${feetLabel(20)}.</p>`, [...choices, ["Cancel","cancel"]]);
     let a = item.system.activities.get(id);
     if (valid() && choices.some(([,value]) => value === id) && remaining(a) > 0) await MidiQOL.completeActivityUse(a);
     return true;
@@ -125,7 +197,7 @@ async function pouch(w) {
 async function finishThrow(w) {
     if (w.aborted || !w.template || !await processed.get(w) || finished.has(w)) return;
     finished.add(w);
-    if (w.activity.id === state(w.item).colors[1]) await game.modules.get(mod).api.uncommon.placeCloud(w);
+    if (w.activity.id === state(w.item).colors[1]) await placeYellowGas(w);
     else await chrisPremades.utils.genericUtils.remove(w.template);
 }
 
@@ -148,7 +220,7 @@ async function commitThrow(w) {
         console.error("Tossable Kernels", error);
     }
     w.aborted = true;
-    ui.notifications.warn("The throw could not be completed. Check the remaining color and place the burst within 20 feet.");
+    ui.notifications.warn(`The throw could not be completed. Check the remaining color and place the burst within ${feetLabel(20)}.`);
     if (w.template?.isOwner) await w.template.delete();
 }
 
@@ -160,7 +232,7 @@ async function offerWake(effect) {
 function inReach(source, sleeper) {
     if (!source || !sleeper || source.actor === sleeper.actor || source.document.parent !== sleeper.document.parent) return false;
     let distance = chrisPremades.utils.tokenUtils.getDistance(source,sleeper,{wallsBlock:true});
-    return distance >= 0 && distance <= 5;
+    return withinFeet(distance, 5);
 }
 async function startWake(uuid) {
     let effect = await fromUuid(uuid);
@@ -178,7 +250,7 @@ async function wake(w) {
     if (w.aborted || !uuid || w.targets.size !== 1) return;
     let effect = await fromUuid(uuid), target = w.targets.first();
     if (active(effect) && kind(effect) === "sleep" && target.actor === effect.parent && inReach(w.token,target)) {
-        await chrisPremades.utils.genericUtils.remove(effect);
+        await wakeFromPollen(effect);
     }
 }
 
@@ -274,28 +346,21 @@ Hooks.once("ready", () => {
         confusedTarget, confusedAttack}};
 });
 
-export function recordKernelSleep(actor, hp, options, isActive) {
-    if (!options) return;
-    delete options.mmmKernelSleep;
-    let sleepers = actor.effects.filter(effect => kind(effect) === "sleep" && isActive(effect, actor));
-    if (sleepers.length) options.mmmKernelSleep = {hp:hp.value, temp:hp.temp ?? 0, ids:sleepers.map(effect => effect.id)};
+function pollenSleeper(effect) {
+    return kind(effect) === "sleep" && active(effect);
 }
 
-export function wakeAfterDamage(actor, options, isActive, remove) {
-    let sleep = options?.mmmKernelSleep;
-    if (!sleep) return;
-    delete options.mmmKernelSleep;
-    let hp = actor.system.attributes.hp;
-    if (hp.value >= sleep.hp && (hp.temp ?? 0) >= sleep.temp) return;
-    return removeSleepers();
-
-    async function removeSleepers() {
-        for (let id of sleep.ids) {
-            let effect = actor.effects.get(id);
-            if (effect && isActive(effect, actor)) await remove(effect);
-        }
+async function wakeFromPollen(effect) {
+    if (!active(effect) || waking.has(effect)) return;
+    waking.add(effect);
+    try {
+        await chrisPremades.utils.genericUtils.remove(effect);
+    } finally {
+        waking.delete(effect);
     }
 }
+
+let wakeSleepers = workflowDamageReaction("tossableKernels", pollenSleeper, null, wakeFromPollen);
 
 async function onCheckthrow({workflow}) {
     return await checkThrow(workflow);
@@ -338,8 +403,12 @@ async function onConfusedattack({workflow, trigger}) {
 }
 
 registerItemMacros({
-    identifier: "mmmUncommonTossableKernels",
+    identifier: cloudRoute,
     name: "Tossable Kernels",
+    template: [
+        {pass: "turnStart", priority: 50, macro: breatheYellowGas},
+        {pass: "deleted", priority: 50, macro: endYellowGas}
+    ],
     midi: {
         item: [
             {pass: "preItemRoll", priority: 50, macro: onCheckthrow, activities: ["mmmRoundBlack", "mmmOvalYellow", "mmmTeardropBrown", "mmmTeardropOrange", "mmmRoundRed", "mmmOvalRusset", "mmmHeartGreen", "mmmTeardropPurple"]},
@@ -354,6 +423,9 @@ registerItemMacros({
 registerItemMacros({
     identifier: "mmmUncommonTossableKernelsKernelPollenSleepEffect",
     name: "Tossable Kernels",
+    midi: {actor: [{pass: "targetApplyDamage", priority: 50, macro: ({workflow, ditem, trigger}) => {
+        for (let effect of trigger.token.actor.effects.filter(pollenSleeper)) wakeSleepers(workflow, ditem, effect);
+    }}]},
     effect: [
         {pass: "created", priority: 50, macro: onOfferwake}
     ]

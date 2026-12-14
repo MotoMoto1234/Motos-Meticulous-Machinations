@@ -1,20 +1,6 @@
-import {effect, kind, roll} from "../../uncommon-consumables.mjs";
-import {registerD20Wrapper} from "../../shared-roll-wrappers.mjs";
-
-async function itemBenefitsJinx(w, p) {
-    let {r, item} = p,
-        actor = p.target ?? w.actor,
-        mode = r.special;
-
-    let flags = {uncommonKind: mode};
-
-    let changes = [];
-    await effect(actor, item, item.name, {wrath: 60, jinx: 3600, fireShield: 86400, invulnerable: 6}[mode], {
-        changes,
-        flags,
-        expires: []
-    });
-}
+import {registerD20Wrapper} from "../../lib/utilities/roll.mjs?mmm=2fbf96c57a942fd1079a";
+import {roll} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {kind} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
 
 Hooks.once("ready", () => {
     registerD20Wrapper("jinxedRum", async function (wrapped, rolls, config = {}, message = {}) {
@@ -58,7 +44,3 @@ Hooks.once("ready", () => {
         return result;
     });
 });
-
-export {itemBenefitsJinx};
-
-export let jinxActivities = {rollFinished: itemBenefitsJinx};

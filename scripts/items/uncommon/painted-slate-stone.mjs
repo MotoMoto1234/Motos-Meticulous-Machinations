@@ -1,13 +1,10 @@
-import {prepareStoneTrigger, resolveStoneTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {stoneActivities} from "../shared/painted-stones.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 registerItemMacros({
     identifier: "mmmUncommonPaintedSlateStone",
     name: "Painted Slate Stone",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareStoneTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveStoneTrigger}
-        ]
+        item: stoneActivities()
     }
 });

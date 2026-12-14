@@ -1,13 +1,18 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
 
-export function registerEagleVision(mod, marker) {
+export function hasEagleVision(actor) {
+    return actor?.effects.some(effect => effect.active && effect.flags[mod]?.eagleVision);
+}
+
+function registerEagleVision() {
     libWrapper.register(
         mod,
         "MidiQOL.Workflow.prototype.checkAttackAdvantage",
         async function (wrapped, ...args) {
             let range = this.longRangeAttack;
-            if (range && marker(this.actor, "eagle") && this.activity.actionType === "rwak")
+            if (range && hasEagleVision(this.actor) && this.activity.actionType === "rwak")
                 this.longRangeAttack = false;
             try {
                 return await wrapped(...args);
@@ -19,13 +24,12 @@ export function registerEagleVision(mod, marker) {
     );
 }
 
+Hooks.once("ready", registerEagleVision);
+
 registerItemMacros({
     identifier: "mmmCommonEaglesVision",
     name: "Eagle's Vision",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: checkIntake}
+    ]}
 });

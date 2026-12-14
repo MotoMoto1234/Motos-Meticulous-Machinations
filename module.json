@@ -2,7 +2,7 @@
   "id": "motos-meticulous-machinations",
   "title": "Moto's Meticulous Machinations",
   "description": "Foundry VTT automation for spells, items, and features through the CPR Medkit.",
-  "version": "0.1.33",
+  "version": "1.0.0-pre.4",
   "socket": true,
   "compatibility": {
     "minimum": "13",
@@ -32,7 +32,7 @@
         "type": "module",
         "compatibility": {
           "minimum": "1.5.51",
-          "verified": "1.5.51"
+          "verified": "1.5.55"
         }
       },
       {
@@ -40,7 +40,7 @@
         "type": "module",
         "compatibility": {
           "minimum": "13.0.73",
-          "verified": "13.0.73"
+          "verified": "13.0.74"
         }
       },
       {
@@ -48,7 +48,7 @@
         "type": "module",
         "compatibility": {
           "minimum": "13.0.32",
-          "verified": "13.0.32"
+          "verified": "13.0.34"
         }
       },
       {
@@ -69,69 +69,19 @@
     ]
   },
   "esmodules": [
-    "scripts/bleeding-out.mjs",
-    "scripts/point-blank-cones.mjs",
-    "scripts/combat-ammunition-reminder.mjs",
-    "scripts/faithful-steed.mjs",
-    "scripts/witch-bolt.mjs",
-    "scripts/prompts.mjs",
-    "scripts/reaction-casts.mjs",
-    "scripts/weavebend-cast.mjs",
-    "scripts/reaction-filter.mjs",
-    "scripts/luck-feats.mjs",
-    "scripts/eldritch-smite.mjs",
-    "scripts/pact-of-the-blade.mjs",
-    "scripts/guardian-coil.mjs",
-    "scripts/cinematic-hero-points.mjs",
-    "scripts/paladin-smites.mjs",
-    "scripts/midi-dialog-theme.mjs",
-    "scripts/wild-magic.mjs",
-    "scripts/healing-ammunition.mjs",
-    "scripts/charger.mjs",
-    "scripts/concentration-review.mjs",
-    "scripts/weapon-masteries.mjs",
-    "scripts/severed-reaction.mjs",
-    "scripts/counterspell.mjs",
-    "scripts/touch-of-death.mjs",
-    "scripts/flash-of-genius.mjs",
-    "scripts/cpr-summon-art.mjs",
-    "scripts/drakkenheim-spells.mjs",
-    "scripts/chameleon-skin.mjs",
-    "scripts/water-monsters.mjs",
-    "scripts/arisen.mjs",
-    "scripts/barrow-guard.mjs",
-    "scripts/indomitable.mjs",
-    "scripts/tactical-master.mjs",
-    "scripts/tactical-shift.mjs",
-    "scripts/restorative-gear.mjs",
-    "scripts/soul-searing-scythe.mjs",
-    "scripts/combat-recharge.mjs",
-    "scripts/musician.mjs",
-    "scripts/items/shared/medkit-state.mjs",
-    "scripts/items/shared/ammunition.mjs",
-    "scripts/items/common/medal-of-the-horizonback.mjs",
-    "scripts/items/common/healing-gas.mjs",
-    "scripts/legendary-consumables.mjs",
-    "scripts/common-consumables.mjs",
-    "scripts/uncommon-consumables.mjs",
-    "scripts/items/uncommon/shared/blood-of-the-lycanthrope-antidote.mjs",
-    "scripts/items/uncommon/bridge-seed.mjs",
-    "scripts/items/uncommon/lunar-elixir.mjs",
-    "scripts/items/uncommon/hideaway-vase.mjs",
-    "scripts/items/uncommon/abjurers-bangle.mjs",
-    "scripts/items/uncommon/arcane-battery.mjs",
-    "scripts/items/uncommon/potion-of-advantage.mjs",
-    "scripts/items/uncommon/potion-of-growth.mjs",
-    "scripts/items/uncommon/robe-of-useful-items.mjs",
-    "scripts/items/uncommon/meditative-trance.mjs",
-    "scripts/items/uncommon/tossable-kernels.mjs",
-    "scripts/items/uncommon/unknown-elixir.mjs",
-    "scripts/items/uncommon/keys-to-the-sandcastle.mjs",
-    "scripts/spirit-items.mjs",
-    "scripts/items/registered-items.mjs"
+    "scripts/mmm-startup-2fbf96c57a942fd1079a.mjs"
   ],
-  "styles": ["styles/midi-dialog-theme.css", "styles/dialog-layout.css"],
-  "languages": [{"lang": "en", "name": "English", "path": "lang/en.json"}],
+  "styles": [
+    "styles/midi-dialog-theme.css",
+    "styles/dialog-layout.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
   "packs": [
     {
       "name": "machinations-granted-items",
@@ -139,7 +89,10 @@
       "path": "packs/machinations-granted-items",
       "type": "Item",
       "system": "dnd5e",
-      "ownership": {"PLAYER": "OBSERVER", "ASSISTANT": "OWNER"}
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
     },
     {
       "name": "machinations-items",
@@ -237,5 +190,5 @@
   ],
   "url": "https://github.com/MotoMoto1234/Motos-Meticulous-Machinations",
   "manifest": "https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/latest/download/module.json",
-  "download": "https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/download/v0.1.33/module.zip"
+  "download": "https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/download/v1.0.0-pre.4/module.zip"
 }

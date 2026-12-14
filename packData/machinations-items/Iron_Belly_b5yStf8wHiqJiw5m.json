@@ -7,7 +7,7 @@
       "utilityIronBelly": {
         "_id": "utilityIronBelly",
         "name": "Drink Yourself",
-        "type": "utility",
+        "type": "heal",
         "activation": {
           "type": "bonus",
           "value": 1,
@@ -39,12 +39,28 @@
             }
           ]
         },
-        "effects": []
+        "effects": [
+          {
+            "_id": "e8f609c8672df5a3"
+          }
+        ],
+        "healing": {
+          "types": [
+            "temphp"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "5"
+          },
+          "scaling": {
+            "mode": ""
+          }
+        }
       },
       "d0d53e6cd100440a": {
         "_id": "d0d53e6cd100440a",
         "name": "Feed To Other",
-        "type": "utility",
+        "type": "heal",
         "activation": {
           "type": "action",
           "value": 1,
@@ -78,7 +94,23 @@
             }
           ]
         },
-        "effects": []
+        "effects": [
+          {
+            "_id": "e8f609c8672df5a3"
+          }
+        ],
+        "healing": {
+          "types": [
+            "temphp"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "5"
+          },
+          "scaling": {
+            "mode": ""
+          }
+        }
       }
     },
     "uses": {
@@ -136,7 +168,7 @@
     "chris-premades": {
       "info": {
         "identifier": "ironBelly",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -147,28 +179,38 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "seconds": 3600,
-        "drink": true,
-        "changes": [
-          {
-            "key": "system.traits.dr.value",
-            "value": "poison",
-            "mode": 2,
-            "priority": 20
-          }
-        ],
-        "special": "temp5",
-        "feedId": "d0d53e6cd100440a",
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 6100000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "e8f609c8672df5a3",
+      "name": "Iron Belly",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "value": "poison",
+          "mode": 2,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!b5yStf8wHiqJiw5m.e8f609c8672df5a3"
+    }
+  ],
   "_key": "!items!b5yStf8wHiqJiw5m"
 }

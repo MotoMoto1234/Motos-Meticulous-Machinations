@@ -1,7 +1,7 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {change, effect, mod, remove, state, suppressUntilRest, update} from "../../uncommon-consumables.mjs";
+import {itemUse} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, active, change, update, remove, resumeSuppressed, restoreAddiction, suppressUntilRest, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function extendedBenefitsMoon(w, p) {
     let {item} = p,
@@ -13,41 +13,53 @@ async function extendedBenefitsMoon(w, p) {
     await effect(actor, item, item.name, 3600, {
         changes: [
             change("system.abilities.str.value", 19, 4),
-            change("system.abilities.str.check.roll.mode", 1),
-            change("flags.midi-qol.advantage.ability.save.str", 1)
+            change("flags.midi-qol.advantage.check.str", 1, 0),
+            change("flags.midi-qol.advantage.skill.str", 1, 0),
+            change("flags.midi-qol.advantage.save.str", 1, 0)
         ]
     });
     if (uses > Math.max(1, actor.system.abilities.con.mod)) {
         if (prior) await remove(prior);
         let changes = [
-            change("system.abilities.dex.check.roll.mode", -1),
-            change("flags.midi-qol.disadvantage.ability.save.dex", 1),
+            change("flags.midi-qol.disadvantage.check.dex", 1, 0),
+            change("flags.midi-qol.disadvantage.skill.dex", 1, 0),
+            change("flags.midi-qol.disadvantage.save.dex", 1, 0),
             change("flags.midi-qol.grants.advantage.attack.all", 1)
         ];
         let addiction = await effect(actor, item, "Full Moon Extract Addiction", 2592000, {
             changes,
-            flags: {uncommonKind: "moonAddiction"}
+            macros: addictionMacros, flags: {uncommonKind: "moonAddiction"}
         });
         if (prior && addiction) {
-            await suppressUntilRest(actor, item, addiction);
+            await suppressUntilRest(actor, item, addiction, {...resume, ...addictionMacros});
             let [test] = (await actor.rollSavingThrow({ability: "cha", target: 10})) ?? [];
             if (test && test.total < 10)
-                await effect(actor, item, "Violent Urges", 60, {flags: {uncommonKind: "violentUrges"}});
+                await effect(actor, item, "Violent Urges", 60, {macros: {midi: {actor: ["mmmBlockViolentUrges"]}}, flags: {uncommonKind: "violentUrges"}});
         }
     }
 }
-
-export {extendedBenefitsMoon};
-
-export let moonActivities = {rollFinished: extendedBenefitsMoon};
 
 registerItemMacros({
     identifier: "mmmUncommonFullMoonExtract",
     name: "Full Moon Extract",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({rollFinished: extendedBenefitsMoon})
     }
+});
+
+registerItemMacros({
+    identifier: "mmmMoonAddiction",
+    name: "Moon Addiction",
+    midi: {actor: [{pass: "targetRollFinished", priority: 50, macro: restoreAddiction}]}
+});
+
+let resume = registerEffectEnd("mmmEndMoonSuppression", "Full Moon Extract", resumeSuppressed);
+
+let addictionMacros = {midi: {actor: ["mmmMoonAddiction"]}};
+
+registerItemMacros({
+    identifier: "mmmBlockViolentUrges",
+    name: "Violent Urges",
+    midi: {actor: [{pass: "preItemRoll", priority: 50, macro: ({workflow, trigger}) =>
+        active(trigger.entity, workflow.actor) && ["bonus", "reaction"].includes(workflow.activity.activation.type)}]}
 });

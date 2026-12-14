@@ -1,10 +1,11 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {transformPotionToken, revertPotionForm} from "../../lib/utilities/polymorph.mjs?mmm=2fbf96c57a942fd1079a";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {buttons,promptSession} from "../../prompts.mjs";
+import {buttons,promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
 
 let mod="motos-meticulous-machinations";
-let changing=new Set();
+
 let formState=effect=>effect.flags?.[mod]?.mosspotForm;
 let anchor=actor=>actor?.effects.find(e=>!e.disabled&&formState(e));
 let authority=actor=>game.users.activeGM?.id===game.user.id||!game.users.activeGM&&actor.isOwner;
@@ -32,34 +33,8 @@ export async function prepareMosspot(token,actor,formUuid){
     return {tokenUuid:token.uuid,actorUuid:actor.uuid,formUuid,keepTemp};
 }
 
-async function transform(token,plan){
-    let actor=token?.actor;
-    if(!actor||actor.uuid!==plan.actorUuid||actor.isPolymorphed||changing.has(actor.uuid))return;
-    changing.add(actor.uuid);
-    try{
-        let source=await fromUuid(plan.formUuid);
-        if(!source||token.actor!==actor||actor.isPolymorphed)return;
-        let keepTemp=plan.keepTemp&&actor.system.attributes.hp.temp>0;
-        let preset=CONFIG.DND5E.transformation.presets.polymorph.settings;
-        let settings=new dnd5e.dataModels.settings.TransformationSetting({...preset,keep:[...preset.keep,"tempHP"],
-            effects:[...preset.effects],tempFormula:keepTemp?"":preset.tempFormula,transformTokens:true});
-        let result=await actor.transformInto(source,settings,{renderSheet:false});
-        let transformed=(Array.isArray(result)?result.find(t=>t.uuid===token.uuid):result)?.actor;
-        if(!transformed?.isPolymorphed)return notify("Foundry could not apply the Mossling form to the recipient.");
-        try{
-            await chrisPremades.utils.effectUtils.createEffect(transformed,{
-                name:"Mosspot · Mossling Form",img:source.img,type:"base",transfer:false,
-                duration:{seconds:3600,startTime:game.time.worldTime},changes:[],flags:{[mod]:{mosspotForm:{keepTemp}},
-                    "chris-premades":{macros:{effect:["mmmMosspotForm"],midi:{actor:["mmmMosspotForm"]}}}}
-            },{animate:false});
-        }finally{
-            if(!anchor(transformed)){
-                if(!keepTemp)await transformed.update({"system.attributes.hp.temp":0});
-                await transformed.revertOriginalForm({renderSheet:false});
-                notify("Foundry could not attach Mosspot’s timer. The creature returned to its original form.");
-            }
-        }
-    }finally{changing.delete(actor.uuid);}
+function transform(token, plan) {
+    return transformPotionToken(token, plan, "mosspotForm", "mmmMosspotForm", "Mosspot · Mossling Form");
 }
 
 export async function useMosspot(plan,actor,item){
@@ -83,28 +58,8 @@ async function receiveRequest(e){
 }
 Hooks.on("createActiveEffect",e=>{if(!owns(e,"receiveRequest")&&e.flags?.[mod]?.mosspotRequest)return receiveRequest(e);});
 
-async function revert(actor,state){
-    if(!actor.isPolymorphed||!authority(actor)||changing.has(actor.uuid))return;
-    changing.add(actor.uuid);
-    try{
-        if(!state.keepTemp&&!actor.flags[mod]?.mosspotReplacedTemp&&actor.system.attributes.hp.temp)
-            await actor.update({"system.attributes.hp.temp":0});
-        if(!actor.isToken){
-            let original=game.actors.get(actor.getFlag("dnd5e","originalActor"));
-            if(!original)return;
-            for(let token of actor.getDependentTokens({linked:true})){
-                if(token.parent===canvas.scene)continue;
-                let restored=(await original.getTokenDocument()).toObject();
-                let prior=token.getFlag("dnd5e","previousTokenData")??{};
-                await token.update({actorId:original.id,name:prior.name??restored.name,width:prior.width??restored.width,
-                    height:prior.height??restored.height,texture:{...restored.texture,...prior.texture},ring:prior.ring??restored.ring,
-                    sight:restored.sight,detectionModes:restored.detectionModes,alpha:prior.alpha??restored.alpha,
-                    lockRotation:prior.lockRotation??restored.lockRotation,"flags.dnd5e.-=previousTokenData":null,
-                    "flags.dnd5e.-=originalActor":null,"flags.dnd5e.-=isPolymorphed":null});
-            }
-        }
-        await actor.revertOriginalForm({renderSheet:false});
-    }finally{changing.delete(actor.uuid);}
+function revert(actor, state) {
+    return revertPotionForm(actor, state, "mosspotReplacedTemp");
 }
 
 Hooks.on("preUpdateActor",(actor,changes)=>{
@@ -136,15 +91,29 @@ function blockCasting(activity,e){
 }
 Hooks.once("ready",()=>{let m=game.modules.get(mod);m.api={...m.api,mosspot:{receiveRequest,endForm,blockCasting}};});
 
+async function chooseForm(workflow, use) {
+    let token = workflow.activity.target.affects.type === "self" ? workflow.token : workflow.targets.first();
+    use.form = await prepareMosspot(token?.document, use.actor, "Compendium.motos-meticulous-machinations.machinations-companions.Actor.SpWtS6WpMQ6j1fuB");
+    return !use.form;
+}
+async function prepareUse(context) {
+    return stageItemUse(context, chooseForm);
+}
+
+async function finishUse({workflow}) {
+    let use = takeItemUse(workflow);
+    if (!use) return;
+    let token = workflow.activity.target.affects.type === "self" ? workflow.token : workflow.targets.first();
+    if (token?.document.uuid === use.form.tokenUuid) await useMosspot(use.form, use.actor, workflow.item);
+}
+
 registerItemMacros({
     identifier: "mmmUncommonMosspot",
     name: "Mosspot",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareUse},
+        {pass: "rollFinished", priority: 50, macro: finishUse}
+    ]}
 });
 
 registerItemMacros({

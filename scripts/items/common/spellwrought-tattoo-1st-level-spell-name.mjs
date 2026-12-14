@@ -1,13 +1,12 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerInscription} from "../../lib/utilities/inscription.mjs?mmm=2fbf96c57a942fd1079a";
+
+let prepareInscribe = registerInscription("spellwroughtTattoo1stLevelSpellName", "43d6e312148b1b3c");
 
 registerItemMacros({
     identifier: "mmmCommonSpellwroughtTattoo1stLevelSpellName",
-    name: "Spellwrought Tattoo, 1st level(Spell Name)",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    name: "Spellwrought Tattoo, 1st level",
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareInscribe}
+    ]}
 });

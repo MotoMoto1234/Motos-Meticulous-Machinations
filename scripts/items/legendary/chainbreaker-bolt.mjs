@@ -1,8 +1,9 @@
-import {buttons, promptSession} from "../../prompts.mjs";
+import {sceneFeet, feetLabel} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
 
 let firedBolts = new WeakSet();
 
-async function arc(workflow, bolt) {
+async function arc({workflow, macroItem: bolt}) {
     if (workflow.aborted || !workflow.activity?.attack || workflow.ammunition?.uuid !== bolt?.uuid || firedBolts.has(workflow)) return;
     let creature = t => t.actor && t.actor.type !== "vehicle" && chrisPremades.utils.actorUtils.typeOrRace(t.actor) !== "object";
     let hits = [...new Set([...workflow.hitTargets, ...(workflow.hitTargetsEC ?? [])])].filter(creature);
@@ -15,7 +16,7 @@ async function arc(workflow, bolt) {
     for (let i = 0; i < 5; i++) {
         let from = last;
         let candidates = () =>
-            MidiQOL.findNearby(null, from, 30, {includeIncapacitated: true}).filter(
+            MidiQOL.findNearby(null, from, sceneFeet(canvas.scene, 30), {includeIncapacitated: true}).filter(
                 (t) => creature(t) && !used.has(t.actor.uuid)
             );
         let picks = candidates();
@@ -23,7 +24,7 @@ async function arc(workflow, bolt) {
         let uuid = await buttons(
             session,
             bolt.name,
-            "Choose the next creature within 30 feet of " + foundry.utils.escapeHTML(from.name) + ".",
+            `Choose the next creature within ${feetLabel(30)} of ` + foundry.utils.escapeHTML(from.name) + ".",
             [...picks.map((t) => [t.name, t.document.uuid]), ["Stop", "stop"]]
         );
         last = candidates().find((t) => t.document.uuid === uuid);

@@ -1,0 +1,117 @@
+{
+  "_id": "Jt5YXtCfGKpkxJu9",
+  "name": "Bartender's Armistice",
+  "type": "equipment",
+  "effects": [],
+  "system": {
+    "activities": {
+      "saveBartenArmist": {
+        "_id": "saveBartenArmist",
+        "type": "utility",
+        "name": "Place the Coaster",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "override": true,
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "space"
+          },
+          "template": {
+            "type": "cylinder",
+            "size": "30",
+            "height": "15",
+            "units": "ft"
+          }
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bartenders-armistice",
+    "source": {
+      "book": "GSB2",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "bartendersArmistice",
+        "version": "1.0",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareBartendersArmistice"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true
+    }
+  },
+  "img": "icons/equipment/shield/round-wooden-boss-steel-brown.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!Jt5YXtCfGKpkxJu9"
+}

@@ -151,7 +151,7 @@
     "chris-premades": {
       "info": {
         "identifier": "thunderousToot",
-        "version": "1.0",
+        "version": "1.2",
         "rules": "modern",
         "hasAnimation": true
       },

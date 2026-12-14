@@ -1,0 +1,112 @@
+{
+  "_id": "O1YVQQs2MfPZkPLC",
+  "name": "Spell Scroll (Level 5)",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "ChooseRareSpell1": {
+        "_id": "ChooseRareSpell1",
+        "type": "utility",
+        "name": "Choose Inscribed Spell",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "spell-scroll-level-5",
+    "source": {
+      "book": "DMG 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 3000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "scroll",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "spellScrollLevel5SpellName",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareSpellScrollLevel5SpellName"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "rareScrollLevel": 5
+    }
+  },
+  "img": "icons/sundries/scrolls/scroll-bound-sealed-red-gold.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "_key": "!items!O1YVQQs2MfPZkPLC"
+}

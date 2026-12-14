@@ -1,4 +1,7 @@
-import {applyRiderTemplate, change, effect, granted, remove, riderSave} from "../../uncommon-consumables.mjs";
+import {applyRiderTemplate, riderSave} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {change, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function applyAnchorHit(w, ammo, t, actor) {
     let activity = ammo.system.activities.get(ammo.flags["chris-premades"].activityIdentifiers.ammunitionRider);
@@ -8,7 +11,7 @@ async function applyAnchorHit(w, ammo, t, actor) {
 
     if (total < dc) {
         let e = await applyRiderTemplate(actor, ammo, activity);
-        if (e) await granted(actor, ammo, e, "Escape Anchoring Arrow", "anchor");
+        if (e) await grantAction(actor, ammo, e, "Escape Anchoring Arrow", {}, "mmmGrantAnchor");
     } else
         await effect(actor, ammo, "Slowed by Arrow", 6, {
             changes: ["walk", "climb", "fly", "swim", "burrow"]
@@ -18,9 +21,7 @@ async function applyAnchorHit(w, ammo, t, actor) {
         });
 }
 
-export {applyAnchorHit};
-
-export async function useAnchorGrant(w, parent) {
+async function useAnchorGrant(w, parent) {
     let actor = w.actor;
 
     let result;
@@ -29,3 +30,9 @@ export async function useAnchorGrant(w, parent) {
 }
 
 export let anchorAmmunition = {ranged: true, creature: true, postRollFinished: applyAnchorHit};
+
+registerItemMacros({
+    identifier: "mmmGrantAnchor",
+    name: "Escape Anchoring Arrow",
+    midi: {item: [{pass: "preItemRoll", priority: 50, macro: grantedAction(useAnchorGrant)}]}
+});

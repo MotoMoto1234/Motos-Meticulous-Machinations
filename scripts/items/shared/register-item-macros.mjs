@@ -23,3 +23,14 @@ export function register() {
 
 Hooks.once("cprReady", register);
 Hooks.once("ready", register);
+
+export function registerEffectEnd(identifier, name, end) {
+    let ended = new WeakSet();
+    async function deleted({trigger: {entity}}) {
+        if (ended.has(entity)) return;
+        ended.add(entity);
+        await end(entity);
+    }
+    registerItemMacros({identifier, name, effect: [{pass: "deleted", priority: 50, macro: deleted}]});
+    return {effect: [identifier]};
+}

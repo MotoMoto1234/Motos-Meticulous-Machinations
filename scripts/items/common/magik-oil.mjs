@@ -1,12 +1,13 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {chat, pick, update, warn} from "../shared/consumable-activity.mjs";
+import {chat, pick, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {update} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function prepareSocket(w, p) {
     let {actor} = p;
 
-    let choices = actor.items.filter((i) => i.type === "weapon" || i.type === "equipment");
+    let choices = actor.items.filter((i) => ["weapon", "equipment", "loot", "tool", "consumable", "container"].includes(i.type));
     if (!choices.length) return warn("No eligible equipment is on the user's sheet.");
     p.flags.weapon = await pick(
         w,
@@ -19,29 +20,37 @@ async function prepareSocket(w, p) {
 async function applySocket(w, p) {
     let {actor} = p;
     let gear = actor.items.get(p.flags.weapon);
-    if (gear?.type === "weapon")
-        await update(gear, {"system.properties": [...new Set([...gear.system.properties, "mgc"])]});
-    else if (gear?.type === "equipment")
-        await update(gear, {
-            "system.properties": [...gear.system.properties].filter(
-                (s) => s !== "stealthDisadvantage" && s !== "stealthDisadv"
-            ),
-            "system.stealth": false
-        });
-    await chat(w, "Socketed equipment resists acid corrosion and ordinary burning.");
+    if (!gear) return;
+    let patch = {"flags.motos-meticulous-machinations.magikOil": true};
+    if (gear.type === "weapon") patch["system.properties"] = [...new Set([...gear.system.properties, "mgc"])];
+    else if (gear.type === "equipment" && gear.system.properties.has("stealthDisadvantage"))
+        patch["system.properties"] = [...gear.system.properties].filter(key => key !== "stealthDisadvantage");
+    await update(gear, patch);
+    if (!gear.effects.some(e => e.flags["motos-meticulous-machinations"]?.magikOil))
+        await gear.createEmbeddedDocuments("ActiveEffect", [{
+            name: "Magik Oil · acidproof metal, nonflammable wood and cloth (strong magic can overcome)",
+            img: w.item.img, transfer: false, changes: [], flags: {"motos-meticulous-machinations": {magikOil: true}}
+        }]);
+    await chat(w, gear.name + " is protected. Strong magic such as a 6th-level spell can overcome the protection.");
 }
 
 export {applySocket, prepareSocket};
 
-export let socketActivities = {preItemRoll: prepareSocket, rollFinished: applySocket};
+async function prepareUse(context) {
+    return stageItemUse(context, prepareSocket);
+}
+
+async function finishUse({workflow}) {
+    let use = takeItemUse(workflow);
+    if (!use) return;
+    await applySocket(workflow, use);
+}
 
 registerItemMacros({
     identifier: "mmmCommonMagikOil",
     name: "Magik Oil",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareUse},
+        {pass: "rollFinished", priority: 50, macro: finishUse}
+    ]}
 });

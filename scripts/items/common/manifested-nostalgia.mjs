@@ -1,7 +1,8 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {applyPreparedEffect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {change} from "../shared/consumable-activity.mjs";
+import {change} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function applyChild(w, p) {
     let {actor} = p;
@@ -12,15 +13,22 @@ async function applyChild(w, p) {
 
 export {applyChild};
 
-export let childActivities = {rollFinished: applyChild};
+async function prepareUse(context) {
+    return stageItemUse(context);
+}
+
+async function finishUse({workflow}) {
+    let use = takeItemUse(workflow);
+    if (!use) return;
+    await applyChild(workflow, use);
+    await applyPreparedEffect(workflow, use);
+}
 
 registerItemMacros({
     identifier: "mmmCommonManifestedNostalgia",
     name: "Manifested Nostalgia",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareUse},
+        {pass: "rollFinished", priority: 50, macro: finishUse}
+    ]}
 });

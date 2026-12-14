@@ -219,7 +219,7 @@
     "chris-premades": {
       "info": {
         "identifier": "massLeech",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern",
         "hasAnimation": true
       },
@@ -243,7 +243,13 @@
           "category": "animation"
         }
       ],
-      "embeddedMacros": []
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmMassLeech"
+          ]
+        }
+      }
     }
   },
   "img": "icons/magic/unholy/projectiles-blood-salvo-red.webp",

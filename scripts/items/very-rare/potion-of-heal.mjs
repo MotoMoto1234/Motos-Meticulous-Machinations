@@ -1,4 +1,4 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function onCheckHealingRecipient({workflow}) {
     let recipient = workflow.targets.first()?.actor;

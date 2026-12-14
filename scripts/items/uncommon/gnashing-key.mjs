@@ -1,8 +1,7 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {ask, promptSession} from "../../prompts.mjs";
-import {roll, update, warn} from "../../uncommon-consumables.mjs";
+import {ask, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemUse, roll, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {update} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function itemPreparationKey(w, p) {
     let {item} = p;
@@ -28,17 +27,10 @@ async function itemBenefitsKey(w, p) {
     } else ui.notifications.info("The key opens the lock.");
 }
 
-export {itemBenefitsKey, itemPreparationKey};
-
-export let keyActivities = {beforeTargetCheck: itemPreparationKey, rollFinished: itemBenefitsKey};
-
 registerItemMacros({
     identifier: "mmmUncommonGnashingKey",
     name: "Gnashing Key",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({beforeTargetCheck: itemPreparationKey, rollFinished: itemBenefitsKey})
     }
 });

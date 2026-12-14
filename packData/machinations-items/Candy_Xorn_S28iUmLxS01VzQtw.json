@@ -2,6 +2,26 @@
   "_id": "S28iUmLxS01VzQtw",
   "name": "Candy Xorn",
   "type": "equipment",
+  "effects": [
+    {
+      "_id": "0866899f5179a3d9",
+      "name": "Candy Xorn",
+      "img": "icons/svg/item-bag.svg",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!S28iUmLxS01VzQtw.0866899f5179a3d9"
+    }
+  ],
   "system": {
     "activities": {
       "utilityCandyXorn": {
@@ -124,7 +144,7 @@
     "chris-premades": {
       "info": {
         "identifier": "candyXorn",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {
@@ -136,19 +156,11 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Eat Candy",
-        "seconds": 60,
-        "stock": "2d6+3",
-        "special": "candy",
-        "label": "Orange or yellow eyes",
-        "granted": []
-      }
+      "stockFormula": "2d6+3"
     }
   },
   "img": "icons/svg/item-bag.svg",
   "folder": "2e0abee0c8ba9f3f",
   "sort": 500000,
-  "effects": [],
   "_key": "!items!S28iUmLxS01VzQtw"
 }

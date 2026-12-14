@@ -1,13 +1,13 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {prepareSugarbomb, resolveSugarbomb} from "../shared/sugarbombs.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 registerItemMacros({
     identifier: "mmmUncommonHastySugarbomb",
     name: "Hasty Sugarbomb",
     midi: {
         item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
+            {pass: "preItemRoll", priority: 50, macro: prepareSugarbomb},
+            {pass: "rollFinished", priority: 50, macro: resolveSugarbomb}
         ]
     }
 });

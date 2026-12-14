@@ -794,19 +794,10 @@
         "chris-premades": {
           "info": {
             "identifier": "faithfulSteedLifeBond",
-            "version": "1.0",
+            "version": "1.1",
             "rules": "modern",
             "hasAnimation": true
           },
-          "embeddedMacros": [
-            {
-              "name": "Synchronize the Steed",
-              "type": "combat",
-              "pass": "turnStart",
-              "priority": 50,
-              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Synchronize the Steed\", {trigger});"
-            }
-          ],
           "customConfig": [
             {
               "value": "playAnimation",
@@ -826,6 +817,11 @@
           "config": {
             "playAnimation": true,
             "effectAnimation": "jb2a.healing_generic.03.burst.bluepurple"
+          },
+          "macros": {
+            "combat": [
+              "mmmFaithfulSteedLifeBond"
+            ]
           }
         }
       },
@@ -1068,26 +1064,10 @@
         "chris-premades": {
           "info": {
             "identifier": "faithfulSteedSlam",
-            "version": "1.0",
+            "version": "1.1",
             "rules": "modern",
             "hasAnimation": true
           },
-          "embeddedMacros": [
-            {
-              "name": "Check Otherworldly Slam",
-              "type": "midi-item",
-              "pass": "preItemRoll",
-              "priority": 50,
-              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Check Otherworldly Slam\", {workflow});"
-            },
-            {
-              "name": "Animate Otherworldly Slam",
-              "type": "midi-item",
-              "pass": "rollFinished",
-              "priority": 50,
-              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Animate Otherworldly Slam\", {workflow});"
-            }
-          ],
           "customConfig": [
             {
               "value": "playAnimation",
@@ -1107,6 +1087,13 @@
           "config": {
             "playAnimation": true,
             "effectAnimation": "jb2a.impact.004.blue"
+          },
+          "macros": {
+            "midi": {
+              "item": [
+                "mmmFaithfulSteedSlam"
+              ]
+            }
           }
         }
       },
@@ -1245,26 +1232,10 @@
         "chris-premades": {
           "info": {
             "identifier": "faithfulSteedFeyStep",
-            "version": "1.0",
+            "version": "1.1",
             "rules": "modern",
             "hasAnimation": true
           },
-          "embeddedMacros": [
-            {
-              "name": "Check Fey Step",
-              "type": "midi-item",
-              "pass": "preItemRoll",
-              "priority": 50,
-              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Check Fey Step\", {workflow});"
-            },
-            {
-              "name": "Resolve Fey Step",
-              "type": "midi-item",
-              "pass": "rollFinished",
-              "priority": 50,
-              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Resolve Fey Step\", {workflow});"
-            }
-          ],
           "customConfig": [
             {
               "value": "playAnimation",
@@ -1284,6 +1255,13 @@
           "config": {
             "playAnimation": true,
             "effectAnimation": "jb2a.misty_step.01.blue"
+          },
+          "macros": {
+            "midi": {
+              "item": [
+                "mmmFaithfulSteedFeyStep"
+              ]
+            }
           }
         }
       },
@@ -1395,26 +1373,10 @@
         "chris-premades": {
           "info": {
             "identifier": "faithfulSteedHealingTouch",
-            "version": "1.0",
+            "version": "1.1",
             "rules": "modern",
             "hasAnimation": true
           },
-          "embeddedMacros": [
-            {
-              "name": "Check Healing Touch",
-              "type": "midi-item",
-              "pass": "preItemRoll",
-              "priority": 50,
-              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Check Healing Touch\", {workflow});"
-            },
-            {
-              "name": "Resolve Healing Touch",
-              "type": "midi-item",
-              "pass": "rollFinished",
-              "priority": 50,
-              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Resolve Healing Touch\", {workflow});"
-            }
-          ],
           "customConfig": [
             {
               "value": "playAnimation",
@@ -1434,6 +1396,13 @@
           "config": {
             "playAnimation": true,
             "effectAnimation": "jb2a.healing_generic.03.burst.bluepurple"
+          },
+          "macros": {
+            "midi": {
+              "item": [
+                "mmmFaithfulSteedHealingTouch"
+              ]
+            }
           }
         }
       },
@@ -1544,26 +1513,10 @@
         "chris-premades": {
           "info": {
             "identifier": "faithfulSteedFellGlare",
-            "version": "1.0",
+            "version": "1.1",
             "rules": "modern",
             "hasAnimation": true
           },
-          "embeddedMacros": [
-            {
-              "name": "Check Fell Glare",
-              "type": "midi-item",
-              "pass": "preItemRoll",
-              "priority": 50,
-              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Check Fell Glare\", {workflow});"
-            },
-            {
-              "name": "Resolve Fell Glare",
-              "type": "midi-item",
-              "pass": "rollFinished",
-              "priority": 50,
-              "macro": "let {runFaithfulSteed} = await import(foundry.utils.getRoute(\"modules/motos-meticulous-machinations/scripts/faithful-steed.mjs\"));\nreturn await runFaithfulSteed(\"Resolve Fell Glare\", {workflow});"
-            }
-          ],
           "customConfig": [
             {
               "value": "playAnimation",
@@ -1583,6 +1536,13 @@
           "config": {
             "playAnimation": true,
             "effectAnimation": "jb2a.impact.009.purple"
+          },
+          "macros": {
+            "midi": {
+              "item": [
+                "mmmFaithfulSteedFellGlare"
+              ]
+            }
           }
         }
       },

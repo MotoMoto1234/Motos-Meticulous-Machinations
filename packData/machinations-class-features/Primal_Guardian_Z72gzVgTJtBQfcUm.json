@@ -1,0 +1,363 @@
+{
+  "_id": "Z72gzVgTJtBQfcUm",
+  "name": "Primal Guardian",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "sort": 0,
+  "folder": "mmmPrimalPath001",
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "primalGuardian",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "value": "primalBodyBlock",
+          "label": "Offer Body Block",
+          "type": "checkbox",
+          "default": true,
+          "category": "mechanics"
+        },
+        {
+          "value": "primalHarry",
+          "label": "Offer Harry",
+          "type": "checkbox",
+          "default": true,
+          "category": "mechanics"
+        },
+        {
+          "value": "playAnimation",
+          "label": "Play Summon Animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "spiritVisual",
+          "label": "Summon • Sequencer key, file or URL",
+          "type": "text",
+          "default": "jb2a.swirling_leaves.complete.01.green.0",
+          "category": "animation"
+        },
+        {
+          "value": "spiritOpacity",
+          "label": "Opacity (0–1)",
+          "type": "number",
+          "default": 0.9,
+          "category": "animation"
+        }
+      ],
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmPrimalCompanion"
+          ]
+        },
+        "combat": [
+          "mmmPrimalCompanion"
+        ],
+        "effect": [
+          "mmmPrimalCompanion"
+        ],
+        "item": [
+          "mmmPrimalCompanion"
+        ],
+        "rest": [
+          "mmmPrimalCompanion"
+        ],
+        "death": [
+          "mmmPrimalCompanion"
+        ]
+      },
+      "config": {
+        "primalBodyBlock": true,
+        "primalHarry": true,
+        "playAnimation": true,
+        "spiritVisual": "jb2a.swirling_leaves.complete.01.green.0",
+        "spiritOpacity": 0.9
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "primalSpiritBind": {
+        "_id": "primalSpiritBind",
+        "name": "Bind Permanent Spirit",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "primalSpiritCall": {
+        "_id": "primalSpiritCall",
+        "name": "Summon or Replace after Long Rest",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "primalSpiritHeal": {
+        "_id": "primalSpiritHeal",
+        "name": "Revive Companion (1 Rage)",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "JIT2WvPlOmZzE51L": {
+        "_id": "JIT2WvPlOmZzE51L",
+        "name": "Command Companion",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "primalGiveAttack": {
+        "_id": "primalGiveAttack",
+        "name": "Replace One Attack with Beast’s Strike",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "primalSpiritSync": {
+        "_id": "primalSpiritSync",
+        "name": "Refresh Bond",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "primal-guardian",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "_key": "!items!Z72gzVgTJtBQfcUm"
+}

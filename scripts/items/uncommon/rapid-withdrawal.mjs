@@ -1,37 +1,23 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {actionType, effect, makeFeature, utils, warn} from "../../uncommon-consumables.mjs";
+import {aimInScene, sceneFeet} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemUse, actionType, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {makeFeature, grantedAction} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function extendedBenefitsWithdraw(w, p) {
-    let {item, r} = p,
-        actor = p.target ?? w.actor,
-        mode = r.special;
-    {
-        let [duration, feature, activation] = {
-            dragonBreath: [60, "Exhale Dragon Breath", "special"],
-            silence: [600, "Spit Ink", "bonus"],
-            pumpkin: [60, "Illuminate Creatures in Cone", "special"],
-            glowskin: [28800, "Intensify or Dim Glow", "bonus"],
-            withdraw: [60, "Teleport after Hostile Damage", "reaction"],
-            shifter: [3600, "Take 10 on Charisma Check", "special"]
-        }[mode];
-        let useNative = false;
-        let parent = useNative
-            ? await effect(actor, item, item.name, duration, {flags: {uncommonKind: mode}})
-            : await makeFeature(actor, item, duration, feature, mode, {activity: actionType(activation)});
-    }
+    let activity = {
+        ...actionType("reaction"),
+        useConditionText: "reaction === \"isDamaged\" && !!targetUuid && workflow?.token?.document.disposition * fromUuidSync(targetUuid)?.disposition === -1"
+    };
+    await makeFeature(p.target ?? w.actor, p.item, 60, "Teleport after Hostile Damage", "withdraw", activity, "mmmGrantWithdraw");
 }
 
-export {extendedBenefitsWithdraw};
-
-export async function useWithdrawGrant(w) {
+async function useWithdrawGrant(w) {
     let actor = w.actor;
 
     if (!w.token || MidiQOL.hasUsedReaction(actor)) return warn("Use an available reaction from a placed token.");
-    let point = await utils().crosshairUtils.aimCrosshair({
+    let point = await aimInScene({
         token: w.token,
-        maxRange: 15,
+        maxRange: sceneFeet(w.token.document.parent, 15),
         crosshairsConfig: {label: w.item.name, size: w.token.document.width}
     });
     if (!point?.valid || point.cancelled) return;
@@ -51,15 +37,16 @@ export async function useWithdrawGrant(w) {
     await MidiQOL.setReactionUsed(actor);
 }
 
-export let withdrawActivities = {rollFinished: extendedBenefitsWithdraw};
-
 registerItemMacros({
     identifier: "mmmUncommonRapidWithdrawal",
     name: "Rapid Withdrawal",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({rollFinished: extendedBenefitsWithdraw})
     }
+});
+
+registerItemMacros({
+    identifier: "mmmGrantWithdraw",
+    name: "Teleport after Hostile Damage",
+    midi: {item: [{pass: "preItemRoll", priority: 50, macro: grantedAction(useWithdrawGrant)}]}
 });

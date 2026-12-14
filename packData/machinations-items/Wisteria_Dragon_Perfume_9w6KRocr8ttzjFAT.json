@@ -1,0 +1,250 @@
+{
+  "name": "Wisteria Dragon Perfume",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "9d41fab129b82a8e": {
+        "_id": "9d41fab129b82a8e",
+        "type": "utility",
+        "name": "Throw Perfume",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "value": "60",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature"
+          },
+          "template": {
+            "type": "radius",
+            "size": "20",
+            "units": "ft",
+            "contiguous": false
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "wisteria-dragon-perfume",
+    "source": {
+      "book": "FGFD",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "wisteriaDragonPerfume",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareWisteriaPerfume"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true,
+      "exposure": {
+        "type": "feat",
+        "name": "Wisteria Dragon Perfume · Exposure",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "system": {
+          "activities": {
+            "saveWistDragPerf": {
+              "type": "save",
+              "_id": "saveWistDragPerf",
+              "sort": 0,
+              "activation": {
+                "override": true,
+                "type": "special",
+                "value": 0
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "description": {
+                "value": "",
+                "chat": ""
+              },
+              "duration": {
+                "units": "inst",
+                "override": true,
+                "concentration": false
+              },
+              "effects": [
+                {
+                  "_id": "cd8f970cc34b1343",
+                  "onSave": false
+                }
+              ],
+              "flags": {},
+              "range": {
+                "override": true,
+                "units": "spec"
+              },
+              "target": {
+                "override": true,
+                "affects": {
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "uses": {
+                "spent": null,
+                "recovery": []
+              },
+              "visibility": {
+                "level": {},
+                "requireAttunement": false,
+                "requireIdentification": false,
+                "requireMagic": false
+              },
+              "damage": {
+                "parts": [],
+                "onSave": "half",
+                "critical": {
+                  "allow": false,
+                  "bonus": ""
+                }
+              },
+              "save": {
+                "ability": [
+                  "con"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "19"
+                }
+              },
+              "useConditionText": "",
+              "useConditionReason": "",
+              "effectConditionText": "",
+              "macroData": {
+                "name": "",
+                "command": ""
+              },
+              "ignoreTraits": {
+                "idi": false,
+                "idr": false,
+                "idv": false,
+                "ida": false,
+                "idm": false
+              },
+              "midiProperties": {
+                "automationOnly": true
+              },
+              "isOverTimeFlag": false,
+              "overTimeProperties": {
+                "saveRemoves": true,
+                "rollAs": "target",
+                "preRemoveConditionText": "",
+                "postRemoveConditionText": ""
+              },
+              "otherActivityId": "none",
+              "otherActivityAsParentType": true,
+              "friendlySave": "default",
+              "name": "Breathe the Perfume"
+            }
+          }
+        },
+        "flags": {
+          "motos-meticulous-machinations": {
+            "wisteriaExposure": true
+          }
+        },
+        "effects": [
+          {
+            "_id": "cd8f970cc34b1343",
+            "name": "Wisteria · Unconscious",
+            "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+            "type": "base",
+            "system": {},
+            "changes": [],
+            "transfer": false,
+            "disabled": false,
+            "duration": {
+              "seconds": 60
+            },
+            "statuses": [
+              "unconscious"
+            ],
+            "flags": {
+              "dae": {
+                "specialDuration": [
+                  "isDamaged"
+                ]
+              }
+            },
+            "description": ""
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "_id": "9w6KRocr8ttzjFAT",
+  "effects": [],
+  "_key": "!items!9w6KRocr8ttzjFAT"
+}

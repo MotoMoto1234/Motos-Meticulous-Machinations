@@ -133,7 +133,7 @@
     "chris-premades": {
       "info": {
         "identifier": "goadingBolts",
-        "version": "1.2",
+        "version": "1.3",
         "rules": "modern"
       },
       "activityIdentifiers": {
@@ -143,16 +143,8 @@
     "motos-meticulous-machinations": {
       "uncommonAmmo": "goad"
     },
-    "dae": {
-      "macro": {
-        "name": "Goading Bolts",
-        "type": "script",
-        "scope": "global",
-        "command": "return await game.modules.get(\"motos-meticulous-machinations\").api.ammunition.selected(workflow, macroItem, midiData.macroPass);"
-      }
-    },
     "midi-qol": {
-      "onUseMacroName": "[preDamageApplication]ItemMacro,[postRollFinished]ItemMacro"
+      "onUseMacroName": "[preDamageApplication]function.CONFIG.MachinationsAmmunition.selected,[postRollFinished]function.CONFIG.MachinationsAmmunition.selected"
     }
   },
   "img": "icons/svg/item-bag.svg",

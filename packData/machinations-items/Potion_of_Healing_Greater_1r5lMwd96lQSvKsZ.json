@@ -152,7 +152,7 @@
     "chris-premades": {
       "info": {
         "identifier": "potionOfHealingGreater",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -163,20 +163,7 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "drink": true,
-        "seconds": 0,
-        "selfAction": "action",
-        "primary": {
-          "formula": "4d4+4",
-          "type": "healing"
-        },
-        "feedId": "rHuNsZuLKrgC81rq",
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",

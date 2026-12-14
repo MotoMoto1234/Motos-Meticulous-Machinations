@@ -1,7 +1,9 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {applyPreparedEffect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {checkStock} from "../../lib/utilities/stock.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {chat, dice} from "../shared/consumable-activity.mjs";
+import {chat, dice} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function applyTea(w, p) {
     let n = await dice(w, "1d8");
@@ -31,15 +33,23 @@ let teaResults = [
 
 export {applyTea};
 
-export let teaActivities = {rollFinished: applyTea};
+async function prepareUse(context) {
+    if (await checkStock(context)) return true;
+    return stageItemUse(context);
+}
+
+async function finishUse({workflow}) {
+    let use = takeItemUse(workflow);
+    if (!use) return;
+    await applyTea(workflow, use);
+    await applyPreparedEffect(workflow, use);
+}
 
 registerItemMacros({
     identifier: "mmmCommonOrosteadIcedTea",
-    name: "Orostead Iced Tea",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    name: "Orostead Iced Tea (Common)",
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareUse},
+        {pass: "rollFinished", priority: 50, macro: finishUse}
+    ]}
 });

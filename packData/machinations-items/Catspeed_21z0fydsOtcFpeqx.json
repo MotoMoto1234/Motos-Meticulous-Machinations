@@ -2,6 +2,26 @@
   "_id": "21z0fydsOtcFpeqx",
   "name": "Catspeed",
   "type": "consumable",
+  "effects": [
+    {
+      "_id": "c0fa14150aaeba7f",
+      "name": "Catspeed · Extra Attacks",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 86400
+      },
+      "changes": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!21z0fydsOtcFpeqx.c0fa14150aaeba7f"
+    }
+  ],
   "system": {
     "activities": {
       "utilityCatspeedI": {
@@ -136,7 +156,7 @@
     "chris-premades": {
       "info": {
         "identifier": "catspeed",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -148,16 +168,15 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "drink": true,
-        "seconds": 86400,
-        "feedId": "5aa10d327db5e34c",
-        "granted": [
-          {
-            "activity": {
+      "attacks": {
+        "type": "feat",
+        "name": "Catspeed · Extra Attacks",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "system": {
+          "activities": {
+            "f8106460f4f9b87e": {
               "_id": "f8106460f4f9b87e",
-              "name": "Take Two Extra Attacks",
+              "name": "Use Catspeed during the Attack action",
               "type": "utility",
               "activation": {
                 "type": "special",
@@ -184,19 +203,25 @@
                 "targets": []
               },
               "effects": []
-            },
-            "rule": {
-              "name": "Take Two Extra Attacks",
-              "end": true
             }
           }
-        ]
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmCatspeedAttacks"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 10150000,
-  "effects": [],
   "_key": "!items!21z0fydsOtcFpeqx"
 }

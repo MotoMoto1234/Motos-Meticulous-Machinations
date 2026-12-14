@@ -1,4 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {sceneFeet} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function onReviewBeadExplosionTargets({workflow}) {
     let {dialogUtils, socketUtils, workflowUtils} = chrisPremades.utils;
@@ -113,7 +114,7 @@ async function onResolveTransparentForceSphere({workflow}) {
     let sourceTemplate = workflow.template;
     let expiresAt = game.time.worldTime + 60;
     let [template] = await genericUtils.createEmbeddedDocuments(sourceTemplate.parent, "MeasuredTemplate", [{
-        t: "circle", x: sourceTemplate.x, y: sourceTemplate.y, distance: 10, direction: 0,
+        t: "circle", x: sourceTemplate.x, y: sourceTemplate.y, distance: sceneFeet(sourceTemplate.parent, 10), direction: 0,
         borderColor: "#c4bfd6", fillColor: "#79728b", user: game.user.id,
         flags: {levels: foundry.utils.deepClone(sourceTemplate.flags.levels ?? {}), "chris-premades": {
             template: {name: "Bead of Force — Transparent Sphere"},

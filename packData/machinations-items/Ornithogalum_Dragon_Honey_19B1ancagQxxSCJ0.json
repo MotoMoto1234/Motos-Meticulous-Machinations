@@ -1,0 +1,216 @@
+{
+  "_id": "19B1ancagQxxSCJ0",
+  "name": "Ornithogalum Dragon Honey",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "0fdb8eecc6024b72",
+      "name": "Ornithogalum Dragon Honey · Delayed Save",
+      "img": "icons/consumables/food/honey-beehive-brown.webp",
+      "type": "base",
+      "system": {},
+      "changes": [],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "statuses": [],
+      "flags": {
+        "chris-premades": {
+          "macros": {
+            "effect": [
+              "mmmRareOrnithogalumHoneyAfterHour"
+            ]
+          }
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!19B1ancagQxxSCJ0.0fdb8eecc6024b72"
+    }
+  ],
+  "system": {
+    "activities": {
+      "saveOrniDragHone": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "self",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "hour",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "saveOrniDragHone",
+        "type": "utility",
+        "name": "Eat Yourself",
+        "effects": [
+          {
+            "_id": "0fdb8eecc6024b72"
+          }
+        ]
+      },
+      "0ad6af39efc7ccd1": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "hour",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "0ad6af39efc7ccd1",
+        "type": "utility",
+        "name": "Feed To Other",
+        "effects": [
+          {
+            "_id": "0fdb8eecc6024b72"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "ornithogalum-dragon-honey",
+    "source": {
+      "book": "FGFD",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "ornithogalumDragonHoney",
+        "version": "1.0",
+        "rules": "modern"
+      }
+    }
+  },
+  "img": "icons/consumables/food/honey-beehive-brown.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!19B1ancagQxxSCJ0"
+}

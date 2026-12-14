@@ -36,7 +36,7 @@
         "effects": [],
         "spell": {
           "uuid": "Compendium.dnd5e.spells24.Item.phbsplRemoveCurs",
-          "spellbook": false,
+          "spellbook": true,
           "properties": [
             "vocal",
             "somatic",
@@ -97,7 +97,7 @@
     "chris-premades": {
       "info": {
         "identifier": "enchantedFeather",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "modern"
       }
     },

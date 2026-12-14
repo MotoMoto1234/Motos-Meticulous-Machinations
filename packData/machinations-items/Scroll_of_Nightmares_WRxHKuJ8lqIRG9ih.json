@@ -1,0 +1,182 @@
+{
+  "_id": "WRxHKuJ8lqIRG9ih",
+  "name": "Scroll of Nightmares",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "eb9a64c1b0e434a6",
+      "name": "Scroll of Nightmares",
+      "img": "icons/sundries/scrolls/scroll-bound-skull-blue.webp",
+      "type": "base",
+      "system": {},
+      "changes": [],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "statuses": [
+        "frightened"
+      ],
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "isDamaged"
+          ]
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!WRxHKuJ8lqIRG9ih.eb9a64c1b0e434a6"
+    }
+  ],
+  "system": {
+    "activities": {
+      "saveScroOfNighII": {
+        "type": "save",
+        "_id": "saveScroOfNighII",
+        "damage": {
+          "parts": [
+            {
+              "number": 5,
+              "denomination": 10,
+              "bonus": "",
+              "types": [
+                "psychic"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ],
+          "onSave": "half",
+          "critical": {
+            "allow": false,
+            "bonus": ""
+          }
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "15"
+          }
+        },
+        "activation": {
+          "override": true,
+          "type": "action",
+          "value": 1
+        },
+        "range": {
+          "override": true,
+          "value": 60,
+          "units": "ft"
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "effects": [
+          {
+            "_id": "eb9a64c1b0e434a6",
+            "onSave": false
+          }
+        ],
+        "name": "Read Scroll of Nightmares",
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "10",
+            "choice": true,
+            "special": "Visible, sentient targets chosen by the reader and GM"
+          }
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "scroll-of-nightmares",
+    "source": {
+      "book": "GSB2",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "scroll",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "scrollOfNightmares",
+        "version": "1.1",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true
+    }
+  },
+  "img": "icons/sundries/scrolls/scroll-bound-skull-blue.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "_key": "!items!WRxHKuJ8lqIRG9ih"
+}

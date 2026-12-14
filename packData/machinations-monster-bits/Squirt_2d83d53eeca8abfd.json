@@ -223,19 +223,17 @@
       "info": {
         "identifier": "waterElementalSquirt",
         "rules": "modern",
-        "version": "1.0"
+        "version": "1.1"
       },
-      "embeddedMacros": [
-        {
-          "name": "Sap and Critical Blindness",
-          "type": "midi-item",
-          "pass": "rollFinished",
-          "priority": 50,
-          "macro": "await game.modules.get(\"motos-meticulous-machinations\").api.waterMonsters.resolveAttack(workflow, \"squirt\");"
-        }
-      ],
       "activityIdentifiers": {
         "attack": "tEspJue5ICP3BE3c"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmSquirt"
+          ]
+        }
       }
     }
   },

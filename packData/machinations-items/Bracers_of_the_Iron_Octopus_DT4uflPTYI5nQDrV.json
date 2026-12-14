@@ -1,0 +1,201 @@
+{
+  "_id": "DT4uflPTYI5nQDrV",
+  "name": "Bracers of the Iron Octopus",
+  "type": "equipment",
+  "effects": [
+    {
+      "_id": "4a3faaf7ddc1b79e",
+      "name": "Resist or Escape a Grapple",
+      "img": "icons/equipment/wrist/bracelet-embossed-steel.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmIronOctopus.check.all",
+          "mode": 5,
+          "value": "5",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmIronOctopus.skill.all",
+          "mode": 5,
+          "value": "5",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmIronOctopus.save.all",
+          "mode": 5,
+          "value": "5",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmIronOctopus.label",
+          "mode": 5,
+          "value": "Resist or escape a grapple",
+          "priority": 20
+        }
+      ],
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "statuses": [],
+      "flags": {},
+      "description": "",
+      "_key": "!items.effects!DT4uflPTYI5nQDrV.4a3faaf7ddc1b79e"
+    }
+  ],
+  "system": {
+    "activities": {
+      "utilityBraceOTIO": {
+        "_id": "utilityBraceOTIO",
+        "type": "utility",
+        "name": "Return Octopus to Bracers",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        }
+      },
+      "ac82ae7d5344baac": {
+        "_id": "ac82ae7d5344baac",
+        "name": "Giant Octopus",
+        "type": "summon",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "space"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "10",
+          "override": true
+        },
+        "duration": {
+          "units": "spec",
+          "value": "",
+          "override": true,
+          "concentration": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "effects": [],
+        "profiles": [],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "match": {
+          "disposition": false
+        },
+        "sort": 1000,
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "bonuses": {
+          "ac": "2"
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bracers-of-the-iron-octopus",
+    "source": {
+      "book": "GSB2",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "required",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "bracersOfTheIronOctopus",
+        "version": "1.0",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareIronOctopus"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true,
+      "ironOctopus": true
+    }
+  },
+  "img": "icons/equipment/wrist/bracelet-embossed-steel.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!DT4uflPTYI5nQDrV"
+}

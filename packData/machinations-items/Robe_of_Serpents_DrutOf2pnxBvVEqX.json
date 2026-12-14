@@ -198,7 +198,7 @@
     "chris-premades": {
       "info": {
         "identifier": "robeOfSerpents",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {
@@ -210,19 +210,16 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Detach Serpent",
-        "action": "bonus",
+      "companion": {
         "summon": "monsters.ZW39DE2zI3TXVYC9",
-        "stock": "1d4+3",
         "range": 5,
         "seconds": 3600,
         "dismiss": true,
         "multiple": true,
         "serpent": true,
-        "retainSummon": true,
-        "granted": []
-      }
+        "retainSummon": true
+      },
+      "stockFormula": "1d4+3"
     }
   },
   "img": "icons/equipment/back/mantle-collared-green.webp",

@@ -1,7 +1,9 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {buttons, promptSession} from "../../prompts.mjs";
-import {dice, grant, mark, remove, update, warn} from "../shared/consumable-activity.mjs";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {dice, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {mark, remove, update} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {attachGrantedItem, checkGrantedAction, endGrantedAction} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
 
 let mod = "motos-meticulous-machinations";
 let cpr = "chris-premades";
@@ -66,7 +68,7 @@ async function finish(workflow) {
     }, {animate: false});
     if (!parent) return;
     try {
-        await grant(actor, item, parent, settings.granted);
+        await attachGrantedItem(actor, foundry.utils.deepClone(item.flags[mod].grantedAction), parent);
         if (flags[mod].vanityArt) await update(token, {"texture.src": tokenArt});
     } catch (error) {
         await remove(parent);
@@ -150,4 +152,13 @@ registerItemMacros({
             macro: onRestoreDisguiseArtwork
         }
     ]
+});
+
+registerItemMacros({
+    identifier: "mmmVanityDismiss",
+    name: "Magnificent Pocket Vanity",
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: checkGrantedAction},
+        {pass: "rollFinished", priority: 50, macro: endGrantedAction}
+    ]}
 });

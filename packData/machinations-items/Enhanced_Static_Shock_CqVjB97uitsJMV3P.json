@@ -136,7 +136,7 @@
     "chris-premades": {
       "info": {
         "identifier": "enhancedStaticShock",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -148,14 +148,13 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "drink": true,
-        "seconds": 86400,
-        "feedId": "6ed93f5ebf88c25b",
-        "granted": [
-          {
-            "activity": {
+      "grantedAction": {
+        "name": "Discharge on Contact",
+        "type": "feat",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "system": {
+          "activities": {
+            "848686e9e97be121": {
               "_id": "848686e9e97be121",
               "name": "Discharge on Contact",
               "type": "damage",
@@ -173,8 +172,7 @@
                 }
               },
               "range": {
-                "value": 5,
-                "units": "ft",
+                "units": "spec",
                 "override": true
               },
               "duration": {
@@ -200,23 +198,48 @@
                 ],
                 "includeBase": false,
                 "onSave": "none"
-              }
-            },
-            "rule": {
-              "name": "Discharge on Contact",
-              "formula": "3d10",
-              "type": "lightning",
-              "action": "reaction",
-              "end": true
+              },
+              "useConditionText": "typeof reaction === \"undefined\" || (reaction === \"isHit\" && workflow.activity.actionType === \"mwak\" && workflow.item.type === \"weapon\" && (workflow.item.system.properties.has(\"sil\") || workflow.item.system.properties.has(\"ada\") || [\"dagger\",\"longsword\",\"shortsword\",\"greatsword\",\"rapier\",\"scimitar\",\"battleaxe\",\"greataxe\",\"handaxe\",\"warhammer\",\"warpick\",\"morningstar\",\"flail\",\"sickle\",\"glaive\",\"halberd\",\"trident\"].includes(workflow.item.system.identifier)))"
             }
           }
-        ]
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmEnhancedContactDischarge"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 1500000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "50280c44316189bf",
+      "name": "Enhanced Static Shock",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 86400
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!CqVjB97uitsJMV3P.50280c44316189bf"
+    }
+  ],
   "_key": "!items!CqVjB97uitsJMV3P"
 }

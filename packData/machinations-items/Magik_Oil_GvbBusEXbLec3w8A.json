@@ -93,7 +93,7 @@
     "chris-premades": {
       "info": {
         "identifier": "magikOil",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -104,14 +104,7 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Socket on Equipment",
-        "seconds": 0,
-        "special": "socket",
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/svg/item-bag.svg",
   "folder": "2e0abee0c8ba9f3f",

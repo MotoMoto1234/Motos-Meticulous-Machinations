@@ -1,7 +1,12 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
+import {owned} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {linkedSummons, openSummon} from "../../lib/utilities/token.mjs?mmm=2fbf96c57a942fd1079a";
+import {bindMonsterProfile} from "../../lib/utilities/compendium.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {chat, mod, state, warn} from "../shared/consumable-activity.mjs";
+import {chat, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function plantShrub(w, item) {
     if (w.activity.name === "Plant Shrub") {
@@ -16,13 +21,22 @@ async function plantShrub(w, item) {
 
 export {plantShrub};
 
+async function prepareSummon({workflow}) {
+    let item = owned(workflow);
+    if (!item || workflow.aborted) return true;
+    if (workflow.activity.name === "Open Summon") return openSummon(workflow, item);
+    if (await plantShrub(workflow, item)) return true;
+    if (!workflow.activity.canSummon || item.system.uses.spent >= Number(item.system.uses.max)) return warn("The summon needs an available use and permission to place its token.");
+    if (item.flags["motos-meticulous-machinations"]?.placedSummon || linkedSummons(item).length) return warn("The creature is already deployed.");
+    if (!await bindMonsterProfile(item, workflow.activity, "Awakened Shrub", "Compendium.dnd5e.actors24.Actor.mmAwakenedShrub0")) return true;
+}
+
 registerItemMacros({
     identifier: "mmmCommonPotOfAwakening",
     name: "Pot of Awakening",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareSummon}
+    ]}
 });
+
+registerMedkitRule("potOfAwakening", ["plantedAt"]);

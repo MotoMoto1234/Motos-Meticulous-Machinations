@@ -1,4 +1,5 @@
-﻿import {buttons, promptSession} from "../../../prompts.mjs";
+import {registerItemMacros} from "../../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+﻿import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
 
 let mod = "motos-meticulous-machinations";
 let state = item => item?.flags?.[mod]?.unbreakableRecovery;
@@ -133,7 +134,8 @@ Hooks.once("socketlib.ready", () => {
     socket = socketlib.registerModule(mod);
     socket.register("mmmRetrieveAmmunition", function(...args) {return enqueue(this.socketdata?.userId,...args);});
 });
-Hooks.once("ready", () => {
-    let module = game.modules.get(mod);
-    module.api = {...module.api, unbreakableAmmunition:{retrieve}};
+registerItemMacros({
+    identifier: "mmmUnbreakableAmmunition", name: "Unbreakable Ammunition",
+    midi: {item: [{pass: "rollFinished", activities: ["retrieveAmmunition"], priority: 50,
+        macro: ({workflow}) => retrieve(workflow)}]}
 });

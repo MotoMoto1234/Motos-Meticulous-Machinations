@@ -37,7 +37,7 @@
     "chris-premades": {
       "info": {
         "identifier": "guardianCoil",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "legacy",
         "hasAnimation": true
       },
@@ -61,22 +61,13 @@
         "playAnimation": true,
         "coilAnimation": "jb2a.energy_strands.range.standard.blue.04"
       },
-      "embeddedMacros": [
-        {
-          "name": "Guardian Coil: Offer for an ally",
-          "type": "midi-actor",
-          "pass": "sceneApplyDamage",
-          "priority": 230,
-          "macro": "const coil = game.modules.get(\"motos-meticulous-machinations\")?.api?.guardianCoil;\nawait coil?.offer({trigger, workflow, ditem});"
-        },
-        {
-          "name": "Guardian Coil: Offer for self",
-          "type": "midi-actor",
-          "pass": "targetApplyDamage",
-          "priority": 230,
-          "macro": "const coil = game.modules.get(\"motos-meticulous-machinations\")?.api?.guardianCoil;\nawait coil?.offer({trigger, workflow, ditem});"
+      "macros": {
+        "midi": {
+          "actor": [
+            "guardianCoil"
+          ]
         }
-      ]
+      }
     }
   },
   "img": "icons/commodities/biological/tentacle-yellow.webp",

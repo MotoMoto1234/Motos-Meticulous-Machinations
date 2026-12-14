@@ -126,14 +126,19 @@
     "chris-premades": {
       "info": {
         "identifier": "mosshideTrollBelt",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy",
         "hasAnimation": false
       },
       "macros": {
         "combat": [
           "mmmRareMosshideTrollBelt"
-        ]
+        ],
+        "midi": {
+          "actor": [
+            "mmmRareMosshideTrollBelt"
+          ]
+        }
       }
     }
   },

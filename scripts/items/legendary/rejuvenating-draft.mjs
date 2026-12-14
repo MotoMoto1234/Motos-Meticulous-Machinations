@@ -1,23 +1,13 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-import {restoreSpentHitDice as restoreSpentHitDiceHandler, validateRejuvenatingDraftRecipient as validateRejuvenatingDraftRecipientHandler} from "../uncommon/shared/rejuvenating-draft.mjs";
-
-async function onValidateRejuvenatingDraftRecipient({workflow}) {
-    return await validateRejuvenatingDraftRecipientHandler(workflow);
-}
-
-async function onRestoreSpentHitDice({workflow}) {
-    let {genericUtils} = chrisPremades.utils;
-    let {DialogApp} = chrisPremades;
-    return await restoreSpentHitDiceHandler(workflow, genericUtils, DialogApp);
-}
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {restoreSpentHitDice, validateRejuvenatingDraftRecipient} from "../shared/rejuvenating-draft.mjs?mmm=2fbf96c57a942fd1079a";
 
 registerItemMacros({
     identifier: "mmmLegendaryRejuvenatingDraft",
     name: "Rejuvenating Draft",
     midi: {
         item: [
-            {pass: "preItemRoll", priority: 0, macro: onValidateRejuvenatingDraftRecipient},
-            {pass: "rollFinished", priority: 50, macro: onRestoreSpentHitDice}
+            {pass: "preItemRoll", priority: 0, macro: validateRejuvenatingDraftRecipient},
+            {pass: "rollFinished", priority: 50, macro: restoreSpentHitDice}
         ]
     }
 });

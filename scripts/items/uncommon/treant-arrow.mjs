@@ -1,14 +1,16 @@
-import {applyRiderTemplate, choose, granted, remove} from "../../uncommon-consumables.mjs";
+import {choose} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {applyRiderTemplate} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {remove} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function applyTreantHit(w, ammo, t, actor) {
     let activity = ammo.system.activities.get(ammo.flags["chris-premades"].activityIdentifiers.ammunitionRider);
     let e = await applyRiderTemplate(actor, ammo, activity);
-    if (e) await granted(actor, ammo, e, "Escape Treant Vines", "treant");
+    if (e) await grantAction(actor, ammo, e, "Escape Treant Vines", {}, "mmmGrantTreant");
 }
 
-export {applyTreantHit};
-
-export async function useTreantGrant(w, parent) {
+async function useTreantGrant(w, parent) {
     let actor = w.actor;
 
     let result;
@@ -24,3 +26,9 @@ export async function useTreantGrant(w, parent) {
 }
 
 export let treantAmmunition = {creature: true, damage: true, postRollFinished: applyTreantHit};
+
+registerItemMacros({
+    identifier: "mmmGrantTreant",
+    name: "Escape Treant Vines",
+    midi: {item: [{pass: "preItemRoll", priority: 50, macro: grantedAction(useTreantGrant)}]}
+});

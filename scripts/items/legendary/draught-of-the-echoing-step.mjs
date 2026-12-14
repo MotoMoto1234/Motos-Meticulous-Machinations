@@ -1,7 +1,8 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-import {buttons, promptSession} from "../../prompts.mjs";
+import {withinFeet, sceneFeet, lengthUnit, feetLabel} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
 
-let mod = "motos-meticulous-machinations";
 let grantUuid = "Compendium." + mod + ".machinations-granted-items.Item.MMMEchoingStep01";
 let pending = new Map();
 let socket;
@@ -24,7 +25,7 @@ function choices(effect, token, nearby) {
     return echoes(effect).filter(echo => {
         if (echo.parent !== token.document.parent || !echo.object) return false;
         let distance = MidiQOL.getDistance(token, echo.object);
-        return distance >= 0 && (nearby ? distance <= 5 : distance > 5 && MidiQOL.canSee(token, echo.object));
+        return Number.isFinite(distance) && (nearby ? withinFeet(distance, 5) : distance > sceneFeet(token.document.parent, 5) && MidiQOL.canSee(token, echo.object));
     });
 }
 
@@ -32,7 +33,7 @@ async function prepare({workflow}) {
     let feed = workflow.activity.id === "EchoStepFeed0000";
     let target = feed ? workflow.targets.first() : workflow.token;
     let distance = feed && target && workflow.token ? chrisPremades.utils.tokenUtils.getDistance(workflow.token, target, {wallsBlock: true}) : 0;
-    if (!game.users.activeGM || !target?.actor || (feed && (workflow.targets.size !== 1 || target.actor === workflow.actor || distance < 0 || distance > 5)) || !(await fromUuid(grantUuid))) {
+    if (!game.users.activeGM || !target?.actor || (feed && (workflow.targets.size !== 1 || target.actor === workflow.actor || !withinFeet(distance, 5))) || !(await fromUuid(grantUuid))) {
         ui.notifications.warn("Echoing Step needs an active GM, its Granted Items template, and a recipient on the scene within reach.");
         return true;
     }
@@ -79,10 +80,16 @@ async function end({trigger}) {
     });
 }
 
-export async function expireEchoes(scene, time) {
-    let ids = scene.tokens.filter(t => t.flags[mod]?.echoExpires > 0 && t.flags[mod].echoExpires <= time).map(t => t.id);
-    if (ids.length) await scene.deleteEmbeddedDocuments("Token", ids);
-}
+Hooks.on("updateWorldTime", async time => {
+    if (!game.users.activeGM?.isSelf) return;
+    for (let scene of game.scenes) {
+        let ids = scene.tokens.filter(token => {
+            let expires = token.flags[mod]?.echoExpires;
+            return expires > 0 && expires <= time;
+        }).map(token => token.id);
+        if (ids.length) await scene.deleteEmbeddedDocuments("Token", ids);
+    }
+});
 
 function roundKey(token) {
     let combat = game.combats.find(c => c.started && c.combatants.some(entry => entry.token?.uuid === token.uuid));
@@ -130,7 +137,7 @@ async function resolveEcho(sender, operation, uuid, bearer, attacker, offer) {
         if (!far.length || !valid()) return false;
         let choice = await buttons(promptSession(token.actor, valid), "Echoing Step",
             free ? "An attack hits you. Step to an echo for free and deal 3d8 force to the attacker?" : "Spend your reaction to Step and deal 3d8 force to the attacker?",
-            [...far.map((echo, index) => ["Echo " + (index + 1) + " at " + offer.echoes.find(e => e.uuid === echo.uuid)?.distance + " ft", echo.uuid]), ["Take the hit", "decline"]]);
+            [...far.map((echo, index) => ["Echo " + (index + 1) + " at " + offer.echoes.find(e => e.uuid === echo.uuid)?.distance + " " + lengthUnit(token.parent.grid.units), echo.uuid]), ["Take the hit", "decline"]]);
         let echo = offeredEchoes(effect, token, false, offer).find(e => e.uuid === choice);
         if (!echo || !valid()) return false;
         let moved = await token.move({x: echo.x, y: echo.y, elevation: echo.elevation, action: "displace", forced: true},
@@ -203,7 +210,7 @@ async function destroyDecoy({trigger, workflow}) {
 
 function guardBurst({workflow}) {
     if (workflow.workflowOptions?.mmmEchoBurst) return;
-    ui.notifications.info("When an attack hits you, Echoing Step offers any visible echo more than 5 feet away.");
+    ui.notifications.info(`When an attack hits you, Echoing Step offers any visible echo more than ${feetLabel(5)} away.`);
     return true;
 }
 

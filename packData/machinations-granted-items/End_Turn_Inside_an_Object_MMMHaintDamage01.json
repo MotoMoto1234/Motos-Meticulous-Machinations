@@ -1,0 +1,81 @@
+{
+  "_id": "MMMHaintDamage01",
+  "name": "End Turn Inside an Object",
+  "type": "feat",
+  "folder": null,
+  "img": "icons/creatures/magical/spirit-undead-ghost-blue.webp",
+  "effects": [],
+  "system": {
+    "type": {
+      "value": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "activities": {
+      "haintForceRoll01": {
+        "_id": "haintForceRoll01",
+        "name": "Take 1d10 Force Damage",
+        "type": "damage",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 10,
+              "types": [
+                "force"
+              ]
+            }
+          ]
+        },
+        "effects": []
+      }
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "haintHoochForceDamage",
+        "rules": "modern",
+        "version": "1.0"
+      },
+      "macros": {
+        "item": [
+          "mmmHaintHoochGrant"
+        ]
+      }
+    }
+  },
+  "_key": "!items!MMMHaintDamage01"
+}

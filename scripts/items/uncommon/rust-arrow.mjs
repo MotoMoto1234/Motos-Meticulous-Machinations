@@ -1,4 +1,6 @@
-import {mod, selectDocument, state, update} from "../../uncommon-consumables.mjs";
+import {selectDocument} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, update} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function applyRustHit(w, ammo, t, actor) {
     let candidates = actor.items.filter(
@@ -25,7 +27,5 @@ async function applyRustHit(w, ammo, t, actor) {
     )
         ui.notifications.warn(gear.name + " has been destroyed by corrosion. Remove it from the sheet.");
 }
-
-export {applyRustHit};
 
 export let rustAmmunition = {ranged: true, postRollFinished: applyRustHit};

@@ -1,0 +1,244 @@
+{
+  "_id": "Diz1HnwkrfYKKbt4",
+  "name": "Bowark's Bombastic Beer",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "0e1a154f87743909",
+      "name": "Bowark's Bombastic Beer",
+      "img": "icons/consumables/drinks/alcohol-beer-mug-yellow.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmBowarksBeer.check.all",
+          "mode": 5,
+          "value": "reroll",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmBowarksBeer.skill.all",
+          "mode": 5,
+          "value": "reroll",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmBowarksBeer.attack.all",
+          "mode": 5,
+          "value": "reroll",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmBowarksBeer.save.all",
+          "mode": 5,
+          "value": "reroll",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmBowarksBeer.label",
+          "mode": 5,
+          "value": "Bowark's Bombastic Beer",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmBowarksBeer.count",
+          "mode": 5,
+          "value": "7",
+          "priority": 20
+        }
+      ],
+      "transfer": false,
+      "disabled": false,
+      "duration": {},
+      "statuses": [],
+      "flags": {},
+      "description": "",
+      "_key": "!items.effects!Diz1HnwkrfYKKbt4.0e1a154f87743909"
+    }
+  ],
+  "system": {
+    "activities": {
+      "utilityBowBomBee": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "self",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "perm",
+          "concentration": false
+        },
+        "_id": "utilityBowBomBee",
+        "type": "utility",
+        "name": "Drink Yourself",
+        "effects": [
+          {
+            "_id": "0e1a154f87743909"
+          }
+        ]
+      },
+      "8f4b637e8e6e11e1": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "perm",
+          "concentration": false
+        },
+        "_id": "8f4b637e8e6e11e1",
+        "type": "utility",
+        "name": "Feed To Other",
+        "effects": [
+          {
+            "_id": "0e1a154f87743909"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bowarks-bombastic-beer",
+    "source": {
+      "book": "OTTG",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "bowarksBombasticBeer",
+        "version": "1.1",
+        "rules": "modern"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true
+    }
+  },
+  "img": "icons/consumables/drinks/alcohol-beer-mug-yellow.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!Diz1HnwkrfYKKbt4"
+}

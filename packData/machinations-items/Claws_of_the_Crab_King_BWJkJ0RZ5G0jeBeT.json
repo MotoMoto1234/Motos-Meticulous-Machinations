@@ -2,6 +2,69 @@
   "_id": "BWJkJ0RZ5G0jeBeT",
   "name": "Claws of the Crab King",
   "type": "consumable",
+  "effects": [
+    {
+      "_id": "8bca11198bbfbae4",
+      "name": "Crab Claws · Cannot wield weapons or shields, perform somatic components, or use manual precision",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmCrabGrapple.label",
+          "value": "Grapple with crab claws · Advantage",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmCrabGrapple.skill.ath",
+          "value": "function.CONFIG.MMMCrabClaws.grapple",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmCrabGrapple.count",
+          "value": "every",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmCrabStrike.label",
+          "value": "Claw strike against an object or structure · Double damage",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmCrabStrike.damage.mwak",
+          "value": "function.CONFIG.MMMCrabClaws.doubleStrike",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmCrabStrike.activation",
+          "value": "CONFIG.MMMCrabClaws?.structureStrike(workflow) ?? false",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmCrabStrike.count",
+          "value": "every",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!BWJkJ0RZ5G0jeBeT.8bca11198bbfbae4"
+    }
+  ],
   "system": {
     "activities": {
       "utilityClawsOTCK": {
@@ -39,7 +102,11 @@
             }
           ]
         },
-        "effects": []
+        "effects": [
+          {
+            "_id": "8bca11198bbfbae4"
+          }
+        ]
       },
       "6e4c6b2516317959": {
         "_id": "6e4c6b2516317959",
@@ -78,7 +145,11 @@
             }
           ]
         },
-        "effects": []
+        "effects": [
+          {
+            "_id": "8bca11198bbfbae4"
+          }
+        ]
       }
     },
     "uses": {
@@ -136,7 +207,7 @@
     "chris-premades": {
       "info": {
         "identifier": "clawsOfTheCrabKing",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -147,111 +218,10 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "seconds": 60,
-        "drink": true,
-        "label": "Crab claws · no fine manipulation, weapons, shields or somatic components",
-        "feedId": "6e4c6b2516317959",
-        "granted": [
-          {
-            "activity": {
-              "_id": "901f5cbb33e958ee",
-              "name": "Grapple with Claws",
-              "type": "utility",
-              "activation": {
-                "type": "special",
-                "value": 1,
-                "override": true
-              },
-              "target": {
-                "override": true,
-                "prompt": false,
-                "affects": {
-                  "type": "self"
-                }
-              },
-              "range": {
-                "units": "self",
-                "override": true
-              },
-              "duration": {
-                "units": "inst",
-                "override": true
-              },
-              "consumption": {
-                "spellSlot": false,
-                "targets": []
-              },
-              "effects": []
-            },
-            "rule": {
-              "name": "Grapple with Claws",
-              "skill": "ath"
-            }
-          },
-          {
-            "activity": {
-              "_id": "20224c167b069eb0",
-              "name": "Claw Strike against Structure",
-              "type": "damage",
-              "activation": {
-                "type": "action",
-                "value": 1,
-                "override": true
-              },
-              "target": {
-                "override": true,
-                "prompt": true,
-                "affects": {
-                  "type": "creature",
-                  "count": "1"
-                }
-              },
-              "range": {
-                "value": 5,
-                "units": "ft",
-                "override": true
-              },
-              "duration": {
-                "units": "inst",
-                "override": true
-              },
-              "consumption": {
-                "spellSlot": false,
-                "targets": []
-              },
-              "effects": [],
-              "damage": {
-                "parts": [
-                  {
-                    "custom": {
-                      "enabled": true,
-                      "formula": "2 * (1 + @abilities.str.mod)"
-                    },
-                    "types": [
-                      "bludgeoning"
-                    ]
-                  }
-                ],
-                "includeBase": false,
-                "onSave": "none"
-              }
-            },
-            "rule": {
-              "name": "Claw Strike against Structure",
-              "formula": "2 * (1 + @abilities.str.mod)",
-              "type": "bludgeoning"
-            }
-          }
-        ]
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 15500000,
-  "effects": [],
   "_key": "!items!BWJkJ0RZ5G0jeBeT"
 }

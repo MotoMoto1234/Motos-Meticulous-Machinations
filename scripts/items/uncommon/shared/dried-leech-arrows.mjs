@@ -1,7 +1,11 @@
-import {active, embedded, granted, mod, remove, roll, state, update, utils} from "../../../uncommon-consumables.mjs";
+import {roll} from "../../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {applyTrackedDamage} from "../../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, active, update, remove} from "../../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {grantAction, grantedAction, moduleId as mod} from "../../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function applyLeechHit(w, ammo, t, actor) {
-    let e = await utils().effectUtils.createEffect(
+    let e = await chrisPremades.utils.effectUtils.createEffect(
         actor,
         {
             name: "Attached Dried Leech",
@@ -12,21 +16,16 @@ async function applyLeechHit(w, ammo, t, actor) {
                 dae: {stackable: "multi"},
                 [mod]: {uncommonKind: "leech", dealt: 0},
                 ["chris-premades"]: {
-                    embeddedMacros: [
-                        embedded("combat", "turnStart", "leech", "trigger.entity"),
-                        embedded("death", "dead", "leech", "trigger.entity, true")
-                    ]
+                    macros: {combat: ["mmmAttachedLeech"], death: ["mmmAttachedLeech"]}
                 }
             }
         },
         {animate: false}
     );
-    if (e) await granted(actor, ammo, e, "Detach Leech", "detach");
+    if (e) await grantAction(actor, ammo, e, "Detach Leech", {}, "mmmGrantDetach");
 }
 
 let leechPending = new WeakSet();
-
-let leechApplications = new WeakMap();
 
 function dead(actor) {
     return (
@@ -55,12 +54,9 @@ async function bite(e) {
         let actor = e.parent;
         let raw = await roll("1d4", e.name, actor),
             parts = [{type: "piercing", value: raw}];
-        let options = {};
-        leechApplications.set(options, 0);
-        await actor.applyDamage(parts, options);
+        let damage = await applyTrackedDamage(actor, parts);
         if (!actor.effects.has(e.id)) return;
-        let damage = leechApplications.get(options),
-            dealt = (state(e).dealt ?? 0) + damage;
+        let dealt = (state(e).dealt ?? 0) + damage;
         if (dealt >= 10 || dead(actor)) await remove(e);
         else if (damage || turn)
             await update(e, {
@@ -72,10 +68,21 @@ async function bite(e) {
     }
 }
 
-export {applyLeechHit, leech, leechApplications};
-
-export async function useDetachGrant(parent) {
+async function useDetachGrant(w, parent) {
     await remove(parent);
 }
 
 export let leechAmmunition = {ranged: true, creature: true, postRollFinished: applyLeechHit};
+
+registerItemMacros({
+    identifier: "mmmAttachedLeech",
+    name: "Attached Dried Leech",
+    combat: [{pass: "turnStart", priority: 50, macro: ({trigger}) => leech(trigger.entity)}],
+    death: [{pass: "dead", priority: 50, macro: ({trigger}) => leech(trigger.entity, true)}]
+});
+
+registerItemMacros({
+    identifier: "mmmGrantDetach",
+    name: "Detach Leech",
+    midi: {item: [{pass: "preItemRoll", priority: 50, macro: grantedAction(useDetachGrant)}]}
+});

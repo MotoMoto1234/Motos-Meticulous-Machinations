@@ -30,13 +30,7 @@
         },
         "consumption": {
           "spellSlot": false,
-          "targets": [
-            {
-              "type": "itemUses",
-              "target": "",
-              "value": "1"
-            }
-          ]
+          "targets": []
         },
         "effects": []
       },
@@ -123,7 +117,7 @@
     "chris-premades": {
       "info": {
         "identifier": "glyphOfWaywardTravels",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -134,15 +128,7 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Break Linked Tile",
-        "seconds": 0,
-        "action": "bonus",
-        "special": "glyph",
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/svg/item-bag.svg",
   "folder": "2e0abee0c8ba9f3f",

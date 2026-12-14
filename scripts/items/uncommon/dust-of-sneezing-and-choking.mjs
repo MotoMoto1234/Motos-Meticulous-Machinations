@@ -1,17 +1,15 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {remove, restoration} from "../../uncommon-consumables.mjs";
+import {state, remove, restoration} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function restoreBreathing(w, e, token) {
     if (!restoration(w, e, token, "lesser-restoration")) return;
     await remove(e);
 }
 
-export {restoreBreathing};
-
-async function onExcludeimmune({workflow}) {
-    return await game.modules.get("motos-meticulous-machinations").api.uncommon.excludeImmune(workflow);
+function onExcludeimmune({workflow}) {
+    let exempt = state(workflow.item).uncommon?.immune;
+    if (exempt) for (let t of workflow.targets)
+        if (exempt.includes(chrisPremades.utils.actorUtils.typeOrRace(t.actor))) workflow.targets.delete(t);
 }
 
 async function onRestorebreathing({workflow, trigger}) {
@@ -23,8 +21,6 @@ registerItemMacros({
     name: "Dust of Sneezing and Choking",
     midi: {
         item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger},
             {pass: "preambleComplete", priority: 50, macro: onExcludeimmune}
         ]
     }

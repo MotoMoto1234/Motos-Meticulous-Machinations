@@ -80,7 +80,7 @@
             "save": null,
             "override": false
           },
-          "spellbook": false
+          "spellbook": true
         },
         "useConditionText": "",
         "useConditionReason": "",
@@ -225,7 +225,7 @@
     "chris-premades": {
       "info": {
         "identifier": "keysToTheSandcastle",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {

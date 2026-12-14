@@ -97,7 +97,7 @@
     "chris-premades": {
       "info": {
         "identifier": "perfumeOfBewitchingLegacy",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {
@@ -109,12 +109,13 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Apply Perfume",
-        "seconds": 3600,
-        "granted": [
-          {
-            "activity": {
+      "grantedAction": {
+        "name": "Influence Humanoid of CR 1 or Less",
+        "type": "feat",
+        "img": "icons/consumables/potions/potion-flask-corked-labeled-pink.webp",
+        "system": {
+          "activities": {
+            "52a602ada414308f": {
               "_id": "52a602ada414308f",
               "name": "Influence Humanoid of CR 1 or Less",
               "type": "utility",
@@ -125,9 +126,10 @@
               },
               "target": {
                 "override": true,
-                "prompt": false,
+                "prompt": true,
                 "affects": {
-                  "type": "self"
+                  "type": "creature",
+                  "count": "1"
                 }
               },
               "range": {
@@ -143,19 +145,46 @@
                 "targets": []
               },
               "effects": []
-            },
-            "rule": {
-              "name": "Influence Humanoid of CR 1 or Less",
-              "skill": "cha"
             }
           }
-        ]
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmPerfumeOfBewitchingLegacyAction"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   },
   "img": "icons/consumables/potions/potion-flask-corked-labeled-pink.webp",
   "folder": "2e0abee0c8ba9f3f",
   "sort": 200000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "3997c84bb9672cad",
+      "name": "Perfume of Bewitching (Legacy)",
+      "img": "icons/consumables/potions/potion-flask-corked-labeled-pink.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!zj1exshQiJWuzz3h.3997c84bb9672cad"
+    }
+  ],
   "_key": "!items!zj1exshQiJWuzz3h"
 }

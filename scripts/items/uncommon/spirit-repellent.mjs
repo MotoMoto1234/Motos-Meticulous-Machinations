@@ -1,24 +1,222 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {aimInScene, feetLabel} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {ask, buttons} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {distanceInFeet} from "../../lib/utilities/token.mjs?mmm=2fbf96c57a942fd1079a";
+import {currentClientId, registerRequest, requestUser} from "../../lib/utilities/user-requests.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {
-    candidates,
-    center,
-    cr,
-    destination,
-    distance,
-    gm,
-    gmSession,
-    gridUnit,
-    live,
-    mod,
-    queue,
-    review,
-    save,
-    undead,
-    ward,
-    warn
-} from "../../spirit-items.mjs";
-import {buttons} from "../../prompts.mjs";
+let drink = "saveSpiritRepell";
+let feed = "a457c6227fca77b5";
+let pour = "fab75bc9ea476c4d";
+let plans = new WeakMap();
+let approvals = new Map();
+let queues = new Map();
+let ward = template => template.flags[mod]?.spiritWard;
+let gm = () => game.users.activeGM?.isSelf;
+let live = t => !!t?.actor && t.parent?.tokens.get(t.id) === t;
+let undead = t => t.actor?.system.details.type?.value === "undead";
+let cr = t => Number.isFinite(t.actor.system.details.cr) ? t.actor.system.details.cr : null;
+let candidate = t => undead(t) && (cr(t) === null || cr(t) <= 5);
+let center = t => t.getCenterPoint();
+let distance = (scene, a, b) => distanceInFeet(scene.grid.measurePath([a, b]).distance, scene);
+let sceneLength = (feet, scene) => feet / distanceInFeet(1, scene);
+
+function inReach({bearer, follow, origin, scene}) {
+    if (!live(bearer) || bearer.parent !== scene) return false;
+    if (follow && (!live(follow) || follow.parent !== scene)) return false;
+    return distance(scene, center(bearer), follow ? center(follow) : origin) <= 5;
+}
+
+function current(workflow, plan) {
+    if (workflow.aborted || game.users.activeGM?.id !== plan.gmId || workflow.activity.id !== plan.activityId ||
+        workflow.token?.document !== plan.bearer || !inReach(plan)) return false;
+    return plan.activityId !== feed || (workflow.targets.size === 1 && workflow.targets.first().document === plan.follow);
+}
+
+async function prepare(workflow, plan) {
+    let {bearer, activityId, gmId} = plan;
+    if (!gmId || !bearer) return warn("Spirit Repellent needs a placed bearer and an active GM.");
+    let scene = bearer.parent;
+    plan.scene = scene;
+    if (!(distanceInFeet(1, scene) > 0)) return warn("Set a supported distance unit for this scene.");
+    if (activityId === pour) {
+        let point = await aimInScene({
+            token: workflow.token, maxRange: sceneLength(5, scene),
+            crosshairsConfig: {size: 0.2, label: "Pour Spirit Repellent"}
+        });
+        if (!point || point.cancelled || point.valid === false) return true;
+        plan.origin = {x: point.x, y: point.y, elevation: bearer.elevation};
+    } else if (activityId === feed) {
+        plan.follow = workflow.targets.first()?.document;
+        if (workflow.targets.size !== 1 || !plan.follow || plan.follow === bearer)
+            return warn("Choose one other creature to drink the repellent.");
+    } else if (activityId === drink) plan.follow = bearer;
+    else return true;
+    if (!current(workflow, plan)) return warn(`Choose a recipient or square within ${feetLabel(5)} of the bearer.`);
+    let approval = await requestUser(gmId, "reviewRepellent", {
+        itemUuid: workflow.item.uuid, tokenUuid: bearer.uuid, activityId, point: plan.origin, targetId: plan.follow?.id
+    });
+    if (!approval || !current(workflow, plan)) return warn("The ward was not approved for this placement. No dose was spent.");
+    plan.key = approval.key;
+    plan.clientId = approval.clientId;
+}
+
+function onSpiritRepellent({workflow}) {
+    if (workflow.aborted) return true;
+    if (plans.has(workflow)) return plans.get(workflow).pending;
+    let plan = {bearer: workflow.token?.document, activityId: workflow.activity.id, gmId: game.users.activeGM?.id};
+    plans.set(workflow, plan);
+    plan.pending = prepare(workflow, plan).catch(error => {
+        console.warn("MMM repellent review failed", error);
+        return warn("The ward could not be approved. No dose was spent.");
+    });
+    return plan.pending;
+}
+
+Hooks.on("dnd5e.activityConsumption", (activity, {workflow}) => {
+    let plan = plans.get(workflow);
+    if (!plan || activity.uuid !== workflow.activity.uuid) return;
+    if (!plan.key || !current(workflow, plan)) {
+        plans.delete(workflow);
+        warn("The approved placement or active GM changed. No dose was spent.");
+        return false;
+    }
+});
+
+async function onSpiritRepellentEvent({workflow}) {
+    let plan = plans.get(workflow);
+    plans.delete(workflow);
+    if (!plan?.key || workflow.aborted) return;
+    try {
+        if (current(workflow, plan) && await requestUser(plan.gmId, "placeRepellent", plan.key, plan.clientId)) return;
+    } catch (error) {
+        console.warn("MMM repellent placement failed", error);
+    }
+    warn("Ward placement could not be confirmed. Have the GM check the ward and spent dose before retrying.");
+}
+
+async function review(list, valid, title, content) {
+    let result = await ask({userId: game.user.id, valid}, {
+        title, content,
+        inputs: [["checkbox", list.map(t => ({
+            name: t.id,
+            label: t.name + " · " + t.id.slice(-4) + " · CR " + (cr(t) ?? "?"),
+            options: {isChecked: false}
+        })), {displayAsRows: true}]],
+        buttons: "okCancel"
+    });
+    return result?.buttons ? list.filter(t => result[t.id] === true).map(t => t.id) : null;
+}
+
+registerRequest("reviewRepellent", async (user, {itemUuid, tokenUuid, activityId, point, targetId}) => {
+    if (!gm() || ![drink, feed, pour].includes(activityId)) return;
+    let item = await fromUuid(itemUuid, {strict: false});
+    let bearer = await fromUuid(tokenUuid, {strict: false});
+    if (item?.flags?.[mod]?.spiritItem !== "repellent" || bearer?.documentName !== "Token" || !live(bearer)) return;
+    let scene = bearer.parent;
+    let follow = bearer;
+    if (activityId === feed) {
+        follow = scene.tokens.get(targetId);
+        if (!live(follow) || follow === bearer) return;
+    } else if (activityId === pour) {
+        if (!Number.isFinite(point?.x) || !Number.isFinite(point?.y)) return;
+        follow = null;
+    }
+    let origin = follow ? center(follow) : {x: point.x, y: point.y, elevation: bearer.elevation};
+    let plan = {bearer, scene, origin, follow, userId: user.id};
+    let valid = () => gm() && user.active && inReach(plan) && bearer.actor.testUserPermission(user, "OWNER") &&
+        bearer.actor.items.get(item.id) === item && item.system.activities.has(activityId);
+    if (!valid()) return;
+    let list = scene.tokens.filter(t => candidate(t) && distance(scene, origin, center(t)) <= 30);
+    let source = foundry.utils.escapeHTML(bearer.name);
+    plan.offered = list.map(t => t.id);
+    if (!list.length) {
+        let choice = await buttons({userId: game.user.id, valid}, item.name,
+            source + " is using Spirit Repellent. No eligible undead are in range. Place the ward for new arrivals?",
+            [["Place ward", "place"], ["Cancel", "cancel"]]);
+        if (choice !== "place") return;
+        plan.ids = [];
+    } else {
+        plan.ids = await review(list, valid, item.name, source +
+            " is using Spirit Repellent. Check only undead that count as spirits. For an unlisted CR, approve only if you judge it CR 5 or lower. Confirm an empty selection to place the ward without affecting these creatures.");
+    }
+    if (!plan.ids || !valid()) return;
+    let key = foundry.utils.randomID();
+    plan.timer = setTimeout(() => approvals.delete(key), 600000);
+    approvals.set(key, plan);
+    return {key, clientId: currentClientId()};
+});
+
+registerRequest("placeRepellent", async (user, key) => {
+    let plan = approvals.get(key);
+    if (!plan || plan.userId !== user.id) return false;
+    approvals.delete(key);
+    clearTimeout(plan.timer);
+    if (!gm() || !user.active || !inReach(plan) || !plan.bearer.actor.testUserPermission(user, "OWNER")) return false;
+    return placeWard(plan);
+});
+
+function queue(key, fn) {
+    let job = (queues.get(key) ?? Promise.resolve()).catch(() => {}).then(fn);
+    queues.set(key, job);
+    return job.finally(() => {
+        if (queues.get(key) === job) queues.delete(key);
+    });
+}
+
+async function save(t) {
+    let [roll] =
+        (await t.actor.rollSavingThrow(
+            {ability: "cha", rolls: [{options: {target: 15}}]},
+            {configure: false},
+            t.hidden ? {rollMode: "gmroll"} : {}
+        )) ?? [];
+    return Number.isFinite(roll?.total) ? roll.total >= 15 : null;
+}
+
+function open(scene, t, x, y, z) {
+    let {sizeX, sizeY} = scene.grid,
+        w = t.width * sizeX,
+        h = t.height * sizeY,
+        b = scene.dimensions;
+    if (x < b.sceneX || y < b.sceneY || x + w > b.sceneX + b.sceneWidth || y + h > b.sceneY + b.sceneHeight)
+        return false;
+    return !scene.tokens.some(
+        (o) =>
+            o !== t &&
+            o.elevation === z &&
+            x < o.x + o.width * sizeX &&
+            x + w > o.x &&
+            y < o.y + o.height * sizeY &&
+            y + h > o.y
+    );
+}
+
+function destination(scene, t, origin) {
+    let g = scene.grid,
+        z = origin.elevation ?? 0;
+    let positions = [];
+    let consider = (p) => {
+        let x = Math.round(p.x - (t.width * g.sizeX) / 2),
+            y = Math.round(p.y - (t.height * g.sizeY) / 2);
+        let d = distance(scene, origin, {...p, elevation: z});
+        if (Math.abs(d - 35) > 0.01 || !open(scene, t, x, y, z)) return;
+        positions.push({x, y, elevation: z});
+    };
+    let px = sceneLength(35, scene) * g.size / g.distance;
+    if (g.isGridless) {
+        for (let i = 0; i < 72; i++) {
+            let a = (i * Math.PI) / 36;
+            consider({x: origin.x + px * Math.cos(a), y: origin.y + px * Math.sin(a)});
+        }
+    } else {
+        let box = {x: origin.x - px * 2, y: origin.y - px * 2, width: px * 4, height: px * 4};
+        let [i0, j0, i1, j1] = g.getOffsetRange(box);
+        for (let i = i0; i < i1; i++) for (let j = j0; j < j1; j++) consider(g.getCenterPoint({i, j}));
+    }
+    return positions.length ? positions[Math.floor(CONFIG.Dice.randomUniform() * positions.length)] : null;
+}
 
 function originOf(template) {
     let s = ward(template);
@@ -64,8 +262,7 @@ async function screen(template, initial, crossed = []) {
     if (!origin || !valid()) return;
     let eligible = (t) =>
         live(t) &&
-        undead(t) &&
-        (cr(t) === null || cr(t) <= 5) &&
+        candidate(t) &&
         (crossed.includes(t) || distance(scene, originOf(template), center(t)) <= 30);
     let list = scene.tokens.filter((t) => !s.checked.includes(t.id) && eligible(t));
     if (initial) list = list.filter((t) => initial.offered.includes(t.id));
@@ -76,8 +273,7 @@ async function screen(template, initial, crossed = []) {
             list,
             valid,
             "Spirit Repellent",
-            "Which newly exposed undead are spirits of CR 5 or lower?",
-            false
+            "Which newly exposed undead are spirits of CR 5 or lower?"
         ));
     if (!ids || !valid()) return;
     for (let t of list) {
@@ -86,14 +282,14 @@ async function screen(template, initial, crossed = []) {
         let checked = [...ward(template).checked, t.id],
             patch = {["flags." + mod + ".spiritWard.checked"]: checked};
         if (ids.includes(t.id)) {
-            let saved = await save(t, "cha", 15);
+            let saved = await save(t);
             if (saved === null || !valid() || !eligible(t)) continue;
             if (!saved) {
                 patch["flags." + mod + ".spiritWard.repelled"] = [...ward(template).repelled, t.id];
-                let pos = destination(scene, t, originOf(template), true);
+                let pos = destination(scene, t, originOf(template));
                 await template.update(patch);
                 if (pos) await t.move({...pos, action: "teleport"}, {autoRotate: false});
-                else warn("No unoccupied destination at 35 feet was found. The GM can place the repelled spirit.");
+                else warn(`No unoccupied destination at ${feetLabel(35)} was found. The GM can place the repelled spirit.`);
                 continue;
             }
         }
@@ -102,19 +298,13 @@ async function screen(template, initial, crossed = []) {
 }
 
 async function placeWard(p) {
-    if (
-        (p.follow && !live(p.follow)) ||
-        (p.name === "Feed To Other" && distance(p.scene, center(p.follow), center(p.bearer)) > 5)
-    )
-        return;
     let at = p.follow ? center(p.follow) : p.origin;
-    if (!p.follow && distance(p.scene, at, center(p.bearer)) > 5) return;
     let [template] = await p.scene.createEmbeddedDocuments("MeasuredTemplate", [
         {
             t: "circle",
             x: at.x,
             y: at.y,
-            distance: dnd5e.utils.convertLength(30, "ft", gridUnit(p.scene)),
+            distance: sceneLength(30, p.scene),
             fillColor: "#6ba99b",
             user: game.user.id,
             flags: {
@@ -130,11 +320,12 @@ async function placeWard(p) {
             }
         }
     ]);
-    if (template)
-        await queue(template.uuid, async () => {
-            await screen(template, p);
-            await screen(template);
-        });
+    if (!template) return false;
+    await queue(template.uuid, async () => {
+        await screen(template, p);
+        await screen(template);
+    });
+    return true;
 }
 
 Hooks.on("moveToken", async (t, move) => {
@@ -207,72 +398,7 @@ async function expireWards(time) {
 
 Hooks.on("updateWorldTime", expireWards);
 
-export {expireWards, placeWard};
-
-export async function reviewWard(
-    item,
-    bearer,
-    scene,
-    origin,
-    follow,
-    ids,
-    offered,
-    name,
-    targetId,
-    point,
-    valid,
-    source
-) {
-    if (name === "Feed To Other") {
-        follow = scene.tokens.get(targetId);
-        if (!follow?.actor || follow === bearer || distance(scene, origin, center(follow)) > 5) return;
-    } else if (name === "Pour on a Square") {
-        if (
-            !Number.isFinite(point?.x) ||
-            !Number.isFinite(point?.y) ||
-            distance(scene, origin, {...point, elevation: bearer.elevation}) > 5
-        )
-            return;
-        follow = null;
-    }
-    origin = follow ? center(follow) : {x: point.x, y: point.y, elevation: bearer.elevation};
-    let list = candidates(scene, origin, true);
-    offered = list.map((t) => t.id);
-    if (!list.length) {
-        if (
-            (await buttons(
-                gmSession(valid),
-                item.name,
-                source +
-                    " is using Spirit Repellent. No eligible undead are in range. Place the ward for new arrivals?",
-                [
-                    ["Place ward", "place"],
-                    ["Cancel", "cancel"]
-                ]
-            )) !== "place"
-        )
-            return;
-    } else
-        ids = await review(
-            list,
-            valid,
-            item.name,
-            source +
-                " is using Spirit Repellent. Check only undead that count as spirits. For an unlisted CR, approve only if you judge it CR 5 or lower. Confirm an empty selection to place the ward without affecting these creatures.",
-            false
-        );
-    if (!ids) return;
-
-    return {follow, origin, ids, offered, name};
-}
-
-async function onSpiritRepellent({workflow}) {
-    return await game.modules.get("motos-meticulous-machinations").api.spirits.prepare(workflow);
-}
-
-async function onSpiritRepellentEvent({workflow}) {
-    return await game.modules.get("motos-meticulous-machinations").api.spirits.resolve(workflow);
-}
+Hooks.once("ready", () => expireWards(game.time.worldTime));
 
 registerItemMacros({
     identifier: "mmmUncommonSpiritRepellent",

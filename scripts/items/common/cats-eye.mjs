@@ -1,27 +1,29 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {prepareIntake, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {change, mark} from "../shared/consumable-activity.mjs";
-
-async function applyCatEyes(w, p) {
-    let {actor} = p;
-    let old = actor.effects.find((e) => !e.disabled && mark(e).kind === "catEyes");
-    let d = mark(old).priorDarkvision ?? actor.system.attributes.senses.darkvision ?? 0;
-    p.flags.priorDarkvision = d;
-    p.changes.push(change("system.attributes.senses.darkvision", d ? d + 30 : 60, 4));
+async function darkvision({workflow}) {
+    let actor = takeDrinker(workflow);
+    if (!actor) return;
+    let previous = actor.effects.find(effect => !effect.disabled && effect.flags[moduleId]?.catEyes);
+    if (previous) {
+        await chrisPremades.utils.genericUtils.update(previous, {"duration.startTime": game.time.worldTime,
+            "duration.startRound": game.combat?.round ?? null, "duration.startTurn": game.combat?.turn ?? null});
+        return;
+    }
+    let range = Number(actor.system.attributes.senses.darkvision) || 0;
+    let data = workflow.item.effects.contents[0].toObject();
+    delete data._id;
+    data.origin = workflow.item.uuid;
+    data.changes[0].value = String(range ? range + 30 : 60);
+    await chrisPremades.utils.effectUtils.createEffect(actor, data);
 }
-
-export {applyCatEyes};
-
-export let catEyesActivities = {rollFinished: applyCatEyes};
 
 registerItemMacros({
     identifier: "mmmCommonCatsEye",
     name: "Cat's Eye",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareIntake},
+        {pass: "rollFinished", priority: 50, macro: darkvision}
+    ]}
 });

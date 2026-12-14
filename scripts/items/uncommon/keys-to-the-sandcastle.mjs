@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {buttons,promptSession} from "../../prompts.mjs";
+import {buttons,promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
 
 let mod="motos-meticulous-machinations";
 let plans=new WeakMap();
@@ -122,26 +122,12 @@ Hooks.on("updateToken",async(t,changes)=>{
     if(!gm()||!section(t)||!["x","y","width","height","rotation","elevation"].some(k=>k in changes))return;
     for(let wall of t.parent.walls.filter(w=>state(w).sandToken===t.id))await wall.update(barrierData(t));
 });
-Hooks.once("ready",()=>{
-    let module=game.modules.get(mod);
-    module.api={...module.api,sandStructure:{prepare,resolve}};
-});
-
-async function onSandStructurePrepare({workflow}) {
-    return await prepare(workflow);
+for (let [identifier, name] of [["mmmUncommonKeysToTheSandcastle", "Keys to the Sandcastle"], ["mmmSandStructure", "Sand Structure"]]) {
+    registerItemMacros({
+        identifier, name,
+        midi: {item: [
+            {pass: "preItemRoll", priority: 50, macro: ({workflow}) => prepare(workflow)},
+            {pass: "rollFinished", priority: 50, macro: ({workflow}) => resolve(workflow)}
+        ]}
+    });
 }
-
-async function onSandStructureResolve({workflow}) {
-    return await resolve(workflow);
-}
-
-registerItemMacros({
-    identifier: "mmmUncommonKeysToTheSandcastle",
-    name: "Keys to the Sandcastle",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: onSandStructurePrepare},
-            {pass: "rollFinished", priority: 50, macro: onSandStructureResolve}
-        ]
-    }
-});

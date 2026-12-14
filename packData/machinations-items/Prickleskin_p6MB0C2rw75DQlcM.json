@@ -136,7 +136,7 @@
     "chris-premades": {
       "info": {
         "identifier": "prickleskin",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -148,14 +148,13 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "seconds": 60,
-        "drink": true,
-        "feedId": "3d4d27d7336792f2",
-        "granted": [
-          {
-            "activity": {
+      "grantedAction": {
+        "name": "Prickleskin · Actions",
+        "type": "feat",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "system": {
+          "activities": {
+            "4a39b11b64b4b1e5": {
               "_id": "4a39b11b64b4b1e5",
               "name": "Prickles on Successful Grapple",
               "type": "damage",
@@ -202,14 +201,7 @@
                 "onSave": "none"
               }
             },
-            "rule": {
-              "name": "Prickles on Successful Grapple",
-              "formula": "1d4",
-              "type": "piercing"
-            }
-          },
-          {
-            "activity": {
+            "70dea82ac6f4aea8": {
               "_id": "70dea82ac6f4aea8",
               "name": "Prickles against Grappled Creature",
               "type": "damage",
@@ -255,21 +247,46 @@
                 "includeBase": false,
                 "onSave": "none"
               }
-            },
-            "rule": {
-              "name": "Prickles against Grappled Creature",
-              "formula": "1d4",
-              "type": "piercing",
-              "action": "bonus"
             }
           }
-        ]
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmPrickleskinAction"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 11300000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "2315b8211abde0c9",
+      "name": "Prickleskin",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!p6MB0C2rw75DQlcM.2315b8211abde0c9"
+    }
+  ],
   "_key": "!items!p6MB0C2rw75DQlcM"
 }

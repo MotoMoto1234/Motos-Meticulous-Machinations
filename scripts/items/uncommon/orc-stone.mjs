@@ -1,18 +1,21 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
+import {owned, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {linkedSummons, openSummon} from "../../lib/utilities/token.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {state, warn} from "../shared/consumable-activity.mjs";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, remove} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
 
-export function setOriginalRecipient(item, r, state, mod) {
-    if (item.actor && r?.orcStone) {
+Hooks.on("preCreateItem", item => {
+    if (state(item).companion?.orcStone && item.actor) {
         let recipient = state(item).stoneRecipient;
         if (!recipient) item.updateSource({["flags." + mod + ".stoneRecipient"]: item.actor.uuid});
         else if (recipient !== item.actor.uuid) item.updateSource({"system.attuned": false});
     }
-}
+});
 
-export function checkOriginalRecipient(item, r, changes, state, mod) {
-    if (item.actor && r?.orcStone && changes.system?.attuned) {
+Hooks.on("preUpdateItem", (item, changes) => {
+    if (changes.system?.attuned && state(item).companion?.orcStone && item.actor) {
         if (
             state(item).stoneDust ||
             (state(item).stoneRecipient && state(item).stoneRecipient !== item.actor.uuid)
@@ -22,9 +25,9 @@ export function checkOriginalRecipient(item, r, changes, state, mod) {
         }
         foundry.utils.setProperty(changes, "flags." + mod + ".stoneRecipient", item.actor.uuid);
     }
-}
+});
 
-export function prepareSpiritToken(r, a, config, mod) {
+export function prepareSpiritToken(r, a, config) {
     if (r.orcStone) {
         let holder = a.getUsageToken(),
             placement = config.placement;
@@ -51,33 +54,60 @@ export function prepareSpiritToken(r, a, config, mod) {
     }
 }
 
-export function registerOrcStoneTokenDeletion(primaryGM, state, clearSpentStone) {
-    Hooks.on("deleteToken", (token) => {
-        if (primaryGM() && state(token).orcSpirit) return clearSpentStone(state(token).summonItem);
+export function markSpentStone(patch) {
+    if (patch["flags." + mod + ".placements"] !== 3) return;
+    Object.assign(patch, {
+        name: "Orc Stone · Summoned Spirits",
+        ["flags." + mod + ".stoneDust"]: true,
+        "system.attuned": false,
+        "system.attunement": "",
+        "system.equipped": false,
+        "system.weight.value": 0,
+        "system.price.value": 0
     });
 }
 
-export function registerOrcStoneSceneDeletion(primaryGM, state, clearSpentStone) {
-    Hooks.on("deleteScene", async (scene) => {
-        if (!primaryGM()) return;
-        let sources = new Set(scene.tokens.filter((t) => state(t).orcSpirit).map((t) => state(t).summonItem));
-        for (let uuid of sources) await clearSpentStone(uuid);
-    });
+let removing = new Set();
+
+export async function clearSpentStone(uuid) {
+    let stone = await fromUuid(uuid);
+    if (!state(stone).stoneDust || removing.has(uuid) || linkedSummons(stone).length) return;
+    removing.add(uuid);
+    try {
+        await remove(stone);
+    } finally {
+        removing.delete(uuid);
+    }
 }
 
-export async function checkOrcRecipient(w, item) {
+function checkOrcRecipient(w, item) {
     if (state(item).stoneDust || !item.system.attuned || state(item).stoneRecipient !== w.actor.uuid)
         return warn("Only the stone’s attuned recipient can summon its spirit.");
     if (!w.activity.getUsageToken()) return warn("Place the recipient’s token before summoning an orc spirit.");
 }
 
+async function prepareSummon({workflow}) {
+    let item = owned(workflow);
+    if (!item || workflow.aborted) return true;
+    if (workflow.activity.name === "Open Summon") return openSummon(workflow, item);
+    if (checkOrcRecipient(workflow, item)) return true;
+    if (!workflow.activity.canSummon || item.system.uses.spent >= Number(item.system.uses.max)) return warn("The summon needs an available use and permission to place its token.");
+}
+
 registerItemMacros({
     identifier: "mmmUncommonOrcStone",
     name: "Orc Stone",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareSummon}
+    ]}
+});
+
+registerMedkitRule("orcStone", ["stoneRecipient", "stoneDust"], (item, changes, state) => {
+    if (!state.stoneDust) return;
+    changes.name = item.name;
+    changes.system.attuned = false;
+    changes.system.attunement = "";
+    changes.system.equipped = false;
+    if (changes.system.weight) changes.system.weight.value = 0;
+    if (changes.system.price) changes.system.price.value = 0;
 });

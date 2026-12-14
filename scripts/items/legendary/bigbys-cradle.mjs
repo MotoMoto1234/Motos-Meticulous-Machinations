@@ -1,50 +1,62 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {sceneFeet, feetLabel, pushInScene} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {prepareIntake, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {createItemEffect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {grantFeature} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {utility} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {action, effect, feature, utils} from "../../legendary-consumables.mjs";
-import {buttons, promptSession} from "../../prompts.mjs";
-
-async function drinkBigbysCradle(workflow, plan) {
-    let {actor} = plan;
-    let item = workflow.item;
-    let parent = await effect(actor, item, item.name, 60, {cradle: true});
-    let line = action("BigbyForceLine01", "Momentum Burst", "save");
-    Object.assign(line, {
-        activation: {type: "special", override: true},
+async function drink({workflow}) {
+    let actor = takeDrinker(workflow);
+    if (!actor) return;
+    let parent = await createItemEffect(actor, workflow.item, {seconds: 60});
+    let line = {
+        ...utility("BigbyForceLine01", "Momentum Burst"),
+        type: "save",
         target: {affects: {type: "creature"}, override: true},
         range: {units: "any", override: true},
         save: {ability: ["str"], dc: {calculation: "", formula: "19"}},
         damage: {onSave: "half", parts: [{number: 5, denomination: 10, types: ["force"]}]},
         midiProperties: {automationOnly: true}
-    });
-    await feature(
-        actor,
-        item,
-        parent,
-        item.name,
-        [line],
-        [
-            {
-                name: "Unleash Momentum",
-                type: "midi-actor",
-                pass: "rollFinished",
-                priority: 50,
-                macro: 'await game.modules.get("motos-meticulous-machinations").api.legendary.cradle(trigger.entity,workflow);'
-            }
-        ]
-    );
+    };
+    await grantFeature(parent, [line], {midi: {actor: ["mmmBigbysCradleMomentum"]}});
+}
+
+function creaturesInLine(target, ray) {
+    let unit = canvas.dimensions.distancePixels * sceneFeet(target.document.parent, 1);
+    let origin = target.center;
+    let dx = Math.cos(ray.angle);
+    let dy = Math.sin(ray.angle);
+    function inside(point) {
+        let x = point.x - origin.x;
+        let y = point.y - origin.y;
+        let length = x * dx + y * dy;
+        return length > 0 && length <= 60 * unit && Math.abs(y * dx - x * dy) <= 2.5 * unit;
+    }
+    return target.document.parent.tokens
+        .filter(doc => doc.actor && doc.id !== target.id && chrisPremades.utils.tokenUtils.getTokenCenterPoints(doc).some(inside))
+        .map(doc => doc.object)
+        .filter(Boolean);
+}
+
+function pushChoices(token) {
+    let distances = chrisPremades.utils.actorUtils.getSize(token.actor) >= 4 ? [0, 5] : [0, 5, 10, 15];
+    return distances.map(feet => [feetLabel(feet, token.document.parent), String(feet)]);
 }
 
 let offeredMomentum = new WeakSet();
 
-async function cradle(grant, workflow) {
+async function unleashMomentum({trigger: {entity: grant}, workflow}) {
+    let {actorUtils, workflowUtils} = chrisPremades.utils;
     if (workflow.activity.type !== "attack" || !workflow.hitTargets.size || offeredMomentum.has(workflow)) return;
     let source = workflow.token;
     let available = () =>
-        !game.combat?.started ||
-        (game.combat.current.tokenId === source.id && !utils().actorUtils.hasUsedBonusAction(workflow.actor));
+        !workflow.aborted && workflow.actor.items.get(grant.id) &&
+        (!game.combat?.started ||
+            (game.combat.current.tokenId === source.id && !actorUtils.hasUsedBonusAction(workflow.actor)));
     if (!source || !available()) return;
     offeredMomentum.add(workflow);
-    let session = promptSession(workflow.actor, () => available() && !!workflow.actor.items.get(grant.id));
+    let session = promptSession(workflow.actor, available);
     let choices = [...workflow.hitTargets].map((t) => [t.name, t.document.uuid]);
     let pick = await buttons(
         session,
@@ -56,38 +68,18 @@ async function cradle(grant, workflow) {
     if (!target) return;
     let ray = new foundry.canvas.geometry.Ray(source.center, target.center);
     if (!ray.distance) return;
-    let distances = (t) => (utils().actorUtils.getSize(t.actor) >= 4 ? [0, 5] : [0, 5, 10, 15]);
     let distance = await buttons(
         session,
         grant.name,
         "How far do you push the target?",
-        distances(target).map((n) => [n + " ft", String(n)])
+        pushChoices(target)
     );
-    if (distance == null || !available()) return;
-    if (game.combat?.started) await utils().actorUtils.setBonusActionUsed(workflow.actor);
-    if (Number(distance)) await utils().tokenUtils.pushToken(source, target, Number(distance));
-    let unit = canvas.dimensions.distancePixels;
-    let origin = target.center;
-    let dx = Math.cos(ray.angle),
-        dy = Math.sin(ray.angle);
-    let victims = target.document.parent.tokens
-        .filter(
-            (doc) =>
-                doc.actor &&
-                doc.id !== target.id &&
-                utils()
-                    .tokenUtils.getTokenCenterPoints(doc)
-                    .some((p) => {
-                        let x = p.x - origin.x,
-                            y = p.y - origin.y,
-                            length = x * dx + y * dy;
-                        return length > 0 && length <= 60 * unit && Math.abs(y * dx - x * dy) <= 2.5 * unit;
-                    })
-        )
-        .map((doc) => doc.object)
-        .filter(Boolean);
+    if (!pushChoices(target).some(([, value]) => value === distance) || !available()) return;
+    if (game.combat?.started) await actorUtils.setBonusActionUsed(workflow.actor);
+    if (Number(distance)) await pushInScene(source, target, sceneFeet(source.document.parent, Number(distance)));
+    let victims = creaturesInLine(target, ray);
     if (!victims.length) return;
-    let result = await utils().workflowUtils.syntheticActivityRoll(
+    let result = await workflowUtils.syntheticActivityRoll(
         grant.system.activities.get("BigbyForceLine01"),
         victims
     );
@@ -104,22 +96,12 @@ async function cradle(grant, workflow) {
             promptSession(workflow.actor),
             grant.name,
             "Push " + foundry.utils.escapeHTML(victim.name) + " along the line.",
-            distances(victim).map((n) => [n + " ft", String(n)])
+            pushChoices(victim)
         );
-        if (Number(amount)) await utils().tokenUtils.moveTokenAlongRay(victim, ray, Number(amount));
+        if (Number(amount) && pushChoices(victim).some(([, value]) => value === amount)) {
+            await pushInScene(target, victim, sceneFeet(victim.document.parent, Number(amount)), ray);
+        }
     }
-}
-
-export {cradle, drinkBigbysCradle};
-
-export let bigbysCradleActivities = {rollFinished: drinkBigbysCradle};
-
-async function onPreparepotion({workflow}) {
-    return await game.modules.get("motos-meticulous-machinations").api.legendary.preparePotion(workflow);
-}
-
-async function onDrinkpotion({workflow}) {
-    return await game.modules.get("motos-meticulous-machinations").api.legendary.drinkPotion(workflow);
 }
 
 registerItemMacros({
@@ -127,8 +109,14 @@ registerItemMacros({
     name: "Bigby's Cradle",
     midi: {
         item: [
-            {pass: "preItemRoll", priority: 50, macro: onPreparepotion},
-            {pass: "rollFinished", priority: 50, macro: onDrinkpotion}
+            {pass: "preItemRoll", priority: 50, macro: prepareIntake},
+            {pass: "rollFinished", priority: 50, macro: drink}
         ]
     }
+});
+
+registerItemMacros({
+    identifier: "mmmBigbysCradleMomentum",
+    name: "Unleash Momentum",
+    midi: {actor: [{pass: "rollFinished", priority: 50, macro: unleashMomentum}]}
 });

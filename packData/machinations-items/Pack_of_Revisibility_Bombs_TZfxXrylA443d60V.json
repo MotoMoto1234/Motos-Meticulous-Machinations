@@ -1,0 +1,199 @@
+{
+  "_id": "TZfxXrylA443d60V",
+  "name": "Pack of Revisibility Bombs",
+  "type": "equipment",
+  "effects": [
+    {
+      "_id": "149bb3bbbb367564",
+      "name": "Pack of Revisibility Bombs",
+      "img": "icons/weapons/thrown/grenade-round.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.traits.ci.value",
+          "mode": 2,
+          "value": "invisible",
+          "priority": 20
+        }
+      ],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "statuses": [],
+      "flags": {
+        "chris-premades": {
+          "macros": {
+            "effect": [
+              "mmmRareRevisibilityEffect"
+            ]
+          }
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!TZfxXrylA443d60V.149bb3bbbb367564"
+    }
+  ],
+  "system": {
+    "activities": {
+      "CountRevisBomb01": {
+        "_id": "CountRevisBomb01",
+        "type": "utility",
+        "name": "Count Bombs",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "-(1d3+3)"
+            },
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "savePacOfRevBomI": {
+        "_id": "savePacOfRevBomI",
+        "type": "save",
+        "name": "Throw Revisibility Bomb",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "override": true,
+          "units": "ft",
+          "value": 60
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature"
+          },
+          "template": {
+            "type": "sphere",
+            "size": "30",
+            "units": "ft"
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "formula": "20",
+            "calculation": ""
+          }
+        },
+        "effects": [
+          {
+            "_id": "149bb3bbbb367564",
+            "onSave": false
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "6",
+      "spent": 6,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "pack-of-revisibility-bombs",
+    "source": {
+      "book": "GSB2",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "packOfRevisibilityBombs",
+        "version": "1.0",
+        "rules": "legacy"
+      }
+    }
+  },
+  "img": "icons/weapons/thrown/grenade-round.webp",
+  "folder": "4877ae68f9556497",
+  "_key": "!items!TZfxXrylA443d60V"
+}

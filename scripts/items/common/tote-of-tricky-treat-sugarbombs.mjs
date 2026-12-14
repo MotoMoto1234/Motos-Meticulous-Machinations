@@ -1,7 +1,12 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {applyPreparedEffect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {checkStock} from "../../lib/utilities/stock.mjs?mmm=2fbf96c57a942fd1079a";
+import {attachGrantedItem, checkGrantedAction} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {startPotionLight, endPotionLight} from "../../lib/utilities/token.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {change, dice, utility} from "../shared/consumable-activity.mjs";
+import {change} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {dice, utility} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function applyTreat(w, p) {
     let {actor} = p;
@@ -16,10 +21,10 @@ async function applyTreat(w, p) {
     if (n === 10) p.changes.push(change("ATL.light.bright", 10, 4), change("ATL.light.dim", 20, 4));
     if (n === 17) {
         p.flags.singing = true;
-        p.grants.push({
+        p.singingAction = {
             rule: {name: "Perform by Singing", skill: "prf", singing: true, normal: true},
             activity: utility("SingingSugarbomb", "Perform by Singing")
-        });
+        };
     }
     if (n === 19)
         p.changes.push(
@@ -52,15 +57,49 @@ let treats = [
 
 export {applyTreat};
 
-export let treatActivities = {rollFinished: applyTreat};
+async function prepareUse(context) {
+    if (await checkStock(context)) return true;
+    return stageItemUse(context);
+}
+
+async function finishUse({workflow}) {
+    let use = takeItemUse(workflow);
+    if (!use) return;
+    if (await applyTreat(workflow, use)) return;
+    let parent = await applyPreparedEffect(workflow, use);
+    if (!parent) return;
+    if (use.singingAction) {
+        let activity = use.singingAction.activity;
+        await attachGrantedItem(use.actor, {name: activity.name, img: workflow.item.img, type: "feat",
+            system: {activities: {[activity._id]: activity}}, flags: {"chris-premades": {macros: {midi: {item: ["mmmSugarbombSinging"]}}}}}, parent);
+    }
+}
 
 registerItemMacros({
     identifier: "mmmCommonToteOfTrickyTreatSugarbombs",
     name: "Tote of Tricky Treat Sugarbombs",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareUse},
+        {pass: "rollFinished", priority: 50, macro: finishUse}
+    ]}
+});
+
+registerItemMacros({identifier: "mmmSugarbombLight", name: "Tote of Tricky Treat Sugarbombs",
+    effect: [{pass: "created", priority: 50, macro: startPotionLight}, {pass: "deleted", priority: 50, macro: endPotionLight}]});
+
+async function sing(context) {
+    if (await checkGrantedAction(context)) return true;
+    let {actor} = context.workflow;
+    let proficiency = actor.system.skills.prf;
+    let extra = Math.max(0, (proficiency.value >= 1 ? 2 : 1) * actor.system.attributes.prof - proficiency.prof.flat);
+    await actor.rollSkill({skill: "prf", ability: "cha", rolls: [{parts: [String(extra)]}]});
+    return true;
+}
+
+registerItemMacros({
+    identifier: "mmmSugarbombSinging",
+    name: "Tote of Tricky Treat Sugarbombs",
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: sing}
+    ]}
 });

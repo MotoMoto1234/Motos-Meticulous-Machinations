@@ -1,0 +1,174 @@
+{
+  "_id": "BGAK8xnuOsJb7BYh",
+  "name": "Ring of Misdirection",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "CountMisdirect01": {
+        "_id": "CountMisdirect01",
+        "type": "utility",
+        "name": "Count Charges",
+        "activation": {
+          "override": true,
+          "type": "special",
+          "value": 0
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        }
+      },
+      "RingMisdirectUse": {
+        "_id": "RingMisdirectUse",
+        "type": "utility",
+        "name": "Misdirect an Opportunity Hit",
+        "activation": {
+          "override": true,
+          "type": "reaction",
+          "value": 1
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "effects": [
+          {
+            "_id": "014dfe198a36d2fe"
+          }
+        ],
+        "useConditionText": "false"
+      }
+    },
+    "uses": {
+      "max": "6",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "ring-of-misdirection",
+    "source": {
+      "book": "GSB2",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "ring",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "ringOfMisdirection",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareMisdirectionRing"
+          ],
+          "actor": [
+            "mmmRareMisdirectionRing"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "counted": false
+    }
+  },
+  "img": "icons/equipment/finger/ring-band-engraved-silver.webp",
+  "folder": "84731b040ecbf018",
+  "effects": [
+    {
+      "_id": "014dfe198a36d2fe",
+      "name": "Mislead · Invisible and Illusory Double",
+      "img": "icons/equipment/finger/ring-band-engraved-silver.webp",
+      "type": "base",
+      "system": {},
+      "changes": [],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 12
+      },
+      "statuses": [
+        "invisible"
+      ],
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "turnEnd"
+          ]
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!BGAK8xnuOsJb7BYh.014dfe198a36d2fe"
+    }
+  ],
+  "_key": "!items!BGAK8xnuOsJb7BYh"
+}

@@ -93,19 +93,18 @@
     "chris-premades": {
       "info": {
         "identifier": "unbreakableArrow",
-        "version": "1.2",
+        "version": "1.3",
         "rules": "legacy"
       },
-      "embeddedActivityMacros": {
-        "4db1bbc146499e2e": [
-          {
-            "type": "midi-item",
-            "name": "Retrieve Ammunition",
-            "pass": "rollFinished",
-            "priority": 50,
-            "macro": "return await game.modules.get(\"motos-meticulous-machinations\").api.unbreakableAmmunition.retrieve(workflow);"
-          }
-        ]
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUnbreakableAmmunition"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "retrieveAmmunition": "4db1bbc146499e2e"
       }
     },
     "motos-meticulous-machinations": {

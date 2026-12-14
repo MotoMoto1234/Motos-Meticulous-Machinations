@@ -342,7 +342,7 @@
     "chris-premades": {
       "info": {
         "identifier": "draughtOfTheEchoingStep",
-        "version": "1.3",
+        "version": "1.4",
         "rules": "modern"
       },
       "macros": {
@@ -420,7 +420,7 @@
         {
           "key": "flags.midi-qol.grants.disadvantage.attack.all",
           "mode": 0,
-          "value": "[...(workflow?.targets ?? [])].some(t => findNearby(null, t, 5, { includeIncapacitated: true }).some(e => e.document.getFlag(\"midi-qol\", \"echoOf\") === t.actor?.uuid))",
+          "value": "[...(workflow?.targets ?? [])].some(t => findNearby(null, t, /^(m|metres?|meters?)\\.?$/i.test(t.document.parent.grid.units.trim()) ? 1.5 : 5, { includeIncapacitated: true }).some(e => e.document.getFlag(\"midi-qol\", \"echoOf\") === t.actor?.uuid))",
           "priority": 20
         }
       ],

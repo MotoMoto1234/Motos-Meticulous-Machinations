@@ -1,0 +1,220 @@
+{
+  "_id": "wz9zznIKdBpE2o1Y",
+  "name": "Skinrider's Trance",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "sort": 4000,
+  "folder": "mmmPrimalPath001",
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "skinridersTrance",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmPrimalGift"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Enter Trance Animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "spiritVisual",
+          "label": "Enter Trance • Sequencer key, file or URL",
+          "type": "text",
+          "default": "jb2a.energy_strands.in.green.01.0",
+          "category": "animation"
+        },
+        {
+          "value": "spiritOpacity",
+          "label": "Opacity (0–1)",
+          "type": "number",
+          "default": 0.9,
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "spiritVisual": "jb2a.energy_strands.in.green.01.0",
+        "spiritOpacity": 0.9
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "utilitySkTrclNe0": {
+        "_id": "utilitySkTrclNe0",
+        "name": "Skinrider's Trance",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "primalTranceExit": {
+        "_id": "primalTranceExit",
+        "name": "Exit Trance",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "primalGiftRefill": {
+        "_id": "primalGiftRefill",
+        "name": "Restore Use (1 Rage)",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "template": {},
+          "prompt": false,
+          "override": true
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "skinriders-trance",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 10,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "_key": "!items!wz9zznIKdBpE2o1Y"
+}

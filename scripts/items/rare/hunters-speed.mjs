@@ -1,4 +1,4 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function onDrinkHunterSpeed({workflow}) {
     let {effectUtils, genericUtils, rollUtils} = chrisPremades.utils;

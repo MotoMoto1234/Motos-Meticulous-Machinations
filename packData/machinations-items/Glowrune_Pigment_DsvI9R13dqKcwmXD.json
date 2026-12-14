@@ -1,0 +1,449 @@
+{
+  "_id": "DsvI9R13dqKcwmXD",
+  "name": "Glowrune Pigment",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "00b8452215346c01",
+      "name": "Journey Rune · Ignore Difficult Terrain",
+      "img": "icons/tools/scribal/ink-quill-red.webp",
+      "type": "base",
+      "system": {},
+      "changes": [],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 28800
+      },
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "paintedRune": true
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!DsvI9R13dqKcwmXD.00b8452215346c01"
+    },
+    {
+      "_id": "5b769057cff19b92",
+      "name": "Life Rune",
+      "img": "icons/tools/scribal/ink-quill-red.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "flags.midi-qol.advantage.deathSave",
+          "mode": 0,
+          "value": "1",
+          "priority": 20
+        }
+      ],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 28800
+      },
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "paintedRune": true
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!DsvI9R13dqKcwmXD.5b769057cff19b92"
+    },
+    {
+      "_id": "c65ce6e2c0e7bebc",
+      "name": "Light Rune",
+      "img": "icons/tools/scribal/ink-quill-red.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.senses.darkvision",
+          "mode": 2,
+          "value": "30",
+          "priority": 20
+        }
+      ],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 28800
+      },
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "paintedRune": true
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!DsvI9R13dqKcwmXD.c65ce6e2c0e7bebc"
+    },
+    {
+      "_id": "29cc67fb960c2455",
+      "name": "Mountain Rune",
+      "img": "icons/tools/scribal/ink-quill-red.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.traits.ci.value",
+          "mode": 2,
+          "value": "prone",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.advantage.save.str",
+          "mode": 0,
+          "value": "1",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.advantage.save.con",
+          "mode": 0,
+          "value": "1",
+          "priority": 20
+        }
+      ],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 28800
+      },
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "paintedRune": true
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!DsvI9R13dqKcwmXD.29cc67fb960c2455"
+    },
+    {
+      "_id": "abcedc7668ffd183",
+      "name": "Shield Rune",
+      "img": "icons/tools/scribal/ink-quill-red.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "flags.midi-qol.advantage.save.dex",
+          "mode": 0,
+          "value": "workflow?.activity?.hasDamage === true",
+          "priority": 20
+        }
+      ],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 28800
+      },
+      "statuses": [],
+      "flags": {
+        "motos-meticulous-machinations": {
+          "paintedRune": true
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!DsvI9R13dqKcwmXD.abcedc7668ffd183"
+    }
+  ],
+  "system": {
+    "activities": {
+      "CountGlowrunePot": {
+        "_id": "CountGlowrunePot",
+        "type": "utility",
+        "name": "Count Pigment Pots",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "-(1d4+2)"
+            },
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": []
+        }
+      },
+      "0c85cfb2be124f04": {
+        "_id": "0c85cfb2be124f04",
+        "type": "utility",
+        "name": "Paint Journey Rune",
+        "activation": {
+          "override": true,
+          "type": "minute",
+          "value": 10
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "effects": [
+          {
+            "_id": "00b8452215346c01"
+          }
+        ]
+      },
+      "e0a2cb869a3783a6": {
+        "_id": "e0a2cb869a3783a6",
+        "type": "heal",
+        "name": "Paint Life Rune",
+        "activation": {
+          "override": true,
+          "type": "minute",
+          "value": 10
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "effects": [
+          {
+            "_id": "5b769057cff19b92"
+          }
+        ],
+        "healing": {
+          "types": [
+            "temphp"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "10"
+          }
+        }
+      },
+      "b00bdd7a1102feaa": {
+        "_id": "b00bdd7a1102feaa",
+        "type": "utility",
+        "name": "Paint Light Rune",
+        "activation": {
+          "override": true,
+          "type": "minute",
+          "value": 10
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "effects": [
+          {
+            "_id": "c65ce6e2c0e7bebc"
+          }
+        ]
+      },
+      "fdc813a7730569da": {
+        "_id": "fdc813a7730569da",
+        "type": "utility",
+        "name": "Paint Mountain Rune",
+        "activation": {
+          "override": true,
+          "type": "minute",
+          "value": 10
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "effects": [
+          {
+            "_id": "29cc67fb960c2455"
+          }
+        ]
+      },
+      "1b7ad53533e720f4": {
+        "_id": "1b7ad53533e720f4",
+        "type": "utility",
+        "name": "Paint Shield Rune",
+        "activation": {
+          "override": true,
+          "type": "minute",
+          "value": 10
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "effects": [
+          {
+            "_id": "abcedc7668ffd183"
+          }
+        ]
+      }
+    },
+    "uses": {
+      "max": "6",
+      "spent": 6,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "glowrune-pigment",
+    "source": {
+      "book": "GotG",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "glowrunePigment",
+        "version": "1.1",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareGlowrunePigment"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {}
+  },
+  "img": "icons/tools/scribal/ink-quill-red.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "_key": "!items!DsvI9R13dqKcwmXD"
+}

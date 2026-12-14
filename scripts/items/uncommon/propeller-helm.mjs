@@ -1,7 +1,9 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {itemUse, roll, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {state} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {mod, roll, state, warn} from "../../uncommon-consumables.mjs";
+let checkPropellerWhenSpellEndsId = "3cd090c0f70eacf4";
 
 async function extendedPreparationPropeller(w, p) {
     let {item} = p;
@@ -10,9 +12,9 @@ async function extendedPreparationPropeller(w, p) {
 }
 
 async function extendedBenefitsPropeller(w, p) {
-    let {item, name} = p,
+    let {item, id} = p,
         actor = p.target ?? w.actor;
-    if (name.startsWith("Check")) {
+    if (id === checkPropellerWhenSpellEndsId) {
         if ((await roll("1d2", item.name, actor)) === 1) {
             await item.setFlag(mod, "broken", true);
             ui.notifications.info("The propeller loses its magic.");
@@ -20,20 +22,10 @@ async function extendedBenefitsPropeller(w, p) {
     }
 }
 
-export {extendedBenefitsPropeller, extendedPreparationPropeller};
-
-export let propellerActivities = {
-    preItemRoll: extendedPreparationPropeller,
-    rollFinished: extendedBenefitsPropeller
-};
-
 registerItemMacros({
     identifier: "mmmUncommonPropellerHelm",
     name: "Propeller Helm",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({preItemRoll: extendedPreparationPropeller, rollFinished: extendedBenefitsPropeller})
     }
 });

@@ -1,0 +1,133 @@
+{
+  "name": "Dry Spell",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "08de2d31b6d1c809": {
+        "_id": "08de2d31b6d1c809",
+        "type": "cast",
+        "name": "Read Dry Spell",
+        "activation": {
+          "override": true,
+          "value": 1,
+          "type": "action"
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "duration": {
+          "override": false
+        },
+        "spell": {
+          "uuid": null,
+          "level": 4,
+          "spellbook": true,
+          "properties": [
+            "material"
+          ],
+          "challenge": {
+            "override": true,
+            "save": 15
+          }
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "dry-spell",
+    "source": {
+      "book": "FoEQ",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "scroll",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "drySpell",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "castActivities": [
+        {
+          "name": "Control Water",
+          "activityId": "08de2d31b6d1c809"
+        }
+      ],
+      "macros": {
+        "item": [
+          "mmmConfiguredCastSpells"
+        ]
+      }
+    },
+    "motos-meticulous-machinations": {
+      "useConfiguredSpells": true
+    }
+  },
+  "img": "icons/sundries/scrolls/scroll-bound-black-brown.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "_id": "MnQFeruXJwBPkcrj",
+  "_key": "!items!MnQFeruXJwBPkcrj"
+}

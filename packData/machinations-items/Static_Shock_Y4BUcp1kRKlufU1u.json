@@ -136,7 +136,7 @@
     "chris-premades": {
       "info": {
         "identifier": "staticShock",
-        "version": "1.1",
+        "version": "1.3",
         "rules": "modern"
       },
       "macros": {
@@ -148,14 +148,13 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "seconds": 86400,
-        "drink": true,
-        "feedId": "f608273f93b030dc",
-        "granted": [
-          {
-            "activity": {
+      "grantedAction": {
+        "name": "Discharge after Touch or Metal Melee Hit",
+        "type": "feat",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "system": {
+          "activities": {
+            "42b344600ad47cfb": {
               "_id": "42b344600ad47cfb",
               "name": "Discharge after Touch or Metal Melee Hit",
               "type": "damage",
@@ -200,23 +199,48 @@
                 ],
                 "includeBase": false,
                 "onSave": "none"
-              }
-            },
-            "rule": {
-              "name": "Discharge after Touch or Metal Melee Hit",
-              "formula": "1d10",
-              "type": "lightning",
-              "action": "reaction",
-              "end": true
+              },
+              "useConditionText": "typeof reaction === \"undefined\" || (reaction === \"isHit\" && workflow.activity.actionType === \"mwak\" && workflow.item.type === \"weapon\" && (workflow.item.system.properties.has(\"sil\") || workflow.item.system.properties.has(\"ada\") || [\"dagger\",\"longsword\",\"shortsword\",\"greatsword\",\"rapier\",\"scimitar\",\"battleaxe\",\"greataxe\",\"handaxe\",\"warhammer\",\"warpick\",\"morningstar\",\"flail\",\"sickle\",\"glaive\",\"halberd\",\"trident\"].includes(workflow.item.system.identifier)))"
             }
           }
-        ]
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmContactDischarge"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 13800000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "1e78b4824b214f3e",
+      "name": "Static Shock",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 86400
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!Y4BUcp1kRKlufU1u.1e78b4824b214f3e"
+    }
+  ],
   "_key": "!items!Y4BUcp1kRKlufU1u"
 }

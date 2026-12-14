@@ -1,42 +1,38 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {itemUse, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {kind, change, update, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {change, effect, kind, remove, update, warn} from "../../uncommon-consumables.mjs";
+let rideOutsideZoneId = "3de2b8edf4d45f6f";
+let accelerateSledId = "b083a5e6d545718f";
+let stepOffId = "c60767e63fb0e907";
+let rechargeInManifestZoneId = "3539a984f81d4a8d";
 
 async function extendedPreparationSled(w, p) {
-    let {name, target} = p;
+    let {id, target} = p;
     let actor = target ?? w.actor;
-    if (name === "Accelerate Sled" && !kind(actor, "sled")) return warn("Activate the sled first.");
+    if (id === accelerateSledId && !kind(actor, "sled")) return warn("Activate the sled first.");
 }
 
 async function extendedBenefitsSled(w, p) {
-    let {item, name, r} = p,
-        actor = p.target ?? w.actor,
-        mode = r.special;
+    let {item, id} = p;
+    let actor = p.target ?? w.actor;
 
-    if (name.startsWith("Recharge")) await update(item, {"system.uses.spent": 0});
-    else if (name === "Land" || name === "Step Off") {
-        let e = kind(actor, mode);
+    if (id === rechargeInManifestZoneId) await update(item, {"system.uses.spent": 0});
+    else if (id === stepOffId) {
+        let e = kind(actor, "sled");
         if (e) await remove(e);
-    } else if (name === "Accelerate Sled") await actor.rollSkill({skill: "acr", target: 12});
+    } else if (id === accelerateSledId) await actor.rollSkill({skill: "acr", target: 12});
     else
-        await effect(actor, item, item.name, name === "Ride Outside Zone" ? 600 : null, {
+        await effect(actor, item, item.name, id === rideOutsideZoneId ? 600 : null, {
             changes: [change("system.attributes.movement.fly", 30, 4)],
-            flags: {uncommonKind: mode}
+            flags: {uncommonKind: "sled"}
         });
 }
-
-export {extendedBenefitsSled, extendedPreparationSled};
-
-export let sledActivities = {preItemRoll: extendedPreparationSled, rollFinished: extendedBenefitsSled};
 
 registerItemMacros({
     identifier: "mmmUncommonSoarsled",
     name: "Soarsled",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({preItemRoll: extendedPreparationSled, rollFinished: extendedBenefitsSled})
     }
 });

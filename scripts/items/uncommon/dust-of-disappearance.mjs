@@ -1,7 +1,6 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {effect, roll} from "../../uncommon-consumables.mjs";
+import {itemUse, roll} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function resolveDust(item, w) {
     let seconds = 60 * (await roll("2d4", item.name, w.actor));
@@ -12,15 +11,10 @@ async function resolveDust(item, w) {
         });
 }
 
-export {resolveDust};
-
 registerItemMacros({
     identifier: "mmmUncommonDustOfDisappearance",
     name: "Dust of Disappearance",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({rollFinished: (w, {item}) => resolveDust(item, w)})
     }
 });

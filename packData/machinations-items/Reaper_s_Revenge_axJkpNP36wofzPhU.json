@@ -1,0 +1,309 @@
+{
+  "_id": "axJkpNP36wofzPhU",
+  "name": "Reaper's Revenge",
+  "type": "consumable",
+  "system": {
+    "activities": {
+      "reaperDrink00001": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "self",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "reaperDrink00001",
+        "type": "heal",
+        "name": "Drink Yourself",
+        "effects": [
+          {
+            "_id": "reaperEffect0001"
+          }
+        ],
+        "healing": {
+          "number": 3,
+          "denomination": 8,
+          "bonus": "",
+          "types": [
+            "temphp"
+          ],
+          "custom": {
+            "enabled": false
+          },
+          "scaling": {
+            "mode": "",
+            "number": 1
+          }
+        }
+      },
+      "reaperFeed000001": {
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true,
+          "special": ""
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "1",
+          "concentration": false
+        },
+        "_id": "reaperFeed000001",
+        "type": "heal",
+        "name": "Feed To Other",
+        "effects": [
+          {
+            "_id": "reaperEffect0001"
+          }
+        ],
+        "healing": {
+          "number": 3,
+          "denomination": 8,
+          "bonus": "",
+          "types": [
+            "temphp"
+          ],
+          "custom": {
+            "enabled": false
+          },
+          "scaling": {
+            "mode": "",
+            "number": 1
+          }
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "reapers-revenge",
+    "source": {
+      "book": "TCMP1",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "reapersRevenge",
+        "version": "1.2",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareReapersRevenge"
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "effects": [
+    {
+      "_id": "reaperEffect0001",
+      "name": "Reaper's Revenge",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "system": {},
+      "changes": [],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "statuses": [],
+      "flags": {
+        "chris-premades": {
+          "macros": {
+            "effect": [
+              "mmmReapersVigor"
+            ],
+            "midi": {
+              "actor": [
+                "mmmReapersVigor"
+              ]
+            }
+          }
+        },
+        "motos-meticulous-machinations": {
+          "reaperReaction": {
+            "name": "Reaper’s Revenge · Harvest Life",
+            "type": "feat",
+            "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+            "system": {
+              "activities": {
+                "aa94c4e07acb10c8": {
+                  "_id": "aa94c4e07acb10c8",
+                  "type": "heal",
+                  "name": "Enemy died within 30 feet · regain HP",
+                  "activation": {
+                    "override": true,
+                    "type": "reaction",
+                    "value": 1,
+                    "condition": "An enemy dies within 30 feet of you"
+                  },
+                  "range": {
+                    "units": "self",
+                    "override": true
+                  },
+                  "target": {
+                    "affects": {
+                      "type": "self"
+                    },
+                    "override": true
+                  },
+                  "consumption": {
+                    "targets": [],
+                    "spellSlot": false
+                  },
+                  "healing": {
+                    "number": 1,
+                    "denomination": 8,
+                    "types": [
+                      "healing"
+                    ],
+                    "bonus": "",
+                    "custom": {
+                      "enabled": false
+                    },
+                    "scaling": {
+                      "mode": ""
+                    }
+                  },
+                  "useConditionText": "false"
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "",
+      "_key": "!items.effects!axJkpNP36wofzPhU.reaperEffect0001"
+    }
+  ],
+  "_key": "!items!axJkpNP36wofzPhU"
+}

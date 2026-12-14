@@ -1,35 +1,9 @@
+import {canSeePoint} from "../../lib/utilities/token.mjs?mmm=2fbf96c57a942fd1079a";
+
 let mod = "motos-meticulous-machinations";
 let placements = new WeakMap();
 let pending = new WeakMap();
 let spending = new Set();
-
-function canSeePoint(token, point) {
-    if (!canvas.scene.tokenVision) return !token.document.hasStatusEffect(CONFIG.specialStatusEffects.BLIND) &&
-        !token.checkCollision(point,{type:"sight"});
-    let modes = [...token.document.detectionModes];
-    if (!token.hasSight) {
-        if (!modes.some(mode => mode.id === "lightPerception")) modes.push({id:"lightPerception",enabled:true,range:Infinity});
-        if (!modes.some(mode => mode.id === "basicSight")) modes.push({id:"basicSight",enabled:true,range:token.document.sight.range});
-    }
-    let light = modes.find(mode => mode.id === "lightPerception");
-    let vision = token.vision;
-    let temporary;
-    try {
-        if (!vision?.los) {
-            temporary = new CONFIG.Canvas.visionSourceClass({sourceId:token.sourceId + ".healingGas",object:token});
-            Object.assign(temporary.blinded,token._getVisionBlindedStates());
-            temporary.initialize({...token._getVisionSourceData(),disabled:false,preview:false,
-                lightRadius:light?.enabled ? token.getLightRadius(light.range ?? Infinity) : 0});
-            vision = temporary;
-        }
-        if (vision.isBlinded) return false;
-        let test = canvas.visibility._createVisibilityTestConfig(point,{tolerance:0});
-        return modes.some(mode => ["basicSight","lightPerception"].includes(mode.id) &&
-            CONFIG.Canvas.detectionModes[mode.id].testVisibility(vision,mode,test));
-    } finally {
-        temporary?.destroy();
-    }
-}
 
 function consumeAfterPlacement(wrapped, config, message) {
     if (!this.id || this.item.flags?.[mod]?.healingGasToss !== this.id) return wrapped(config,message);

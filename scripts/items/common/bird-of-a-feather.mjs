@@ -1,9 +1,10 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {workflowDamageReaction} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {pick} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {pick} from "../shared/consumable-activity.mjs";
+let ending = new WeakSet();
 
-async function prepareBird(w, p) {
+async function prepareBird({workflow: w}) {
     if (
         (await pick(w, "Can the toy carry you and your gear within its 200 lb limit?", [
             ["Yes, concentrate", "yes"],
@@ -13,29 +14,37 @@ async function prepareBird(w, p) {
         return true;
 }
 
-export {prepareBird};
-
-export function registerBirdDamage(marker, remove) {
-    Hooks.on("dnd5e.preApplyDamage", (actor, amount) => {
-        if (amount <= 0 || !marker(actor, "bird")) return;
-        let e = marker(actor, "bird");
-        void (async () => {
-            let con = actor.effects.find((c) => c.origin === e.origin && c.statuses.has("concentrating"));
-            if (con) await remove(con);
-            if (actor.effects.has(e.id)) await remove(e);
-        })();
-    });
+function toyFlight(effect) {
+    return effect.active && effect.flags["motos-meticulous-machinations"]?.birdFlight;
 }
 
-export let birdActivities = {preItemRoll: prepareBird};
+async function endFlight(flight) {
+    if (ending.has(flight)) return;
+    ending.add(flight);
+    try {
+        let actor = flight.parent;
+        let source = flight.flags.dnd5e?.dependentOn ?? flight.origin;
+        let concentrations = actor.effects.filter(effect => effect.statuses.has("concentrating") &&
+            effect.flags.dnd5e?.activity?.id === "utilityBirdOfAFC" &&
+            (!source || source === effect.uuid || source === effect.origin || (effect.origin && source.startsWith(effect.origin + "."))));
+        if (concentrations.length === 1) await actor.endConcentration(concentrations[0]);
+        if (actor.effects.get(flight.id) === flight) await chrisPremades.utils.genericUtils.remove(flight);
+    } finally {
+        ending.delete(flight);
+    }
+}
+
+let loseFlight = workflowDamageReaction("birdOfAFeather", toyFlight, null, endFlight);
+registerItemMacros({
+    identifier: "mmmBirdFlight",
+    name: "Bird of a Feather · Flight",
+    midi: {actor: [{pass: "targetApplyDamage", priority: 50, macro: ({workflow, ditem, trigger}) => loseFlight(workflow, ditem, trigger.entity)}]}
+});
 
 registerItemMacros({
     identifier: "mmmCommonBirdOfAFeather",
     name: "Bird of a Feather",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareBird}
+    ]}
 });

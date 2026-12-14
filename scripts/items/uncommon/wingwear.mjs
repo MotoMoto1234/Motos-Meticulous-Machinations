@@ -1,42 +1,36 @@
-import {prepareUncommonTrigger, resolveUncommonTrigger} from "../../uncommon-consumables.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {itemUse, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {kind, change, update, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {change, effect, kind, remove, update, warn} from "../../uncommon-consumables.mjs";
+let deployWingsId = "utilityWingwearI";
+let landId = "5467f82aa4ab7505";
+let rechargeInAirNodeId = "b8f272051c8671c9";
 
 async function extendedPreparationWingwear(w, p) {
-    let {name, target} = p;
+    let {id, target} = p;
     let actor = target ?? w.actor;
-    if (name === "Deploy Wings" && kind(actor, "wingwear")) return warn("The wings are already deployed.");
+    if (id === deployWingsId && kind(actor, "wingwear")) return warn("The wings are already deployed.");
 }
 
 async function extendedBenefitsWingwear(w, p) {
-    let {item, name, r} = p,
-        actor = p.target ?? w.actor,
-        mode = r.special;
+    let {item, id} = p;
+    let actor = p.target ?? w.actor;
 
-    if (name.startsWith("Recharge")) await update(item, {"system.uses.spent": 0});
-    else if (name === "Land" || name === "Step Off") {
-        let e = kind(actor, mode);
+    if (id === rechargeInAirNodeId) await update(item, {"system.uses.spent": 0});
+    else if (id === landId) {
+        let e = kind(actor, "wingwear");
         if (e) await remove(e);
-    } else if (name === "Accelerate Sled") await actor.rollSkill({skill: "acr", target: 12});
-    else
-        await effect(actor, item, item.name, name === "Ride Outside Zone" ? 600 : null, {
+    } else
+        await effect(actor, item, item.name, null, {
             changes: [change("system.attributes.movement.fly", 30, 4)],
-            flags: {uncommonKind: mode}
+            flags: {uncommonKind: "wingwear"}
         });
 }
-
-export {extendedBenefitsWingwear, extendedPreparationWingwear};
-
-export let wingwearActivities = {preItemRoll: extendedPreparationWingwear, rollFinished: extendedBenefitsWingwear};
 
 registerItemMacros({
     identifier: "mmmUncommonWingwear",
     name: "Wingwear",
     midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareUncommonTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveUncommonTrigger}
-        ]
+        item: itemUse({preItemRoll: extendedPreparationWingwear, rollFinished: extendedBenefitsWingwear})
     }
 });

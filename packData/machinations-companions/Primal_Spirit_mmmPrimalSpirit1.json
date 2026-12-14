@@ -1,0 +1,522 @@
+{
+  "_id": "mmmPrimalSpirit1",
+  "name": "Primal Spirit",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "folder": null,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "items": [
+    {
+      "_id": "primalBeastBond1",
+      "name": "Wild Bond",
+      "type": "feat",
+      "img": "icons/svg/pawprint.svg",
+      "effects": [],
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "primalWildBond",
+            "version": "1.0",
+            "rules": "modern"
+          },
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmWildBond"
+              ]
+            },
+            "death": [
+              "mmmWildBond"
+            ]
+          }
+        }
+      },
+      "system": {
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster"
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {}
+      },
+      "_key": "!actors.items!mmmPrimalSpirit1.primalBeastBond1"
+    },
+    {
+      "_id": "primalBeastFangs",
+      "name": "Natural Weapon",
+      "type": "feat",
+      "img": "icons/svg/pawprint.svg",
+      "effects": [],
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "primalNaturalWeapon",
+            "version": "1.0",
+            "rules": "modern"
+          },
+          "macros": {}
+        }
+      },
+      "system": {
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster"
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {
+          "primalBeastClaws": {
+            "_id": "primalBeastClaws",
+            "name": "Natural Weapon",
+            "type": "attack",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "override": true
+            },
+            "consumption": {
+              "targets": [],
+              "spellSlot": false
+            },
+            "duration": {
+              "units": "inst",
+              "override": true
+            },
+            "range": {
+              "units": "ft",
+              "value": "5",
+              "override": true
+            },
+            "effects": [],
+            "target": {
+              "affects": {
+                "type": "creature",
+                "count": "1"
+              },
+              "template": {},
+              "prompt": true,
+              "override": true
+            },
+            "midiProperties": {
+              "confirmTargets": "default",
+              "otherActivityCompatible": false
+            },
+            "attack": {
+              "flat": true,
+              "bonus": "5",
+              "type": {
+                "value": "melee",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "includeBase": false,
+              "parts": [
+                {
+                  "number": 1,
+                  "denomination": 4,
+                  "bonus": "4",
+                  "types": [
+                    "slashing"
+                  ],
+                  "custom": {
+                    "enabled": false
+                  },
+                  "scaling": {
+                    "mode": "",
+                    "number": 1
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "_key": "!actors.items!mmmPrimalSpirit1.primalBeastFangs"
+    },
+    {
+      "_id": "primalBeastDodge",
+      "name": "Dodge",
+      "type": "feat",
+      "img": "icons/svg/pawprint.svg",
+      "effects": [],
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "primalDodge",
+            "version": "1.0",
+            "rules": "modern"
+          },
+          "macros": {}
+        }
+      },
+      "system": {
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster"
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {
+          "primalDodgeSelf1": {
+            "_id": "primalDodgeSelf1",
+            "name": "Dodge",
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "override": true
+            },
+            "consumption": {
+              "targets": [],
+              "spellSlot": false
+            },
+            "duration": {
+              "units": "inst",
+              "override": true
+            },
+            "range": {
+              "units": "self",
+              "override": true
+            },
+            "effects": [],
+            "roll": {
+              "prompt": false,
+              "visible": false
+            },
+            "target": {
+              "affects": {
+                "type": "self"
+              },
+              "template": {},
+              "prompt": false,
+              "override": true
+            },
+            "midiProperties": {
+              "confirmTargets": "never",
+              "otherActivityCompatible": false
+            }
+          }
+        }
+      },
+      "_key": "!actors.items!mmmPrimalSpirit1.primalBeastDodge"
+    },
+    {
+      "_id": "primalProtection",
+      "name": "Protective Instinct",
+      "type": "feat",
+      "img": "icons/svg/pawprint.svg",
+      "effects": [],
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "primalProtectiveInstinct",
+            "version": "1.0",
+            "rules": "modern"
+          },
+          "macros": {}
+        }
+      },
+      "system": {
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster"
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {}
+      },
+      "_key": "!actors.items!mmmPrimalSpirit1.primalProtection"
+    },
+    {
+      "_id": "primalVigilance1",
+      "name": "Vigilant",
+      "type": "feat",
+      "img": "icons/svg/pawprint.svg",
+      "effects": [],
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "primalVigilant",
+            "version": "1.0",
+            "rules": "modern"
+          },
+          "macros": {}
+        }
+      },
+      "system": {
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster"
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {}
+      },
+      "_key": "!actors.items!mmmPrimalSpirit1.primalVigilance1"
+    },
+    {
+      "_id": "primalBlockTrait",
+      "name": "Body Block",
+      "type": "feat",
+      "img": "icons/svg/pawprint.svg",
+      "effects": [],
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "flags": {
+        "chris-premades": {
+          "info": {
+            "identifier": "primalBodyBlock",
+            "version": "1.0",
+            "rules": "modern"
+          },
+          "macros": {}
+        }
+      },
+      "system": {
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster"
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {
+          "primalBlockReact": {
+            "_id": "primalBlockReact",
+            "name": "Body Block",
+            "type": "utility",
+            "activation": {
+              "type": "reaction",
+              "value": 1,
+              "override": true
+            },
+            "consumption": {
+              "targets": [],
+              "spellSlot": false
+            },
+            "duration": {
+              "units": "inst",
+              "override": true
+            },
+            "range": {
+              "units": "self",
+              "override": true
+            },
+            "effects": [],
+            "roll": {
+              "prompt": false,
+              "visible": false
+            },
+            "target": {
+              "affects": {
+                "type": "self"
+              },
+              "template": {},
+              "prompt": false,
+              "override": true
+            },
+            "midiProperties": {
+              "confirmTargets": "never",
+              "otherActivityCompatible": false
+            },
+            "useConditionText": "false"
+          }
+        }
+      },
+      "_key": "!actors.items!mmmPrimalSpirit1.primalBlockTrait"
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "world": {
+      "primalSpirit": {
+        "role": "spirit",
+        "form": "guardian",
+        "terrain": "land",
+        "damage": "slashing",
+        "active": false
+      }
+    }
+  },
+  "system": {
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "abilities": {
+      "str": {
+        "value": 15
+      },
+      "dex": {
+        "value": 12
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 4
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "details": {
+      "type": {
+        "value": "beast"
+      },
+      "alignment": "Neutral",
+      "cr": null
+    },
+    "bonuses": {
+      "abilities": {
+        "check": "2",
+        "save": "2"
+      }
+    },
+    "traits": {
+      "size": "lg",
+      "ci": {
+        "value": [
+          "surprised"
+        ]
+      }
+    },
+    "attributes": {
+      "ac": {
+        "calc": "natural",
+        "flat": 15
+      },
+      "hp": {
+        "value": 24,
+        "max": 24,
+        "formula": "3d10"
+      },
+      "hd": {
+        "spent": 0
+      },
+      "movement": {
+        "walk": "30",
+        "units": "ft"
+      },
+      "senses": {
+        "darkvision": 60,
+        "units": "ft"
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Primal Spirit",
+    "actorLink": true,
+    "width": 2,
+    "height": 2,
+    "disposition": 1,
+    "sight": {
+      "enabled": true,
+      "range": 60,
+      "visionMode": "darkvision"
+    },
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    },
+    "bar1": {
+      "attribute": "attributes.hp"
+    }
+  },
+  "_key": "!actors!mmmPrimalSpirit1"
+}

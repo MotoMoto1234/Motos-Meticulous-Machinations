@@ -136,7 +136,7 @@
     "chris-premades": {
       "info": {
         "identifier": "spiritArmor",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -147,34 +147,49 @@
         }
       }
     },
-    "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Pour on Unarmored Creature",
-        "seconds": 3600,
-        "feed": "Apply to Other",
-        "special": "armor",
-        "changes": [
-          {
-            "key": "system.attributes.ac.calc",
-            "value": "flat",
-            "mode": 5,
-            "priority": 20
-          },
-          {
-            "key": "system.attributes.ac.flat",
-            "value": "15",
-            "mode": 5,
-            "priority": 20
-          }
-        ],
-        "feedId": "20b49ae8963d6348",
-        "granted": []
-      }
-    }
+    "motos-meticulous-machinations": {}
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 13500000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "786d67e9ac378af3",
+      "name": "Spirit Armor",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [
+        {
+          "key": "system.attributes.ac.calc",
+          "value": "flat",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.ac.flat",
+          "value": "15",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "commonEffect": {
+            "kind": "armor"
+          }
+        }
+      },
+      "_key": "!items.effects!WrjqO6sqebzovH2i.786d67e9ac378af3"
+    }
+  ],
   "_key": "!items!WrjqO6sqebzovH2i"
 }

@@ -1,23 +1,42 @@
-import {buttons, promptSession} from "../../prompts.mjs";
-import {failed} from "../../uncommon-consumables.mjs";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {failed} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-async function extendedBenefitsCannon(w, p) {
-    let {name} = p;
-    if (name === "Rolling Cannonball") {
-        for (let t of failed(w))
-            if (!["huge", "grg"].includes(t.actor.system.traits.size))
-                await t.actor.toggleStatusEffect("prone", {active: true});
+let rollingTargets = new WeakMap();
+
+function prepareRolling({workflow}) {
+    if (workflow.aborted || !workflow.actor.items.has(workflow.item.id)) return true;
+    let target = workflow.targets.size === 1 ? workflow.targets.first()?.actor : undefined;
+    let affects = workflow.activity.target.affects;
+    if (!target && affects?.count === "1" && affects.type === "creature") {
+        ui.notifications.warn("Target one creature before using this item.");
+        return true;
+    }
+    rollingTargets.set(workflow, target);
+}
+
+async function finishRolling({workflow}) {
+    if (!rollingTargets.has(workflow)) return;
+    let target = rollingTargets.get(workflow);
+    rollingTargets.delete(workflow);
+    if (workflow.aborted || (target && target !== workflow.actor && ![...workflow.targets].some(t => t.actor?.uuid === target.uuid))) return;
+    for (let token of failed(workflow)) {
+        if (!["huge", "grg"].includes(token.actor.system.traits.size)) await token.actor.toggleStatusEffect("prone", {active: true});
     }
 }
 
-export {extendedBenefitsCannon};
-
-export let cannonActivities = {rollFinished: extendedBenefitsCannon};
+registerItemMacros({
+    identifier: "mmmPortableCannonballs", name: "Portable Cannonballs",
+    midi: {item: [
+        {pass: "preItemRoll", activities: ["rollingCannonball"], priority: 50, macro: prepareRolling},
+        {pass: "rollFinished", activities: ["rollingCannonball"], priority: 50, macro: finishRolling}
+    ]}
+});
 
 let readyToDebit = new WeakMap();
 let isBag = item => item?.flags?.["motos-meticulous-machinations"]?.uncommon?.special === "cannon";
 
-export function registerCannonballPicker() {
+Hooks.once("ready", function registerCannonballPicker() {
     libWrapper.register("motos-meticulous-machinations", "CONFIG.Item.dataModels.weapon.prototype.ammunitionOptions", function (wrapped) {
         let options = wrapped();
         if (!this.parent.actor || !this.properties.has("amm")) return options;
@@ -30,7 +49,7 @@ export function registerCannonballPicker() {
         }
         return choices;
     }, "WRAPPER");
-}
+});
 
 export async function prepareCannonball(roll, workflow, ammo) {
     let available = () => ammo.system.quantity > 0 && ammo.system.uses.spent < Number(ammo.system.uses.max);
@@ -77,9 +96,8 @@ Hooks.on("dnd5e.preRollDamage", config => {
     if (activity) config.rolls = activity.getDamageConfig({isCritical: config.isCritical}).rolls;
 });
 
-
 let expandedShots = new WeakSet();
-export async function commitExpansion(workflow, ammo) {
+export async function commitExpansion({workflow, macroItem: ammo}) {
     if (workflow.aborted || workflow.ammunition?.uuid !== ammo.uuid || !workflow.attackRoll?.options.mmmExpandCannonball ||
         expandedShots.has(workflow)) return;
     expandedShots.add(workflow);

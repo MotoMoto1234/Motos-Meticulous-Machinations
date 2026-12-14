@@ -1,4 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {withinFeet, feetLabel} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
 export async function prepareHealingTouch(workflow, effectUtils, itemUtils) {
     let healingTouchFeature = {
@@ -57,7 +58,7 @@ export async function prepareHealingTouch(workflow, effectUtils, itemUtils) {
     feature.flags["chris-premades"].healingTouch = {effectUuid: effect.uuid};
     await itemUtils.createItems(workflow.actor, [feature], {parentEntity: effect, favorite: true});
     ui.notifications.info(
-        "Healing Touch is ready: use its Bonus Action to heal one creature within 5 feet for 2d4 HP. Expires in one hour."
+        `Healing Touch is ready: use its Bonus Action to heal one creature within ${feetLabel(5)} for 2d4 HP. Expires in one hour.`
     );
 }
 
@@ -109,9 +110,9 @@ async function onCheckHealingTouch({workflow}) {
         return;
     }
     let distance = tokenUtils.getDistance(workflow.token, target, {wallsBlock: true});
-    if (distance < 0 || distance > 5) {
+    if (!withinFeet(distance, 5)) {
         workflow.aborted = true;
-        ui.notifications.warn("Healing Touch requires a creature you can touch within 5 feet.");
+        ui.notifications.warn(`Healing Touch requires a creature you can touch within ${feetLabel(5)}.`);
     }
 }
 

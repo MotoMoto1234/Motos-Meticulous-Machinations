@@ -1,0 +1,480 @@
+{
+  "name": "Cataclysm Blowgun Needles",
+  "type": "consumable",
+  "_id": "88eef2862fbaf03e",
+  "img": "icons/weapons/ammunition/arrow-simple-grey.webp",
+  "folder": "4dccbf1857f990b0",
+  "sort": 0,
+  "system": {
+    "activities": {
+      "f17a1e8f8413eb8c": {
+        "_id": "f17a1e8f8413eb8c",
+        "name": "Fire Blast",
+        "type": "damage",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creatureOrObject"
+          }
+        },
+        "effects": [],
+        "damage": {
+          "parts": [
+            {
+              "number": 3,
+              "denomination": 8,
+              "types": [
+                "fire"
+              ]
+            }
+          ],
+          "critical": {
+            "allow": false
+          }
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "magicEffect": true,
+          "magicDamage": true
+        }
+      },
+      "5696dd18004f43ba": {
+        "_id": "5696dd18004f43ba",
+        "name": "Jagged Ice",
+        "type": "save",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creatureOrObject"
+          }
+        },
+        "effects": [
+          {
+            "_id": "50f13bc7ec0d9fbe",
+            "onSave": false
+          }
+        ],
+        "damage": {
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 10,
+              "types": [
+                "cold"
+              ]
+            }
+          ],
+          "critical": {
+            "allow": false
+          },
+          "onSave": "none"
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "magicEffect": true,
+          "magicDamage": true
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "17"
+          }
+        }
+      },
+      "538fbc916b1d5d71": {
+        "_id": "538fbc916b1d5d71",
+        "name": "Necrotic Pulse",
+        "type": "damage",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creatureOrObject"
+          }
+        },
+        "effects": [],
+        "damage": {
+          "parts": [
+            {
+              "number": 2,
+              "denomination": 6,
+              "types": [
+                "necrotic"
+              ]
+            }
+          ],
+          "critical": {
+            "allow": false
+          }
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "magicEffect": true,
+          "magicDamage": true
+        }
+      },
+      "7614881412d6830d": {
+        "_id": "7614881412d6830d",
+        "name": "Resist Necrotic Stun",
+        "type": "save",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creatureOrObject"
+          }
+        },
+        "effects": [
+          {
+            "_id": "9f8fa4205d2a65f3",
+            "onSave": false
+          }
+        ],
+        "damage": {
+          "parts": [],
+          "critical": {
+            "allow": false
+          },
+          "onSave": "none"
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "magicEffect": true,
+          "magicDamage": true
+        },
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "16"
+          }
+        }
+      },
+      "20e877d3d20969e5": {
+        "_id": "20e877d3d20969e5",
+        "name": "Shrapnel Burst",
+        "type": "attack",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creatureOrObject"
+          }
+        },
+        "effects": [],
+        "damage": {
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 6,
+              "types": [
+                "piercing"
+              ]
+            }
+          ],
+          "includeBase": false
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "magicEffect": true,
+          "magicDamage": true
+        },
+        "attack": {
+          "flat": true,
+          "bonus": "7",
+          "ability": "none",
+          "type": {
+            "value": "ranged",
+            "classification": "weapon"
+          }
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "cataclysm-blowgun-needles",
+    "source": {
+      "book": "TCSR",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "blowgunNeedle"
+    }
+  },
+  "effects": [
+    {
+      "_id": "50f13bc7ec0d9fbe",
+      "name": "Cataclysm — Restrained",
+      "img": "icons/svg/net.svg",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 6,
+        "rounds": 1,
+        "turns": 1
+      },
+      "statuses": [
+        "restrained"
+      ],
+      "changes": [],
+      "flags": {
+        "dae": {
+          "stackable": "multi",
+          "specialDuration": [
+            "turnEndSource",
+            "combatEnd"
+          ]
+        },
+        "midi-qol": {
+          "forceCEOff": true
+        }
+      },
+      "_key": "!items.effects!88eef2862fbaf03e.50f13bc7ec0d9fbe"
+    },
+    {
+      "_id": "9f8fa4205d2a65f3",
+      "name": "Cataclysm — Stunned",
+      "img": "icons/svg/daze.svg",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 6,
+        "rounds": 1,
+        "turns": 1
+      },
+      "statuses": [
+        "stunned"
+      ],
+      "changes": [],
+      "flags": {
+        "dae": {
+          "stackable": "multi",
+          "specialDuration": [
+            "turnEndSource",
+            "combatEnd"
+          ]
+        },
+        "midi-qol": {
+          "forceCEOff": true
+        }
+      },
+      "_key": "!items.effects!88eef2862fbaf03e.9f8fa4205d2a65f3"
+    }
+  ],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "cataclysmBlowgunNeedles",
+        "version": "1.0",
+        "rules": "legacy",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "fire": "f17a1e8f8413eb8c",
+        "ice": "5696dd18004f43ba",
+        "necrotic": "538fbc916b1d5d71",
+        "stun": "7614881412d6830d",
+        "shrapnel": "20e877d3d20969e5"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play impact animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "fireAnimation",
+          "label": "Fire blast animation",
+          "type": "text",
+          "default": "jb2a.explosion.01.orange",
+          "category": "animation"
+        },
+        {
+          "value": "iceAnimation",
+          "label": "Ice burst animation",
+          "type": "text",
+          "default": "jb2a.impact_themed.ice_shard.blue",
+          "category": "animation"
+        },
+        {
+          "value": "necroticAnimation",
+          "label": "Necrotic pulse animation",
+          "type": "text",
+          "default": "jb2a.toll_the_dead.red.skull_smoke",
+          "category": "animation"
+        },
+        {
+          "value": "shrapnelAnimation",
+          "label": "Shrapnel burst animation",
+          "type": "text",
+          "default": "jb2a.impact.006.yellow",
+          "category": "animation"
+        },
+        {
+          "value": "opacity",
+          "label": "Impact opacity (0 to 1)",
+          "type": "number",
+          "default": 0.9,
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "fireAnimation": "jb2a.explosion.01.orange",
+        "iceAnimation": "jb2a.impact_themed.ice_shard.blue",
+        "necroticAnimation": "jb2a.toll_the_dead.red.skull_smoke",
+        "shrapnelAnimation": "jb2a.impact.006.yellow",
+        "opacity": 0.9
+      }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postRollFinished]function.CONFIG.MachinationsAmmunition.cataclysm",
+      "forceCEOff": true
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "_key": "!items!88eef2862fbaf03e"
+}

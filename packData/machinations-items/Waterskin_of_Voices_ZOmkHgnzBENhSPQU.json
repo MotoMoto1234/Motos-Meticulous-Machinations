@@ -39,7 +39,11 @@
             }
           ]
         },
-        "effects": []
+        "effects": [
+          {
+            "_id": "86d118d2aacb6493"
+          }
+        ]
       },
       "fd859eaf5167d8fe": {
         "_id": "fd859eaf5167d8fe",
@@ -124,7 +128,7 @@
     "chris-premades": {
       "info": {
         "identifier": "waterskinOfVoices",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {
@@ -136,18 +140,32 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink a Serving",
-        "stock": "1d6+4",
-        "seconds": 600,
-        "label": "Borrowed voice · up to 25 words",
-        "granted": []
-      }
+      "stockFormula": "1d6+4"
     }
   },
   "img": "icons/svg/item-bag.svg",
   "folder": "c030bc1936f2a23b",
   "sort": 14900000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "86d118d2aacb6493",
+      "name": "Waterskin of Voices · Borrowed voice · up to 25 words",
+      "img": "icons/svg/item-bag.svg",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 600
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!ZOmkHgnzBENhSPQU.86d118d2aacb6493"
+    }
+  ],
   "_key": "!items!ZOmkHgnzBENhSPQU"
 }

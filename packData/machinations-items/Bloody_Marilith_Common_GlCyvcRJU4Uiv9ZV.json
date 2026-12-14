@@ -2,6 +2,94 @@
   "_id": "GlCyvcRJU4Uiv9ZV",
   "name": "Bloody Marilith (Common)",
   "type": "consumable",
+  "effects": [
+    {
+      "_id": "MarilithReaction",
+      "name": "Bloody Marilith",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "lethargy": {
+            "name": "Bloody Marilith · Lethargy",
+            "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+            "type": "base",
+            "transfer": false,
+            "disabled": false,
+            "duration": {
+              "seconds": 6
+            },
+            "changes": [
+              {
+                "key": "system.attributes.movement.walk",
+                "mode": 5,
+                "value": "0",
+                "priority": 30
+              },
+              {
+                "key": "system.attributes.movement.fly",
+                "mode": 5,
+                "value": "0",
+                "priority": 30
+              },
+              {
+                "key": "system.attributes.movement.climb",
+                "mode": 5,
+                "value": "0",
+                "priority": 30
+              },
+              {
+                "key": "system.attributes.movement.swim",
+                "mode": 5,
+                "value": "0",
+                "priority": 30
+              },
+              {
+                "key": "system.attributes.movement.burrow",
+                "mode": 5,
+                "value": "0",
+                "priority": 30
+              }
+            ],
+            "flags": {
+              "chris-premades": {
+                "macros": {
+                  "midi": {
+                    "actor": [
+                      "mmmMarilithLethargy"
+                    ]
+                  }
+                }
+              },
+              "dae": {
+                "specialDuration": [
+                  "turnEnd"
+                ],
+                "stackable": "noneNameOnly"
+              }
+            }
+          }
+        },
+        "chris-premades": {
+          "macros": {
+            "effect": [
+              "mmmMarilithAfterDose"
+            ]
+          }
+        }
+      },
+      "_key": "!items.effects!GlCyvcRJU4Uiv9ZV.MarilithReaction"
+    }
+  ],
   "system": {
     "activities": {
       "utilityBloMarCom": {
@@ -136,7 +224,7 @@
     "chris-premades": {
       "info": {
         "identifier": "bloodyMarilithCommon",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "legacy"
       },
       "macros": {
@@ -148,15 +236,13 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "seconds": 60,
-        "drink": true,
-        "special": "marilith",
-        "feedId": "b8495264baf33150",
-        "granted": [
-          {
-            "activity": {
+      "reactionAction": {
+        "name": "Bloody Marilith · Extra Reaction",
+        "type": "feat",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "system": {
+          "activities": {
+            "c592d980523b8967": {
               "_id": "c592d980523b8967",
               "name": "Take Extra Reaction",
               "type": "utility",
@@ -185,19 +271,25 @@
                 "targets": []
               },
               "effects": []
-            },
-            "rule": {
-              "name": "Take Extra Reaction",
-              "end": true
             }
           }
-        ]
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmMarilithReaction"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 2300000,
-  "effects": [],
   "_key": "!items!GlCyvcRJU4Uiv9ZV"
 }

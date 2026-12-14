@@ -1,39 +1,34 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {change, createItemEffect, findItemEffect, remove} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {active, change, effect, utils, warn} from "../../legendary-consumables.mjs";
-
-async function oakTree(workflow) {
-    if (workflow.activity.type !== "utility") return;
+async function oakTree({workflow}) {
+    if (workflow.aborted || workflow.activity.type !== "utility") return;
     if (workflow.activity.name === "Wish to Restore an Oak") {
-        let tree = active(workflow.targets.first()?.actor, "oakTree");
-        if (tree) await utils().genericUtils.remove(tree);
+        let tree = findItemEffect(workflow.targets.first()?.actor, "oakTree");
+        if (tree) await remove(tree);
         return;
     }
     let movement = Object.keys(CONFIG.DND5E.movementTypes).map((k) =>
         change("system.attributes.movement." + k, 0)
     );
-    await effect(workflow.actor, workflow.item, "Queen’s Token — Oak Tree", null, {oakTree: true}, movement);
+    await createItemEffect(workflow.actor, workflow.item, {
+        name: "Queen’s Token — Oak Tree", flags: {oakTree: true}, changes: movement
+    });
 }
 
-export {oakTree};
-
-export function restrictOakForm(actor) {
-    if (active(actor, "oakTree")) {
-        warn("This form prevents that activity.");
-        return false;
-    }
-}
-
-async function onOaktree({workflow}) {
-    return await oakTree(workflow);
-}
+Hooks.on("dnd5e.preUseActivity", ({actor}) => {
+    if (!findItemEffect(actor, "oakTree")) return;
+    warn("This form prevents that activity.");
+    return false;
+});
 
 registerItemMacros({
     identifier: "mmmLegendaryQueensToken",
     name: "Queen's Token",
     midi: {
         item: [
-            {pass: "rollFinished", priority: 50, macro: onOaktree}
+            {pass: "rollFinished", priority: 50, macro: oakTree}
         ]
     }
 });

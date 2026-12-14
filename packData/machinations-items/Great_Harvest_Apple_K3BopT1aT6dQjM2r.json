@@ -1,0 +1,139 @@
+{
+  "name": "Great Harvest Apple",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "ubPBpJy35pGUExmv",
+      "name": "Great Harvest Apple",
+      "img": "icons/consumables/fruit/apple-core-red-white.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "acid",
+          "priority": 20
+        }
+      ],
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 86400
+      },
+      "statuses": [],
+      "flags": {},
+      "description": "",
+      "_key": "!items.effects!K3BopT1aT6dQjM2r.ubPBpJy35pGUExmv"
+    }
+  ],
+  "system": {
+    "activities": {
+      "healHealingIIIII": {
+        "_id": "healHealingIIIII",
+        "type": "heal",
+        "name": "Share Apple",
+        "activation": {
+          "type": "minute",
+          "value": 10,
+          "override": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "10",
+            "choice": true
+          }
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "spellSlot": false
+        },
+        "healing": {
+          "number": 2,
+          "denomination": 8,
+          "types": [
+            "healing"
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "great-harvest-apple",
+    "source": {
+      "book": "FGFD",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "food",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "greatHarvestApple",
+        "version": "1.1",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareGreatHarvestApple"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {}
+  },
+  "img": "icons/consumables/fruit/apple-core-red-white.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "_id": "K3BopT1aT6dQjM2r",
+  "_key": "!items!K3BopT1aT6dQjM2r"
+}

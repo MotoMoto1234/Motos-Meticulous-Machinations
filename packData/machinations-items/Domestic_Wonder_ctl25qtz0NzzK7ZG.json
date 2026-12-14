@@ -198,7 +198,7 @@
     "chris-premades": {
       "info": {
         "identifier": "domesticWonder",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -210,13 +210,10 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Wind and Deploy",
-        "action": "minute",
+      "companion": {
         "actorName": "Domestic Wonder",
         "windDays": 10,
-        "retainSummon": true,
-        "granted": []
+        "retainSummon": true
       }
     }
   },

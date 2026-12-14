@@ -136,7 +136,7 @@
     "chris-premades": {
       "info": {
         "identifier": "pigSnout",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -148,14 +148,13 @@
       }
     },
     "motos-meticulous-machinations": {
-      "common": {
-        "activity": "Drink Yourself",
-        "seconds": 3600,
-        "drink": true,
-        "feedId": "58062682be762337",
-        "granted": [
-          {
-            "activity": {
+      "grantedAction": {
+        "name": "Perceive by Smell",
+        "type": "feat",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "system": {
+          "activities": {
+            "b569ff6d3b9a29b7": {
               "_id": "b569ff6d3b9a29b7",
               "name": "Perceive by Smell",
               "type": "utility",
@@ -184,19 +183,46 @@
                 "targets": []
               },
               "effects": []
-            },
-            "rule": {
-              "name": "Perceive by Smell",
-              "skill": "prc"
             }
           }
-        ]
+        },
+        "flags": {
+          "chris-premades": {
+            "macros": {
+              "midi": {
+                "item": [
+                  "mmmPigSnoutAction"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   },
   "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
   "folder": "84731b040ecbf018",
   "sort": 10100000,
-  "effects": [],
+  "effects": [
+    {
+      "_id": "e756a3081cc976bc",
+      "name": "Pig Snout",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!4I4HioXWOFAe2HT2.e756a3081cc976bc"
+    }
+  ],
   "_key": "!items!4I4HioXWOFAe2HT2"
 }

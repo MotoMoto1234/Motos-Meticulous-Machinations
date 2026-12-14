@@ -39,7 +39,7 @@
         "effects": [],
         "spell": {
           "uuid": "Compendium.dnd5e.spells24.Item.phbsplTrueResurr",
-          "spellbook": false,
+          "spellbook": true,
           "properties": [
             "vocal",
             "somatic",
@@ -92,9 +92,12 @@
     "chris-premades": {
       "info": {
         "identifier": "tabletOfReawakening",
-        "version": "1.0",
+        "version": "1.2",
         "rules": "legacy"
       }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true
     }
   },
   "img": "icons/svg/item-bag.svg",

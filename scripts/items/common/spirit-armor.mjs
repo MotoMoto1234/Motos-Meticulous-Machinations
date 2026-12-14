@@ -1,7 +1,8 @@
-import {prepareConsumableTrigger, resolveConsumableTrigger} from "../shared/consumable-activity.mjs";
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {applyPreparedEffect, remove} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
 
-import {warn} from "../shared/consumable-activity.mjs";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
 
 async function prepareArmor(w, p) {
     let {actor} = p;
@@ -16,31 +17,32 @@ async function prepareArmor(w, p) {
         return warn("Choose an unarmored creature.");
 }
 
-export {prepareArmor};
-
-export function registerSpiritArmorItemUpdate(primaryGM, marker, remove) {
-    Hooks.on("updateItem", async (item, changes) => {
-        if (
-            primaryGM() &&
-            item.actor &&
-            changes.system?.equipped &&
-            ["light", "heavy", "medium"].includes(item.system.type?.value)
-        ) {
-            let e = marker(item.actor, "armor");
-            if (e) await remove(e);
-        }
-    });
+function armorEquipped({trigger}) {
+    if (!trigger.updates.system?.equipped || !["light", "heavy", "medium"].includes(trigger.item.system.type?.value)) return;
+    return remove(trigger.entity);
 }
 
-export let armorActivities = {preItemRoll: prepareArmor};
+async function prepareUse(context) {
+    return stageItemUse(context, prepareArmor);
+}
+
+async function finishUse({workflow}) {
+    let use = takeItemUse(workflow);
+    if (!use) return;
+    await applyPreparedEffect(workflow, use, [{type: "item", macros: ["mmmSpiritArmorWorn"]}]);
+}
 
 registerItemMacros({
     identifier: "mmmCommonSpiritArmor",
     name: "Spirit Armor",
-    midi: {
-        item: [
-            {pass: "preItemRoll", priority: 50, macro: prepareConsumableTrigger},
-            {pass: "rollFinished", priority: 50, macro: resolveConsumableTrigger}
-        ]
-    }
+    midi: {item: [
+        {pass: "preItemRoll", priority: 50, macro: prepareUse},
+        {pass: "rollFinished", priority: 50, macro: finishUse}
+    ]}
+});
+
+registerItemMacros({
+    identifier: "mmmSpiritArmorWorn",
+    name: "Spirit Armor",
+    item: [{pass: "actorUpdated", priority: 50, macro: armorEquipped}]
 });

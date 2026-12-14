@@ -1,0 +1,130 @@
+{
+  "name": "Resolution of the Syndicate",
+  "type": "feat",
+  "effects": [
+    {
+      "img": "icons/skills/melee/strike-blade-knife-white-red.webp",
+      "name": "Resolution of the Syndicate",
+      "statuses": [],
+      "changes": [
+        {
+          "key": "system.attributes.hp.bonuses.level",
+          "mode": 2,
+          "value": "1",
+          "priority": 14
+        }
+      ],
+      "duration": {},
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": false,
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "description": "",
+      "_id": "W5CucagkD4WJgaUd",
+      "type": "base",
+      "system": {},
+      "origin": null,
+      "sort": 0,
+      "_key": "!items.effects!mhAh6gmNitRdOPuh.W5CucagkD4WJgaUd"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "resolution-of-the-syndicate",
+    "source": {
+      "book": "GHPG",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "feat",
+      "subtype": "origin"
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    },
+    "dae": {
+      "alwaysActive": false,
+      "activeEquipped": false
+    },
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "forceCEOff": true
+    },
+    "midiProperties": {
+      "confirmTargets": "default"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "resolutionOfTheSyndicate",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "config": {
+        "playAnimation": true,
+        "quickStrikeAnimation": "jb2a.impact.003.dark_red"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Quick Strike Animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "quickStrikeAnimation",
+          "label": "Quick Strike Animation File or JB2A Key",
+          "type": "file",
+          "fileType": "imagevideo",
+          "default": "jb2a.impact.003.dark_red",
+          "category": "animation"
+        }
+      ],
+      "macros": {
+        "midi": {
+          "actor": [
+            "resolutionOfTheSyndicate"
+          ]
+        }
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "folder": "59077598723f1e06",
+  "img": "icons/skills/melee/strike-blade-knife-white-red.webp",
+  "_id": "mhAh6gmNitRdOPuh",
+  "_key": "!items!mhAh6gmNitRdOPuh"
+}

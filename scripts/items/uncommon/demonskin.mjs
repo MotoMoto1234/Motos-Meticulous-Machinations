@@ -1,16 +1,6 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs";
-
-import {active, change, confirmed, effect, embedded, kind, resist} from "../../uncommon-consumables.mjs";
-
-async function extendedBenefitsDemon(w, p) {
-    let {item} = p,
-        actor = p.target ?? w.actor;
-
-    await effect(actor, item, item.name, 60, {
-        changes: [change("system.attributes.ac.bonus", 2, 2), ...["cold", "fire", "lightning"].map(resist)],
-        flags: {uncommonKind: "demon"}
-    });
-}
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {confirmed} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {active, kind} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
 
 let demonTargets = new WeakMap();
 
@@ -63,16 +53,6 @@ Hooks.on("dnd5e.calculateDamage", (actor, parts, options) => {
     }
 });
 
-export {demonHit, extendedBenefitsDemon};
-
-export function demonskinTriggers(macros, select = embedded) {
-    macros.push(
-        select("midi-actor", "targetAttackRollComplete", "demonHit", "workflow, trigger.entity, trigger.token")
-    );
-}
-
-export let demonActivities = {rollFinished: extendedBenefitsDemon};
-
 async function onDemonhit({workflow, trigger}) {
     await demonHit(workflow, trigger.entity, trigger.token);
 }
@@ -83,16 +63,6 @@ registerItemMacros({
     midi: {
         actor: [
             {pass: "targetAttackRollComplete", priority: 50, macro: onDemonhit}
-        ]
-    }
-});
-
-registerItemMacros({
-    identifier: "mmmEffectDemonHit",
-    name: "Demonskin",
-    midi: {
-        actor: [
-            {pass: "targetAttackRollComplete", priority: 50, macro: ({workflow, trigger}) => demonHit(workflow, trigger.entity, trigger.token)}
         ]
     }
 });

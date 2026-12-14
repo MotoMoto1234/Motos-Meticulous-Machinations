@@ -1,0 +1,109 @@
+{
+  "_id": "Mo8zF5TzLzvZBomL",
+  "name": "Mind Crystal (Heightened)",
+  "type": "equipment",
+  "effects": [],
+  "system": {
+    "activities": {
+      "f44193ba0e67dd72": {
+        "_id": "f44193ba0e67dd72",
+        "type": "utility",
+        "name": "Cast a spell with the crystal",
+        "activation": {
+          "override": true,
+          "type": "special",
+          "value": 0
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "mind-crystal-heightened",
+    "source": {
+      "book": "PBTSO",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "mindCrystalHeightened",
+        "version": "1.0",
+        "rules": "legacy"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareHeightenedCrystal"
+          ]
+        }
+      }
+    },
+    "motos-meticulous-machinations": {
+      "preserveConsumableUses": true
+    }
+  },
+  "img": "icons/commodities/gems/gem-faceted-rough-purple.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!Mo8zF5TzLzvZBomL"
+}

@@ -1,0 +1,17 @@
+{
+  "_id": "41f62da988789892",
+  "name": "Dark Gifts & Bargains",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 1000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!folders!41f62da988789892"
+}

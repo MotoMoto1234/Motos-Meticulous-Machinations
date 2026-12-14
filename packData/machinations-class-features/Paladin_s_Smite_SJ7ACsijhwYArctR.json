@@ -368,7 +368,7 @@
             "override": false
           },
           "properties": [],
-          "spellbook": false,
+          "spellbook": true,
           "ability": "",
           "level": 1
         },
@@ -503,7 +503,7 @@
     "chris-premades": {
       "info": {
         "identifier": "paladinsSmite",
-        "version": "1.5.21",
+        "version": "1.5.22",
         "rules": "modern",
         "hasAnimation": false
       },

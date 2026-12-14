@@ -1,0 +1,188 @@
+name: MMM Discord announcements
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Stable release tag to preview or correct (for example v1.0.0)
+        required: true
+        type: string
+      message_id:
+        description: Existing unpublished Discord message ID to correct. Leave blank for preview only.
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (!github.event.release.draft && !github.event.release.prerelease &&
+       !startsWith(github.event.release.tag_name, 'latest-'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+    steps:
+      - name: Load the release and format the announcement
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          tag = os.environ["TAG"]
+          if not re.fullmatch(r"v?[0-9]+\.[0-9]+\.[0-9]+", tag):
+              print("Skipping a non-version tag.")
+              raise SystemExit(0)
+          repository = os.environ["GITHUB_REPOSITORY"]
+          release = json.loads(subprocess.check_output(["gh", "api", f"repos/{repository}/releases/tags/{tag}"]))
+          if release["tag_name"] != tag or release["draft"] or release["prerelease"]:
+              print("Skipping a draft or prerelease.")
+              raise SystemExit(0)
+          subprocess.run(["gh", "release", "download", tag, "--repo", repository, "--pattern", "module.json",
+                          "--output", "module.json"], check=True)
+          manifest = json.loads(Path("module.json").read_text(encoding="utf-8-sig"))
+          version = tag.removeprefix("v")
+          if manifest["id"] != "motos-meticulous-machinations" or manifest["version"] != version:
+              raise SystemExit("The attached module.json must match MMM and the release version.")
+          core = manifest["compatibility"]
+          major = str(core["verified"]).split(".")[0]
+          if major not in ("13", "14"):
+              raise SystemExit("Only Foundry V13 and V14 releases are configured.")
+          system = next(s for s in manifest["relationships"]["systems"] if s["id"] == "dnd5e")
+          dnd = system["compatibility"]["verified"]
+          repo = "https://github.com/" + repository
+          wiki = f"{repo}/blob/{tag}/wiki"
+          notes = (release.get("body") or "").strip()
+          section = re.search(r"(?im)^#{1,4}\s+(?:✨\s*)?(?:release\s+)?(?:highlights|what['’]s new|changes)\s*$", notes)
+          details = re.split(r"(?m)^#{1,4}\s+", notes[section.end():], maxsplit=1)[0] if section else notes
+          bullets = re.findall(r"(?m)^\s*(?:[-*+•]|\d+\.)\s+(.+)", details)
+          if not bullets:
+              bullets = [line for line in details.splitlines() if line.strip() and not line.startswith("#")][:3]
+
+          def plain(line):
+              line = re.sub(r"!?\[([^\]]+)\]\([^)]+\)", r"\1", line)
+              line = re.sub(r"https?://\S+", "", line)
+              line = re.sub(r"<(?:@|#)[^>]+>", "", line)
+              line = line.replace("@", "@\u200b").replace("**", "").replace("__", "").replace(chr(96), "")
+              return " ".join(line.split())
+
+          items = [text for line in bullets if (text := plain(line))][:6]
+          if not items:
+              items = ["See the release notes for the full list of changes."]
+
+          header = (
+              f"# ⚙️ Moto’s Meticulous Machinations • v{version}\n"
+              f"### 🎉 {'Official Public Release' if version == '1.0.0' else 'Stable Release'}\n\n"
+              f"Fresh from Moto’s workshop! MMM v{version} is ready for your Foundry V{major} table.\n\n"
+              "## ✨ Release Highlights\n"
+          )
+          footer = (
+              f"\n\n## 📋 Compatibility\n**Foundry VTT** V{major} (Verified {core['verified']})\n"
+              f"**D&D 5e** {dnd}\n**Automation** CPR Medkit & Midi-QOL\n\n"
+              "## 📥 Installation\n"
+              "In Foundry Setup, go to **Add-on Modules → Install Module** and search for "
+              "**Moto’s Meticulous Machinations**. Already installed? Back up your world and click **Update**.\n\n"
+              "## 🔗 Resources\n"
+              "[Foundry Package](<https://foundryvtt.com/packages/motos-meticulous-machinations>)\n"
+              f"[Release Notes](<{repo}/releases/tag/{tag}>)\n"
+              f"[Getting Started](<{wiki}/Getting-Started.md>)\n"
+              f"[Automation Catalog](<{wiki}/Catalog.md>)\n"
+              f"[Report an Issue](<{repo}/issues>)\n\n"
+              "**Happy rolling!**\n— Moto ⚙️"
+          )
+
+          def units(text):
+              return len(text.encode("utf-16-le")) // 2
+
+          def shorten(text, limit):
+              if units(text) <= limit:
+                  return text
+              sentence = re.split(r"(?<=[.!?])\s+", text)
+              first = sentence[0]
+              if len(sentence) > 1 and len(first) < 45:
+                  first += " " + sentence[1]
+              if units(first) <= limit:
+                  return first
+              prefix = text.encode("utf-16-le")[:2 * (limit - 1)].decode("utf-16-le", errors="ignore")
+              return prefix.rsplit(" ", 1)[0].rstrip(" ,.;") + "…"
+
+          budget = 2000 - units(header + footer) - len(items) * 3
+          lines = []
+          for index in sorted(range(len(items)), key=lambda i: units(items[i])):
+              short = shorten(items[index], budget // (len(items) - len(lines)))
+              lines.append((index, "• " + short))
+              budget -= units(short)
+          message = header + "\n".join(line for _, line in sorted(lines)) + footer
+          if units(message) > 2000:
+              raise SystemExit("Announcement exceeds Discord's message limit.")
+          Path("announcement.txt").write_text(message, encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("### Discord preview\n\n" + "\n".join("    " + line for line in message.splitlines()) + "\n")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print("stable=true", file=output)
+
+      - name: Post to the review channel or correct an unpublished message
+        if: steps.release.outputs.stable == 'true'
+        env:
+          WEBHOOK_URL: ${{ secrets.MMM_DISCORD_WEBHOOK_URL }}
+          MESSAGE_ID: ${{ inputs.message_id }}
+        shell: python
+        run: |
+          import http.client
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          manual = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch"
+          message_id = os.environ.get("MESSAGE_ID", "").strip()
+          url = os.environ.get("WEBHOOK_URL", "").strip()
+          match = re.fullmatch(r"https://(?:canary\.|ptb\.)?discord(?:app)?\.com(/api/(?:v\d+/)?webhooks/\d+/[\w.-]+)/?", url)
+          if manual and not message_id:
+              print("Preview only. No request was sent to Discord.")
+              if not match:
+                  print("::warning::Set MMM_DISCORD_WEBHOOK_URL before the next stable release.")
+              raise SystemExit(0)
+          if not match:
+              raise SystemExit("Set MMM_DISCORD_WEBHOOK_URL to the Discord channel's incoming webhook URL.")
+          path = match[1]
+          content = Path("announcement.txt").read_text(encoding="utf-8")
+          payload = {"content": content, "allowed_mentions": {"parse": []}, "flags": 4}
+
+          def discord(method, endpoint, body=None):
+              conn = http.client.HTTPSConnection("discord.com", timeout=25)
+              try:
+                  conn.request(method, endpoint, json.dumps(body) if body else None,
+                               {"Content-Type": "application/json", "User-Agent": "MMM-Release-Announcements/1.0"})
+                  response = conn.getresponse()
+                  if response.status != 200:
+                      raise SystemExit(f"Discord returned HTTP {response.status}. Check the webhook and channel permissions.")
+                  return json.loads(response.read())
+              finally:
+                  conn.close()
+
+          if manual:
+              if not re.fullmatch(r"[0-9]{16,20}", message_id):
+                  raise SystemExit("Use Copy Message ID on the original Discord post.")
+              message_path = path + "/messages/" + message_id
+              current = discord("GET", message_path)
+              link = "https://github.com/" + os.environ["GITHUB_REPOSITORY"] + "/releases/tag/" + os.environ["TAG"]
+              if current.get("flags", 0) & 1 or f"<{link}>" not in current["content"]:
+                  raise SystemExit("The message was already published or belongs to another release.")
+              discord("PATCH", message_path, payload)
+              print("Updated the existing review message.")
+          else:
+              discord("POST", path + "?wait=true", payload)
+              print("Posted for review. Publish manually in Discord when ready.")

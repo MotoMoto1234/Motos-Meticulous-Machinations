@@ -6,7 +6,9 @@
 
 Enable **Moto’s Meticulous Machinations**, **Cauldron of Plentiful Resources (CPR)**, **Midi-QOL**, **Dynamic Active Effects (DAE)**, **Times Up**, **SocketLib**, and **libWrapper** in your D&D 5e world. Keep **Enable Times Up** checked in the Times Up settings so timed effects expire. Keep an active GM connected during play so automations can update actors that players do not own.
 
-The 1.0.0 development versions are Foundry **13.351**, D&D 5e **5.2.5**, Midi-QOL **13.0.74**, CPR **1.5.55**, DAE **13.0.34**, and Times Up **13.1.9**. D&D 5e **5.3.3** is untested. See [compatibility](README.md#compatibility) for the minimum versions.
+The 1.0.0 development versions are Foundry **13.351**, D&D 5e **5.2.5**, Midi-QOL **13.0.74**, CPR **1.5.55**, DAE **13.0.34**, and Times Up **13.1.9**. See [compatibility](README.md#compatibility) for the minimum versions.
+
+I’m not testing D&D 5e **5.3.3** myself. If you run into a compatibility issue, please [report it](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues) with steps to reproduce it. I expect most fixes to be straightforward.
 
 ## How do I get the automations into my game?
 
@@ -73,6 +75,17 @@ The GM can choose **End Concentration** or **Keep Concentrating**. Closing the d
 - For animations, enable **Sequencer** and the JB2A pack that supplies the chosen effect. Open the item’s Medkit **Configuration** tab to check its animation toggle and asset path where available. **Enable CPR Animations** controls CPR’s own optional visuals.
 - **Exploding Heals** is a CPR house rule for all healing rolls. Enable it if your table wants dice to explode, including the dice-based Heal variant.
 - **Display Development Tools**, **Enable Embedded Macros Editing**, and **3rd Party Content** can stay at your usual settings. Selecting Machinations under **Additional Compendiums** makes its packs available to the Medkit.
+
+## How do I set up Mislead?
+
+MMM’s **Cast Mislead (GM Only)** activity is for a GM-controlled caster. The GM prepares the switch privately while players see a decoy spell in chat.
+
+1. Enable **Sequencer** and make sure the world has an **Inaudible** status. Sequencer covers the token swap while it happens.
+2. In the world’s **Actors** sidebar, create or import exactly one NPC named **Combat Dummy**. Check the spelling and capitalization. A compendium entry alone won’t work.
+3. Place the caster’s token on the active scene. Apply the **Machinations Spells** Medkit to **Mislead** and cast it as GM.
+4. Click **Choose Hidden Destination** and select where the real caster should appear. The double stays in the original space. MMM uses the NPC as a template and leaves the sidebar actor unchanged.
+
+Use **Direct Double**, **View Through Double**, or **End Mislead** on the spell. The decoy spell shown to players grants no mechanical benefits.
 
 ## How do I switch to MMM Counterspell?
 

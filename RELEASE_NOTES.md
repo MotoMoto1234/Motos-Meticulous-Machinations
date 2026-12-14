@@ -29,7 +29,9 @@ Back up your world, update MMM, restart the world and reload all clients. **Comi
 
 ## Compatibility and limitations
 
-The development setup uses Foundry **13.351**, D&D 5e **5.2.5**, CPR **1.5.55**, Midi-QOL **13.0.74**, DAE **13.0.34**, and Times Up **13.1.9**. D&D 5e **5.3.3** is untested. This release targets Foundry V13.
+The development setup uses Foundry **13.351**, D&D 5e **5.2.5**, CPR **1.5.55**, Midi-QOL **13.0.74**, DAE **13.0.34**, and Times Up **13.1.9**. This release targets Foundry V13.
+
+I’m not testing D&D 5e **5.3.3** myself. If you run into a compatibility issue, please [report it](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues) with steps to reproduce it. I expect most fixes to be straightforward.
 
 - Match the item’s rules year to its automation. Most entries ship with blank descriptions. Monster Bits includes descriptions.
 - On metric scenes, 5 ft equals 1.5 m. Some placement tools check the destination on confirmation without a live color change.

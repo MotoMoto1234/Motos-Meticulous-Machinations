@@ -10,6 +10,10 @@ Open **Configure Settings → Moto’s Meticulous Machinations**. Start with the
 | --- | --- | --- |
 | Prefer MMM before all others | Off | Give enabled MMM sources first priority when CPR finds more than one match. |
 | Combat Ammunition Reminder | Off | Show players their ammunition and give the GM a [starting inventory report](Items-and-Ammunition.md#combat-ammunition-reminder). |
+| Flash of Genius Reaction Requests | Off | Let a player [ask an artificer for help](Combat-and-Reactions.md#flash-of-genius) when a bonus could rescue a failed save with a known DC. |
+| Free Counterspell Against Spell Attacks | Off | Offer [2024 Counterspell against spell attacks from weapons and features](../FAQ.md#how-do-i-switch-to-mmm-counterspell). The attempt costs no slot and spends the Reaction only if it stops the attack. Limited innate uses still apply. |
+| Pending Dialog Sound | Silent | Play a sound once for everyone when a waiting notice appears in chat. Choose a local audio file or enter an audio URL. Clear the field to silence it. |
+| Configure Special Conditions | Default effect names | [Match your world’s Active Effect names](#special-conditions) for madness, Mummy Rot, and drains. |
 | Enhanced Dialogs | Off | Give reaction menus, optional bonuses, activity choices, and roll dialogs a common appearance while keeping controls and shortcuts. |
 | Review Concentration Loss | Off | Ask the GM before ending Concentration for selected events. |
 | Manage Bleeding Out | Off | Use MMM’s 0 HP handling and turn-start death saves. |
@@ -42,6 +46,18 @@ If you already have a 0 HP workflow you like, leave this option off. [Status con
 **Configure Weapon Masteries** changes the way CPR’s pending Vex is displayed. Paired icons share a color across attacker and target. The private marker mode uses Sequencer and falls back to paired icons without it. Select **CPR default** to use CPR’s own display. Changes affect new Vexes. Leaving private mode hides existing private markers immediately. [Vex details](../FAQ.md#how-do-i-show-pending-vex-targets)
 
 Homebrew covers Attrition and Ethereal. Third-party covers Brutal and Scatter. Each group remembers its selections while disabled. Disable the matching standalone world script before enabling a mastery in MMM. [Optional masteries and Tactical Master](../FAQ.md#how-do-i-configure-optional-weapon-masteries)
+
+## Special conditions
+
+Open **Configure Special Conditions** if your table uses different Active Effect names. For example, if your short-term madness effect is named **Fleeting Madness**, enter that name so Chi-Balancing Tea can recognize it. Matching ignores capitalization. Leave a field blank to use its default.
+
+| Condition | Default effect name |
+| --- | --- |
+| Short-term madness | Lesser Madness |
+| Long-term madness | Greater Madness |
+| Mummy Rot | Mummy Rot |
+| Max HP drain | HP Drained |
+| Ability drain | Ability Drained |
 
 ## Table rules and visuals
 

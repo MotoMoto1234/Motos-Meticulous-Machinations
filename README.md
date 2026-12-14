@@ -5,7 +5,7 @@
 
 [![Buy me a coffee on Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/motomoto0295)
 
-[1.0.0 release notes](RELEASE_NOTES.md) · [V13 wiki](wiki/Home.md) · [Browse all eight packs](wiki/Catalog.md) · [First automation](wiki/Getting-Started.md) · [FAQ](FAQ.md) · [Report an issue](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues)
+[Install MMM](#install-and-apply-an-automation) · [1.0.0 release notes](RELEASE_NOTES.md) · [V13 wiki](wiki/Home.md) · [Browse all eight packs](wiki/Catalog.md) · [First automation](wiki/Getting-Started.md) · [FAQ](FAQ.md) · [Report an issue](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues)
 
 Moto’s Meticulous Machinations (MMM) adds D&D 5e automations to the items, spells, and features already on your actors. Choose a Machinations entry in the **Cauldron of Plentiful Resources (CPR) Medkit**. Midi-QOL handles the rolls, and MMM brings decisions to the people who can make them.
 
@@ -22,7 +22,7 @@ For example, a fighter misses a saving throw by one. The fighter’s player can 
 | Upgrade a playtest world or move Touch of Death | [Upgrade from a playtest build](wiki/Getting-Started.md#upgrade-from-a-playtest-build) |
 | Set up a world and try one automation | [First session walkthrough](wiki/Getting-Started.md) |
 | Check whether a particular item or feature is covered | [Catalog by compendium and folder](wiki/Catalog.md) |
-| Play a sorcerer, manage spell choices, or respond to another player | [Metamagic](wiki/Metamagic.md) · [Combat and reactions](wiki/Combat-and-Reactions.md) |
+| Play a sorcerer, manage spell choices, or respond to another player | [Metamagic](wiki/Metamagic.md) · [Wild Magic](wiki/Wild-Magic.md) · [Combat and reactions](wiki/Combat-and-Reactions.md) |
 | Use a magic item, special ammunition, or an item spell | [Items and ammunition](wiki/Items-and-Ammunition.md) |
 | Keep the same companion from one scene to the next | [Permanent companions](wiki/Companions.md) |
 | Choose which table rules, prompts, and visuals to enable | [GM settings](wiki/GM-Settings.md) |
@@ -32,7 +32,9 @@ For example, a fighter misses a saving throw by one. The fighter’s player can 
 
 ## Compatibility
 
-MMM 1.0.0 targets **Foundry VTT 13.351** and **D&D 5e 5.2.5**. D&D 5e **5.3.3** is untested. This build is for Foundry V13.
+MMM 1.0.0 targets **Foundry VTT 13.351** and **D&D 5e 5.2.5**. This build is for Foundry V13.
+
+I’m not testing D&D 5e **5.3.3** myself. If you run into a compatibility issue, please [report it](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues) with steps to reproduce it. I expect most fixes to be straightforward.
 
 | Required dependency | Minimum in the manifest | Version used for development |
 | --- | --- | --- |
@@ -79,7 +81,7 @@ Install these add-ons for the features listed below. Some individual automations
 | **Levels and Levels – Volumetric Templates** | Adds 3D cone checks for Humperdink’s Halitosis. |
 | **Tidy 5e Sheets** | Displays the custom sheet sections used by some automations, such as **Quickened Class** for generated lesson spells. |
 
-Mislead also requires an **Inaudible** status in the world. See the [FAQ](FAQ.md) for setup details.
+**Mislead** is GM-only. It requires Sequencer, an **Inaudible** status, and exactly one NPC named **Combat Dummy** in the Actors sidebar. [Set up Mislead](FAQ.md#how-do-i-set-up-mislead)
 
 ## Install and apply an automation
 
@@ -144,11 +146,9 @@ Use a smite’s cast activity as a fallback after a recent qualifying hit. The f
 
 ## Wild Magic Sorcerer
 
-Apply MMM’s five **Wild Magic** Medkits from **Machinations Class & Subclass Features → Sorcerer → Wild Magic**. The surge feature tracks Sorcerer casts that actually spend a spell slot. For multiclass actors, set the source class on their Sorcerer spells. Use **Ready Advantage** before the roll for Tides of Chaos. Bend Luck asks an allied defender first when subtracting 1d4 could turn an incoming hit into a miss. An allied roller can also request +1d4 when it could rescue a failed attack, save, or ability check. The sorcerer then approves spending their Reaction and one Sorcery Point. Rolls without a known target number, including initiative, can use the manual Bend Luck activity.
+Apply the **2024 Wild Magic** features your sorcerer knows. When a Sorcerer spell spends a slot, MMM can offer a surge check. If you’ve spent **Tides of Chaos**, the cast recharges it and triggers a surge. **Bend Luck** lets allies request help before the sorcerer commits a Reaction and a Sorcery Point.
 
-The surge Medkit’s **Extended Surge Table** option adds the three house-rule outcomes at 101–112 and makes them available to Tamed Surge. The **97–100** result rolls a d6 for restoration. **Roll the Wild Magic Surge Table** and **Resolve a Surge Result** provide manual entry points.
-
-The **Compendium Pack ID for Surge Summons** and **Compendium Pack ID for Random Surge Spells** settings can point to your preferred stat blocks and spells. Missing assets fall back to a GM prompt. Active Token Effects enables token-art overrides and the Blinding Radiance light. The Reincarnation prompt lets the GM choose or roll the new species and set returning HP. Species traits and choices are applied on the sheet.
+[Set up Wild Magic, choose surge results, and configure the extended table](wiki/Wild-Magic.md) · [See who gets a Bend Luck prompt](wiki/Combat-and-Reactions.md#bend-luck)
 
 ## CPR summon token art
 

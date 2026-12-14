@@ -4,7 +4,7 @@
 
 ## Bend Luck
 
-Apply the **Wild Magic** features from **Machinations Class & Subclass Features → Sorcerer → Wild Magic**. Check that the sorcerer has an available Reaction and Sorcery Point. Place the tokens on the same scene and check their dispositions. For allied assistance both need the same Friendly or Hostile disposition.
+Apply the [Wild Magic](Wild-Magic.md) features from **Machinations Class & Subclass Features → Sorcerer → Wild Magic**. Check that the sorcerer has an available Reaction and Sorcery Point. Place the tokens on the same scene and check their dispositions. For allied assistance both need the same Friendly or Hostile disposition.
 
 | What happened | Who decides first | What the sorcerer can approve |
 | --- | --- | --- |
@@ -13,6 +13,14 @@ Apply the **Wild Magic** features from **Machinations Class & Subclass Features 
 | The target number is unknown, as with initiative | Use the manual Bend Luck activity | Resolve the adjustment at the table |
 
 The player asking for help chooses a sorcerer. For automatic offers the sorcerer must be able to see the creature rolling the d20. On an incoming attack, that means the attacker. The sorcerer decides whether to spend the Reaction and one Sorcery Point. The adjustment can still fall short. A request by itself spends nothing.
+
+## Flash of Genius
+
+Use CPR’s **2024 Flash of Genius** on the artificer. The GM can enable **Flash of Genius Reaction Requests** in [MMM settings](GM-Settings.md#first-session-checklist). Leave it off to keep CPR’s usual prompts. There’s no separate MMM Medkit to apply.
+
+For example, you roll a 13 against a DC 15 save. An eligible artificer with a +3 bonus can help. Choose the button with the artificer’s name or **Continue Without a Bonus**. The artificer can accept or decline. Accepting spends their Reaction and one use. Asking costs nothing. If you’re the artificer, **Use mine** lets you spend your own resources directly.
+
+Only bonuses large enough to rescue the save appear. For a blind save, the GM handles the initial choice. If the prompt is missing, check that the active GM is viewing the scene and that the artificer can see the ally, is in range, and has a Reaction and a use left.
 
 ## Paladin smites
 

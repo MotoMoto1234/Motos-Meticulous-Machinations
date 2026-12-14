@@ -11,13 +11,16 @@
 
 ## Try a spell
 
-Use a test actor with a spell you already own, such as **Witch Bolt**. Work on a copy if you have custom activities, macros, or effects.
+Try **Witch Bolt (2024)** on a test actor with a spell slot available. Work on a copy if you have custom activities, macros, or effects.
 
 1. Open the spell on the actor’s sheet. Click the **CPR Medkit** in the item window.
 2. Under **Selected Automation**, choose the matching entry from **Machinations Spells**. Click **Apply**. The Medkit keeps your description and replaces activities and effects.
-3. Reopen the Medkit. Check its source and review **Configuration** for choices specific to this spell.
-4. Place the caster and a target on the same scene. Select the caster, target a creature within range, and cast from the sheet. Check that Midi-QOL resolves the attack. A miss is a valid result.
-5. If you want to compare two automations, use separate copies of the actor and verify the selected source on each.
+3. Reopen the Medkit. Confirm the source and leave **Configuration → Offer Ongoing Damage at Turn Start** enabled.
+4. Put the caster and one target in combat on the same scene, within 60 ft (18 m) of each other and with a clear line of sight. On the caster’s turn, target that creature and use **Cast**.
+5. Check the caster’s Effects for **Witch Bolt Tether**. Even if the attack misses, the 2024 spell can maintain the tether. You can do this test without the lightning animation.
+6. Keep Concentration, stay in range, and advance to the caster’s next turn with their Bonus Action available. Look for **Send another surge?** Choose **Deal 1d12 Lightning** or **Skip This Turn**. If you skip, you can still use **Ongoing Damage** from the spell later that turn.
+
+To compare two automations, use separate copies of the actor and verify the selected source on each.
 
 ## Choose a default source
 
@@ -27,7 +30,9 @@ A change of priority affects source selection. To change an existing actor’s a
 
 ## Upgrade from a playtest build
 
-Back up the world and save copies of any hand-edited activities and effects. Update MMM, restart the world, and reload connected clients. Script changes such as Guardian Coil and Tentacle Lash take effect on reload. Apply updated Medkits only to copies you use.
+**Upgrading from 1.0.0-pre.4 to 1.0.0?** Back up the world, update MMM, restart the world, and reload all clients. The automation code and compendium contents are unchanged. You can skip the Medkit updates below.
+
+**Coming from an earlier playtest?** Back up the world and save copies of any hand-edited activities and effects. Update MMM, restart the world, and reload connected clients. Script changes such as Guardian Coil and Tentacle Lash take effect on reload. Apply updated Medkits only to copies you use.
 
 ### Move Touch of Death to Feats
 

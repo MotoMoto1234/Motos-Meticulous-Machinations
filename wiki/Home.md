@@ -17,6 +17,7 @@
 | Situation | Guide |
 | --- | --- |
 | The sorcerer wants to choose Metamagic on demand | [Metamagic controls and all ten options](Metamagic.md) |
+| A Wild Magic sorcerer spends Tides of Chaos or needs to resolve a surge | [Wild Magic and the extended table](Wild-Magic.md) |
 | Someone wants to help with a failed roll or interrupt a spell | [Combat and reactions](Combat-and-Reactions.md) |
 | A player wants to cast a spell from an item, fire special ammunition, or use a robe patch | [Items and ammunition](Items-and-Ammunition.md) |
 | A companion needs to follow the party to another scene | [Permanent companions](Companions.md) |
@@ -24,7 +25,7 @@
 
 ## Quick references
 
-- [Paladin smites](../README.md#paladin-smites) and [Wild Magic](../README.md#wild-magic-sorcerer)
+- [Paladin smites](../README.md#paladin-smites) and [Wild Magic settings](Wild-Magic.md#configure-the-surge-table)
 - [Optional integrations](../README.md#optional-integrations) and [summon artwork by creature](../defaultTokens.md)
 - [Troubleshooting by symptom](Getting-Started.md#troubleshooting) and [detailed FAQ](../FAQ.md)
 - [Release history](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases) and [reporting a problem](../README.md#help-and-feedback)

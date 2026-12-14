@@ -41,4 +41,4 @@ For example, a sorcerer who usually wants quick turns can turn **Prompt when cas
 
 Check that the option itself has the MMM automation, that the spell qualifies, and that the character has enough points. The opening chooser skips triggered follow-ups, sustained rolls, and automatic Counterspell attempts. Seeking and Empowered Spell have their own switches and appear later. Using the individual option on its own can show a reminder of when to use it.
 
-See also [Wild Magic and Tides of Chaos](../README.md#wild-magic-sorcerer) and [Bend Luck](Combat-and-Reactions.md#bend-luck).
+See also [Wild Magic and Tides of Chaos](Wild-Magic.md) and [Bend Luck](Combat-and-Reactions.md#bend-luck).

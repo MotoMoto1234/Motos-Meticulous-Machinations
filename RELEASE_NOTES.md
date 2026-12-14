@@ -12,7 +12,7 @@ MMM 1.0.0 brings eight automation packs to Foundry V13 through the CPR Medkit. O
 
 ## Install and configure
 
-1. In Foundry Setup, open **Add-on Modules → Install Module** and paste the [manifest URL](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/latest/download/module.json). For a manual install, extract the attached **module.zip** into **Data/modules**.
+1. In Foundry Setup, open **Add-on Modules → Install Module** and paste the [V13 manifest URL](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/download/latest-v13/module.json) to receive V13 updates. For a manual install, extract the attached **module.zip** into **Data/modules**.
 2. Enable MMM, CPR, Midi-QOL, DAE, Times Up, SocketLib, and libWrapper. Keep **Enable Times Up** checked and an active GM connected.
 3. Enable Midi-QOL’s **Enable roll automation support** for the GM and each player. Set **Require targets to be selected** to **Always**, choose a **Check** option for hits, and select **Yes + damage card** or **No + damage card** for damage. For Concentration, choose **Roll Concentration Item**.
 4. Open an actor’s item and click the **CPR Medkit**. Under **Selected Automation**, choose the matching Machinations entry and click **Apply**. Save a copy of any custom activities or effects first. Applying a Medkit replaces them.

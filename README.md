@@ -83,10 +83,10 @@ Mislead also requires an **Inaudible** status in the world. See the [FAQ](FAQ.md
 
 ## Install and apply an automation
 
-1. In Foundry Setup, open **Add-on Modules → Install Module** and use this manifest URL.
+1. In Foundry Setup, open **Add-on Modules → Install Module** and use this URL for Foundry V13 installations and updates.
 
    ```text
-   https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/latest/download/module.json
+   https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/download/latest-v13/module.json
    ```
 
 2. Enable **Moto’s Meticulous Machinations** and its dependencies in your D&D 5e world.

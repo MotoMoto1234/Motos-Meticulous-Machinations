@@ -1,5 +1,5 @@
-import {resolveCarefulSave} from "../classes/sorcerer/careful-spell.mjs?mmm=2fbf96c57a942fd1079a";
-import {bendRolledD20} from "../classes/sorcerer/wild-magic/wild-magic-luck.mjs?mmm=2fbf96c57a942fd1079a";
+import {resolveCarefulSave} from "../classes/sorcerer/careful-spell.mjs?mmm=24370fded662eafe645f";
+import {bendRolledD20} from "../classes/sorcerer/wild-magic/wild-magic-luck.mjs?mmm=24370fded662eafe645f";
 
 let moduleId = "motos-meticulous-machinations";
 let requestKey = "mmmAcceptedSaveReactions";

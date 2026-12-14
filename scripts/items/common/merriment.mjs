@@ -1,8 +1,8 @@
-import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
-import {applyPreparedEffect, mark, change} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
+import {applyPreparedEffect, mark, change} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
-import {labels, pick} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {labels, pick} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
 
 async function prepareMerriment(w, p) {
     let options = labels(CONFIG.DND5E.skills);

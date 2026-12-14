@@ -1,8 +1,8 @@
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {moduleId} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
-import {ask, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
-import {chat, owned, pick, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {ask, promptSession} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
+import {chat, owned, pick, warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
 
 let completed = new WeakSet();
 

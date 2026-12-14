@@ -1,9 +1,9 @@
-import {registerRequest, requestUser} from "../../lib/utilities/user-requests.mjs?mmm=2fbf96c57a942fd1079a";
-import {ownsActor} from "../../lib/utilities/spend-permissions.mjs?mmm=2fbf96c57a942fd1079a";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
-import {isPactWeapon} from "./pact-weapon.mjs?mmm=2fbf96c57a942fd1079a";
-import {isHealingShot} from "../../items/uncommon/shared/healing-arrow.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerRequest, requestUser} from "../../lib/utilities/user-requests.mjs?mmm=24370fded662eafe645f";
+import {ownsActor} from "../../lib/utilities/spend-permissions.mjs?mmm=24370fded662eafe645f";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
+import {isPactWeapon} from "./pact-weapon.mjs?mmm=24370fded662eafe645f";
+import {isHealingShot} from "../../items/uncommon/shared/healing-arrow.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 const moduleId = "motos-meticulous-machinations";
 const smiteId = "eldritchSmite2024";

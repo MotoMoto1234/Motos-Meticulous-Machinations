@@ -1,7 +1,7 @@
-import {itemUse, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {state, change, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemUse, warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {state, change, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 async function itemPreparationFriendship(w, p) {
     if (w.targets.size < 2 || w.targets.size > 8) return warn("Target two to eight diners.");

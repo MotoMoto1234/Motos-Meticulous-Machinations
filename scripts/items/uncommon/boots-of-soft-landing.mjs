@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {ask} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
-import {distanceInFeet, sceneFeet, lengthUnit, feetLabel} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {ask} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
+import {distanceInFeet, sceneFeet, lengthUnit, feetLabel} from "../../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
 
 let scope = "motos-meticulous-machinations";
 let pending = new WeakSet();

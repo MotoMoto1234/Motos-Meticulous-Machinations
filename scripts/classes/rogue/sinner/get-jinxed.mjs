@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerMedkitRule} from "../../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
-import {animate, preserveSettings, sinnerPanel} from "./hex-slinger.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {registerMedkitRule} from "../../../lib/utilities/medkit.mjs?mmm=24370fded662eafe645f";
+import {animate, preserveSettings, sinnerPanel} from "./hex-slinger.mjs?mmm=24370fded662eafe645f";
 
 let binding = new WeakSet();
 let sinnerEscape = value => String(value).replace(/[&<>]/g, character => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"})[character]);

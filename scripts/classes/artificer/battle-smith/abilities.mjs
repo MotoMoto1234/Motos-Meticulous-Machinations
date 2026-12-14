@@ -1,6 +1,6 @@
-import {itemBy, localToken, updateChanged, withLock} from "../../shared/permanent-companions.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {state, statePath, artificerLevel, intMod, ownerId, escape, online, isDead, living, distance, pair, panel, animate} from "./steel-defender.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemBy, localToken, updateChanged, withLock} from "../../shared/permanent-companions.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {state, statePath, artificerLevel, intMod, ownerId, escape, online, isDead, living, distance, pair, panel, animate} from "./steel-defender.mjs?mmm=24370fded662eafe645f";
 
 function magicWeapon(workflow) {
     return workflow.item.type === "weapon" && chrisPremades.utils.workflowUtils.isAttackType(workflow, "weaponAttack") &&

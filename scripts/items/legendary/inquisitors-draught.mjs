@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {prepareIntake, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
-import {createItemEffect, findItemEffect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {grantFeature} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
-import {action, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {prepareIntake, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
+import {createItemEffect, findItemEffect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {grantFeature} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {action, warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
 
 async function drink({workflow}) {
     let actor = takeDrinker(workflow);

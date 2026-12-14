@@ -1,5 +1,5 @@
-import {damagedAmmunitionTarget, finishAmmunitionRiders, queueAmmunitionRider} from "../../shared/selected-ammunition.mjs?mmm=2fbf96c57a942fd1079a";
-import {riderSave} from "../../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {damagedAmmunitionTarget, finishAmmunitionRiders, queueAmmunitionRider} from "../../shared/selected-ammunition.mjs?mmm=24370fded662eafe645f";
+import {riderSave} from "../../../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
 
 export async function resolveParalyzingAmmunitionAfterDamage({workflow, macroItem, args}) {
     let pass = args[0].macroPass;

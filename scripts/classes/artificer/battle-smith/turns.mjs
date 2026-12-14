@@ -1,7 +1,7 @@
-import {itemBy, localToken, updateChanged} from "../../shared/permanent-companions.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {state, statePath, ownerId, escape, online, hp, isDead, living, distance, pair, panel, say, bindDefender, refreshBond, buildDefender, startRestoration, defenderRest} from "./steel-defender.mjs?mmm=2fbf96c57a942fd1079a";
-import {arcaneJolt} from "./abilities.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemBy, localToken, updateChanged} from "../../shared/permanent-companions.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {state, statePath, ownerId, escape, online, hp, isDead, living, distance, pair, panel, say, bindDefender, refreshBond, buildDefender, startRestoration, defenderRest} from "./steel-defender.mjs?mmm=24370fded662eafe645f";
+import {arcaneJolt} from "./abilities.mjs?mmm=24370fded662eafe645f";
 
 let currentTurnKey = () => game.combat?.started ? `${game.combat.uuid}:${game.combat.round}:${game.combat.turn}` : null;
 let actionTypes = new Set(["action", "magic"]);

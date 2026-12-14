@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {identifier, spendOne} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
-import {warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {identifier, spendOne} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
 
 let resolved = new WeakSet();
 let payment = new WeakMap();

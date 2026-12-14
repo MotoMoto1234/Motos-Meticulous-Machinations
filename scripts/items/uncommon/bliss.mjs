@@ -1,6 +1,6 @@
-import {itemUse, roll, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {change, update, speedKeys, targetType, tempHP, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemUse, roll, warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {change, update, speedKeys, targetType, tempHP, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 async function extendedPreparationBliss(w, p) {
     let {target} = p;

@@ -1,7 +1,7 @@
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {moduleId, identifier, attachGrantedItem, grantConsumableAction, checkGrantedAction, endGrantedAction} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
-import {warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {moduleId, identifier, attachGrantedItem, grantConsumableAction, checkGrantedAction, endGrantedAction} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
 
 let casts = new WeakMap();
 

@@ -1,9 +1,9 @@
-import {aimInScene} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {aimInScene} from "../../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
-import {ask, buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
-import {chooseScrollSpell} from "../../lib/utilities/inscription.mjs?mmm=2fbf96c57a942fd1079a";
-import {browserSourceEnabled} from "../../lib/utilities/spell-browser.mjs?mmm=2fbf96c57a942fd1079a";
+import {ask, buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
+import {chooseScrollSpell} from "../../lib/utilities/inscription.mjs?mmm=24370fded662eafe645f";
+import {browserSourceEnabled} from "../../lib/utilities/spell-browser.mjs?mmm=24370fded662eafe645f";
 
 let mod = "motos-meticulous-machinations";
 let prefix = "flags." + mod + ".usefulRobe.";

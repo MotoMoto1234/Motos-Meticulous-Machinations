@@ -1,7 +1,7 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {checkStock, countBag} from "../../lib/utilities/stock.mjs?mmm=2fbf96c57a942fd1079a";
-import {chat, dice, owned, pick, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {moduleId} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {checkStock, countBag} from "../../lib/utilities/stock.mjs?mmm=24370fded662eafe645f";
+import {chat, dice, owned, pick, warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
 
 let throws = new WeakMap();
 

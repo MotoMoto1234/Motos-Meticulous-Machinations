@@ -1,15 +1,15 @@
-import {data, mealValue, recipes} from "./monster-meals/recipes.mjs?mmm=2fbf96c57a942fd1079a";
-import {fallbackSpiceFeature, spiceDice} from "./monster-meals/fiend-spice.mjs?mmm=2fbf96c57a942fd1079a";
-import "./monster-meals/aboleth-ramen.mjs?mmm=2fbf96c57a942fd1079a";
-import "./monster-meals/magnetite-curry.mjs?mmm=2fbf96c57a942fd1079a";
-import "./monster-meals/rakoyaki.mjs?mmm=2fbf96c57a942fd1079a";
-import {gainSosigTempHP} from "./monster-meals/skrapyard-sosig.mjs?mmm=2fbf96c57a942fd1079a";
-import {mealEnd} from "./monster-meals/suneater-steak-and-eggs.mjs?mmm=2fbf96c57a942fd1079a";
-import {changeFurnitureForm} from "./monster-meals/tongue-twister-tart.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "./register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {workflowDamageReaction, qualifiedDamageTotal} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
-import {findConfiguredSpell} from "../../lib/utilities/compendium.mjs?mmm=2fbf96c57a942fd1079a";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {data, mealValue, recipes} from "./monster-meals/recipes.mjs?mmm=24370fded662eafe645f";
+import {fallbackSpiceFeature, spiceDice} from "./monster-meals/fiend-spice.mjs?mmm=24370fded662eafe645f";
+import "./monster-meals/aboleth-ramen.mjs?mmm=24370fded662eafe645f";
+import "./monster-meals/magnetite-curry.mjs?mmm=24370fded662eafe645f";
+import "./monster-meals/rakoyaki.mjs?mmm=24370fded662eafe645f";
+import {gainSosigTempHP} from "./monster-meals/skrapyard-sosig.mjs?mmm=24370fded662eafe645f";
+import {mealEnd} from "./monster-meals/suneater-steak-and-eggs.mjs?mmm=24370fded662eafe645f";
+import {changeFurnitureForm} from "./monster-meals/tongue-twister-tart.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "./register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {workflowDamageReaction, qualifiedDamageTotal} from "../../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
+import {findConfiguredSpell} from "../../lib/utilities/compendium.mjs?mmm=24370fded662eafe645f";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
 
 let mod = "motos-meticulous-machinations";
 

@@ -1,6 +1,6 @@
-import {registerMedkitRule, keepBoundActivities} from "../../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
-import {chooseInscribedSpell, getInscribedSpell, inscribedCast} from "../../../lib/utilities/inscription.mjs?mmm=2fbf96c57a942fd1079a";
-import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerMedkitRule, keepBoundActivities} from "../../../lib/utilities/medkit.mjs?mmm=24370fded662eafe645f";
+import {chooseInscribedSpell, getInscribedSpell, inscribedCast} from "../../../lib/utilities/inscription.mjs?mmm=24370fded662eafe645f";
+import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
 
 let moduleId = "motos-meticulous-machinations";
 let copied = new WeakSet();

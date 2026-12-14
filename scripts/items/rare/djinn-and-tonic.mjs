@@ -1,5 +1,5 @@
-import {withinFeet, sceneFeet, pushInScene, feetLabel} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {withinFeet, sceneFeet, pushInScene, feetLabel} from "../../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 async function onDjinnTonicCheck({workflow}) {
     if (workflow.item.flags["chris-premades"]?.djinnVariant !== "rare") return;

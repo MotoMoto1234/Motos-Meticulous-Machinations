@@ -1,6 +1,6 @@
-import {itemUse, roll} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemUse, roll} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 async function itemBenefitsCandle(w, p) {
     let {item} = p,

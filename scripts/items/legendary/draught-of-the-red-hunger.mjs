@@ -1,10 +1,10 @@
-import {sceneFeet} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {prepareIntake, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
-import {change, createItemEffect, remove, findItemEffect, state} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {grantFeature, moduleId} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
-import {action, utility, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {sceneFeet} from "../../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {prepareIntake, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
+import {change, createItemEffect, remove, findItemEffect, state} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {grantFeature, moduleId} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {action, utility, warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
 
 function currentTurn() {
     if (game.combat?.started) return [game.combat.id, game.combat.round, game.combat.turn].join(".");

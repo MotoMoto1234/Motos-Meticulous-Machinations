@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {updateChanged, withLock} from "../../shared/permanent-companions.mjs?mmm=2fbf96c57a942fd1079a";
-import {pair, level, state, living, identifier, nearby, warn, owner, choose, panel, use, spend, preflight, animate} from "./primal-spirit.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {updateChanged, withLock} from "../../shared/permanent-companions.mjs?mmm=24370fded662eafe645f";
+import {pair, level, state, living, identifier, nearby, warn, owner, choose, panel, use, spend, preflight, animate} from "./primal-spirit.mjs?mmm=24370fded662eafe645f";
 
 let mark = doc => doc?.flags?.world?.skinrider;
 let trance = actor => actor?.effects?.find(effect => mark(effect)?.beast && !actor.isToken);

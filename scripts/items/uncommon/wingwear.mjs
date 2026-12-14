@@ -1,6 +1,6 @@
-import {itemUse, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {kind, change, update, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemUse, warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {kind, change, update, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 let deployWingsId = "utilityWingwearI";
 let landId = "5467f82aa4ab7505";

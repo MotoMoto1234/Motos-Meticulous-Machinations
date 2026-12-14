@@ -1,5 +1,5 @@
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
-import {isPactWeapon} from "./pact-weapon.mjs?mmm=2fbf96c57a942fd1079a";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
+import {isPactWeapon} from "./pact-weapon.mjs?mmm=24370fded662eafe645f";
 
 const cpr = "chris-premades";
 const featureId = "pactOfTheBladeCustom";

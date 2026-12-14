@@ -4,7 +4,7 @@
 
 **New to MMM?** Start with [one automation on a test actor](Getting-Started.md). If you already use CPR, you can keep your current source priorities while you try it.
 
-**Coming from a playtest build?** Read the [1.0.0-pre.4 release notes](../RELEASE_NOTES.md) and [upgrade instructions](Getting-Started.md#upgrade-from-a-playtest-build). Touch of Death moved to Machinations Feats.
+**Coming from a playtest build?** Read the [1.0.0 release notes](../RELEASE_NOTES.md) and [upgrade instructions](Getting-Started.md#upgrade-from-a-playtest-build). Touch of Death moved to Machinations Feats.
 
 ## Before the first session
 

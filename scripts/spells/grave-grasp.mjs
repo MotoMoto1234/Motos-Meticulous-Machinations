@@ -1,7 +1,7 @@
-import {withinFeet, feetLabel} from "../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {animate} from "./necromancy-animation.mjs?mmm=2fbf96c57a942fd1079a";
-import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {withinFeet, feetLabel} from "../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {animate} from "./necromancy-animation.mjs?mmm=24370fded662eafe645f";
+import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
 
 let moduleId = "motos-meticulous-machinations";
 let helpId = "graveGraspHelp01";

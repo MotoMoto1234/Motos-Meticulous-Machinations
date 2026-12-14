@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {claim, remove, update} from "../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {afterSlickFloor} from "./hide-in-plain-sight.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {claim, remove, update} from "../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {afterSlickFloor} from "./hide-in-plain-sight.mjs?mmm=24370fded662eafe645f";
 
 let moduleId = "motos-meticulous-machinations";
 let cpr = "chris-premades";

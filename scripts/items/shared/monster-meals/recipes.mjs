@@ -1,4 +1,4 @@
-import {moduleId} from "../../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {moduleId} from "../../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
 
 export let data = effect => effect?.flags?.[moduleId]?.meal;
 

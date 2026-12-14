@@ -1,8 +1,8 @@
-import {itemUse} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {state, update, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {manualStock} from "../../lib/utilities/stock.mjs?mmm=2fbf96c57a942fd1079a";
-import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemUse} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {state, update, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {manualStock} from "../../lib/utilities/stock.mjs?mmm=24370fded662eafe645f";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 async function resolveSunlight(w, item) {
     let template =

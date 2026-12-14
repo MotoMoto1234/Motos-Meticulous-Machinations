@@ -1,7 +1,7 @@
-import {itemUse, failed} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {remove} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemUse, failed} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {remove} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 async function grantEscape(t, item) {
     let parent = t.actor.effects.find((e) => e.origin?.includes(item.id) && e.statuses.has("restrained"));

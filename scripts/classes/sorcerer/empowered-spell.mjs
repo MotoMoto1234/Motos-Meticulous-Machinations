@@ -1,5 +1,5 @@
-import {castingItem, pointsLine, preferences, stampCast} from "./metamagic-preferences.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerMetamagic} from "./metamagic-chooser.mjs?mmm=2fbf96c57a942fd1079a";
+import {castingItem, pointsLine, preferences, stampCast} from "./metamagic-preferences.mjs?mmm=24370fded662eafe645f";
+import {registerMetamagic} from "./metamagic-chooser.mjs?mmm=24370fded662eafe645f";
 
 let identifier = "metamagicEmpoweredSpell";
 let workflowBudgets = new WeakMap();

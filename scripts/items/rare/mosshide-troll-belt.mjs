@@ -1,7 +1,7 @@
-import {identifier, moduleId, wearing} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
-import {workflowDamageReaction} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {identifier, moduleId, wearing} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {workflowDamageReaction} from "../../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 let updates = new WeakMap();
 let turns = new WeakMap();

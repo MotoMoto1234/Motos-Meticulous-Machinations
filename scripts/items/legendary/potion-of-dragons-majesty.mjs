@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
-import {createItemEffect, state} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
+import {createItemEffect, state} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
 
 function prepare(context) {
     return stageItemUse(context, chooseDragon);

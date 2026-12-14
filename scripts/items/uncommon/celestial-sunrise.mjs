@@ -1,7 +1,7 @@
-import {itemUse} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {state, update, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {lightEffect, restoreLights} from "../../lib/utilities/token.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemUse} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {state, update, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {lightEffect, restoreLights} from "../../lib/utilities/token.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 async function extendedBenefitsSunrise(w, p) {
     let {item} = p,

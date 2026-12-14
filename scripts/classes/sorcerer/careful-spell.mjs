@@ -1,6 +1,6 @@
-import {pointsLine} from "./metamagic-preferences.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=2fbf96c57a942fd1079a";
-import {canChooseMetamagic, reservedDistantPoint} from "./metamagic-options.mjs?mmm=2fbf96c57a942fd1079a";
+import {pointsLine} from "./metamagic-preferences.mjs?mmm=24370fded662eafe645f";
+import {registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=24370fded662eafe645f";
+import {canChooseMetamagic, reservedDistantPoint} from "./metamagic-options.mjs?mmm=24370fded662eafe645f";
 
 let offered = new WeakSet();
 let spending;

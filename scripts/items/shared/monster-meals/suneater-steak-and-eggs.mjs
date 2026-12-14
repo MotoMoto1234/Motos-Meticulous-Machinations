@@ -1,5 +1,5 @@
-import {data, mealValue} from "./recipes.mjs?mmm=2fbf96c57a942fd1079a";
-import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {data, mealValue} from "./recipes.mjs?mmm=24370fded662eafe645f";
+import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
 
 let reviewedTurns = new WeakMap();
 

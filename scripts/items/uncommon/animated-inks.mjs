@@ -1,8 +1,8 @@
-import {registerMedkitRule, keepSummonProfiles} from "../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {moduleId} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
-import {owned, pick, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {dismissSummon, linkedSummons, openSummon} from "../../lib/utilities/token.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerMedkitRule, keepSummonProfiles} from "../../lib/utilities/medkit.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {owned, pick, warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {dismissSummon, linkedSummons, openSummon} from "../../lib/utilities/token.mjs?mmm=24370fded662eafe645f";
 
 Hooks.on("updateItem", async (item, changes) => {
     if (game.user.id !== game.users.activeGM?.id || !item.flags[moduleId]?.companion?.ink ||

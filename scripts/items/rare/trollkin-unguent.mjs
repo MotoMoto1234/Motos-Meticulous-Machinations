@@ -1,7 +1,7 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {workflowDamageReaction} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
-import {distanceInFeet} from "../../lib/utilities/token.mjs?mmm=2fbf96c57a942fd1079a";
-import {checkCoating, spendExtraVials} from "./oil-of-etherealness.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {workflowDamageReaction} from "../../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
+import {distanceInFeet} from "../../lib/utilities/token.mjs?mmm=24370fded662eafe645f";
+import {checkCoating, spendExtraVials} from "./oil-of-etherealness.mjs?mmm=24370fded662eafe645f";
 
 let moduleId = "motos-meticulous-machinations";
 let igniting = new Set();

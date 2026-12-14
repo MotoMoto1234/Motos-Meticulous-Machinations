@@ -1,6 +1,6 @@
-import {buttons} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerAntidoteReview, finishAntidote} from "../shared/antidote-cures.mjs?mmm=2fbf96c57a942fd1079a";
+import {buttons} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {registerAntidoteReview, finishAntidote} from "../shared/antidote-cures.mjs?mmm=24370fded662eafe645f";
 
 async function isHarkonsBite(effect) {
     let uuid = effect.flags?.dae?.activity;

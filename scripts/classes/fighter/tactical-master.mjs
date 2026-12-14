@@ -1,4 +1,4 @@
-import {isHealingShot} from "../../items/uncommon/shared/healing-arrow.mjs?mmm=2fbf96c57a942fd1079a";
+import {isHealingShot} from "../../items/uncommon/shared/healing-arrow.mjs?mmm=24370fded662eafe645f";
 
 let moduleId = "motos-meticulous-machinations";
 let prefix = "flags.midi-qol.optional.mmmTacticalMaster";

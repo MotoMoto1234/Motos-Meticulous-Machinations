@@ -1,5 +1,5 @@
-import {state, remove, restoration} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {state, remove, restoration} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 async function restoreBreathing(w, e, token) {
     if (!restoration(w, e, token, "lesser-restoration")) return;

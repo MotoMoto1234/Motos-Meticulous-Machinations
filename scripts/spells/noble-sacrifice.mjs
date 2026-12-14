@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {reactionDistance, reactionSlots} from "../game-mechanics/reaction-casts.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {reactionDistance, reactionSlots} from "../game-mechanics/reaction-casts.mjs?mmm=24370fded662eafe645f";
 let nobleSocket;
 Hooks.once("socketlib.ready", () => {
     nobleSocket = globalThis.socketlib?.registerModule("motos-meticulous-machinations");

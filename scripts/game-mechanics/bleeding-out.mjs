@@ -1,9 +1,9 @@
-import {offerNobleSacrifice} from "../spells/noble-sacrifice.mjs?mmm=2fbf96c57a942fd1079a";
-import {reviewScytheDeath} from "../items/legendary/soul-searing-scythe.mjs?mmm=2fbf96c57a942fd1079a";
-import {remindAboutAnkh} from "../items/uncommon/life-tether-ankh.mjs?mmm=2fbf96c57a942fd1079a";
-import {moduleId} from "../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=2fbf96c57a942fd1079a";
-import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=2fbf96c57a942fd1079a";
+import {offerNobleSacrifice} from "../spells/noble-sacrifice.mjs?mmm=24370fded662eafe645f";
+import {reviewScytheDeath} from "../items/legendary/soul-searing-scythe.mjs?mmm=24370fded662eafe645f";
+import {remindAboutAnkh} from "../items/uncommon/life-tether-ankh.mjs?mmm=24370fded662eafe645f";
+import {moduleId} from "../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=24370fded662eafe645f";
+import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=24370fded662eafe645f";
 
 let statusId = "bleeding-out";
 let setting = "manageBleedingOut";

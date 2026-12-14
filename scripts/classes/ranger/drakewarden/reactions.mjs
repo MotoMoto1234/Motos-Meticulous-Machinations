@@ -1,8 +1,8 @@
-import {withinFeet} from "../../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
-import {itemBy, localToken} from "../../shared/permanent-companions.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {flag, escape, level, living, pair, choose, syncResistance, refresh, drakeTurn} from "./drake-companion.mjs?mmm=2fbf96c57a942fd1079a";
-import {useFeature} from "./abilities.mjs?mmm=2fbf96c57a942fd1079a";
+import {withinFeet} from "../../../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
+import {itemBy, localToken} from "../../shared/permanent-companions.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {flag, escape, level, living, pair, choose, syncResistance, refresh, drakeTurn} from "./drake-companion.mjs?mmm=24370fded662eafe645f";
+import {useFeature} from "./abilities.mjs?mmm=24370fded662eafe645f";
 
 async function infuse(drake, workflow, drakeToken) {
     if (!drakeToken || !workflow.token || workflow.actor.uuid === drake.uuid || workflow.persistentDrakeInfused?.has(drake.uuid) ||

@@ -1,8 +1,8 @@
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {owned, pick, warn} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {identifier, moduleId, spendOne} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
-import {distanceInFeet} from "../../lib/utilities/token.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {owned, pick, warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {identifier, moduleId, spendOne} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {distanceInFeet} from "../../lib/utilities/token.mjs?mmm=24370fded662eafe645f";
 
 let choices = new WeakMap();
 let travelling = new WeakSet();

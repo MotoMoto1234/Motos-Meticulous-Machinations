@@ -1,5 +1,5 @@
-import {itemUse, failed} from "../../lib/utilities/activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {itemUse, failed} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 async function endBreathing(t) {
     await MidiQOL.setReactionUsed(t.actor);

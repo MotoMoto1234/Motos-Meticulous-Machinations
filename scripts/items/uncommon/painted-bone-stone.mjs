@@ -1,7 +1,7 @@
-import {active} from "../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {confirmed, recordProtection, realDamage} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
-import {stoneActivities} from "../shared/painted-stones.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {active} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {confirmed, recordProtection, realDamage} from "../../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
+import {stoneActivities} from "../shared/painted-stones.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 let attacks = new WeakMap();
 

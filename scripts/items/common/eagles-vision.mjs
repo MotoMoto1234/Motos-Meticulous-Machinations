@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
-import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
 
 export function hasEagleVision(actor) {
     return actor?.effects.some(effect => effect.active && effect.flags[mod]?.eagleVision);

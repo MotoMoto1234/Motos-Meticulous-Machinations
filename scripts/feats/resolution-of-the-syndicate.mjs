@@ -1,7 +1,7 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerMedkitRule} from "../lib/utilities/medkit.mjs?mmm=2fbf96c57a942fd1079a";
-import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {registerMedkitRule} from "../lib/utilities/medkit.mjs?mmm=24370fded662eafe645f";
+import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=24370fded662eafe645f";
+import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=24370fded662eafe645f";
 
 let moduleId = "motos-meticulous-machinations";
 let identifier = "resolutionOfTheSyndicate";

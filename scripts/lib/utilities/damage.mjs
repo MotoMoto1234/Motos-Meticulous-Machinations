@@ -1,9 +1,9 @@
-import {active, claim, kind, remove, state} from "./effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {choose} from "./activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {checkGrantedAction, endGrantedAction} from "./item.mjs?mmm=2fbf96c57a942fd1079a";
-import {warn} from "./activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {distanceInFeet} from "./token.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerRequest, requestUser} from "./user-requests.mjs?mmm=2fbf96c57a942fd1079a";
+import {active, claim, kind, remove, state} from "./effect.mjs?mmm=24370fded662eafe645f";
+import {choose} from "./activity.mjs?mmm=24370fded662eafe645f";
+import {checkGrantedAction, endGrantedAction} from "./item.mjs?mmm=24370fded662eafe645f";
+import {warn} from "./activity.mjs?mmm=24370fded662eafe645f";
+import {distanceInFeet} from "./token.mjs?mmm=24370fded662eafe645f";
+import {registerRequest, requestUser} from "./user-requests.mjs?mmm=24370fded662eafe645f";
 
 export function hasAttackDamagePart(row, type, absorbsFire = false) {
     return [...(row.damageDetails?.defaultDamage ?? []), ...(row.damageDetails?.bonusDamage ?? [])].some(

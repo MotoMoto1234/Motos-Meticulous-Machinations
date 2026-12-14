@@ -1,4 +1,4 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 async function onValidateAnimalAffinityRecipient({workflow}) {
     if (workflow.activity?.id !== "animalAffFeed001") return;

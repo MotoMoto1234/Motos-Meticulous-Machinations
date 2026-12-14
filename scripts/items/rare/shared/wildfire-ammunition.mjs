@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {canSeePoint} from "../../../lib/utilities/token.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {canSeePoint} from "../../../lib/utilities/token.mjs?mmm=24370fded662eafe645f";
 
 let mod = "motos-meticulous-machinations";
 let flag = "flags." + mod + ".wildfireShots.";

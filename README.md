@@ -5,7 +5,7 @@
 
 [![Buy me a coffee on Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/motomoto0295)
 
-[1.0.0-pre.4 release notes](RELEASE_NOTES.md) · [V13 wiki](wiki/Home.md) · [Browse all eight packs](wiki/Catalog.md) · [First automation](wiki/Getting-Started.md) · [FAQ](FAQ.md) · [Report an issue](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues)
+[1.0.0 release notes](RELEASE_NOTES.md) · [V13 wiki](wiki/Home.md) · [Browse all eight packs](wiki/Catalog.md) · [First automation](wiki/Getting-Started.md) · [FAQ](FAQ.md) · [Report an issue](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues)
 
 Moto’s Meticulous Machinations (MMM) adds D&D 5e automations to the items, spells, and features already on your actors. Choose a Machinations entry in the **Cauldron of Plentiful Resources (CPR) Medkit**. Midi-QOL handles the rolls, and MMM brings decisions to the people who can make them.
 
@@ -32,7 +32,7 @@ For example, a fighter misses a saving throw by one. The fighter’s player can 
 
 ## Compatibility
 
-MMM 1.0.0-pre.4 targets **Foundry VTT 13.351** and **D&D 5e 5.2.5**. D&D 5e **5.3.3** is untested. This build is for Foundry V13.
+MMM 1.0.0 targets **Foundry VTT 13.351** and **D&D 5e 5.2.5**. D&D 5e **5.3.3** is untested. This build is for Foundry V13.
 
 | Required dependency | Minimum in the manifest | Version used for development |
 | --- | --- | --- |
@@ -83,10 +83,10 @@ Mislead also requires an **Inaudible** status in the world. See the [FAQ](FAQ.md
 
 ## Install and apply an automation
 
-1. Back up your world and use a copy for this playtest. Once the prerelease is on GitHub, open **Add-on Modules → Install Module** in Foundry Setup and use this manifest URL.
+1. In Foundry Setup, open **Add-on Modules → Install Module** and use this manifest URL.
 
    ```text
-   https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/download/v1.0.0-pre.4/module.json
+   https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/latest/download/module.json
    ```
 
 2. Enable **Moto’s Meticulous Machinations** and its dependencies in your D&D 5e world.

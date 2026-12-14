@@ -1,11 +1,11 @@
-import {feetLabel} from "../../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
-import {ask, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
-import {canSeePoint, distanceInFeet} from "../../../lib/utilities/token.mjs?mmm=2fbf96c57a942fd1079a";
-import {chaoticForms, surgeMonsters, surgeSpells, wildModule} from "./wild-magic-data.mjs?mmm=2fbf96c57a942fd1079a";
-import {change} from "../../../lib/utilities/effect.mjs?mmm=2fbf96c57a942fd1079a";
+import {feetLabel} from "../../../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
+import {ask, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
+import {canSeePoint, distanceInFeet} from "../../../lib/utilities/token.mjs?mmm=24370fded662eafe645f";
+import {chaoticForms, surgeMonsters, surgeSpells, wildModule} from "./wild-magic-data.mjs?mmm=24370fded662eafe645f";
+import {change} from "../../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
 import {animate, announce, choice, chooseTargets, combatOf, configuration, cpr, die, effect, effectOf,
-    escape, findDocument, flag, mods, nearby, panel, turnOf} from "./wild-magic-utils.mjs?mmm=2fbf96c57a942fd1079a";
-import {sorceryPool} from "./wild-magic-luck.mjs?mmm=2fbf96c57a942fd1079a";
+    escape, findDocument, flag, mods, nearby, panel, turnOf} from "./wild-magic-utils.mjs?mmm=24370fded662eafe645f";
+import {sorceryPool} from "./wild-magic-luck.mjs?mmm=24370fded662eafe645f";
 
 let sizes = ["tiny","sm","med","lg","huge","grg"];
 let mode = {add:2, upgrade:4, override:5};

@@ -1,8 +1,8 @@
-import {timedEffect, update} from "./effect.mjs?mmm=2fbf96c57a942fd1079a";
-import {bindMonsterProfile} from "./compendium.mjs?mmm=2fbf96c57a942fd1079a";
-import {pick, warn} from "./activity.mjs?mmm=2fbf96c57a942fd1079a";
-import {moduleId} from "./item.mjs?mmm=2fbf96c57a942fd1079a";
-import {distanceInFeet} from "./distance.mjs?mmm=2fbf96c57a942fd1079a";
+import {timedEffect, update} from "./effect.mjs?mmm=24370fded662eafe645f";
+import {bindMonsterProfile} from "./compendium.mjs?mmm=24370fded662eafe645f";
+import {pick, warn} from "./activity.mjs?mmm=24370fded662eafe645f";
+import {moduleId} from "./item.mjs?mmm=24370fded662eafe645f";
+import {distanceInFeet} from "./distance.mjs?mmm=24370fded662eafe645f";
 export {distanceInFeet};
 
 export async function restoreLights(lights, update) {

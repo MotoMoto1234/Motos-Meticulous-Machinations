@@ -1,7 +1,7 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {takeRecipient} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
-import {prepareSpellFeature, takeSpellFeature} from "../shared/configured-cast-spells.mjs?mmm=2fbf96c57a942fd1079a";
-import {grantConsumableAction} from "../../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {takeRecipient} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
+import {prepareSpellFeature, takeSpellFeature} from "../shared/configured-cast-spells.mjs?mmm=24370fded662eafe645f";
+import {grantConsumableAction} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
 
 async function resolve({workflow}) {
     let actor = takeRecipient(workflow);

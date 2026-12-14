@@ -1,8 +1,8 @@
-import {withinFeet, feetLabel} from "../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
-import {workflowDamageReaction} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {withinFeet, feetLabel} from "../../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
+import {workflowDamageReaction} from "../../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
-import {ask, buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {ask, buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
 
 let mod = "motos-meticulous-machinations";
 let packItem = "Compendium." + mod + ".machinations-items.Item.PAUdZuIrBT1RKRwf";

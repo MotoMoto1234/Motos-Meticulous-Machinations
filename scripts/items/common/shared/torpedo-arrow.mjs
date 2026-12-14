@@ -1,6 +1,6 @@
-import {distanceInFeet, rangeInFeet} from "../../../lib/utilities/distance.mjs?mmm=2fbf96c57a942fd1079a";
-import {hasEagleVision} from "../eagles-vision.mjs?mmm=2fbf96c57a942fd1079a";
-import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=2fbf96c57a942fd1079a";
+import {distanceInFeet, rangeInFeet} from "../../../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
+import {hasEagleVision} from "../eagles-vision.mjs?mmm=24370fded662eafe645f";
+import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
 
 export async function prepareTorpedo(roll, w, ammo) {
     let answer = await buttons(promptSession(w.actor), ammo.name, "Where is this shot being fired?", [

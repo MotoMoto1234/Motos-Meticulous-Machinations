@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
 
 registerItemMacros({
     identifier: "mmmCommonHeroism",

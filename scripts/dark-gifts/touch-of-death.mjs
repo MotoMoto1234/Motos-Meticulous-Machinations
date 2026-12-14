@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
-import {moduleId, identifier} from "../lib/utilities/item.mjs?mmm=2fbf96c57a942fd1079a";
-import {unarmed} from "../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {moduleId, identifier} from "../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {unarmed} from "../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
 
 let cprId = "chris-premades";
 let featureId = "touchOfDeath";

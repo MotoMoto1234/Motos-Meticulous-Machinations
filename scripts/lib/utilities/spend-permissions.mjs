@@ -1,4 +1,4 @@
-import {currentClientId, registerRequest, requestUser} from "./user-requests.mjs?mmm=2fbf96c57a942fd1079a";
+import {currentClientId, registerRequest, requestUser} from "./user-requests.mjs?mmm=24370fded662eafe645f";
 
 let grants = new Map();
 let approvalDuration = 60000;

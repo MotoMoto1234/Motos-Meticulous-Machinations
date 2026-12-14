@@ -1,6 +1,6 @@
-import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=2fbf96c57a942fd1079a";
-import {strikeDamage, applyStrikeType} from "../../lib/utilities/damage.mjs?mmm=2fbf96c57a942fd1079a";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=2fbf96c57a942fd1079a";
+import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
+import {strikeDamage, applyStrikeType} from "../../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
 
 async function onStrikedamage({workflow, trigger}) {
     await strikeDamage(workflow, trigger.entity, applyStrikeType);

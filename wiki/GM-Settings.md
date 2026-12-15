@@ -11,6 +11,7 @@ Open **Configure Settings → Moto’s Meticulous Machinations**. Start with the
 | Prefer MMM before all others | Off | Give enabled MMM sources first priority when CPR finds more than one match. |
 | Combat Ammunition Reminder | Off | Show players their ammunition and give the GM a [starting inventory report](Items-and-Ammunition.md#combat-ammunition-reminder). |
 | Flash of Genius Reaction Requests | Off | Let a player [ask an artificer for help](Combat-and-Reactions.md#flash-of-genius) when a bonus could rescue a failed save with a known DC. |
+| Deft Deflection Reaction Requests | Off | Let the ally who was hit request help first. By default eligible Gunslingers get the prompt directly. Set HP limits, minimum success chance, character restrictions and reserved Risk Dice in the feature's Medkit. |
 | Free Counterspell Against Spell Attacks | Off | Offer [2024 Counterspell against spell attacks from weapons and features](../FAQ.md#how-do-i-switch-to-mmm-counterspell). The attempt costs no slot and spends the Reaction only if it stops the attack. Limited innate uses still apply. |
 | Pending Dialog Sound | Silent | Play a sound once for everyone when a waiting notice appears in chat. Choose a local audio file or enter an audio URL. Clear the field to silence it. |
 | Configure Special Conditions | Default effect names | [Match your world’s Active Effect names](#special-conditions) for madness, Mummy Rot, and drains. |

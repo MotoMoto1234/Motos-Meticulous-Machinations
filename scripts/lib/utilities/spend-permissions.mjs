@@ -1,8 +1,10 @@
-import {currentClientId, registerRequest, requestUser} from "./user-requests.mjs?mmm=24370fded662eafe645f";
+import {currentClientId, registerRequest, requestUser} from "./user-requests.mjs?mmm=e2c636f045d744196ea5";
 
 let grants = new Map();
 let approvalDuration = 60000;
 let actions = new Map([
+    ["deftDeflectionManeuver", ["use", "Spend one Reaction and one Risk Die on Deft Deflection"]],
+    ["riskGunslinger", ["use", "Spend one Reaction and one Risk Die on Skin of Your Teeth"]],
     ["bendLuck", ["approve", "Spend one Reaction and one Sorcery Point on Bend Luck"]],
     ["persistentDrakeInfusedStrikes", ["yes", "Spend one Reaction on Infused Strikes"]],
     ["persistentSteelDeflect", ["deflect", "Spend one Reaction on Deflect Attack"]],

@@ -1,6 +1,6 @@
-import {itemUse, selectDocument} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {selectAttunementItem, setItemAttuned} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {itemUse, selectDocument} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {selectAttunementItem, setItemAttuned} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 async function selectGear(w, p) {
     p.gear = await selectAttunementItem(w.actor, p.item, p.target, true, selectDocument);

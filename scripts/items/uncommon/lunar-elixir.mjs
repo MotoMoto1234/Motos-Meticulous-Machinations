@@ -1,9 +1,9 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
-import {ask} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
+import {ask} from "../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
 import {
     canSpendPlacedItem, distanceFromTokenInPixels, feetInPixels, requirePlacementActivity, sceneFeet, spendPlacedItem
-} from "../shared/placement-resources.mjs?mmm=24370fded662eafe645f";
+} from "../shared/placement-resources.mjs?mmm=e2c636f045d744196ea5";
 
 let mod = "motos-meticulous-machinations";
 let packItem = "Compendium."+mod+".machinations-items.Item.ulqfXi8oQL4L8qOJ";

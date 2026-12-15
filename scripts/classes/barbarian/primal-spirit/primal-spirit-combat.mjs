@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {itemBy, localToken, updateChanged, withLock} from "../../shared/permanent-companions.mjs?mmm=24370fded662eafe645f";
-import {registerBond, pair, refresh, turn, state, field, living, identifier, feature, nearby, warn, escape, choose} from "./primal-spirit.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {itemBy, localToken, updateChanged, withLock} from "../../shared/permanent-companions.mjs?mmm=e2c636f045d744196ea5";
+import {registerBond, pair, refresh, turn, state, field, living, identifier, feature, nearby, warn, escape, choose} from "./primal-spirit.mjs?mmm=e2c636f045d744196ea5";
 
 let active = actor => state(actor).active && living(actor);
 let dodge = actor => actor.effects.find(effect => effect.flags.world?.primalBenefit === "dodge");
@@ -76,10 +76,10 @@ Hooks.on("preUpdateActor", (actor, changes, options) => {
 });
 
 Hooks.on("updateActor", async (actor, changes, options) => {
-    if (!game.users.activeGM?.isSelf || !options.mmmPrimalHealthy || !active(actor) || state(actor).form !== "guardian") return;
+    if (!options.mmmPrimalHealthy || !active(actor) || state(actor).form !== "guardian") return;
     let hp = actor.system.attributes.hp;
     let half = Math.floor((hp.effectiveMax ?? hp.max) / 2);
-    if (hp.value > half) return;
+    if (hp.value > half || !game.users.activeGM?.isSelf) return;
     if ((hp.temp ?? 0) < half) await updateChanged(actor, {"system.attributes.hp.temp": half});
     if (instinct(actor)) await chrisPremades.utils.genericUtils.remove(instinct(actor));
     await chrisPremades.utils.effectUtils.createEffect(actor, {name: "Protective Instinct", img: actor.img,

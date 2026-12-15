@@ -5,7 +5,7 @@
 
 [![Buy me a coffee on Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/motomoto0295)
 
-[Install MMM](#install-and-apply-an-automation) · [1.0.0 release notes](RELEASE_NOTES.md) · [V13 wiki](wiki/Home.md) · [Browse all eight packs](wiki/Catalog.md) · [First automation](wiki/Getting-Started.md) · [FAQ](FAQ.md) · [Report an issue](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues)
+[Install MMM](#install-and-apply-an-automation) · [1.0.1 release notes](RELEASE_NOTES.md) · [V13 wiki](wiki/Home.md) · [Browse all eight packs](wiki/Catalog.md) · [First automation](wiki/Getting-Started.md) · [FAQ](FAQ.md) · [Report an issue](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues)
 
 Moto’s Meticulous Machinations (MMM) adds D&D 5e automations to the items, spells, and features already on your actors. Choose a Machinations entry in the **Cauldron of Plentiful Resources (CPR) Medkit**. Midi-QOL handles the rolls, and MMM brings decisions to the people who can make them.
 
@@ -19,7 +19,8 @@ For example, a fighter misses a saving throw by one. The fighter’s player can 
 
 | I want to… | Open |
 | --- | --- |
-| Upgrade a playtest world or move Touch of Death | [Upgrade from a playtest build](wiki/Getting-Started.md#upgrade-from-a-playtest-build) |
+| Update the Dark Gift formerly called Touch of Death | [Touched by Vecna](wiki/Getting-Started.md#touched-by-vecna) |
+| Upgrade a playtest world | [Upgrade from a playtest build](wiki/Getting-Started.md#upgrade-from-a-playtest-build) |
 | Set up a world and try one automation | [First session walkthrough](wiki/Getting-Started.md) |
 | Check whether a particular item or feature is covered | [Catalog by compendium and folder](wiki/Catalog.md) |
 | Play a sorcerer, manage spell choices, or respond to another player | [Metamagic](wiki/Metamagic.md) · [Wild Magic](wiki/Wild-Magic.md) · [Combat and reactions](wiki/Combat-and-Reactions.md) |
@@ -32,7 +33,7 @@ For example, a fighter misses a saving throw by one. The fighter’s player can 
 
 ## Compatibility
 
-MMM 1.0.0 targets **Foundry VTT 13.351** and **D&D 5e 5.2.5**. This build is for Foundry V13.
+MMM 1.0.1 targets **Foundry VTT 13.351** and **D&D 5e 5.2.5**. This build is for Foundry V13.
 
 I’m not testing D&D 5e **5.3.3** myself. If you run into a compatibility issue, please [report it](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues) with steps to reproduce it. I expect most fixes to be straightforward.
 
@@ -81,7 +82,7 @@ Install these add-ons for the features listed below. Some individual automations
 | **Levels and Levels – Volumetric Templates** | Adds 3D cone checks for Humperdink’s Halitosis. |
 | **Tidy 5e Sheets** | Displays the custom sheet sections used by some automations, such as **Quickened Class** for generated lesson spells. |
 
-**Mislead** is GM-only. It requires Sequencer, an **Inaudible** status, and exactly one NPC named **Combat Dummy** in the Actors sidebar. [Set up Mislead](FAQ.md#how-do-i-set-up-mislead)
+**Mislead** is GM-only. It requires Sequencer and exactly one NPC named **Combat Dummy** in the Actors sidebar. [Set up Mislead](FAQ.md#how-do-i-set-up-mislead)
 
 ## Install and apply an automation
 
@@ -110,7 +111,7 @@ The five Medkit sources are **Items**, **Spells**, **Class & Subclass Features**
 | **Machinations Spells** | Spell automations, including Moonbeam, Siphon Time, Tentacle Lash, Wall of Force, and Witch Bolt |
 | **Machinations Class & Subclass Features** | Class features grouped with their subclasses, including the ten 2024 Metamagic options, Hex Slinger, Wild Magic, and Path of the Primal Spirit |
 | **Machinations Species Traits** | Species feature automations, including Arisen traits and the Cyclopian’s Savant of Secrets |
-| **Machinations Feats** | Charger, Lucky, Lightning Caster, Musician, Touch of Death, and the Cinematic Hero Points tracker |
+| **Machinations Feats** | Charger, Lucky, Lightning Caster, Musician, Touched by Vecna, and the Cinematic Hero Points tracker |
 | **Monster Bits** | Individual NPC abilities such as Arcane Aegis, Fear Aura, and Reactive Barrier |
 | **Machinations Companions** | Actor templates including the Drake Companion, Steel Defender, Otherworldly Steed, and Primal Spirit |
 

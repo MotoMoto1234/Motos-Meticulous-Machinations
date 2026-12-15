@@ -1,9 +1,9 @@
-import {ask,promptSession} from "../../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
-import {surgeRows, wildActivities, wildModule} from "./wild-magic-data.mjs?mmm=24370fded662eafe645f";
-import {applyTeleport,chooseTeleport,felineAgility,igniteTouched,resolveWildEffect,returnAstral,returnGoat} from "./wild-magic-effects.mjs?mmm=24370fded662eafe645f";
-import {clearTides,manualBend,sorceryPool} from "./wild-magic-luck.mjs?mmm=24370fded662eafe645f";
-import {change} from "../../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {announce,choice,configuration,die,effect,effectOf,escape,feature,featureKey,flag,mods,nearby,panel,tokenOf,turnOf} from "./wild-magic-utils.mjs?mmm=24370fded662eafe645f";
+import {ask,promptSession} from "../../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
+import {surgeRows, wildActivities, wildModule} from "./wild-magic-data.mjs?mmm=e2c636f045d744196ea5";
+import {applyTeleport,chooseTeleport,felineAgility,igniteTouched,resolveWildEffect,returnAstral,returnGoat} from "./wild-magic-effects.mjs?mmm=e2c636f045d744196ea5";
+import {clearTides,manualBend,sorceryPool} from "./wild-magic-luck.mjs?mmm=e2c636f045d744196ea5";
+import {change} from "../../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {announce,choice,configuration,die,effect,effectOf,escape,feature,featureKey,flag,mods,nearby,panel,tokenOf,turnOf} from "./wild-magic-utils.mjs?mmm=e2c636f045d744196ea5";
 
 let surgeTurn = new WeakMap();
 let recentCasts = new WeakMap();
@@ -387,9 +387,10 @@ Hooks.once("ready",()=>{
         else await form.update({[flag("surge.lastMove")]:Date.now()});
     }));
     Hooks.on("updateActor",guarded(async(actor,changes)=>{
-        if (!game.users.activeGM?.isSelf) return;
-        let hp=changes["system.attributes.hp.value"] ?? foundry.utils.getProperty(changes,"system.attributes.hp.value");
-        let temp=changes["system.attributes.hp.temp"] ?? foundry.utils.getProperty(changes,"system.attributes.hp.temp");
+        let health=changes.system?.attributes?.hp;
+        let hp=changes["system.attributes.hp.value"] ?? health?.value;
+        let temp=changes["system.attributes.hp.temp"] ?? health?.temp;
+        if ((hp!==0 && temp!==0) || !game.users.activeGM?.isSelf) return;
         if (hp===0) {
             let potted=effectOf(actor,"plant");
             if (potted) await potted.delete();

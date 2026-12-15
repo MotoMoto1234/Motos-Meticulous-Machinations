@@ -1,0 +1,217 @@
+{
+  "name": "Fancy Gunplay",
+  "type": "feat",
+  "effects": [
+    {
+      "_id": "FancyGunplay0001",
+      "name": "Gun Spinning · Using a Ranged weapon",
+      "type": "base",
+      "img": "icons/weapons/guns/gun-pistol-brass.webp",
+      "transfer": true,
+      "disabled": false,
+      "statuses": [],
+      "duration": {},
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmGunSpinning.label",
+          "value": "Gun Spinning · Using a Ranged weapon",
+          "priority": 20,
+          "mode": 5
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmGunSpinning.count",
+          "value": "every",
+          "priority": 20,
+          "mode": 5
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmGunSpinning.skill.slt",
+          "value": "function.CONFIG.MachinationsGunslinger.spin",
+          "priority": 20,
+          "mode": 5
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmGunSpinning.skill.prf",
+          "value": "function.CONFIG.MachinationsGunslinger.spin",
+          "priority": 20,
+          "mode": 5
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmGunSpinning.activation",
+          "value": "CONFIG.MachinationsGunslinger?.spinEligible(options?.messageData) ?? false",
+          "priority": 20,
+          "mode": 5
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!ivK9Qv4ZFCUMbob8.FancyGunplay0001"
+    }
+  ],
+  "system": {
+    "activities": {
+      "utilityFGSLclNe1": {
+        "name": "Speed Loader",
+        "type": "utility",
+        "_id": "utilityFGSLclNe1",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "prompt": false,
+          "override": true,
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {}
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "none",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "fancy-gunplay",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 6,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "fancyGunplay",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "fancyGunplay"
+          ]
+        }
+      }
+    }
+  },
+  "folder": "e201bffcff541fc9",
+  "img": "icons/weapons/guns/gun-pistol-brass.webp",
+  "_id": "ivK9Qv4ZFCUMbob8",
+  "_key": "!items!ivK9Qv4ZFCUMbob8"
+}

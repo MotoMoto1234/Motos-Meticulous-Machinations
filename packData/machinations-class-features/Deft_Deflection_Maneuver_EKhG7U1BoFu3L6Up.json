@@ -1,0 +1,148 @@
+{
+  "name": "Deft Deflection [Maneuver]",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "deft-deflection-maneuver",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 10,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "deftDeflectionManeuver",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "deftDeflectionManeuver"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "value": "allyHealth",
+          "label": "Ally HP",
+          "category": "mechanics",
+          "type": "select",
+          "default": "any",
+          "options": [
+            {
+              "value": "any",
+              "label": "Any HP"
+            },
+            {
+              "value": "half",
+              "label": "Below half HP"
+            },
+            {
+              "value": "quarter",
+              "label": "Below one-quarter HP"
+            }
+          ]
+        },
+        {
+          "value": "minimumChance",
+          "label": "Minimum chance to prevent the hit",
+          "category": "mechanics",
+          "type": "select",
+          "default": "possible",
+          "options": [
+            {
+              "value": "possible",
+              "label": "Any chance of success"
+            },
+            {
+              "value": "quarter",
+              "label": "At least 25%"
+            },
+            {
+              "value": "half",
+              "label": "At least 50%"
+            },
+            {
+              "value": "any",
+              "label": "Include impossible AC increases"
+            }
+          ]
+        },
+        {
+          "value": "charactersOnly",
+          "label": "Only protect characters",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "reserveDice",
+          "label": "Risk Dice to keep in reserve",
+          "type": "number",
+          "default": 0,
+          "category": "mechanics"
+        },
+        {
+          "value": "playAnimation",
+          "label": "Play animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "projectileAnimation",
+          "label": "Projectile key or file",
+          "type": "text",
+          "default": "jb2a.bullet.01.orange",
+          "category": "animation"
+        },
+        {
+          "value": "impactAnimation",
+          "label": "Impact key or file",
+          "type": "text",
+          "default": "jb2a.impact.004.blue",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "allyHealth": "any",
+        "minimumChance": "possible",
+        "charactersOnly": false,
+        "reserveDice": 0,
+        "playAnimation": true,
+        "projectileAnimation": "jb2a.bullet.01.orange",
+        "impactAnimation": "jb2a.impact.004.blue"
+      }
+    }
+  },
+  "folder": "e201bffcff541fc9",
+  "img": "icons/skills/ranged/arrows-flying-triple-blue.webp",
+  "_id": "EKhG7U1BoFu3L6Up",
+  "_key": "!items!EKhG7U1BoFu3L6Up"
+}

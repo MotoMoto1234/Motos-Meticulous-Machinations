@@ -1,5 +1,5 @@
-import {sceneFeet, feetLabel} from "../../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {sceneFeet, feetLabel} from "../../lib/utilities/distance.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 async function onChooseWytchwoodSapCoating({workflow}) {
     let {dialogUtils, socketUtils} = chrisPremades.utils;

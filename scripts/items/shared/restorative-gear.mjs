@@ -1,5 +1,5 @@
-import {suppressUntilDawn} from "../rare/mosshide-troll-belt.mjs?mmm=24370fded662eafe645f";
-import {invigorate} from "../rare/salubrious-plate-armor.mjs?mmm=24370fded662eafe645f";
+import {suppressUntilDawn} from "../rare/mosshide-troll-belt.mjs?mmm=e2c636f045d744196ea5";
+import {invigorate} from "../rare/salubrious-plate-armor.mjs?mmm=e2c636f045d744196ea5";
 
 Hooks.on("preUpdateActor", (actor, changes, options) => {
     if (changes.system?.attributes?.hp?.value === undefined) return;

@@ -1,0 +1,120 @@
+{
+  "name": "Ricochet [Maneuver]",
+  "type": "feat",
+  "effects": [
+    {
+      "_id": "RicochetRisk0001",
+      "name": "Ricochet · Bonus Action + 1 Risk Die",
+      "type": "base",
+      "img": "icons/skills/ranged/arrow-strike-glowing-teal.webp",
+      "transfer": true,
+      "disabled": false,
+      "statuses": [],
+      "duration": {},
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmRicochet.label",
+          "value": "Ricochet · Bonus Action + 1 Risk Die",
+          "priority": 20,
+          "mode": 5
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmRicochet.count",
+          "value": "every",
+          "priority": 20,
+          "mode": 5
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmRicochet.attack.fail.all",
+          "value": "function.CONFIG.MachinationsGunslinger.reroll",
+          "priority": 20,
+          "mode": 5
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmRicochet.activation",
+          "value": "CONFIG.MachinationsGunslinger?.canRicochet(workflow) ?? false",
+          "priority": 20,
+          "mode": 5
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!H3GbdzjGfA3va9Wo.RicochetRisk0001"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "ricochet-maneuver",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "ricochetManeuver",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "projectileAnimation",
+          "label": "Projectile key or file",
+          "type": "text",
+          "default": "jb2a.bullet.01.orange",
+          "category": "animation"
+        },
+        {
+          "value": "impactAnimation",
+          "label": "Impact key or file",
+          "type": "text",
+          "default": "jb2a.impact.004.blue",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "projectileAnimation": "jb2a.bullet.01.orange",
+        "impactAnimation": "jb2a.impact.004.blue"
+      }
+    }
+  },
+  "folder": "e201bffcff541fc9",
+  "img": "icons/skills/ranged/arrow-strike-glowing-teal.webp",
+  "_id": "H3GbdzjGfA3va9Wo",
+  "_key": "!items!H3GbdzjGfA3va9Wo"
+}

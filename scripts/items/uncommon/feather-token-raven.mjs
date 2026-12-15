@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {distanceInFeet, prepareSingleSummon} from "../../lib/utilities/token.mjs?mmm=24370fded662eafe645f";
-import {bindMonsterProfile} from "../../lib/utilities/compendium.mjs?mmm=24370fded662eafe645f";
-import {state, remove} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {distanceInFeet, prepareSingleSummon} from "../../lib/utilities/token.mjs?mmm=e2c636f045d744196ea5";
+import {bindMonsterProfile} from "../../lib/utilities/compendium.mjs?mmm=e2c636f045d744196ea5";
+import {state, remove} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
 
 async function release(context) {
     if (await prepareSingleSummon(context)) return true;

@@ -1,5 +1,5 @@
-import {hasRegisteredItemMacros} from "./register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {restoreMedkitState} from "../../lib/utilities/medkit.mjs?mmm=24370fded662eafe645f";
+import {hasRegisteredItemMacros} from "./register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {restoreMedkitState} from "../../lib/utilities/medkit.mjs?mmm=e2c636f045d744196ea5";
 
 function isMachinationsMedkit(changes, info) {
     let scope = "motos-meticulous-machinations";

@@ -9,7 +9,14 @@
       "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
       "type": "base",
       "system": {},
-      "changes": [],
+      "changes": [
+        {
+          "key": "flags.dae.onUpdateTarget",
+          "mode": 0,
+          "value": "mmmLifeProtection,function.game.modules.get(\"motos-meticulous-machinations\").api.protectMaximum,system.attributes.hp.tempmax",
+          "priority": 20
+        }
+      ],
       "transfer": false,
       "disabled": false,
       "duration": {
@@ -201,7 +208,7 @@
     "chris-premades": {
       "info": {
         "identifier": "elixirOfLifeProtection",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "modern"
       },
       "macros": {

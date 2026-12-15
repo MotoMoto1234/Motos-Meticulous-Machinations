@@ -1,7 +1,7 @@
-import {applyRiderTemplate, riderSave} from "../../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
-import {change, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {applyRiderTemplate, riderSave} from "../../lib/utilities/damage.mjs?mmm=e2c636f045d744196ea5";
+import {change, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 async function applyAnchorHit(w, ammo, t, actor) {
     let activity = ammo.system.activities.get(ammo.flags["chris-premades"].activityIdentifiers.ammunitionRider);

@@ -6,7 +6,7 @@
 
 Enable **Moto’s Meticulous Machinations**, **Cauldron of Plentiful Resources (CPR)**, **Midi-QOL**, **Dynamic Active Effects (DAE)**, **Times Up**, **SocketLib**, and **libWrapper** in your D&D 5e world. Keep **Enable Times Up** checked in the Times Up settings so timed effects expire. Keep an active GM connected during play so automations can update actors that players do not own.
 
-The 1.0.0 development versions are Foundry **13.351**, D&D 5e **5.2.5**, Midi-QOL **13.0.74**, CPR **1.5.55**, DAE **13.0.34**, and Times Up **13.1.9**. See [compatibility](README.md#compatibility) for the minimum versions.
+The 1.0.1 development versions are Foundry **13.351**, D&D 5e **5.2.5**, Midi-QOL **13.0.74**, CPR **1.5.55**, DAE **13.0.34**, and Times Up **13.1.9**. See [compatibility](README.md#compatibility) for the minimum versions.
 
 I’m not testing D&D 5e **5.3.3** myself. If you run into a compatibility issue, please [report it](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues) with steps to reproduce it. I expect most fixes to be straightforward.
 
@@ -22,7 +22,7 @@ If the Medkit cannot find a match, check the item’s name, document type, and *
 
 ## Why does Touch of Death have no update button?
 
-Older copies can still point to Machinations Class & Subclass Features. CPR checks the saved pack for updates. On the actor’s **Touch of Death**, open the Medkit, change **Selected Automation** to **Machinations Feats**, then click **Apply**. Reopen it and check for version **1.2**. If Feats is missing, have a GM enable that pack in CPR’s **Additional Compendiums**. [Full upgrade instructions](wiki/Getting-Started.md#upgrade-from-a-playtest-build)
+CPR checks the saved name and pack. MMM’s Dark Gift is now **Touched by Vecna** in **Machinations Feats**. Rename only the existing gift on the actor, then [apply Medkit 1.3](wiki/Getting-Started.md#touched-by-vecna). Leave the class feature named **Touch of Death** alone.
 
 ## How do distances work on metric scenes?
 
@@ -80,7 +80,7 @@ The GM can choose **End Concentration** or **Keep Concentrating**. Closing the d
 
 MMM’s **Cast Mislead (GM Only)** activity is for a GM-controlled caster. The GM prepares the switch privately while players see a decoy spell in chat.
 
-1. Enable **Sequencer** and make sure the world has an **Inaudible** status. Sequencer covers the token swap while it happens.
+1. Enable **Sequencer** to cover the token swap. Mislead applies **Inaudible** automatically if your world provides that status.
 2. In the world’s **Actors** sidebar, create or import exactly one NPC named **Combat Dummy**. Check the spelling and capitalization. A compendium entry alone won’t work.
 3. Place the caster’s token on the active scene. Apply the **Machinations Spells** Medkit to **Mislead** and cast it as GM.
 4. Click **Choose Hidden Destination** and select where the real caster should appear. The double stays in the original space. MMM uses the NPC as a template and leaves the sidebar actor unchanged.

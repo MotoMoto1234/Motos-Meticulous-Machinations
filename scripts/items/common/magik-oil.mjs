@@ -1,8 +1,8 @@
-import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
-import {chat, pick, warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {update} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {chat, pick, warn} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {update} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
 
 async function prepareSocket(w, p) {
     let {actor} = p;

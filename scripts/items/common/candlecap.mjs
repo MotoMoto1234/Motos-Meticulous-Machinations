@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
-import {startPotionLight, endPotionLight} from "../../lib/utilities/token.mjs?mmm=24370fded662eafe645f";
-import {moduleId, checkGrantedAction, endGrantedAction} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
-import {unarmed} from "../../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
+import {startPotionLight, endPotionLight} from "../../lib/utilities/token.mjs?mmm=e2c636f045d744196ea5";
+import {moduleId, checkGrantedAction, endGrantedAction} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {unarmed} from "../../lib/utilities/damage.mjs?mmm=e2c636f045d744196ea5";
 
 let headStrikes = new WeakSet();
 let growing = new WeakSet();

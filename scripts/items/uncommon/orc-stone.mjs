@@ -1,10 +1,10 @@
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=24370fded662eafe645f";
-import {owned, warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {linkedSummons, openSummon} from "../../lib/utilities/token.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=e2c636f045d744196ea5";
+import {owned, warn} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {linkedSummons, openSummon} from "../../lib/utilities/token.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
-import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
-import {state, remove} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {state, remove} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
 
 Hooks.on("preCreateItem", item => {
     if (state(item).companion?.orcStone && item.actor) {

@@ -1,8 +1,8 @@
-import {itemUse} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {state, kind, update, remove} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {lightEffect, restoreLights} from "../../lib/utilities/token.mjs?mmm=24370fded662eafe645f";
-import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {itemUse} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {state, kind, update, remove} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {lightEffect, restoreLights} from "../../lib/utilities/token.mjs?mmm=e2c636f045d744196ea5";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 let toggleLightId = "saveGemOfBrigIII";
 

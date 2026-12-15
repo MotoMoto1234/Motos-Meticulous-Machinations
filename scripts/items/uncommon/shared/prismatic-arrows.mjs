@@ -1,7 +1,7 @@
-import {choose} from "../../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {state, update, timedEffect as effect} from "../../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {moduleId as mod} from "../../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
-import {registerEffectEnd} from "../../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {choose} from "../../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {state, update, timedEffect as effect} from "../../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {moduleId as mod} from "../../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {registerEffectEnd} from "../../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 async function applyPrismaticHit(w, ammo, t, actor) {
     if (

@@ -1,7 +1,7 @@
-import {buttons} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
-import {isSpecialCondition} from "../../game-mechanics/special-conditions.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {registerAntidoteReview, finishAntidote} from "../shared/antidote-cures.mjs?mmm=24370fded662eafe645f";
+import {buttons} from "../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
+import {isSpecialCondition} from "../../game-mechanics/special-conditions.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {registerAntidoteReview, finishAntidote} from "../shared/antidote-cures.mjs?mmm=e2c636f045d744196ea5";
 
 function normalize(name) {
     return String(name ?? "").trim().toLowerCase();

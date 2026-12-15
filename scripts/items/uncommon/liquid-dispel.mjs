@@ -1,6 +1,6 @@
-import {dispelLowLevelSpellEffects} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {itemUse, choose} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {dispelLowLevelSpellEffects} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {itemUse, choose} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 async function itemBenefitsDispel(w, p) {
     let {item} = p,

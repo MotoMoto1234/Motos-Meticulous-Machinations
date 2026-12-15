@@ -28,20 +28,28 @@ To compare two automations, use separate copies of the actor and verify the sele
 
 A change of priority affects source selection. To change an existing actor’s automation, use **Apply** on the chosen entry or use the Medkit’s update control when it offers a newer version. For linked sets such as [paladin smites](../README.md#paladin-smites), update the related features and spells together.
 
+## Upgrade from 1.0.0
+
+Back up the world and save any custom activities and effects. Update MMM, restart the world and reload all clients. On actors using these automations, update **Risk 1.2**, **Mislead 1.6**, **Elixir of Life Protection 1.1** and **Culling Sickle 1.2** in the CPR Medkit. For **Touched by Vecna 1.3**, follow the rename steps below.
+
+Gunslingers can apply each of the seven [new features](../RELEASE_NOTES.md#gunslinger-and-trick-shot) separately from **Machinations Class & Subclass Features**. Check the Risk Dice remaining after updating Risk.
+
+## Touched by Vecna
+
+MMM renamed the **Touch of Death** Dark Gift to **Touched by Vecna**. Only rename the gift with the **Death Touch** activity. Leave any class feature named **Touch of Death** alone.
+
+1. Check that **Machinations Feats → Dark Gifts & Bargains** lists **Touched by Vecna**. If the pack is missing from CPR, have a GM enable it under **Additional Compendiums**.
+2. On each bearer’s sheet, rename the existing gift to **Touched by Vecna** and save it. CPR uses the saved name to find updates. Keep that copy to avoid a duplicate.
+3. Save any custom activities or effects before applying the update. Open the **CPR Medkit**, select **Machinations Feats** under **Selected Automation** and click **Apply**. This also fixes older copies that still point to **Machinations Class & Subclass Features**.
+4. Reopen the Medkit and confirm **Machinations Feats**, version **1.3**. Check the description and any **Touched by Vecna hit sound** selection under **Configuration**.
+
 ## Upgrade from a playtest build
 
 **Upgrading from 1.0.0-pre.4 to 1.0.0?** Back up the world, update MMM, restart the world, and reload all clients. The automation code and compendium contents are unchanged. You can skip the Medkit updates below.
 
 **Coming from an earlier playtest?** Back up the world and save copies of any hand-edited activities and effects. Update MMM, restart the world, and reload connected clients. Script changes such as Guardian Coil and Tentacle Lash take effect on reload. Apply updated Medkits only to copies you use.
 
-### Move Touch of Death to Feats
-
-If you applied **Touch of Death** from **Machinations Class & Subclass Features**, CPR may still check that old pack and offer no update. Changing pack priorities alone leaves the saved source in place.
-
-1. As GM, check **CPR → Compendium Options → Additional Compendiums** and enable **Machinations Feats** if needed.
-2. On each affected actor, open the existing **Touch of Death** feature and its **CPR Medkit**. Save any custom activities or effects before applying the update.
-3. Under **Selected Automation**, choose **Machinations Feats** and click **Apply**. The compendium entry is under **Dark Gifts & Bargains → Touch of Death**. Keep the existing actor feature to avoid a duplicate.
-4. Reopen the Medkit and confirm **Machinations Feats**, version **1.2**. Check the existing description and any **Touched by Vecna hit sound** selection under **Configuration**.
+If you used the Dark Gift from Machinations Class & Subclass Features, follow the [Touched by Vecna upgrade steps](#touched-by-vecna).
 
 ### Other updates since 0.1.34-pre.9
 
@@ -50,8 +58,8 @@ Use the Medkit update control where available. For each affected copy, check the
 | Source | Updated automations |
 | --- | --- |
 | Machinations Items | Draught of the Echoing Step **1.4**, Durability **1.4**, Dust of Deliciousness **1.1**, Gristaline **1.1** |
-| Machinations Class & Subclass Features | Martial Form **1.2**, Risk **1.1**, Threatening Presence **1.2** |
-| Machinations Spells | Astral Flood **1.2**, At Your Side **1.1**, Aura of Vitality **1.2.32**, Call to Action **1.2**, Daydream **1.1**, Encase in Ice **1.3**, Lightning Arrow **1.1**, Maelfa's Quickened Class **1.3**, Marrow Transplant **1.4**, Mislead **1.5**, Moonbeam **1.2.18**, Orros Mark of Fate **1.5**, Rageful Nimbus **1.3**, Sanguine Secrets **1.2**, Shielding Word **1.5**, Tamh Gon's Fiery Festival Feast **1.2**, Wall of Force **1.3** |
+| Machinations Class & Subclass Features | Martial Form **1.2**, Risk **1.2**, Threatening Presence **1.2** |
+| Machinations Spells | Astral Flood **1.2**, At Your Side **1.1**, Aura of Vitality **1.2.32**, Call to Action **1.2**, Daydream **1.1**, Encase in Ice **1.3**, Lightning Arrow **1.1**, Maelfa's Quickened Class **1.3**, Marrow Transplant **1.4**, Mislead **1.6**, Moonbeam **1.2.18**, Orros Mark of Fate **1.5**, Rageful Nimbus **1.3**, Sanguine Secrets **1.2**, Shielding Word **1.5**, Tamh Gon's Fiery Festival Feast **1.2**, Wall of Force **1.3** |
 
 **Monster Bits and companions.** These packs are outside the five automatic Medkit sources. If you copied **Fear Aura** to an NPC, compare it with Monster Bits **Fear Aura 1.1**. For an existing **Orc War Chief**, check **Battle Cry** and **Aggressive** against the new companion template. Preserve custom edits when refreshing these copies. New summons use the updated template.
 

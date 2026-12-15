@@ -1,10 +1,10 @@
-import {sceneFeet, feetLabel, pushInScene} from "../../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {prepareIntake, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
-import {createItemEffect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {grantFeature} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
-import {utility} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
+import {sceneFeet, feetLabel, pushInScene} from "../../lib/utilities/distance.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {prepareIntake, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
+import {createItemEffect} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {grantFeature} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {utility} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
 
 async function drink({workflow}) {
     let actor = takeDrinker(workflow);

@@ -1,7 +1,7 @@
-import {itemUse} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {remove} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {manualStock} from "../../lib/utilities/stock.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {itemUse} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {remove} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {manualStock} from "../../lib/utilities/stock.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 export async function removePoisonParents(target) {
     for (let source of chrisPremades.utils.actorUtils.getEffects(target)) {

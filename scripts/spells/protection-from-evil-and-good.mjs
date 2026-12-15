@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {requireRecipient} from "../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
-import {buttons} from "../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {requireRecipient} from "../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
+import {buttons} from "../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
 
 let moduleId = "motos-meticulous-machinations";
 let spell = "protectionFromEvilAndGood";

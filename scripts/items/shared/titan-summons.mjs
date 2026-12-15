@@ -1,4 +1,4 @@
-import {identifier, moduleId} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {identifier, moduleId} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
 
 export function checkSummonPermission({workflow}) {
     if (workflow.activity.type === "summon" && !workflow.activity.canSummon) {
@@ -14,6 +14,6 @@ Hooks.on("dnd5e.preSummonToken", (activity, profile, config) => {
 });
 
 Hooks.on("updateActor", async actor => {
-    if (!actor.isToken || !game.users.activeGM?.isSelf || !actor.token.flags[moduleId]?.hostileTitan) return;
-    if (actor.system.attributes?.hp?.value === 0) await actor.token.delete();
+    if (!actor.isToken || !actor.token.flags[moduleId]?.hostileTitan || actor.system.attributes?.hp?.value !== 0) return;
+    if (game.users.activeGM?.isSelf) await actor.token.delete();
 });

@@ -1,4 +1,4 @@
-import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
+import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
 
 let moduleId = "motos-meticulous-machinations";
 let marker = "healingAmmunition";

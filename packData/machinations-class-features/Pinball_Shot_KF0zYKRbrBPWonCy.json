@@ -1,0 +1,206 @@
+{
+  "name": "Pinball Shot",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {
+      "utilityPiShclNe0": {
+        "name": "Restore Pinball Shot (2 Risk Dice)",
+        "type": "utility",
+        "_id": "utilityPiShclNe0",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "prompt": false,
+          "override": true,
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {}
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "none",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "pinball-shot",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 14,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "pinballShot",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "pinballShot"
+          ],
+          "item": [
+            "pinballShot"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "projectileAnimation",
+          "label": "Projectile key or file",
+          "type": "text",
+          "default": "jb2a.bullet.01.orange",
+          "category": "animation"
+        },
+        {
+          "value": "impactAnimation",
+          "label": "Impact key or file",
+          "type": "text",
+          "default": "jb2a.impact.004.blue",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "projectileAnimation": "jb2a.bullet.01.orange",
+        "impactAnimation": "jb2a.impact.004.blue"
+      }
+    }
+  },
+  "folder": "e201bffcff541fc9",
+  "img": "icons/skills/ranged/arrows-triple-yellow-red.webp",
+  "_id": "KF0zYKRbrBPWonCy",
+  "_key": "!items!KF0zYKRbrBPWonCy"
+}

@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=24370fded662eafe645f";
-import {ask, buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=e2c636f045d744196ea5";
+import {ask, buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
 
 let identifier = "lightningCaster";
 let moduleId = "motos-meticulous-machinations";

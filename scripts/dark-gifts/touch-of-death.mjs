@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {moduleId, identifier} from "../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
-import {unarmed} from "../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {moduleId, identifier} from "../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {unarmed} from "../lib/utilities/damage.mjs?mmm=e2c636f045d744196ea5";
 
 let cprId = "chris-premades";
 let featureId = "touchOfDeath";
@@ -216,10 +216,12 @@ async function grappleTendrilHits(workflow) {
 }
 
 function captureHP(actor, update, options) {
-    if (update[hpPath] === undefined && foundry.utils.getProperty(update, hpPath) === undefined) return;
-    if (!featureFor(actor)) return;
+    let next = foundry.utils.getProperty(update, hpPath);
+    if (next === undefined) return;
     let hp = actor.system.attributes.hp;
-    (options.mmmTouchOfDeathHP ??= {})[actor.uuid] = {value: hp.value, max: hp.effectiveMax ?? hp.max};
+    let max = hp.effectiveMax ?? hp.max;
+    if (!(max > 0 && hp.value >= max / 2 && next < hp.value)) return;
+    (options.mmmTouchOfDeathHP ??= {})[actor.uuid] = hp.value;
 }
 
 function combatantFor(actor) {
@@ -229,15 +231,14 @@ function combatantFor(actor) {
 
 function onHPChange(actor, _update, options) {
     let previous = options.mmmTouchOfDeathHP?.[actor.uuid];
-    if (!game.user.isActiveGM || !previous) return;
+    if (previous === undefined) return;
     let hp = actor.system.attributes.hp;
-    if (!(previous.max > 0 && previous.value >= previous.max / 2 && hp.value < previous.value &&
-        hp.value < (hp.effectiveMax ?? hp.max) / 2)) return;
+    if (!(hp.value < previous && hp.value < (hp.effectiveMax ?? hp.max) / 2) || !game.user.isActiveGM) return;
     let combatant = combatantFor(actor);
     if (!combatant || handledCrossings.has(combatant) || combatant.getFlag(moduleId, bloodiedFlag) || !featureFor(actor)) return;
     handledCrossings.add(combatant);
     return resolveBloodied(actor, combatant).catch(error => {
-        console.error("Machinations could not resolve Touch of Death", error);
+        console.error("Machinations could not resolve Touched by Vecna", error);
         return gmNote(actor, "Check the Reaction and resolve Touched by Vecna manually if needed.");
     }).finally(() => handledCrossings.delete(combatant));
 }
@@ -352,7 +353,7 @@ async function resolveBloodied(actor, combatant) {
 }
 
 registerItemMacros({
-    identifier: "mmmTouchOfDeath", name: "Touch of Death",
+    identifier: "mmmTouchOfDeath", name: "Touched by Vecna",
     midi: {
         item: [{pass: "rollFinished", priority: 50, macro: ({workflow}) => useDeathTouch(workflow)}],
         actor: [{pass: "damageRollComplete", priority: 500, macro: ({workflow, trigger}) => addAttackDamage(workflow, trigger.entity)}]

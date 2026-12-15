@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {confirmed} from "../../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
-import {active, kind} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {confirmed} from "../../lib/utilities/damage.mjs?mmm=e2c636f045d744196ea5";
+import {active, kind} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
 
 let demonTargets = new WeakMap();
 

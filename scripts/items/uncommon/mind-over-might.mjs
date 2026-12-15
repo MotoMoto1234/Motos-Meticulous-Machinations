@@ -1,6 +1,6 @@
-import {itemUse, choose} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {state, change, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {itemUse, choose} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {state, change, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 async function chooseAbility(w, p) {
     let {question, choices} = state(p.item).uncommon.prompt;

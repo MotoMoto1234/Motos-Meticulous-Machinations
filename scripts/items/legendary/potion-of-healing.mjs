@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {prepareIntake, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {prepareIntake, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
 
 async function drink({workflow}) {
     let actor = takeDrinker(workflow);

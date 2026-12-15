@@ -1,9 +1,9 @@
-import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
-import {applyPreparedEffect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {spendOne} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
-import {dice} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {startPotionLight, endPotionLight} from "../../lib/utilities/token.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
+import {applyPreparedEffect} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {spendOne} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {dice} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {startPotionLight, endPotionLight} from "../../lib/utilities/token.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 async function prepareUse(context) {
     return stageItemUse(context);

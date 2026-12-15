@@ -1,4 +1,4 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 let moduleId = "motos-meticulous-machinations";
 let boonName = "Boon: Severed Reaction";

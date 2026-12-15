@@ -1,9 +1,9 @@
-import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
-import {applyPreparedEffect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
+import {applyPreparedEffect} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
-import {change} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {pick} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {change} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {pick} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
 
 async function prepareWeaponProf(w, p) {
     let pack = game.packs.get("dnd5e.equipment24");

@@ -1,7 +1,7 @@
-import {itemUse, roll, choose} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {recordProtection, remainingDamage} from "../../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
-import {claim, state, active, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {itemUse, roll, choose} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {recordProtection, remainingDamage} from "../../lib/utilities/damage.mjs?mmm=e2c636f045d744196ea5";
+import {claim, state, active, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 async function itemBenefitsWrath(w, p) {
     let {item} = p;

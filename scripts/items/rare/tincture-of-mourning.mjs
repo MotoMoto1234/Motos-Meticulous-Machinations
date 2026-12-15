@@ -1,6 +1,6 @@
-import {sceneFeet} from "../../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {restoreCondition, suppressCondition} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {sceneFeet} from "../../lib/utilities/distance.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {restoreCondition, suppressCondition} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
 
 async function ally({trigger: {entity, target, identifier}}) {
     if (target.actor === entity.parent || target.actor.appliedEffects.some(effect => effect.origin === entity.uuid && effect.flags["chris-premades"]?.info?.identifier === identifier)) return;

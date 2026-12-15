@@ -1,9 +1,9 @@
-import {withinFeet, rangeInFeet} from "../../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
-import {findIngeniousMovement, managedMovement, offerIngeniousMovement, wrapIngeniousMovement} from "./cartographer/ingenious-movement.mjs?mmm=24370fded662eafe645f";
-import {defersSaveReactions, knownDC, registerAcceptedFlash} from "../../game-mechanics/save-reactions.mjs?mmm=24370fded662eafe645f";
-import {registerRequest, requestUser} from "../../lib/utilities/user-requests.mjs?mmm=24370fded662eafe645f";
-import {confirmGMAction} from "../../lib/utilities/spend-permissions.mjs?mmm=24370fded662eafe645f";
+import {withinFeet, rangeInFeet} from "../../lib/utilities/distance.mjs?mmm=e2c636f045d744196ea5";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
+import {findIngeniousMovement, managedMovement, offerIngeniousMovement, wrapIngeniousMovement} from "./cartographer/ingenious-movement.mjs?mmm=e2c636f045d744196ea5";
+import {defersSaveReactions, knownDC, registerAcceptedFlash} from "../../game-mechanics/save-reactions.mjs?mmm=e2c636f045d744196ea5";
+import {registerRequest, requestUser} from "../../lib/utilities/user-requests.mjs?mmm=e2c636f045d744196ea5";
+import {confirmGMAction} from "../../lib/utilities/spend-permissions.mjs?mmm=e2c636f045d744196ea5";
 
 let moduleId = "motos-meticulous-machinations";
 let cprId = "chris-premades";

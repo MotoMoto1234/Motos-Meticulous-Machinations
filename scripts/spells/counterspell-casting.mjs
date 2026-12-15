@@ -1,5 +1,5 @@
-import {castId, freeSetting, identifier, managed, moduleId, saveId} from "./counterspell-data.mjs?mmm=24370fded662eafe645f";
-import {responseAfterCast} from "../feats/lightning-caster.mjs?mmm=24370fded662eafe645f";
+import {castId, freeSetting, identifier, managed, moduleId, saveId} from "./counterspell-data.mjs?mmm=e2c636f045d744196ea5";
+import {responseAfterCast} from "../feats/lightning-caster.mjs?mmm=e2c636f045d744196ea5";
 
 let locks = new Map();
 let receipts = new Map();

@@ -1,6 +1,6 @@
-import {itemUse, roll, warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {state, kind, update, remove, tempHP, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {itemUse, roll, warn} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {state, kind, update, remove, tempHP, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 let turnToStoneAtZeroHPId = "utilityMedusSign";
 

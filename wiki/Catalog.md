@@ -9,7 +9,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 | [Machinations Granted Items](#machinations-granted-items) | 5 |
 | [Machinations Items](#machinations-items) | 694 |
 | [Machinations Spells](#machinations-spells) | 59 |
-| [Machinations Class & Subclass Features](#machinations-class-and-subclass-features) | 55 |
+| [Machinations Class & Subclass Features](#machinations-class-and-subclass-features) | 62 |
 | [Machinations Species Traits](#machinations-species-traits) | 9 |
 | [Machinations Feats](#machinations-feats) | 9 |
 | [Monster Bits](#monster-bits) | 11 |
@@ -937,6 +937,13 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 
 ### Gunslinger
 
+- Creative Trajectory
+- Deft Deflection \[Maneuver\]
+- Dire Gambit
+- Fancy Gunplay
+- Overkill
+- Pinball Shot
+- Ricochet \[Maneuver\]
 - Risk
 
 ### Monk → Warrior of the Living Weapon
@@ -1021,7 +1028,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 
 ### Dark Gifts & Bargains
 
-- Touch of Death
+- Touched by Vecna
 
 ### Feats
 

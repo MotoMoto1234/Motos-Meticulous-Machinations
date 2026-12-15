@@ -1,7 +1,7 @@
-import {itemUse, area, actionType} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {state, change, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {grantAction, grantedActivity} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {itemUse, area, actionType} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {state, change, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {grantAction, grantedActivity} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 async function extendedBenefitsPumpkin(w, p) {
     let {item} = p;

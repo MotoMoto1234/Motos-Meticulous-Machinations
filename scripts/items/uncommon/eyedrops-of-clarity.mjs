@@ -1,8 +1,8 @@
-import {itemUse, actionType} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {state, kind, change, remove, cure, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {manualStock} from "../../lib/utilities/stock.mjs?mmm=24370fded662eafe645f";
-import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {itemUse, actionType} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {state, kind, change, remove, cure, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {manualStock} from "../../lib/utilities/stock.mjs?mmm=e2c636f045d744196ea5";
+import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 async function resolveEyes(target, item) {
     let old = kind(target, "eyeDrops");

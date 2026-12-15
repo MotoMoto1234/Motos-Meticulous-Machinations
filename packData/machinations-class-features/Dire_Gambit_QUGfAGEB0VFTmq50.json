@@ -1,0 +1,55 @@
+{
+  "name": "Dire Gambit",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "dire-gambit",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 15,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "direGambit",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "direGambit"
+          ]
+        }
+      }
+    }
+  },
+  "folder": "e201bffcff541fc9",
+  "img": "icons/skills/targeting/target-strike-gray.webp",
+  "_id": "QUGfAGEB0VFTmq50",
+  "_key": "!items!QUGfAGEB0VFTmq50"
+}

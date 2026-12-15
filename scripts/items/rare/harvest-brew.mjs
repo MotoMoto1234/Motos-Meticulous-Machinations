@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {requireRecipient} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {requireRecipient} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
 
 function addHealing(actor, updates) {
     if (!actor?.appliedEffects?.some(effect => effect.active && effect.flags["motos-meticulous-machinations"]?.harvestBrew) || !updates) return;

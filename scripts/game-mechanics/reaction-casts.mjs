@@ -1,6 +1,7 @@
-import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=24370fded662eafe645f";
-import {canSpend, ownsActor, takeApprovedCast} from "../lib/utilities/spend-permissions.mjs?mmm=24370fded662eafe645f";
-import {distanceInFeet} from "../lib/utilities/token.mjs?mmm=24370fded662eafe645f";
+import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=e2c636f045d744196ea5";
+import {canSpend, ownsActor, takeApprovedCast} from "../lib/utilities/spend-permissions.mjs?mmm=e2c636f045d744196ea5";
+import {distanceInFeet} from "../lib/utilities/token.mjs?mmm=e2c636f045d744196ea5";
+import {changeRisk, faces, held, reserve, risk} from "../classes/gunslinger/risk.mjs?mmm=e2c636f045d744196ea5";
 
 let moduleId = "motos-meticulous-machinations";
 let spending = new Set();
@@ -10,6 +11,8 @@ let spellRequests = new Map([
     ["orrosMarkOfFateCustom", "orrosRequest"]
 ]);
 let reactionSources = new Map([
+    ["deftDeflectionManeuver", "items"],
+    ["riskGunslinger", "items"],
     ["guardianCoil", "items"],
     ["defenderHoneyEffect", "effects"],
     ["persistentDrakeInfusedStrikes", "items"],
@@ -165,8 +168,14 @@ async function claimReaction(sender, {actorUuid, feature, proof}) {
     spending.add(actorUuid);
     try {
         let actor = await fromUuid(actorUuid);
-        if (actor?.documentName !== "Actor" || !await canSpend(sender, actor, feature, undefined, proof) ||
-            !available(actor) || !actor[collection].some(document => identifier(document) === feature)) return false;
+        if (actor?.documentName !== "Actor" || !await canSpend(sender, actor, feature, undefined, proof) || !available(actor)) return false;
+        let source = actor[collection].find(document => identifier(document) === feature);
+        if (!source) return false;
+        if (feature === "deftDeflectionManeuver" || feature === "riskGunslinger") {
+            let canPay = () => available(actor) && faces(actor) > 1 && (feature === "riskGunslinger" ||
+                (held(actor) && risk(actor)?.system.uses.value > reserve(source)));
+            if (!await changeRisk(actor, 1, canPay)) return false;
+        }
         await chrisPremades.utils.actorUtils.setReactionUsed(actor);
         return true;
     } finally {
@@ -177,7 +186,8 @@ async function claimReaction(sender, {actorUuid, feature, proof}) {
 export async function spendReaction(actor, feature, proof) {
     let gm = game.users.activeGM;
     let data = {actorUuid: actor.uuid, feature, proof};
-    if (!gm?.active) return feature === "guardianCoil" && ownsActor(game.user, actor) && claimReaction(game.user, data);
+    if (!gm?.active) return ["guardianCoil", "riskGunslinger", "deftDeflectionManeuver"].includes(feature) &&
+        ownsActor(game.user, actor) && claimReaction(game.user, data);
     return game.user.id === gm.id ? claimReaction(game.user, data) : requestUser(gm.id, "claimReaction", data);
 }
 

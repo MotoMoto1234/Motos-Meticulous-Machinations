@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {balance, held, nextCast, preferences, remind} from "./metamagic-preferences.mjs?mmm=24370fded662eafe645f";
-import {remainingMetamagic} from "./metamagic-options.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {balance, held, nextCast, preferences, remind} from "./metamagic-preferences.mjs?mmm=e2c636f045d744196ea5";
+import {remainingMetamagic} from "./metamagic-options.mjs?mmm=e2c636f045d744196ea5";
 
 let casts = new WeakMap();
 

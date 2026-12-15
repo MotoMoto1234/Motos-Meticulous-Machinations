@@ -1,8 +1,8 @@
-import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
-import {strikeDamage} from "../../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
-import {update} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
+import {strikeDamage} from "../../lib/utilities/damage.mjs?mmm=e2c636f045d744196ea5";
+import {update} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 async function applyTunnelVision(w, e, base, f) {
     if (w.item.type !== "weapon" || (game.combat?.started && game.combat.combatant?.actor !== w.actor)) return;

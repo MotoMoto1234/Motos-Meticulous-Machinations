@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {requireRecipient, takeRecipient} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {requireRecipient, takeRecipient} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
 
 let choices = new WeakMap();
 

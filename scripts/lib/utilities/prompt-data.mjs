@@ -1,4 +1,4 @@
-import {localImagePath} from "./local-media.mjs?mmm=24370fded662eafe645f";
+import {localImagePath} from "./local-media.mjs?mmm=e2c636f045d744196ea5";
 
 let layout = new Set(["section", "aside", "div", "p", "h2", "h3", "h4", "strong", "em", "b", "i", "ul", "ol", "li", "br", "span", "small"]);
 let fieldTypes = new Set(["button", "checkbox", "radio", "selectAmount", "selectOption", "text", "number"]);
@@ -6,6 +6,10 @@ let shortText = value => typeof value === "string" ? value.slice(0, 512) : "";
 let escaped = value => foundry.utils.escapeHTML(value);
 
 let reactionFeatures = new Map([
+    ["deftDeflectionManeuver", {name: "Deft Deflection", request: "Call for covering fire", owner: "Deflect the attack"}],
+    ["riskGunslinger", {name: "Skin of Your Teeth", owner: "A split-second escape"}],
+    ["pinballShot", {name: "Pinball Shot", steps: {bounce: {label: "Trick Shot", subtitle: "Choose the next target"}}}],
+    ["fancyGunplay", {name: "Speed Loader", steps: {reload: {label: "Fancy Gunplay", subtitle: "No action required"}}}],
     ["counterspell", {
         name: "Counterspell", owner: "Choose how to interrupt the spell", ownerLabel: "Abjuration · 1 reaction",
         steps: {free: {label: "Abjuration · No spell slot", subtitle: "Interrupt a spell attack"}}

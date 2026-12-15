@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {requireRecipient} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
-import {grantConsumableAction, checkGrantedAction} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {requireRecipient} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
+import {grantConsumableAction, checkGrantedAction} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
 let applied = new WeakSet();
 async function coat({workflow}) {
     if (workflow.aborted || applied.has(workflow)) return;

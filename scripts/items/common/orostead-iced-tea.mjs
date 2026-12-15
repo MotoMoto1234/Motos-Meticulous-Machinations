@@ -1,9 +1,9 @@
-import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
-import {applyPreparedEffect} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {checkStock} from "../../lib/utilities/stock.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
+import {applyPreparedEffect} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {checkStock} from "../../lib/utilities/stock.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
-import {chat, dice} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
+import {chat, dice} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
 
 async function applyTea(w, p) {
     let n = await dice(w, "1d8");

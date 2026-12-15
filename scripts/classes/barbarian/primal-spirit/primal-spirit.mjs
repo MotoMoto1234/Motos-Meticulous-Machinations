@@ -1,6 +1,6 @@
-import {sceneFeet} from "../../../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
-import {bondedPair, itemBy, linkCompanion, localToken, pickCompanionSpace, confirmSpace, placeCompanion, updateChanged, updateLinkedTokens, setDefeated, withLock, reviewEffects, keepCompanionOptions} from "../../shared/permanent-companions.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {sceneFeet} from "../../../lib/utilities/distance.mjs?mmm=e2c636f045d744196ea5";
+import {bondedPair, itemBy, linkCompanion, localToken, pickCompanionSpace, confirmSpace, placeCompanion, updateChanged, updateLinkedTokens, setDefeated, withLock, reviewEffects, keepCompanionOptions} from "../../shared/permanent-companions.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 export let state = actor => actor?.flags?.world?.primalSpirit ?? {};
 export let field = key => "flags.world.primalSpirit." + key;
@@ -376,6 +376,7 @@ export function registerBond(combat) {
 }
 
 Hooks.on("updateActor", (actor, delta) => {
-    if (!game.users.activeGM?.isSelf || actor.isToken || !state(actor).spiritUuid) return;
-    if (delta.system?.abilities || delta.system?.traits?.languages) return refresh(actor);
+    if (!delta.system?.abilities && !delta.system?.traits?.languages) return;
+    if (actor.isToken || !state(actor).spiritUuid || !game.users.activeGM?.isSelf) return;
+    return refresh(actor);
 });

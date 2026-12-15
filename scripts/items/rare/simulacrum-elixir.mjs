@@ -1,7 +1,7 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {requireRecipient} from "../../lib/utilities/recipient.mjs?mmm=24370fded662eafe645f";
-import {buttons} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
-import {registerRequest, requestUser} from "../../lib/utilities/user-requests.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {requireRecipient} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
+import {buttons} from "../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
+import {registerRequest, requestUser} from "../../lib/utilities/user-requests.mjs?mmm=e2c636f045d744196ea5";
 
 let mod = "motos-meticulous-machinations";
 let tickets = new Map(), plans = new WeakMap();
@@ -103,7 +103,7 @@ async function dismiss(actor) {
 }
 
 Hooks.on("updateActor",(actor, delta) => {
-    if (game.users.activeGM?.isSelf && isClone(actor) && delta.system?.attributes?.hp?.value === 0) return dismiss(actor);
+    if (delta.system?.attributes?.hp?.value === 0 && isClone(actor) && game.users.activeGM?.isSelf) return dismiss(actor);
 });
 Hooks.on("preUpdateActor",(actor, delta) => {
     if (!isClone(actor)) return;

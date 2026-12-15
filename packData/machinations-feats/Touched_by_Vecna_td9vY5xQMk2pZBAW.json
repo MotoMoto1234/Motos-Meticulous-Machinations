@@ -1,6 +1,6 @@
 {
   "_id": "td9vY5xQMk2pZBAW",
-  "name": "Touch of Death",
+  "name": "Touched by Vecna",
   "type": "feat",
   "img": "icons/magic/death/skull-energy-light-purple.webp",
   "folder": "41f62da988789892",
@@ -73,7 +73,7 @@
     "chris-premades": {
       "info": {
         "identifier": "touchOfDeath",
-        "version": "1.2",
+        "version": "1.3",
         "rules": "modern"
       },
       "customConfig": [

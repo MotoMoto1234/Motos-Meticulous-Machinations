@@ -1,6 +1,6 @@
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {bindMonsterProfile} from "../../lib/utilities/compendium.mjs?mmm=24370fded662eafe645f";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {bindMonsterProfile} from "../../lib/utilities/compendium.mjs?mmm=e2c636f045d744196ea5";
 
 let mod = "motos-meticulous-machinations";
 let id = item => item.flags[mod]?.ironOctopus;

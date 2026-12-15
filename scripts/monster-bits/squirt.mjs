@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {pick} from "../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {confirmed} from "../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
-import {change, claim, state, update} from "../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {pick} from "../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {confirmed} from "../lib/utilities/damage.mjs?mmm=e2c636f045d744196ea5";
+import {change, claim, state, update} from "../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
 
 async function applySquirt(actor, item, combat, blind) {
     let kind = blind ? "squirtBlind" : "sap";

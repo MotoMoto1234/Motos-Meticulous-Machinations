@@ -1,10 +1,10 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {findItemEffect, state} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {identifier, moduleId} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
-import {warn} from "../../lib/utilities/activity.mjs?mmm=24370fded662eafe645f";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
-import {registerRequest, requestUser} from "../../lib/utilities/user-requests.mjs?mmm=24370fded662eafe645f";
-import {confirmGMAction} from "../../lib/utilities/spend-permissions.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {findItemEffect, state} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {identifier, moduleId} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
+import {registerRequest, requestUser} from "../../lib/utilities/user-requests.mjs?mmm=e2c636f045d744196ea5";
+import {confirmGMAction} from "../../lib/utilities/spend-permissions.mjs?mmm=e2c636f045d744196ea5";
 
 Hooks.on("deleteActiveEffect", async marker => {
     if (!game.users.activeGM?.isSelf || !marker.parent) return;

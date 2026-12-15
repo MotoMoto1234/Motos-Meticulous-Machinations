@@ -1,7 +1,7 @@
-import {pointsLine} from "./metamagic-preferences.mjs?mmm=24370fded662eafe645f";
-import {effectMark} from "./metamagic-overtime.mjs?mmm=24370fded662eafe645f";
-import {registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=24370fded662eafe645f";
-import {canChooseMetamagic, reservedDistantPoint} from "./metamagic-options.mjs?mmm=24370fded662eafe645f";
+import {pointsLine} from "./metamagic-preferences.mjs?mmm=e2c636f045d744196ea5";
+import {effectMark} from "./metamagic-overtime.mjs?mmm=e2c636f045d744196ea5";
+import {registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=e2c636f045d744196ea5";
+import {canChooseMetamagic, reservedDistantPoint} from "./metamagic-options.mjs?mmm=e2c636f045d744196ea5";
 
 let moduleId = "motos-meticulous-machinations";
 let offered = new WeakSet();

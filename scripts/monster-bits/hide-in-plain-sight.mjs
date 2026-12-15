@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {claim, remove, state, update} from "../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
-import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {claim, remove, state, update} from "../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
 
 function hiddenEffect(actor, item) {
     return actor.effects.find(e => state(e).waterMonsterEffect === "hidden" && (!item || e.origin === item.uuid));

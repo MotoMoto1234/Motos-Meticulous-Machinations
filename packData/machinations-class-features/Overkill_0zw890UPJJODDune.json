@@ -1,0 +1,55 @@
+{
+  "name": "Overkill",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "overkill",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 11,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "overkill",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "overkill"
+          ]
+        }
+      }
+    }
+  },
+  "folder": "e201bffcff541fc9",
+  "img": "icons/weapons/guns/gun-blunderbuss-gold.webp",
+  "_id": "0zw890UPJJODDune",
+  "_key": "!items!0zw890UPJJODDune"
+}

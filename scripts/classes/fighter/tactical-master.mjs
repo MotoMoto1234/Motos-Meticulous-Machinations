@@ -1,6 +1,6 @@
-import {isHealingShot} from "../../items/uncommon/shared/healing-arrow.mjs?mmm=24370fded662eafe645f";
+import {isHealingShot} from "../../items/uncommon/shared/healing-arrow.mjs?mmm=e2c636f045d744196ea5";
+import {registerOptionalFilter} from "../../lib/utilities/optional-choices.mjs?mmm=e2c636f045d744196ea5";
 
-let moduleId = "motos-meticulous-machinations";
 let prefix = "flags.midi-qol.optional.mmmTacticalMaster";
 let choice = "mmmTacticalMasterChoice";
 let masteries = new Set(["push", "sap", "slow"]);
@@ -44,16 +44,13 @@ function choose({workflow, args}) {
     return argument.roll;
 }
 
-function filterChoices(wrapped, ...args) {
-    if (this.data?.targetObject?.attackRoll?.options?.[choice]) {
-        this.data.flags = this.data.flags.filter(flag => !flag.startsWith(prefix));
+function filterChoices(data) {
+    if (data?.targetObject?.attackRoll?.options?.[choice]) {
+        data.flags = data.flags.filter(flag => !flag.startsWith(prefix));
     }
-    return wrapped(...args);
 }
 
 Hooks.once("ready", () => {
     CONFIG.MachinationsTacticalMaster = {eligible, choose};
-    if (globalThis.libWrapper && MidiQOL.apps?.RollModifyDialog) {
-        libWrapper.register(moduleId, "MidiQOL.apps.RollModifyDialog.prototype._prepareContext", filterChoices, "WRAPPER");
-    }
+    registerOptionalFilter(filterChoices);
 });

@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {updateChanged, withLock} from "../../shared/permanent-companions.mjs?mmm=24370fded662eafe645f";
-import {pair, level, state, living, identifier, nearby, warn, owner, choose, panel, use, spend, preflight, animate} from "./primal-spirit.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {updateChanged, withLock} from "../../shared/permanent-companions.mjs?mmm=e2c636f045d744196ea5";
+import {pair, level, state, living, identifier, nearby, warn, owner, choose, panel, use, spend, preflight, animate} from "./primal-spirit.mjs?mmm=e2c636f045d744196ea5";
 
 let mark = doc => doc?.flags?.world?.skinrider;
 let trance = actor => actor?.effects?.find(effect => mark(effect)?.beast && !actor.isToken);
@@ -176,9 +176,11 @@ Hooks.on("deleteToken", async doc => {
 });
 
 Hooks.on("updateActor", async (actor, delta) => {
-    if (!game.users.activeGM?.isSelf) return;
-    if (delta.system?.attributes?.hp?.value === 0 && !proxyId(actor)) {
-        if (actor.system.details?.type?.value !== "beast") return;
+    let hp = delta.system?.attributes?.hp;
+    if (!hp && !delta.system?.spells) return;
+    let id = proxyId(actor);
+    if (!id) {
+        if (hp?.value !== 0 || actor.system.details?.type?.value !== "beast" || !game.users.activeGM?.isSelf) return;
         for (let token of actor.isToken ? [actor.token] : actor.getDependentTokens({linked: true})) {
             if (!mark(token)?.proxy) continue;
             let proxy = await fromUuid(mark(token).proxy);
@@ -187,9 +189,9 @@ Hooks.on("updateActor", async (actor, delta) => {
         }
         return;
     }
-    if (!proxyId(actor)) return;
+    if (!game.users.activeGM?.isSelf) return;
     let body = actor.token.baseActor;
-    let effect = body.effects.get(proxyId(actor));
+    let effect = body.effects.get(id);
     if (mark(effect)?.proxy !== actor.token.uuid) return;
     if (delta.system?.spells) {
         let patch = {};
@@ -197,7 +199,7 @@ Hooks.on("updateActor", async (actor, delta) => {
             patch["system.spells." + key + ".value"] = slot.value;
         await updateChanged(body, patch);
     }
-    if (!delta.system?.attributes?.hp) return;
+    if (!hp) return;
     let beast = await fromUuid(mark(effect).beast);
     if (actor.system.attributes.hp.value > 0 && mark(beast)?.effect === effect.id) await copyHealth(actor, beast.actor);
     if (!beast || actor.system.attributes.hp.value <= 0) await effect.delete();

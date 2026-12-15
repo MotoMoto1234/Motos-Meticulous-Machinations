@@ -162,7 +162,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "new-spell",
+    "identifier": "culling-sickle",
     "source": {
       "page": "",
       "rules": "2024",
@@ -225,7 +225,7 @@
     "chris-premades": {
       "info": {
         "identifier": "cullingSickle",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern",
         "hasAnimation": true
       },

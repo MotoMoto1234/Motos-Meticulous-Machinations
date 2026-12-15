@@ -1,7 +1,7 @@
-import {sceneFeet} from "../../lib/utilities/distance.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {moduleId} from "../../lib/utilities/item.mjs?mmm=24370fded662eafe645f";
-import {createItemEffect, state, remove} from "../../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {sceneFeet} from "../../lib/utilities/distance.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {createItemEffect, state, remove} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
 
 let fired = new WeakSet();
 

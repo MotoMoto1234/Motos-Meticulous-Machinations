@@ -1,6 +1,6 @@
-import {data, mealValue} from "./recipes.mjs?mmm=24370fded662eafe645f";
-import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=24370fded662eafe645f";
-import {registerItemMacros} from "../register-item-macros.mjs?mmm=24370fded662eafe645f";
+import {data, mealValue} from "./recipes.mjs?mmm=e2c636f045d744196ea5";
+import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../register-item-macros.mjs?mmm=e2c636f045d744196ea5";
 
 let reviewedTargets = new WeakMap();
 

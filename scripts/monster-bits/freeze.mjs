@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=24370fded662eafe645f";
-import {workflowDamageReaction} from "../lib/utilities/damage.mjs?mmm=24370fded662eafe645f";
-import {change, state, update} from "../lib/utilities/effect.mjs?mmm=24370fded662eafe645f";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {workflowDamageReaction} from "../lib/utilities/damage.mjs?mmm=e2c636f045d744196ea5";
+import {change, state, update} from "../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
 
 let queues = new WeakMap();
 let identifier = "waterElementalFreeze";

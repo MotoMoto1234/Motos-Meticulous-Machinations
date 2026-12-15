@@ -203,9 +203,7 @@ function beforeActorUpdate(actor, change, options) {
     if (hp.value > 0) (options.mmmHeroPreviousHP ??= {})[actor.uuid] = {value: hp.value, max: hp.effectiveMax ?? hp.max};
 }
 
-function remindBelowHalfHP(actor, before, hp) {
-    if (!(before.max > 0 && before.value >= before.max / 2) ||
-        !(hp.value < (hp.effectiveMax ?? hp.max) / 2)) return;
+function remindBelowHalfHP(actor) {
     const combatant = actor.token?.combatant ?? game.combat?.combatants.find(entry => entry.actor?.uuid === actor.uuid);
     if (!combatant?.parent.started || crossedHalfHP.has(combatant) || combatant.getFlag(moduleId, "cinematicHeroPointsBloodied")) return;
     crossedHalfHP.add(combatant);
@@ -217,12 +215,16 @@ function remindBelowHalfHP(actor, before, hp) {
 }
 
 function afterActorUpdate(actor, _change, options, userId) {
-    if (!observer(userId) || !isPC(actor)) return;
-    const before = options.mmmHeroPreviousHP?.[actor.uuid];
-    const hp = actor.system.attributes.hp;
-    if (!before || !(hp.value < before.value)) return;
-    if (settings.belowHalfHP) remindBelowHalfHP(actor, before, hp);
-    if (hp.value !== 0 || (!settings.assignedZero && !settings.ownedZero)) return;
+    let before = options.mmmHeroPreviousHP?.[actor.uuid];
+    if (!before || !isPC(actor)) return;
+    let hp = actor.system.attributes.hp;
+    if (!(hp.value < before.value)) return;
+    let belowHalf = settings.belowHalfHP && before.max > 0 && before.value >= before.max / 2 &&
+        hp.value < (hp.effectiveMax ?? hp.max) / 2;
+    let zero = hp.value === 0 && (settings.assignedZero || settings.ownedZero);
+    if ((!belowHalf && !zero) || !observer(userId)) return;
+    if (belowHalf) remindBelowHalfHP(actor);
+    if (!zero) return;
     for (const user of game.users.filter(user => owns(actor, user))) {
         if (settings.assignedZero && isAssigned(actor, user)) queueReminder(user, actor, "assignedZero");
         else if (settings.ownedZero) queueReminder(user, actor, "ownedZero");

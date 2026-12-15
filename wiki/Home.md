@@ -4,7 +4,9 @@
 
 **New to MMM?** Start with [one automation on a test actor](Getting-Started.md). If you already use CPR, you can keep your current source priorities while you try it.
 
-**Coming from a playtest build?** Read the [1.0.0 release notes](../RELEASE_NOTES.md) and [upgrade instructions](Getting-Started.md#upgrade-from-a-playtest-build). Touch of Death moved to Machinations Feats.
+**Using the Touch of Death Dark Gift?** Follow the [Touched by Vecna upgrade steps](Getting-Started.md#touched-by-vecna) to keep receiving Medkit updates.
+
+**Updating MMM?** Read the [1.0.1 release notes](../RELEASE_NOTES.md) and follow the upgrade steps for [1.0.0](Getting-Started.md#upgrade-from-100) or [a playtest build](Getting-Started.md#upgrade-from-a-playtest-build).
 
 ## Before the first session
 

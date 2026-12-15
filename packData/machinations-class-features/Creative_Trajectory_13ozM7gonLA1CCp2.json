@@ -1,0 +1,73 @@
+{
+  "name": "Creative Trajectory",
+  "type": "feat",
+  "effects": [
+    {
+      "_id": "CreativeTraj0001",
+      "name": "Creative Trajectory",
+      "type": "base",
+      "img": "icons/skills/ranged/arrow-flying-spiral-blue.webp",
+      "transfer": true,
+      "disabled": false,
+      "statuses": [],
+      "duration": {},
+      "changes": [
+        {
+          "key": "flags.midi-qol.ignoreCover",
+          "value": "CONFIG.MachinationsGunslinger?.rangedAttack(workflow) ?? false",
+          "priority": 20,
+          "mode": 5
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!13ozM7gonLA1CCp2.CreativeTraj0001"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "creative-trajectory",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "creativeTrajectory",
+        "version": "1.0",
+        "rules": "modern"
+      }
+    }
+  },
+  "folder": "e201bffcff541fc9",
+  "img": "icons/skills/ranged/arrow-flying-spiral-blue.webp",
+  "_id": "13ozM7gonLA1CCp2",
+  "_key": "!items!13ozM7gonLA1CCp2"
+}

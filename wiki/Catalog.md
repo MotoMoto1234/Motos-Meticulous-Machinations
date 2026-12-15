@@ -7,7 +7,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 | Compendium | Entries |
 | --- | ---: |
 | [Machinations Granted Items](#machinations-granted-items) | 5 |
-| [Machinations Items](#machinations-items) | 694 |
+| [Machinations Items](#machinations-items) | 695 |
 | [Machinations Spells](#machinations-spells) | 59 |
 | [Machinations Class & Subclass Features](#machinations-class-and-subclass-features) | 62 |
 | [Machinations Species Traits](#machinations-species-traits) | 9 |
@@ -361,6 +361,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Great Harvest Apple
 - Hel's Coin
 - Hideaway Vase
+- Incense of Meditation
 - Instaprint Camera
 - Jello Shot (Legendary)
 - Jello Shot (Legendary, Acid)

@@ -1,4 +1,4 @@
-import {localImagePath} from "./local-media.mjs?mmm=e2c636f045d744196ea5";
+import {localImagePath} from "./local-media.mjs?mmm=809d70322e7e450942f5";
 
 let layout = new Set(["section", "aside", "div", "p", "h2", "h3", "h4", "strong", "em", "b", "i", "ul", "ol", "li", "br", "span", "small"]);
 let fieldTypes = new Set(["button", "checkbox", "radio", "selectAmount", "selectOption", "text", "number"]);

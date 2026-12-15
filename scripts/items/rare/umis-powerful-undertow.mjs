@@ -1,8 +1,8 @@
-import {feetLabel} from "../../lib/utilities/distance.mjs?mmm=e2c636f045d744196ea5";
-import {registerSpellLevelIncrease} from "../shared/spell-level-increase.mjs?mmm=e2c636f045d744196ea5";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
-import {requireRecipient} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
-import {buttons} from "../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
+import {feetLabel} from "../../lib/utilities/distance.mjs?mmm=809d70322e7e450942f5";
+import {registerSpellLevelIncrease} from "../shared/spell-level-increase.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {requireRecipient} from "../../lib/utilities/recipient.mjs?mmm=809d70322e7e450942f5";
+import {buttons} from "../../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
 
 let mod = "motos-meticulous-machinations";
 let choices = new WeakMap(), pendingDamage = new WeakSet(), delivered = new WeakSet(), summons = new WeakMap();

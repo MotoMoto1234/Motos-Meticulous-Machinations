@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
-import {checkStock} from "../../lib/utilities/stock.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {checkStock} from "../../lib/utilities/stock.mjs?mmm=809d70322e7e450942f5";
 
 Hooks.on("dnd5e.activityConsumption", (activity, usage, message, updates) => {
     let camera = activity.item;

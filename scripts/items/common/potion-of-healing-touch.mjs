@@ -1,5 +1,5 @@
-import {withinFeet, feetLabel} from "../../lib/utilities/distance.mjs?mmm=e2c636f045d744196ea5";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {withinFeet, feetLabel} from "../../lib/utilities/distance.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
 
 export async function prepareHealingTouch(workflow, effectUtils, itemUtils) {
     let healingTouchFeature = {

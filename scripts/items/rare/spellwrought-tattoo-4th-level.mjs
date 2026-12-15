@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
-import {chooseSpell} from "./shared/inscribed-spell.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {chooseSpell} from "./shared/inscribed-spell.mjs?mmm=809d70322e7e450942f5";
 
 registerItemMacros({
     identifier: "mmmRareSpellwroughtTattoo4thLevel",

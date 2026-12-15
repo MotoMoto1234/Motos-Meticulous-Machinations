@@ -1,7 +1,7 @@
-import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=e2c636f045d744196ea5";
-import {canSpend, ownsActor, takeApprovedCast} from "../lib/utilities/spend-permissions.mjs?mmm=e2c636f045d744196ea5";
-import {distanceInFeet} from "../lib/utilities/token.mjs?mmm=e2c636f045d744196ea5";
-import {changeRisk, faces, held, reserve, risk} from "../classes/gunslinger/risk.mjs?mmm=e2c636f045d744196ea5";
+import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=809d70322e7e450942f5";
+import {canSpend, ownsActor, takeApprovedCast} from "../lib/utilities/spend-permissions.mjs?mmm=809d70322e7e450942f5";
+import {distanceInFeet} from "../lib/utilities/token.mjs?mmm=809d70322e7e450942f5";
+import {changeRisk, faces, held, reserve, risk} from "../classes/gunslinger/risk.mjs?mmm=809d70322e7e450942f5";
 
 let moduleId = "motos-meticulous-machinations";
 let spending = new Set();

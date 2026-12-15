@@ -6,7 +6,7 @@
 
 Enable **Moto’s Meticulous Machinations**, **Cauldron of Plentiful Resources (CPR)**, **Midi-QOL**, **Dynamic Active Effects (DAE)**, **Times Up**, **SocketLib**, and **libWrapper** in your D&D 5e world. Keep **Enable Times Up** checked in the Times Up settings so timed effects expire. Keep an active GM connected during play so automations can update actors that players do not own.
 
-The 1.0.1 development versions are Foundry **13.351**, D&D 5e **5.2.5**, Midi-QOL **13.0.74**, CPR **1.5.55**, DAE **13.0.34**, and Times Up **13.1.9**. See [compatibility](README.md#compatibility) for the minimum versions.
+The 1.0.2 development versions are Foundry **13.351**, D&D 5e **5.2.5**, Midi-QOL **13.0.74**, CPR **1.5.55**, DAE **13.0.34**, and Times Up **13.1.9**. See [compatibility](README.md#compatibility) for the minimum versions.
 
 I’m not testing D&D 5e **5.3.3** myself. If you run into a compatibility issue, please [report it](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues) with steps to reproduce it. I expect most fixes to be straightforward.
 

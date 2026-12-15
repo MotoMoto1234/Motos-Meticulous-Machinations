@@ -1,6 +1,6 @@
-import {itemUse, choose, warn} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
-import {update, remove} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {itemUse, choose, warn} from "../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
+import {update, remove} from "../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
 
 async function extendedPreparationSpellPower(w, p) {
     return warn("Use this scroll from the damage roll of a spell of level 1 or higher.");

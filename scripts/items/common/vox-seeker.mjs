@@ -1,10 +1,10 @@
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=e2c636f045d744196ea5";
-import {chat, owned, warn} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
-import {linkedSummons, openSummon, withinReach} from "../../lib/utilities/token.mjs?mmm=e2c636f045d744196ea5";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=809d70322e7e450942f5";
+import {chat, owned, warn} from "../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
+import {linkedSummons, openSummon, withinReach} from "../../lib/utilities/token.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
 
-import {remove, state, update} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
-import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {remove, state, update} from "../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
 
 export function prepareVox(r, config, a) {
     if (r.actorName === "Vox Seeker") {

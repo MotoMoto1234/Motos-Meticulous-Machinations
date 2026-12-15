@@ -1,10 +1,10 @@
-import {stampCast} from "../../classes/sorcerer/metamagic-preferences.mjs?mmm=e2c636f045d744196ea5";
-import {findConfiguredSpell, findConfiguredSpells} from "../../lib/utilities/compendium.mjs?mmm=e2c636f045d744196ea5";
-import {getInscribedSpell} from "../../lib/utilities/inscription.mjs?mmm=e2c636f045d744196ea5";
-import {registerItemMacros} from "./register-item-macros.mjs?mmm=e2c636f045d744196ea5";
-import {prepareIntake, requireRecipient, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
-import {grantConsumableAction} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
-import {notifyUser, registerNotice} from "../../lib/utilities/user-requests.mjs?mmm=e2c636f045d744196ea5";
+import {stampCast} from "../../classes/sorcerer/metamagic-preferences.mjs?mmm=809d70322e7e450942f5";
+import {findConfiguredSpell, findConfiguredSpells} from "../../lib/utilities/compendium.mjs?mmm=809d70322e7e450942f5";
+import {getInscribedSpell} from "../../lib/utilities/inscription.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "./register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {prepareIntake, requireRecipient, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=809d70322e7e450942f5";
+import {grantConsumableAction} from "../../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
+import {notifyUser, registerNotice} from "../../lib/utilities/user-requests.mjs?mmm=809d70322e7e450942f5";
 
 let mod = "motos-meticulous-machinations";
 let busy = new Set();

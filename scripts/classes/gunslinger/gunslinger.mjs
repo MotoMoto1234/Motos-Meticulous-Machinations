@@ -1,9 +1,9 @@
-import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
-import {claim} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
-import {changeRisk, feature, privateRoll, rangedWeapon} from "./risk.mjs?mmm=e2c636f045d744196ea5";
-import "./trick-shot.mjs?mmm=e2c636f045d744196ea5";
-import "./deflection.mjs?mmm=e2c636f045d744196ea5";
-import "./pinball.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {claim} from "../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
+import {changeRisk, feature, privateRoll, rangedWeapon} from "./risk.mjs?mmm=809d70322e7e450942f5";
+import "./trick-shot.mjs?mmm=809d70322e7e450942f5";
+import "./deflection.mjs?mmm=809d70322e7e450942f5";
+import "./pinball.mjs?mmm=809d70322e7e450942f5";
 
 async function recover(actor, reason, hidden) {
     if (!await changeRisk(actor, -1)) return;

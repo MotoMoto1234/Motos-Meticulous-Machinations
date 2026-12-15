@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
-import {claim, remove, state, update} from "../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {claim, remove, state, update} from "../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
 
 async function setImmersion(workflow, immersed) {
     if (workflow.aborted || !claim(workflow, "mmmInvisibleInWater")) return;

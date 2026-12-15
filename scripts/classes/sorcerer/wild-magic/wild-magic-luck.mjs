@@ -1,7 +1,7 @@
-import {registerRequest, requestUser} from "../../../lib/utilities/user-requests.mjs?mmm=e2c636f045d744196ea5";
-import {canSpend, confirmGMAction, ownsActor} from "../../../lib/utilities/spend-permissions.mjs?mmm=e2c636f045d744196ea5";
-import {bendAnimation} from "./wild-magic-data.mjs?mmm=e2c636f045d744196ea5";
-import {animate, announce, choice, configuration, die, effectOf, escape, feature, mods, tokenOf} from "./wild-magic-utils.mjs?mmm=e2c636f045d744196ea5";
+import {registerRequest, requestUser} from "../../../lib/utilities/user-requests.mjs?mmm=809d70322e7e450942f5";
+import {canSpend, confirmGMAction, ownsActor} from "../../../lib/utilities/spend-permissions.mjs?mmm=809d70322e7e450942f5";
+import {bendAnimation} from "./wild-magic-data.mjs?mmm=809d70322e7e450942f5";
+import {animate, announce, choice, configuration, die, effectOf, escape, feature, mods, tokenOf} from "./wild-magic-utils.mjs?mmm=809d70322e7e450942f5";
 
 let claims = new Map();
 let rollSeen = new WeakSet();

@@ -1,6 +1,6 @@
-import {registerSpellLevelIncrease} from "../shared/spell-level-increase.mjs?mmm=e2c636f045d744196ea5";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
-import {requireRecipient, takeRecipient} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
+import {registerSpellLevelIncrease} from "../shared/spell-level-increase.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {requireRecipient, takeRecipient} from "../../lib/utilities/recipient.mjs?mmm=809d70322e7e450942f5";
 
 let mod = "motos-meticulous-machinations";
 

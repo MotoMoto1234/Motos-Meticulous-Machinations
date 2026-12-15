@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
-import {claim} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
-import {withinFeet} from "../../lib/utilities/distance.mjs?mmm=e2c636f045d744196ea5";
-import {animate, cpr, feature, ownTurn, privateRoll, rangedAttack, risk, turn} from "./risk.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
+import {claim} from "../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
+import {withinFeet} from "../../lib/utilities/distance.mjs?mmm=809d70322e7e450942f5";
+import {animate, cpr, feature, ownTurn, privateRoll, rangedAttack, risk, turn} from "./risk.mjs?mmm=809d70322e7e450942f5";
 
 let id = "pinballShot";
 let pending = new Set();

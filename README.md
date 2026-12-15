@@ -5,7 +5,7 @@
 
 [![Buy me a coffee on Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/motomoto0295)
 
-[Install MMM](#install-and-apply-an-automation) · [1.0.1 release notes](RELEASE_NOTES.md) · [V13 wiki](wiki/Home.md) · [Browse all eight packs](wiki/Catalog.md) · [First automation](wiki/Getting-Started.md) · [FAQ](FAQ.md) · [Report an issue](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues)
+[Install MMM](#install-and-apply-an-automation) · [1.0.2 release notes](RELEASE_NOTES.md) · [V13 wiki](wiki/Home.md) · [Browse all eight packs](wiki/Catalog.md) · [First automation](wiki/Getting-Started.md) · [FAQ](FAQ.md) · [Report an issue](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues)
 
 Moto’s Meticulous Machinations (MMM) adds D&D 5e automations to the items, spells, and features already on your actors. Choose a Machinations entry in the **Cauldron of Plentiful Resources (CPR) Medkit**. Midi-QOL handles the rolls, and MMM brings decisions to the people who can make them.
 
@@ -33,7 +33,7 @@ For example, a fighter misses a saving throw by one. The fighter’s player can 
 
 ## Compatibility
 
-MMM 1.0.1 targets **Foundry VTT 13.351** and **D&D 5e 5.2.5**. This build is for Foundry V13.
+MMM 1.0.2 targets **Foundry VTT 13.351** and **D&D 5e 5.2.5**. This build is for Foundry V13.
 
 I’m not testing D&D 5e **5.3.3** myself. If you run into a compatibility issue, please [report it](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues) with steps to reproduce it. I expect most fixes to be straightforward.
 

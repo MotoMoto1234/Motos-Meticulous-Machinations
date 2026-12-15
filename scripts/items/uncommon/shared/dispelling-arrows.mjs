@@ -1,5 +1,5 @@
-import {dispelLowLevelSpellEffects} from "../../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
-import {choose} from "../../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {dispelLowLevelSpellEffects} from "../../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
+import {choose} from "../../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
 
 async function applyDispelHit(w, ammo, t, actor) {
     await dispelLowLevelSpellEffects(actor, ammo, choose);

@@ -1,7 +1,7 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
-import {grantConsumableAction, moduleId} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
-import {checkFeedTarget} from "../../lib/utilities/recipient.mjs?mmm=e2c636f045d744196ea5";
-import {warn} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {grantConsumableAction, moduleId} from "../../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
+import {checkFeedTarget} from "../../lib/utilities/recipient.mjs?mmm=809d70322e7e450942f5";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
 
 let recipients = new WeakMap();
 let spent = new WeakSet();

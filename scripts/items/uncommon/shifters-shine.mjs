@@ -1,7 +1,7 @@
-import {itemUse, actionType} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
-import {remove} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
-import {makeFeature, grantedAction} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {itemUse, actionType} from "../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
+import {remove} from "../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
+import {makeFeature, grantedAction} from "../../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
 
 async function extendedBenefitsShifter(w, p) {
     let {item} = p;

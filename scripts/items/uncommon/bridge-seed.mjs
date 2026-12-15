@@ -1,10 +1,10 @@
-import {feetLabel} from "../../lib/utilities/distance.mjs?mmm=e2c636f045d744196ea5";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {feetLabel} from "../../lib/utilities/distance.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
 
-import {buttons,promptSession} from "../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
+import {buttons,promptSession} from "../../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
 import {
     canSpendPlacedItem, distanceFromTokenInPixels, feetInPixels, requirePlacementActivity, spendPlacedItem
-} from "../shared/placement-resources.mjs?mmm=e2c636f045d744196ea5";
+} from "../shared/placement-resources.mjs?mmm=809d70322e7e450942f5";
 
 let mod="motos-meticulous-machinations",socket;
 let plans=new WeakMap(),busy=new Set(),expiring=new WeakSet();

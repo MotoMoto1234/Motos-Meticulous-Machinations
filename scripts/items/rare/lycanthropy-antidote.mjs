@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
-import {finishAntidote} from "../shared/antidote-cures.mjs?mmm=e2c636f045d744196ea5";
-import {prepareLycanthropy} from "../uncommon/blood-of-the-lycanthrope-antidote.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {finishAntidote} from "../shared/antidote-cures.mjs?mmm=809d70322e7e450942f5";
+import {prepareLycanthropy} from "../uncommon/blood-of-the-lycanthrope-antidote.mjs?mmm=809d70322e7e450942f5";
 
 registerItemMacros({
     identifier: "mmmRareLycanthropyAntidote",

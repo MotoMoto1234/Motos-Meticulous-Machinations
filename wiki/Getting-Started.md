@@ -28,11 +28,15 @@ To compare two automations, use separate copies of the actor and verify the sele
 
 A change of priority affects source selection. To change an existing actor’s automation, use **Apply** on the chosen entry or use the Medkit’s update control when it offers a newer version. For linked sets such as [paladin smites](../README.md#paladin-smites), update the related features and spells together.
 
+## Upgrade from 1.0.1
+
+End any active Mislead spells. Back up your world and save custom activities or effects. Update MMM, restart the world and reload all clients. On existing copies of **Mislead**, apply **Machinations Spells → Mislead 1.10** in the CPR Medkit. Check the [GM setup](../FAQ.md#how-do-i-set-up-mislead). No other existing Medkits need updating from 1.0.1.
+
 ## Upgrade from 1.0.0
 
-Back up the world and save any custom activities and effects. Update MMM, restart the world and reload all clients. On actors using these automations, update **Risk 1.2**, **Mislead 1.6**, **Elixir of Life Protection 1.1** and **Culling Sickle 1.2** in the CPR Medkit. For **Touched by Vecna 1.3**, follow the rename steps below.
+Back up the world and save any custom activities and effects. Update MMM, restart the world and reload all clients. On actors using these automations, update **Risk 1.2**, **Mislead 1.10**, **Elixir of Life Protection 1.1** and **Culling Sickle 1.2** in the CPR Medkit. For **Touched by Vecna 1.3**, follow the rename steps below.
 
-Gunslingers can apply each of the seven [new features](../RELEASE_NOTES.md#gunslinger-and-trick-shot) separately from **Machinations Class & Subclass Features**. Check the Risk Dice remaining after updating Risk.
+Gunslingers can apply each of the seven [new features](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/blob/v1.0.1/RELEASE_NOTES.md#gunslinger-and-trick-shot) separately from **Machinations Class & Subclass Features**. Check the Risk Dice remaining after updating Risk.
 
 ## Touched by Vecna
 
@@ -59,7 +63,7 @@ Use the Medkit update control where available. For each affected copy, check the
 | --- | --- |
 | Machinations Items | Draught of the Echoing Step **1.4**, Durability **1.4**, Dust of Deliciousness **1.1**, Gristaline **1.1** |
 | Machinations Class & Subclass Features | Martial Form **1.2**, Risk **1.2**, Threatening Presence **1.2** |
-| Machinations Spells | Astral Flood **1.2**, At Your Side **1.1**, Aura of Vitality **1.2.32**, Call to Action **1.2**, Daydream **1.1**, Encase in Ice **1.3**, Lightning Arrow **1.1**, Maelfa's Quickened Class **1.3**, Marrow Transplant **1.4**, Mislead **1.6**, Moonbeam **1.2.18**, Orros Mark of Fate **1.5**, Rageful Nimbus **1.3**, Sanguine Secrets **1.2**, Shielding Word **1.5**, Tamh Gon's Fiery Festival Feast **1.2**, Wall of Force **1.3** |
+| Machinations Spells | Astral Flood **1.2**, At Your Side **1.1**, Aura of Vitality **1.2.32**, Call to Action **1.2**, Daydream **1.1**, Encase in Ice **1.3**, Lightning Arrow **1.1**, Maelfa's Quickened Class **1.3**, Marrow Transplant **1.4**, Mislead **1.10**, Moonbeam **1.2.18**, Orros Mark of Fate **1.5**, Rageful Nimbus **1.3**, Sanguine Secrets **1.2**, Shielding Word **1.5**, Tamh Gon's Fiery Festival Feast **1.2**, Wall of Force **1.3** |
 
 **Monster Bits and companions.** These packs are outside the five automatic Medkit sources. If you copied **Fear Aura** to an NPC, compare it with Monster Bits **Fear Aura 1.1**. For an existing **Orc War Chief**, check **Battle Cry** and **Aggressive** against the new companion template. Preserve custom edits when refreshing these copies. New summons use the updated template.
 

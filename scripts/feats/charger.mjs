@@ -1,9 +1,9 @@
-import {convertDistance, feetLabel, lengthUnit} from "../lib/utilities/distance.mjs?mmm=e2c636f045d744196ea5";
-import {ask, buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
-import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=e2c636f045d744196ea5";
-import {confirmGMAction, ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=e2c636f045d744196ea5";
-import {isHealingShot} from "../items/uncommon/shared/healing-arrow.mjs?mmm=e2c636f045d744196ea5";
-import {shiftRulerBudget, shiftRulerStyle} from "../classes/fighter/tactical-shift.mjs?mmm=e2c636f045d744196ea5";
+import {convertDistance, feetLabel, lengthUnit} from "../lib/utilities/distance.mjs?mmm=809d70322e7e450942f5";
+import {ask, buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
+import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=809d70322e7e450942f5";
+import {confirmGMAction, ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=809d70322e7e450942f5";
+import {isHealingShot} from "../items/uncommon/shared/healing-arrow.mjs?mmm=809d70322e7e450942f5";
+import {shiftRulerBudget, shiftRulerStyle} from "../classes/fighter/tactical-shift.mjs?mmm=809d70322e7e450942f5";
 
 let moduleId = "motos-meticulous-machinations";
 let cpr = "chris-premades";

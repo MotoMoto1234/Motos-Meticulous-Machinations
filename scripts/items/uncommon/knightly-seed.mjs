@@ -1,10 +1,10 @@
-import {registerMedkitRule, keepSummonProfiles} from "../../lib/utilities/medkit.mjs?mmm=e2c636f045d744196ea5";
-import {owned, warn} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
-import {linkedSummons, openSummon} from "../../lib/utilities/token.mjs?mmm=e2c636f045d744196ea5";
-import {findConfiguredMonster} from "../../lib/utilities/compendium.mjs?mmm=e2c636f045d744196ea5";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {registerMedkitRule, keepSummonProfiles} from "../../lib/utilities/medkit.mjs?mmm=809d70322e7e450942f5";
+import {owned, warn} from "../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
+import {linkedSummons, openSummon} from "../../lib/utilities/token.mjs?mmm=809d70322e7e450942f5";
+import {findConfiguredMonster} from "../../lib/utilities/compendium.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
 
-import {pick} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
+import {pick} from "../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
 
 async function bindKnights(workflow, item) {
     if (item.getFlag("motos-meticulous-machinations", "boundUncommon")) return warn("The seed already has a result.");

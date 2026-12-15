@@ -1,9 +1,9 @@
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=e2c636f045d744196ea5";
-import {ask, promptSession} from "../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
-import {itemUse, choose} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
-import {state, cure} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
-import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=809d70322e7e450942f5";
+import {ask, promptSession} from "../../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
+import {itemUse, choose} from "../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
+import {state, cure} from "../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
 
 let experienceSensationId = "utilitySensoSton";
 let recordSensationId = "e029d8f6b8ebd564";

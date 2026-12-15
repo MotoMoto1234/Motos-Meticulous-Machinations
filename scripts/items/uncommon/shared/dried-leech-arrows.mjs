@@ -1,8 +1,8 @@
-import {roll} from "../../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
-import {applyTrackedDamage} from "../../../lib/utilities/damage.mjs?mmm=e2c636f045d744196ea5";
-import {state, active, update, remove} from "../../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
-import {grantAction, grantedAction, moduleId as mod} from "../../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
-import {registerItemMacros} from "../../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
+import {roll} from "../../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
+import {applyTrackedDamage} from "../../../lib/utilities/damage.mjs?mmm=809d70322e7e450942f5";
+import {state, active, update, remove} from "../../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
+import {grantAction, grantedAction, moduleId as mod} from "../../../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
 
 async function applyLeechHit(w, ammo, t, actor) {
     let e = await chrisPremades.utils.effectUtils.createEffect(

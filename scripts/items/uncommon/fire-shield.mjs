@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
-import {fireAmount} from "../../lib/utilities/damage.mjs?mmm=e2c636f045d744196ea5";
-import {active, kind} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {fireAmount} from "../../lib/utilities/damage.mjs?mmm=809d70322e7e450942f5";
+import {active, kind} from "../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
 
 function rememberFire(shield, parts, options) {
     let fire = fireAmount(parts);

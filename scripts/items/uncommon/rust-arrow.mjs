@@ -1,6 +1,6 @@
-import {selectDocument} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
-import {state, update} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
-import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {selectDocument} from "../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
+import {state, update} from "../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
 
 async function applyRustHit(w, ammo, t, actor) {
     let candidates = actor.items.filter(

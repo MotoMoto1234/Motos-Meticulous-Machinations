@@ -1,9 +1,9 @@
-import {ask,promptSession} from "../../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
-import {surgeRows, wildActivities, wildModule} from "./wild-magic-data.mjs?mmm=e2c636f045d744196ea5";
-import {applyTeleport,chooseTeleport,felineAgility,igniteTouched,resolveWildEffect,returnAstral,returnGoat} from "./wild-magic-effects.mjs?mmm=e2c636f045d744196ea5";
-import {clearTides,manualBend,sorceryPool} from "./wild-magic-luck.mjs?mmm=e2c636f045d744196ea5";
-import {change} from "../../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
-import {announce,choice,configuration,die,effect,effectOf,escape,feature,featureKey,flag,mods,nearby,panel,tokenOf,turnOf} from "./wild-magic-utils.mjs?mmm=e2c636f045d744196ea5";
+import {ask,promptSession} from "../../../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
+import {surgeRows, wildActivities, wildModule} from "./wild-magic-data.mjs?mmm=809d70322e7e450942f5";
+import {applyTeleport,chooseTeleport,felineAgility,igniteTouched,resolveWildEffect,returnAstral,returnGoat} from "./wild-magic-effects.mjs?mmm=809d70322e7e450942f5";
+import {clearTides,manualBend,sorceryPool} from "./wild-magic-luck.mjs?mmm=809d70322e7e450942f5";
+import {change} from "../../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
+import {announce,choice,configuration,die,effect,effectOf,escape,feature,featureKey,flag,mods,nearby,panel,tokenOf,turnOf} from "./wild-magic-utils.mjs?mmm=809d70322e7e450942f5";
 
 let surgeTurn = new WeakMap();
 let recentCasts = new WeakMap();

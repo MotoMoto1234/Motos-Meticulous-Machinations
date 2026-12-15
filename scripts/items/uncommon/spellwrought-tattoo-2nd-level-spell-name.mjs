@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
-import {registerInscription} from "../../lib/utilities/inscription.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {registerInscription} from "../../lib/utilities/inscription.mjs?mmm=809d70322e7e450942f5";
 
 let prepareInscribe = registerInscription("spellwroughtTattoo2ndLevelSpellName", "8a6f5f655a16d811");
 

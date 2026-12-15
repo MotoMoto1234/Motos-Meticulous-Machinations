@@ -1,6 +1,6 @@
-import {registerD20Wrapper} from "../../lib/utilities/roll.mjs?mmm=e2c636f045d744196ea5";
-import {roll} from "../../lib/utilities/activity.mjs?mmm=e2c636f045d744196ea5";
-import {kind} from "../../lib/utilities/effect.mjs?mmm=e2c636f045d744196ea5";
+import {registerD20Wrapper} from "../../lib/utilities/roll.mjs?mmm=809d70322e7e450942f5";
+import {roll} from "../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
+import {kind} from "../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
 
 Hooks.once("ready", () => {
     registerD20Wrapper("jinxedRum", async function (wrapped, rolls, config = {}, message = {}) {

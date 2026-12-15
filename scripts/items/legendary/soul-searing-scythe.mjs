@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=e2c636f045d744196ea5";
-import {buttons} from "../../lib/utilities/prompts.mjs?mmm=e2c636f045d744196ea5";
-import {identifier, moduleId, wearing} from "../../lib/utilities/item.mjs?mmm=e2c636f045d744196ea5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {buttons} from "../../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
+import {identifier, moduleId, wearing} from "../../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
 
 let cpr = "chris-premades";
 let scytheId = "soulSearingScythe";

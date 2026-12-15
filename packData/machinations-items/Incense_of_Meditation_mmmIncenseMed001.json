@@ -1,0 +1,211 @@
+{
+  "_id": "mmmIncenseMed001",
+  "name": "Incense of Meditation",
+  "type": "consumable",
+  "img": "icons/magic/air/air-smoke-casting.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "system": {
+    "activities": {
+      "mmmIncenseUse001": {
+        "_id": "mmmIncenseUse001",
+        "type": "utility",
+        "name": "Light Incense and Meditate",
+        "activation": {
+          "type": "hour",
+          "value": 8,
+          "override": true
+        },
+        "duration": {
+          "value": "1",
+          "units": "day",
+          "override": true,
+          "concentration": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "effects": [
+          {
+            "_id": "mmmMeditation001"
+          }
+        ],
+        "midiProperties": {
+          "confirmTargets": "never"
+        },
+        "useConditionText": "!!(workflow.actor.classes.cleric || workflow.actor.classes.paladin)",
+        "useConditionReason": "Only a cleric or paladin can meditate with this incense."
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "incense-of-meditation",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "name": "Incense",
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "wondrous",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "mmmMeditation001",
+      "name": "Incense of Meditation",
+      "type": "base",
+      "img": "icons/magic/air/air-smoke-casting.webp",
+      "system": {},
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmIncenseOfMeditation.label",
+          "mode": 5,
+          "value": "Incense of Meditation",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmIncenseOfMeditation.damage.all",
+          "mode": 5,
+          "value": "reroll-max",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmIncenseOfMeditation.activation",
+          "mode": 5,
+          "value": "workflow?.item?.type === \"spell\" && workflow.spellLevel === 1 && CONFIG.MachinationsIncense?.applies?.(workflow, options.damageRolls?.[0]) === true",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmIncenseOfMeditation.force",
+          "mode": 5,
+          "value": "true",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmIncenseOfMeditation.count",
+          "mode": 5,
+          "value": "every",
+          "priority": 20
+        }
+      ],
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "seconds": 86400
+      },
+      "statuses": [],
+      "description": "",
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmRareMeditationDice"
+              ]
+            }
+          }
+        }
+      },
+      "_key": "!items.effects!mmmIncenseMed001.mmmMeditation001"
+    }
+  ],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "incenseOfMeditation",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmRareIncenseOfMeditation"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Pearly Smoke",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "_key": "!items!mmmIncenseMed001"
+}

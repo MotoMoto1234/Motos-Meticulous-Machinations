@@ -1,4 +1,4 @@
-import {sceneFeet} from "../../lib/utilities/distance.mjs?mmm=809d70322e7e450942f5";
+import {sceneFeet} from "../../lib/utilities/distance.mjs?mmm=fcf2b8787cae4e4d8ac9";
 let resolved = new WeakSet();
 let outcomes = {
     fire: {color: "#ffad68", icon: "fa-fire", rule: "3d8 fire damage to the target and creatures within 5 feet."},

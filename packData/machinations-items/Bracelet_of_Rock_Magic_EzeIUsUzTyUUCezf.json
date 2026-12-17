@@ -1,0 +1,229 @@
+{
+  "_id": "EzeIUsUzTyUUCezf",
+  "name": "Bracelet of Rock Magic",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "utilityBraOfRoMa": {
+        "_id": "utilityBraOfRoMa",
+        "name": "Flesh to Stone",
+        "type": "cast",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "visibility": {
+          "requireMagic": true,
+          "requireAttunement": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "3",
+          "recovery": []
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [],
+        "spell": {
+          "uuid": "Compendium.dnd5e.spells.Item.kozNy29b0X6exFhY",
+          "level": 6,
+          "spellbook": true,
+          "challenge": {
+            "override": true,
+            "save": 15
+          },
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ]
+        }
+      },
+      "StoneShapeRock01": {
+        "_id": "StoneShapeRock01",
+        "name": "Stone Shape",
+        "type": "cast",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "visibility": {
+          "requireMagic": true,
+          "requireAttunement": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "13",
+          "recovery": []
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [],
+        "spell": {
+          "uuid": "Compendium.dnd5e.spells.Item.QvGcdRUSNRKEQJlK",
+          "level": 4,
+          "spellbook": true,
+          "challenge": {
+            "override": false
+          },
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ]
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bracelet-of-rock-magic",
+    "source": {
+      "book": "TftYP",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "attunement": "required",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "braceletOfRockMagic",
+        "version": "1.0",
+        "rules": "legacy",
+        "hasAnimation": true
+      },
+      "macros": {
+        "item": [
+          "mmmConfiguredCastSpells"
+        ],
+        "midi": {
+          "actor": [
+            "mmmVeryRareBraceletOfRockMagic"
+          ]
+        }
+      },
+      "castActivities": [
+        {
+          "activityId": "utilityBraOfRoMa",
+          "name": "Flesh to Stone"
+        },
+        {
+          "activityId": "StoneShapeRock01",
+          "name": "Stone Shape"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "stoneImpact": "jb2a.impact.earth.01.browngreen"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play petrification animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "stoneImpact",
+          "label": "Petrification animation key or path",
+          "type": "text",
+          "default": "jb2a.impact.earth.01.browngreen",
+          "category": "animation"
+        }
+      ]
+    },
+    "motos-meticulous-machinations": {
+      "useConfiguredSpells": true
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "img": "icons/equipment/wrist/bracer-yellow-fancy.webp",
+  "folder": "c030bc1936f2a23b",
+  "effects": [
+    {
+      "_id": "RockMagicWard001",
+      "name": "Bracelet of Rock Magic",
+      "type": "base",
+      "img": "icons/equipment/wrist/bracer-yellow-fancy.webp",
+      "disabled": false,
+      "transfer": true,
+      "changes": [
+        {
+          "key": "system.traits.ci.value",
+          "mode": 2,
+          "value": "petrified",
+          "priority": 20
+        }
+      ],
+      "duration": {},
+      "statuses": [],
+      "flags": {},
+      "_key": "!items.effects!EzeIUsUzTyUUCezf.RockMagicWard001"
+    }
+  ],
+  "_key": "!items!EzeIUsUzTyUUCezf"
+}

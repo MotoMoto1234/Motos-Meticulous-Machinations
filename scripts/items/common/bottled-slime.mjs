@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
-import {prepareSingleSummon} from "../../lib/utilities/token.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {prepareSingleSummon} from "../../lib/utilities/token.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 registerItemMacros({
     identifier: "mmmCommonBottledSlime",

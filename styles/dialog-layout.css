@@ -410,6 +410,9 @@
     color-scheme: dark;
 
     &:has([data-feature="guardianCoil"]) { --reaction-accent: #a5f1df; --reaction-glow: #164c53; }
+    &:has([data-feature="shieldMaidensFavor"]) { --reaction-accent: #ffda85; --reaction-glow: #254a92; }
+    &:has([data-feature="forcedHesitation"]) { --reaction-accent: #ffda89; --reaction-glow: #82275f; }
+    &:has([data-feature="pawnOfTheWyrd"]) { --reaction-accent: #f8d598; --reaction-glow: #603b97; }
     &:has([data-feature="counterspell"]) {
         --reaction-accent: #c8beff;
         --reaction-glow: #4a3c88;
@@ -454,7 +457,29 @@
             }
         }
     }
-    &:has([data-feature="bloodFuryTattoo"]) {
+    &:has([data-feature="braceletOfRockMagic"]) {
+        --reaction-accent: #ffda87;
+        --reaction-glow: #775228;
+        > .window-header, > .window-content { background: #1e211f; color: #fff4d8; }
+        .cpr-dialog {
+            background: linear-gradient(132deg, #5d4b2c, #282a27 42%, #151a1e);
+            border-color: #c39a55;
+        }
+        .mmm-reaction-banner header img { box-shadow: 0 0 18px #fac35270; }
+    }
+    &:has([data-feature="bottledAbyss"]) {
+        --reaction-accent: #dfbdff;
+        --reaction-glow: #55348a;
+        > .window-header, > .window-content { background: #100d1b; color: #f4ecff; }
+        .cpr-dialog {
+            background: radial-gradient(ellipse at top left, #40225f, transparent 65%),
+                radial-gradient(ellipse at bottom right, #153149, transparent 60%), #0b0914;
+            border-color: #8259ac;
+        }
+        .mmm-reaction-banner header img { box-shadow: 0 0 20px #ac61fd91; }
+        .cpr-dialog button[name="decline"] { background: #161520; border-color: #978aad; }
+    }
+    &:has([data-feature="bloodFuryTattoo"], [data-feature="bloodPactPendants"]) {
         --reaction-accent: #ffbc9a;
         --reaction-glow: #862135;
         > .window-header, > .window-content { background: #210f1c; color: #fff1e8; }
@@ -960,4 +985,202 @@
     button[name$="land"] { border-left: 4px solid #bbca86 !important; }
     button[name$="sea"] { border-left: 4px solid #68d7ce !important; }
     button[name$="sky"] { border-left: 4px solid #91bfe9 !important; }
+}
+
+.mmm-healing-word {
+    padding: 14px;
+    border-radius: 10px;
+    color: #fff4e2;
+    background: radial-gradient(ellipse at top left, #562847, transparent 75%), #21182f;
+    border: 1px solid #ac776a;
+
+    .mhw-heading, .mhw-tools, label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .mhw-heading { justify-content: space-between; }
+    .mhw-heading strong { font: bold 1.3rem Georgia, serif; color: #ffe2ad; }
+    .mhw-heading b { white-space: nowrap; color: #ffe2ad; font-size: 1.2rem; }
+    small { display: block; color: #eed4da; margin-top: 3px; }
+    .mhw-list { max-height: 48vh; overflow-y: auto; padding: 2px; }
+    h4 {
+        margin: 14px 0 6px;
+        border: 0;
+        color: #ffd2a6;
+        font: 600 .8rem var(--font-primary);
+        letter-spacing: .1em;
+        text-transform: uppercase;
+    }
+    .mhw-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+        gap: 6px;
+    }
+    label {
+        padding: 7px 9px;
+        border-radius: 7px;
+        background: #130f21a6;
+        border: 1px solid #795268;
+        cursor: pointer;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+        color: #fff4e2;
+    }
+    label:has(:checked) { background: #773652; border-color: #ffcd86; }
+    label:has(:disabled) { opacity: .5; cursor: default; }
+    label:has(:focus-visible), label:has(:enabled):hover { outline: 1px solid #ffe4b7; }
+    input[type="checkbox"] { margin: 0; order: 1; margin-left: auto; flex: none; --checkbox-checked-color: #ffda98; }
+    .mhw-portrait {
+        position: relative;
+        display: grid;
+        place-items: center;
+        flex: 0 0 42px;
+        height: 42px;
+        background: #382840;
+        color: #bf95ab;
+        border: 1px solid #d7a285;
+        border-radius: 50%;
+        overflow: hidden;
+    }
+    .mhw-portrait img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        object-fit: cover;
+        background: #382840;
+    }
+    .mhw-details { flex: 1; min-width: 0; }
+    .mhw-details small { font-variant-numeric: tabular-nums; }
+    .mhw-hp {
+        display: block;
+        height: 8px;
+        margin: 5px 0 4px;
+        background: #100c1b;
+        border: 1px solid #927784;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+    .mhw-hp::before {
+        content: "";
+        display: block;
+        height: 100%;
+        width: var(--hp-fill);
+        background: var(--hp-color);
+    }
+    .mhw-hp.is-empty { border-color: #ff7887; background: #450e22; }
+    .mhw-hp.is-empty + small { color: #ffb7be; font-weight: bold; }
+    .mhw-tools { justify-content: flex-end; margin-top: 10px; }
+    .mhw-tools button { width: auto; padding: 0 10px; color: #fff4e2; background: #44263f; border-color: #ac776a; }
+}
+
+.application.mmm-chronal-sphere {
+    --brass: #e7c17e;
+    > .window-header { background: #19191c; color: #ffe4b3; }
+    > .window-content {
+        background: radial-gradient(ellipse at 50% 38%, #394445, #152029 55%, #101319);
+        border: 1px solid #987349;
+        color: #f5dba5;
+    }
+    .mmm-timepiece { display: grid; justify-items: center; gap: 12px; padding: 12px 0 5px; }
+    .dial {
+        position: relative;
+        overflow: hidden;
+        width: min(226px, 70vw);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: repeating-conic-gradient(#f2d496 0deg .65deg, transparent .65deg 6deg), #16242b;
+        border: 5px double var(--brass);
+        box-shadow: 0 0 0 3px #654524, 0 0 0 5px #c39355, 0 7px 18px 4px #0009;
+    }
+    .dial::before, .dial::after {
+        content: "";
+        position: absolute;
+        inset: 4%;
+        border-radius: 50%;
+        background: radial-gradient(circle, #213e45 0 42%, #8b7345 43%, #18292f 44% 48%, #594a31 49%, #101d26 50%);
+    }
+    .dial::after {
+        inset: 47.5%;
+        background: radial-gradient(circle at 30% 25%, #fff4c5, #ba833e 60%, #4d321a);
+        box-shadow: 0 1px 3px #000a;
+    }
+    .dial span {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font: 600 14px Georgia, serif;
+        color: #f6d9a0;
+        transform: rotate(var(--step)) translateY(-38%) rotate(calc(0deg - var(--step)));
+    }
+    .dial i {
+        position: absolute;
+        left: 50%;
+        bottom: 50%;
+        width: 4px;
+        height: 32%;
+        background: #b6f5ff;
+        transform-origin: bottom center;
+        transform: translateX(-50%) rotate(var(--minutes));
+        box-shadow: 0 0 8px #95f4ffbb;
+        border-radius: 100% 100% 2px 2px;
+    }
+    .dial .hours { width: 6px; height: 22%; transform: translateX(-50%) rotate(var(--hours)); }
+    .dial .seconds { width: 1.5px; height: 42%; background: #ffc16c; transform: translateX(-50%) rotate(var(--seconds)); }
+    output {
+        font: 600 27px/1.3 ui-monospace, monospace;
+        letter-spacing: .08em;
+        color: #d3fbff;
+        text-shadow: 0 0 12px #76dfee77;
+    }
+    .charges { display: flex; gap: 16px; color: var(--brass); font: 15px Georgia, serif; }
+    .charges .spent { color: #b9b4aa; }
+    .form-footer button { background: #342b21; border-color: #b18b54; color: #ffe6b6; }
+}
+
+.application.mmm-ink-picker {
+    min-width: 0;
+    max-width: min(560px, calc(100vw - 24px));
+    max-height: calc(100vh - 32px);
+    .window-content { overflow-y: auto; min-width: 0; }
+    .dialog-form, .dialog-content { min-width: 0; }
+    .mmm-ink-book {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        padding: 16px;
+        border: 1px solid #91709e;
+        border-radius: 8px;
+        background: radial-gradient(ellipse at top right, #49304f, transparent 65%), #171627;
+        color: #f6eefa;
+    }
+    .mmm-ink-book header { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .mmm-ink-book header strong { font: 600 1.35rem/1.2 var(--font-h2, Georgia, serif); color: #ffdfa7; }
+    .mmm-ink-book header span, .mmm-ink-list b { color: #ffdfa7; font-size: .9rem; white-space: nowrap; }
+    p { margin: 0; line-height: 1.4; }
+    small { color: #d7c0e2; }
+    input[type=search] { width: 100%; min-width: 0; padding: 8px; border: 1px solid #907795; background: #100f1e; color: white; }
+    input[type=search]::placeholder { color: #cbbcd4; }
+    .mmm-ink-list { height: min(340px, 40vh); overflow-y: auto; scrollbar-gutter: stable; }
+    .mmm-ink-list label {
+        display: grid;
+        grid-template-columns: 18px 40px minmax(0, 1fr) auto;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 4px;
+        padding: 6px;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: #ffffff09;
+        cursor: pointer;
+        overflow-wrap: anywhere;
+    }
+    .mmm-ink-list label:hover, .mmm-ink-list label:focus-within { border-color: #c8a9df; }
+    .mmm-ink-list label:has(:checked) { border-color: #f0cb87; background: #594063; }
+    .mmm-ink-list img { width: 40px; height: 40px; object-fit: cover; border-radius: 50%; background: #362c45; }
+    .mmm-ink-list input { margin: 0; width: 16px; accent-color: #e9bcea; }
+    .form-footer button { min-width: 0; white-space: normal; }
 }

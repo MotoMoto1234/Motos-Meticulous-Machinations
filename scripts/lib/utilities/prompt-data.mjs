@@ -1,4 +1,4 @@
-import {localImagePath} from "./local-media.mjs?mmm=809d70322e7e450942f5";
+import {localImagePath} from "./local-media.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let layout = new Set(["section", "aside", "div", "p", "h2", "h3", "h4", "strong", "em", "b", "i", "ul", "ol", "li", "br", "span", "small"]);
 let fieldTypes = new Set(["button", "checkbox", "radio", "selectAmount", "selectOption", "text", "number"]);
@@ -6,6 +6,8 @@ let shortText = value => typeof value === "string" ? value.slice(0, 512) : "";
 let escaped = value => foundry.utils.escapeHTML(value);
 
 let reactionFeatures = new Map([
+    ["forcedHesitation", {name: "Forced Hesitation", owner: "Pull the threads of awareness", ownerLabel: "Enchantment · 1 reaction"}],
+    ["pawnOfTheWyrd", {name: "Pawn of the Wyrd", owner: "Let the Norns cut the thread", ownerLabel: "Divination · 1 reaction"}],
     ["deftDeflectionManeuver", {name: "Deft Deflection", request: "Call for covering fire", owner: "Deflect the attack"}],
     ["riskGunslinger", {name: "Skin of Your Teeth", owner: "A split-second escape"}],
     ["pinballShot", {name: "Pinball Shot", steps: {bounce: {label: "Trick Shot", subtitle: "Choose the next target"}}}],
@@ -17,6 +19,16 @@ let reactionFeatures = new Map([
     ["primalBodyBlock", {name: "Body Block", request: "Call for protection", owner: "Take the damage instead"}],
     ["primalHarry", {name: "Harry", request: "Ask for an opening", owner: "Distract the foe"}],
     ["bloodFuryTattoo", {name: "Blood Fury Tattoo", owner: "Blood begets blood", ownerLabel: "Reaction · Retaliation"}],
+    ["bloodPactPendants", {name: "Blood Pact Pendants", steps: {
+        offer: {label: "One-minute ritual", subtitle: "Choose the price of the bond"},
+        accept: {label: "One-minute ritual", subtitle: "Seal the pact in blood"}
+    }}],
+    ["braceletOfRockMagic", {name: "Bracelet of Rock Magic", steps: {
+        affinity: {label: "GM · Flesh to Stone", subtitle: "The curse of the earth"}
+    }}],
+    ["bottledAbyss", {name: "Bottled Abyss", steps: {
+        cure: {label: "Lingering poison", subtitle: "Break the nightmare"}
+    }}],
     ["protectionFromEvilAndGood", {
         name: "Protection from Evil and Good",
         steps: {review: {label: "GM · Review the saving throw", subtitle: "Does the ward apply?"}}
@@ -26,6 +38,7 @@ let reactionFeatures = new Map([
         steps: {pool: {label: "Temporary HP", subtitle: "Choose Your Protection"}}
     }],
     ["guardianCoil", {name: "Guardian Coil", request: "Call to the Deep", owner: "Interpose the Tentacle"}],
+    ["shieldMaidensFavor", {name: "Shield-Maiden’s Favor", request: "Call for a shield", owner: "Interpose the spectral shield", ownerLabel: "Abjuration · 1 reaction"}],
     ["flashOfGenius", {name: "Flash of Genius", request: "A Spark of Insight", owner: "A Spark of Insight"}],
     ["bendLuck", {name: "Bend Luck", request: "A Twist of Fate", owner: "A Twist of Fate"}],
     ["defenderHoney", {name: "Defender Honey", request: "Someone Can Stand With You", owner: "Stand Between Them and Harm"}],

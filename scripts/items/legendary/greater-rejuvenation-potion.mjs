@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
-import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=809d70322e7e450942f5";
-import {createItemEffect, findItemEffect, state} from "../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
-import {warn} from "../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
-import {moduleId} from "../../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {createItemEffect, findItemEffect, state} from "../../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 function prepare(context) {
     return stageItemUse(context, (workflow, {actor}) => {

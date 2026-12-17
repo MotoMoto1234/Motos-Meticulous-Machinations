@@ -1,5 +1,5 @@
-import {pointsLine, preferences} from "./metamagic-preferences.mjs?mmm=809d70322e7e450942f5";
-import {registerMetamagic} from "./metamagic-chooser.mjs?mmm=809d70322e7e450942f5";
+import {pointsLine, preferences} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerMetamagic} from "./metamagic-chooser.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let armed = new WeakSet();
 let payments = new WeakMap();

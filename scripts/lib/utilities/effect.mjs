@@ -74,6 +74,15 @@ export async function dispelLowLevelSpellEffects(actor, item, choose) {
 }
 
 export let state = doc => doc?.flags?.[moduleId] ?? {};
+
+export function maximizesHitDice(actor) {
+    return actor.effects.some(effect => {
+        if (!effect.active || !state(effect).maximizeHitDice) return false;
+        let {startTime, seconds} = effect.duration;
+        return startTime == null || seconds == null || game.time.worldTime < startTime + seconds;
+    });
+}
+
 export function findItemEffect(actor, key) {
     return actor?.effects.find(effect => !effect.disabled && effect.flags?.[moduleId]?.[key]);
 }

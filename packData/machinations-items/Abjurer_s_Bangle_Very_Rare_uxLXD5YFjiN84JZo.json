@@ -1,0 +1,172 @@
+{
+  "_id": "uxLXD5YFjiN84JZo",
+  "name": "Abjurer's Bangle (Very Rare)",
+  "type": "equipment",
+  "effects": [
+    {
+      "_id": "PnyeSHphGC30dn06",
+      "name": "Abjurer's Bangle Ward",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {},
+      "changes": [],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "multi"
+        },
+        "motos-meticulous-machinations": {
+          "bangleWard": true
+        },
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmVeryRareAbjurersBangle"
+              ]
+            }
+          }
+        }
+      },
+      "_key": "!items.effects!uxLXD5YFjiN84JZo.PnyeSHphGC30dn06"
+    }
+  ],
+  "system": {
+    "activities": {
+      "MBWr8B8bTVyHx1wk": {
+        "_id": "MBWr8B8bTVyHx1wk",
+        "name": "Clasp or Remove",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "touch",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature"
+          },
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": "120",
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "abjurers-bangle",
+    "source": {
+      "book": "GSB2",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": true,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": null,
+    "type": {
+      "value": "wondrous",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "abjurersBangleVeryRare",
+        "version": "1.1",
+        "rules": "legacy",
+        "hasAnimation": true
+      },
+      "config": {
+        "playAnimation": true,
+        "wardFlash": "jb2a.shield.02.complete.01.white"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play ward flash",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "wardFlash",
+          "label": "Ward flash animation key",
+          "type": "text",
+          "default": "jb2a.shield.02.complete.01.white",
+          "category": "animation"
+        }
+      ],
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmVeryRareAbjurersBangle"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmClaspOrRemove": "MBWr8B8bTVyHx1wk"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "bangle": true
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "img": "icons/equipment/wrist/bracer-yellow-fancy.webp",
+  "folder": "c030bc1936f2a23b",
+  "_key": "!items!uxLXD5YFjiN84JZo"
+}

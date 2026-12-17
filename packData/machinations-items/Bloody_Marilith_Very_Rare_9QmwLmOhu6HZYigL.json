@@ -1,0 +1,288 @@
+{
+  "_id": "9QmwLmOhu6HZYigL",
+  "name": "Bloody Marilith (Very Rare)",
+  "type": "consumable",
+  "effects": [
+    {
+      "_id": "MarilithReaction",
+      "name": "Bloody Marilith",
+      "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "seconds": 60
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.actions.reactionsReset",
+          "mode": 5,
+          "value": "eachTurn",
+          "priority": 40
+        }
+      ],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "lethargy": {
+            "name": "Bloody Marilith · Lethargy",
+            "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+            "type": "base",
+            "transfer": false,
+            "disabled": false,
+            "duration": {
+              "seconds": 6
+            },
+            "changes": [
+              {
+                "key": "system.attributes.movement.walk",
+                "mode": 5,
+                "value": "0",
+                "priority": 30
+              },
+              {
+                "key": "system.attributes.movement.fly",
+                "mode": 5,
+                "value": "0",
+                "priority": 30
+              },
+              {
+                "key": "system.attributes.movement.climb",
+                "mode": 5,
+                "value": "0",
+                "priority": 30
+              },
+              {
+                "key": "system.attributes.movement.swim",
+                "mode": 5,
+                "value": "0",
+                "priority": 30
+              },
+              {
+                "key": "system.attributes.movement.burrow",
+                "mode": 5,
+                "value": "0",
+                "priority": 30
+              },
+              {
+                "key": "flags.midi-qol.actions.reactionsMax",
+                "mode": 5,
+                "value": "0",
+                "priority": 60
+              }
+            ],
+            "flags": {
+              "chris-premades": {
+                "macros": {
+                  "midi": {
+                    "actor": [
+                      "mmmMarilithLethargy"
+                    ]
+                  }
+                }
+              },
+              "dae": {
+                "specialDuration": [
+                  "turnEnd"
+                ],
+                "stackable": "noneNameOnly"
+              }
+            }
+          }
+        },
+        "chris-premades": {
+          "macros": {
+            "effect": [
+              "mmmMarilithAfterDose"
+            ],
+            "combat": [
+              "mmmVeryRareBloodyMarilith"
+            ]
+          }
+        }
+      },
+      "_key": "!items.effects!9QmwLmOhu6HZYigL.MarilithReaction"
+    }
+  ],
+  "system": {
+    "activities": {
+      "utilityBloMaVeRa": {
+        "_id": "utilityBloMaVeRa",
+        "name": "Drink Yourself",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      },
+      "FeedBloodyMarVR1": {
+        "_id": "FeedBloodyMarVR1",
+        "name": "Feed To Other",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "range": {
+          "value": 5,
+          "units": "ft",
+          "override": true
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bloody-marilith-very-rare",
+    "source": {
+      "book": "GSB2",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "bloodyMarilithVeryRare",
+        "version": "1.0",
+        "rules": "legacy",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmVeryRareBloodyMarilith"
+          ]
+        }
+      },
+      "config": {
+        "playAnimation": true,
+        "potionAnimation": "jb2a.energy_strands.in.red.01"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play potion animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "potionAnimation",
+          "label": "Potion animation key or path",
+          "type": "text",
+          "default": "jb2a.energy_strands.in.red.01",
+          "category": "animation"
+        }
+      ]
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+  "folder": "84731b040ecbf018",
+  "_key": "!items!9QmwLmOhu6HZYigL"
+}

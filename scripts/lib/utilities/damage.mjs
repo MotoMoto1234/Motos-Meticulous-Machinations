@@ -1,9 +1,9 @@
-import {active, claim, kind, remove, state} from "./effect.mjs?mmm=809d70322e7e450942f5";
-import {choose} from "./activity.mjs?mmm=809d70322e7e450942f5";
-import {checkGrantedAction, endGrantedAction} from "./item.mjs?mmm=809d70322e7e450942f5";
-import {warn} from "./activity.mjs?mmm=809d70322e7e450942f5";
-import {distanceInFeet} from "./token.mjs?mmm=809d70322e7e450942f5";
-import {registerRequest, requestUser} from "./user-requests.mjs?mmm=809d70322e7e450942f5";
+import {active, claim, kind, remove, state} from "./effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {choose} from "./activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {checkGrantedAction, endGrantedAction} from "./item.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {warn} from "./activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {distanceInFeet} from "./token.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerRequest, requestUser} from "./user-requests.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 export function hasAttackDamagePart(row, type, absorbsFire = false) {
     return [...(row.damageDetails?.defaultDamage ?? []), ...(row.damageDetails?.bonusDamage ?? [])].some(
@@ -159,6 +159,28 @@ Hooks.on("midi-qol.RollComplete", async workflow => {
     }
     await Promise.all(tasks);
 });
+
+export function rollAudience(workflow) {
+    let card = workflow.chatCard;
+    let author = card?.author?.id ?? game.user.id;
+    let modes = [workflow.damageRolls?.[0]?.options?.rollMode, workflow.rollOptions?.rollMode,
+        workflow.activity?.midiProperties?.rollMode];
+    let mode = ["blindroll", "selfroll", "gmroll", "publicroll"].find(value => modes.includes(value))
+        ?? (card ? "publicroll" : game.settings.get("core", "rollMode"));
+    let whisper = card?.whisper ?? [];
+    if (card?.blind || mode === "blindroll") {
+        let gms = game.users.filter(user => user.isGM && (!whisper.length || whisper.includes(user.id)));
+        return {mode: "blindroll", viewers: gms.map(user => user.id)};
+    }
+    if (mode === "selfroll" || (whisper.length === 1 && whisper[0] === author)) {
+        return {mode: "selfroll", viewers: [author]};
+    }
+    if (whisper.length || mode === "gmroll") {
+        let recipients = whisper.length ? whisper : game.users.filter(user => user.isGM).map(user => user.id);
+        return {mode: "gmroll", viewers: [...new Set([...recipients, author])]};
+    }
+    return {mode: "publicroll"};
+}
 
 export function reduceCalculatedDamage(actor, row, reduction, reason) {
     MidiQOL.modifyDamageBy({damageItem: row, value: -reduction, reason});

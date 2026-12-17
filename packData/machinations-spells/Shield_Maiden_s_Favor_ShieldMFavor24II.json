@@ -1,0 +1,322 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "3yOmlh7efHCxI98t": {
+        "type": "utility",
+        "_id": "3yOmlh7efHCxI98t",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "useConditionText": "false",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "never",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": true,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Shield-Maiden's Favor"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "shield-maidens-favor",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "reaction",
+      "value": 1,
+      "condition": "which you take when you or an ally takes damage"
+    },
+    "duration": {
+      "value": "",
+      "units": "inst"
+    },
+    "level": 1,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "method": "spell",
+    "prepared": 0,
+    "properties": [
+      "vocal",
+      "somatic"
+    ],
+    "range": {
+      "value": "30",
+      "units": "ft"
+    },
+    "school": "abj",
+    "target": {
+      "affects": {
+        "count": "1",
+        "type": "ally",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    }
+  },
+  "effects": [],
+  "name": "Shield-Maiden's Favor",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": false,
+      "magiceffect": true
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "shieldMaidensFavor",
+        "version": "1.2",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "mmmShieldMaidensFavor"
+          ],
+          "item": [
+            "mmmShieldMaidensFavor"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "value": "allyRequests",
+          "label": "Allow allies to request protection",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "filterMode",
+          "label": "When multiple prompt filters are enabled",
+          "type": "select",
+          "options": [
+            {
+              "label": "Match all enabled filters",
+              "value": "all"
+            },
+            {
+              "label": "Match any enabled filter",
+              "value": "any"
+            }
+          ],
+          "default": "all",
+          "category": "mechanics"
+        },
+        {
+          "value": "criticalOnly",
+          "label": "Filter by critical hits",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "lowHPOnly",
+          "label": "Filter by target HP below the threshold before the hit",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "hpPercent",
+          "label": "Current HP below (% of maximum HP)",
+          "type": "number",
+          "default": 50,
+          "category": "mechanics"
+        },
+        {
+          "value": "heavyHitOnly",
+          "label": "Filter by incoming damage above the threshold",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "damagePercent",
+          "label": "Damage above (% of maximum HP)",
+          "type": "number",
+          "default": 25,
+          "category": "mechanics"
+        },
+        {
+          "value": "dropsToZero",
+          "label": "Filter by hits that would drop the target to 0 HP",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        },
+        {
+          "value": "playAnimation",
+          "label": "Show the spectral shield",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "animation",
+          "label": "Shield animation key, path or URL",
+          "type": "text",
+          "default": "jb2a.shield.02.complete.01.white",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "allyRequests": false,
+        "filterMode": "all",
+        "criticalOnly": false,
+        "lowHPOnly": false,
+        "hpPercent": 50,
+        "heavyHitOnly": false,
+        "damagePercent": 25,
+        "dropsToZero": false,
+        "playAnimation": true,
+        "animation": "jb2a.shield.02.complete.01.white"
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "img": "icons/magic/holy/barrier-shield-winged-blue.webp",
+  "folder": "66d212b9e6a813e2",
+  "_id": "ShieldMFavor24II",
+  "_key": "!items!ShieldMFavor24II"
+}

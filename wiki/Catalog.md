@@ -7,12 +7,12 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 | Compendium | Entries |
 | --- | ---: |
 | [Machinations Granted Items](#machinations-granted-items) | 5 |
-| [Machinations Items](#machinations-items) | 695 |
-| [Machinations Spells](#machinations-spells) | 59 |
+| [Machinations Items](#machinations-items) | 705 |
+| [Machinations Spells](#machinations-spells) | 68 |
 | [Machinations Class & Subclass Features](#machinations-class-and-subclass-features) | 62 |
 | [Machinations Species Traits](#machinations-species-traits) | 9 |
 | [Machinations Feats](#machinations-feats) | 9 |
-| [Monster Bits](#monster-bits) | 11 |
+| [Monster Bits](#monster-bits) | 17 |
 | [Machinations Companions](#machinations-companions) | 12 |
 
 ## Machinations Granted Items
@@ -217,6 +217,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 
 - Abjurer's Bangle (Rare)
 - Abjurer's Bangle (Uncommon)
+- Abjurer's Bangle (Very Rare)
 - Adder Stone
 - Arcane Chatelaine
 - Baba Yaga's Dancing Broom
@@ -225,10 +226,13 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Black Chromatic Rose
 - Bliss
 - Blood Fury Tattoo
+- Blood Pact Pendants
 - Blue Chromatic Rose
 - Book of Clothier's Croquis
 - Boots of Soft Landing
+- Bracelet of Rock Magic
 - Chime of Opening
+- Chronal Sphere
 - Deathloop Watch
 - Dimensional Shackles
 - Domestic Wonder
@@ -323,6 +327,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Aboleth Ramen (Legendary)
 - Aboleth Ramen (Rare)
 - Aboleth Ramen (Uncommon)
+- Aboleth Ramen (Very Rare)
 - Arcane Battery
 - Aurora Dust
 - Baffled Candle
@@ -524,6 +529,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Animal Affinity
 - Animated Inks (Rare)
 - Animated Inks (Uncommon)
+- Animated Inks (Very Rare)
 - Arcane Oil
 - Arcane Solvent
 - Astounding Vigor
@@ -535,6 +541,8 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Blizzard Sphere
 - Blood of the Lycanthrope Antidote
 - Bloody Marilith (Common)
+- Bloody Marilith (Very Rare)
+- Bottled Abyss
 - Bottled Bind
 - Bottled Breath
 - Bottled Slime
@@ -700,6 +708,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Potion of Healing (Greater)
 - Potion of Healing (Legendary)
 - Potion of Healing (Superior)
+- Potion of Healing (Supreme)
 - Potion of Healing Touch
 - Potion of Heroism
 - Potion of Hill Giant Strength
@@ -729,6 +738,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Potion of Stone Giant Strength
 - Potion of Storm Giant Strength
 - Potion of Thunder Resistance
+- Potion of Vitality
 - Potion of Watchful Rest
 - Potion of Water Breathing
 - Prickleskin
@@ -826,11 +836,13 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Devil's Due
 - Divine Smite
 - Entropic Embrace
+- Forced Hesitation
 - Grave Grasp
 - Humperdink's Halitosis
 - Protection from Evil and Good
 - Sand Structure
 - Searing Smite
+- Shield-Maiden's Favor
 - Thunderous Smite
 - Witch Bolt
 - Wrathful Smite
@@ -852,6 +864,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Sanguine Secrets
 - Shielding Word
 - Shining Smite
+- Veil of the Reaper
 - Wilting Smite
 
 ### Level 3
@@ -864,13 +877,17 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Culling Sickle
 - Lightning Arrow
 - Maelfa's Quickened Class
+- Mass Healing Word
 - Mass Leech
 - Orros Mark of Fate
+- Serpent Sting
+- Spirit Guardians
 
 ### Level 4
 
 - Marrow Transplant
 - Noble Sacrifice
+- Pawn of the Wyrd
 - Siphon Time
 - Staggering Smite
 - Supernal Smite
@@ -881,6 +898,8 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 
 - Banishing Smite
 - Conjure Elemental
+- Fenris's Howl
+- Mass Cure Wounds
 - Mislead
 - Septic Shock
 - Splattering Smite
@@ -1062,9 +1081,15 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 ### Traits
 
 - Arcane Aegis
+- Calculated Defense
+- Elusive Footwork
 - Fear Aura
+- Fiendish Blessing
 - Freeze
 - Invisible in Water
+- Iron Hide
+- Titanic Guard
+- Watchful Instinct
 
 [Back to the pack list](#compendium-catalog)
 

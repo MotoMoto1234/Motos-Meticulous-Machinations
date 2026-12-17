@@ -1,5 +1,5 @@
-import {moduleId} from "../../../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
-import {data, mealValue} from "./recipes.mjs?mmm=809d70322e7e450942f5";
+import {moduleId} from "../../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {data, mealValue} from "./recipes.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 export function spiceDice(plan) {
     return mealValue(plan, 2, 4, 8);

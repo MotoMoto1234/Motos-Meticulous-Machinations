@@ -1,6 +1,6 @@
-import {ask, buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
-import {distanceInFeet} from "../../../lib/utilities/token.mjs?mmm=809d70322e7e450942f5";
-import {wildIds, wildImpact, wildModule} from "./wild-magic-data.mjs?mmm=809d70322e7e450942f5";
+import {ask, buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {distanceInFeet} from "../../../lib/utilities/token.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {wildIds, wildImpact, wildModule} from "./wild-magic-data.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 export let cpr = "chris-premades";
 export let mods = () => chrisPremades.utils;

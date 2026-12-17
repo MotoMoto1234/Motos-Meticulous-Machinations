@@ -1,0 +1,252 @@
+{
+  "name": "Potion of Vitality",
+  "type": "consumable",
+  "effects": [
+    {
+      "name": "Potion of Vitality",
+      "origin": null,
+      "duration": {
+        "seconds": 86400
+      },
+      "disabled": false,
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "maximizeHitDice": true
+        },
+        "chris-premades": {
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmVeryRarePotionOfVitality"
+              ]
+            }
+          }
+        }
+      },
+      "img": "icons/consumables/potions/potion-flask-corled-pink-red.webp",
+      "_id": "nEREsYM5mkA1YfSU",
+      "type": "base",
+      "system": {},
+      "changes": [],
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "_key": "!items.effects!rL4fvOeFuxH3Xn0i.nEREsYM5mkA1YfSU"
+    }
+  ],
+  "system": {
+    "activities": {
+      "dnd5eactivity000": {
+        "_id": "dnd5eactivity000",
+        "type": "utility",
+        "name": "Drink Yourself",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        },
+        "range": {
+          "override": true,
+          "units": "self"
+        },
+        "duration": {
+          "override": true,
+          "units": "hour",
+          "value": "24",
+          "concentration": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [
+          {
+            "_id": "nEREsYM5mkA1YfSU"
+          }
+        ],
+        "midiProperties": {
+          "autoConsume": true,
+          "forceConsumeDialog": "never",
+          "displayActivityName": true
+        }
+      },
+      "FeedVitality0001": {
+        "_id": "FeedVitality0001",
+        "type": "utility",
+        "name": "Feed to Other",
+        "sort": 1,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "override": true,
+          "prompt": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "range": {
+          "override": true,
+          "units": "touch"
+        },
+        "duration": {
+          "override": true,
+          "units": "hour",
+          "value": "24",
+          "concentration": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [
+          {
+            "_id": "nEREsYM5mkA1YfSU"
+          }
+        ],
+        "midiProperties": {
+          "autoConsume": true,
+          "forceConsumeDialog": "never",
+          "displayActivityName": true
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "autoDestroy": true,
+      "spent": 0,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "potion-of-vitality",
+    "source": {
+      "book": "DMG 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "number": null,
+        "denomination": null,
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [],
+    "type": {
+      "value": "potion",
+      "subtype": ""
+    },
+    "magicalBonus": null
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "potionOfVitality",
+        "version": "1.1.1",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmVeryRarePotionOfVitality"
+          ]
+        }
+      },
+      "config": {
+        "playAnimation": true,
+        "heartbeat": "jb2a.energy_strands.in.red.01"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play a double heartbeat on the recipient",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "heartbeat",
+          "label": "Crimson heartbeat key or path",
+          "type": "text",
+          "default": "jb2a.energy_strands.in.red.01",
+          "category": "animation"
+        }
+      ]
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "img": "icons/consumables/potions/potion-flask-corled-pink-red.webp",
+  "folder": "84731b040ecbf018",
+  "_id": "rL4fvOeFuxH3Xn0i",
+  "_key": "!items!rL4fvOeFuxH3Xn0i"
+}

@@ -1,9 +1,9 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
-import {dice, warn} from "../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
-import {mark, remove, update} from "../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
-import {attachGrantedItem, checkGrantedAction, endGrantedAction} from "../../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {dice, warn} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {mark, remove, update} from "../../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {attachGrantedItem, checkGrantedAction, endGrantedAction} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let mod = "motos-meticulous-machinations";
 let cpr = "chris-premades";

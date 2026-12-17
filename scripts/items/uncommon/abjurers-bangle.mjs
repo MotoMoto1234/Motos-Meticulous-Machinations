@@ -1,7 +1,7 @@
-import {afterOtherWards} from "../../lib/utilities/damage.mjs?mmm=809d70322e7e450942f5";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {afterOtherWards} from "../../lib/utilities/damage.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
-import {buttons,promptSession} from "../../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
+import {buttons,promptSession} from "../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let mod="motos-meticulous-machinations",cpr="chris-premades";
 let state=doc=>doc?.flags?.[mod]??{};
@@ -244,7 +244,7 @@ Hooks.once("socketlib.ready",()=>{
 });
 Hooks.on("preUpdateItem",(item,changes)=>{
     let next=changes.flags?.[cpr]?.info,prior=item.flags?.[cpr]?.info;
-    if(!item.actor||!state(changes).bangle||!changes.system?.uses||!["abjurersBangleUncommon","abjurersBangleRare"].includes(prior?.identifier)||next?.identifier!==prior.identifier)return;
+    if(!item.actor||!state(changes).bangle||!changes.system?.uses||!["abjurersBangleUncommon","abjurersBangleRare","abjurersBangleVeryRare"].includes(prior?.identifier)||next?.identifier!==prior.identifier)return;
     let spent=item.system.uses.spent;
     changes.system.uses.spent=spent;changes.system.quantity=item.system.quantity;
     if(spent>=Number(changes.system.uses.max))changes.system.properties=[...(changes.system.properties??item.system.properties)].filter(p=>p!=="mgc");

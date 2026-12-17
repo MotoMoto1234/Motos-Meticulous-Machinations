@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
-import {binding, bindingLabel, castingItem, moduleId, nextCast, pointsLine, preferences, remind, stampCast} from "./metamagic-preferences.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {binding, bindingLabel, castingItem, moduleId, nextCast, pointsLine, preferences, remind, stampCast} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 Hooks.once("init", () => game.keybindings.register(moduleId, binding, {
     name: "Bypass Metamagic for this cast", hint: "Hold while starting a cast to skip the opening Metamagic chooser.",

@@ -408,7 +408,7 @@
     "chris-premades": {
       "info": {
         "identifier": "sandStructure",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern"
       },
       "macros": {
@@ -417,7 +417,13 @@
             "mmmSandStructure"
           ]
         }
-      }
+      },
+      "activityIdentifiers": {
+        "sandStructureDismiss": "mmmSandDismiss01"
+      },
+      "spellActivities": [
+        "sandStructureDismiss"
+      ]
     },
     "motos-meticulous-machinations": {
       "structureActor": "Compendium.motos-meticulous-machinations.machinations-companions.Actor.mmmSandWall00001"

@@ -1,15 +1,15 @@
-import {data, mealValue, recipes} from "./monster-meals/recipes.mjs?mmm=809d70322e7e450942f5";
-import {fallbackSpiceFeature, spiceDice} from "./monster-meals/fiend-spice.mjs?mmm=809d70322e7e450942f5";
-import "./monster-meals/aboleth-ramen.mjs?mmm=809d70322e7e450942f5";
-import "./monster-meals/magnetite-curry.mjs?mmm=809d70322e7e450942f5";
-import "./monster-meals/rakoyaki.mjs?mmm=809d70322e7e450942f5";
-import {gainSosigTempHP} from "./monster-meals/skrapyard-sosig.mjs?mmm=809d70322e7e450942f5";
-import {mealEnd} from "./monster-meals/suneater-steak-and-eggs.mjs?mmm=809d70322e7e450942f5";
-import {changeFurnitureForm} from "./monster-meals/tongue-twister-tart.mjs?mmm=809d70322e7e450942f5";
-import {registerItemMacros} from "./register-item-macros.mjs?mmm=809d70322e7e450942f5";
-import {workflowDamageReaction, qualifiedDamageTotal} from "../../lib/utilities/damage.mjs?mmm=809d70322e7e450942f5";
-import {findConfiguredSpell} from "../../lib/utilities/compendium.mjs?mmm=809d70322e7e450942f5";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
+import {data, mealValue, recipes} from "./monster-meals/recipes.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {fallbackSpiceFeature, spiceDice} from "./monster-meals/fiend-spice.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import "./monster-meals/aboleth-ramen.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import "./monster-meals/magnetite-curry.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import "./monster-meals/rakoyaki.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {gainSosigTempHP} from "./monster-meals/skrapyard-sosig.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {mealEnd} from "./monster-meals/suneater-steak-and-eggs.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {changeFurnitureForm} from "./monster-meals/tongue-twister-tart.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "./register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {workflowDamageReaction, qualifiedDamageTotal} from "../../lib/utilities/damage.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {findConfiguredSpell} from "../../lib/utilities/compendium.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let mod = "motos-meticulous-machinations";
 
@@ -421,7 +421,10 @@ async function mealAttack(effect, workflow) {
         ? new Set([...workflow.hitTargets, ...workflow.hitTargetsEC]) : workflow.hitTargets;
     let target = hits.values().next().value;
     if (!target) return;
-    if (meal.flesh) await bonus(effect, workflow, target, "flesh", mealValue(meal, "1", "2", "4"), meal.flesh);
+    if (meal.flesh) {
+        let damage = meal.veryRare ? "3" : mealValue(meal, "1", "2", "4");
+        await bonus(effect, workflow, target, "flesh", damage, meal.flesh);
+    }
     let blood = [...workflow.hitTargets].find((t) => utils().actorUtils.typeOrRace(t.actor) === meal.blood);
     let type = workflow.damageRolls[0]?.options.type;
     if (meal.blood && blood && type)

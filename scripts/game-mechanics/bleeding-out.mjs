@@ -1,9 +1,10 @@
-import {offerNobleSacrifice} from "../spells/noble-sacrifice.mjs?mmm=809d70322e7e450942f5";
-import {reviewScytheDeath} from "../items/legendary/soul-searing-scythe.mjs?mmm=809d70322e7e450942f5";
-import {remindAboutAnkh} from "../items/uncommon/life-tether-ankh.mjs?mmm=809d70322e7e450942f5";
-import {moduleId} from "../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
-import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=809d70322e7e450942f5";
-import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=809d70322e7e450942f5";
+import {offerNobleSacrifice} from "../spells/noble-sacrifice.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {reviewScytheDeath} from "../items/legendary/soul-searing-scythe.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {remindAboutAnkh} from "../items/uncommon/life-tether-ankh.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {hasBloodPact, pactFall, reviveBloodPact} from "../items/very-rare/blood-pact-pendants.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {moduleId} from "../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let statusId = "bleeding-out";
 let setting = "manageBleedingOut";
@@ -31,7 +32,7 @@ let isBoundSteed = actor => {
 let midiSettings = () => game.settings.get("midi-qol", "ConfigSettings");
 let cpr = () => globalThis.chrisPremades?.utils;
 let isManaged = () => managed && midiSettings().addDead === "none";
-let isBleeding = actor => hp(actor) === 0 && actor.statuses.has(statusId) &&
+let isBleeding = actor => hp(actor) === 0 && (actor.statuses.has(statusId) || !!pactFall(actor)) &&
     !actor.statuses.has("stable") && !actor.statuses.has("dead");
 let safe = value => foundry.utils.escapeHTML(String(value));
 
@@ -93,6 +94,9 @@ async function addStatus(actor, id) {
 
 async function makeDead(actor) {
     if (hp(actor) !== 0) return;
+    if (await reviveBloodPact(actor)) return true;
+    let collapse = pactFall(actor);
+    if (collapse) await collapse.delete();
     await clearStatuses(actor, statusId, "stable");
     if (hp(actor) === 0) await addStatus(actor, "dead");
 }
@@ -112,8 +116,11 @@ function fail(label, error) {
 
 function beforeHPUpdate(actor, change, options) {
     let attributes = change.system?.attributes;
-    if (attributes?.hp?.value === undefined && (attributes?.death?.failure === undefined || isManaged())) return;
+    if (options[moduleId]?.bloodPactDrop && pactFall(actor)) return;
+    if (attributes?.hp?.value === undefined && attributes?.death?.failure === undefined) return;
     if (!eligible(actor) || isBoundSteed(actor)) return;
+    if (attributes?.hp?.value === undefined && isManaged() &&
+        (jobs.has(actor.uuid) || damageLocks.has(actor.uuid) || !hasBloodPact(actor))) return;
     let previous = options[moduleId] ??= {};
     previous[actor.uuid] = {hp: hp(actor), failures: death(actor).failure};
 }
@@ -151,6 +158,12 @@ function onHPUpdate(actor, change, options) {
     let before = options[moduleId]?.[actor.uuid];
     if (!before || !activeGM()) return;
     if (hp(actor) > 0) {
+        let collapse = actor.statuses.has("unconscious") && pactFall(actor);
+        if (collapse) return enqueue(jobs, actor.uuid, async () => {
+            if (hp(actor) <= 0) return;
+            await collapse.delete();
+            if (isManaged()) await clearStatuses(actor, "stable");
+        }).catch(error => fail("the blood pact recovery", error));
         if (change.system?.attributes?.hp?.value === undefined ||
             !(actor.statuses.has(statusId) || actor.statuses.has("stable")) || !isManaged()) return;
         return enqueue(jobs, actor.uuid, async () => {
@@ -162,14 +175,15 @@ function onHPUpdate(actor, change, options) {
     let thirdFailure = before.hp === 0 && before.failures < 3 && death(actor).failure >= 3;
     if (!dropped && !thirdFailure) return;
     let manage = isManaged();
-    if (manage && !dropped) return;
+    if (manage && !dropped && !hasBloodPact(actor)) return;
     if (!manage && (!cpr() || isSteelDefender(actor))) return;
     let token = actor.token?.object ?? cpr().actorUtils.getFirstToken(actor);
     let scythe = dropped && options.midi?.mmmScytheSource;
     return enqueue(jobs, actor.uuid, async () => {
-        if (manage) return hitZero(actor, token, scythe);
+        if (manage && dropped) return hitZero(actor, token, scythe);
         if (hp(actor) !== 0 || (thirdFailure && death(actor).failure < 3)) return;
         if (await offerNobleSacrifice(token, dropped ? "dropped" : "failure", {verifiedTransition: true})) return;
+        if (thirdFailure && hp(actor) === 0 && death(actor).failure >= 3) return reviveBloodPact(actor);
         if (scythe && await reviewScytheDeath(actor, scythe)) await makeDead(actor);
     }).catch(error => fail("the 0 HP transition", error));
 }
@@ -236,7 +250,7 @@ async function turnSave(combat, actor, request) {
             if (death(actor).failure < 3) return;
             let token = combat.combatant.token?.object;
             if (await offerNobleSacrifice(token, "roll") || hp(actor) !== 0) return;
-            await makeDead(actor);
+            if (await makeDead(actor)) return;
         } else {
             if (!isBleeding(actor)) return;
             if (rolled === "stable") {
@@ -271,19 +285,19 @@ function damageAppliedTo(actor) {
 
 function downed(actor) {
     return hp(actor) === 0 && eligible(actor) && !isBoundSteed(actor) &&
-        !actor.statuses.has("dead") && (actor.statuses.has(statusId) || actor.statuses.has("stable"));
+        !actor.statuses.has("dead") && (actor.statuses.has(statusId) || actor.statuses.has("stable") || !!pactFall(actor));
 }
 
 function recordDamage(actor, token, {attack, critical, tempDamage}) {
     return enqueue(damageLocks, actor.uuid, async () => {
         if (!downed(actor) || death(actor).failure >= 3) return;
         let stable = actor.statuses.has("stable");
-        let increment = attack && (critical || !stable) ? 2 : 1;
+        let increment = attack && (critical || (!stable && !pactFall(actor))) ? 2 : 1;
         let failures = Math.min(3, death(actor).failure + increment);
         await actor.update({"system.attributes.death.failure": failures});
         if (hp(actor) !== 0 || death(actor).failure !== failures) return;
         if (failures >= 3) {
-            if (!await offerNobleSacrifice(token, "damage")) return makeDead(actor);
+            if (!await offerNobleSacrifice(token, "damage") && !await makeDead(actor)) return;
             let temp = actor.system.attributes.hp.temp ?? 0;
             let lost = Math.min(temp, tempDamage);
             if (lost > 0) await actor.update({"system.attributes.hp.temp": temp - lost});
@@ -291,7 +305,7 @@ function recordDamage(actor, token, {attack, critical, tempDamage}) {
         }
         if (stable) {
             await clearStatuses(actor, "stable");
-            if (hp(actor) === 0) await addStatus(actor, statusId);
+            if (hp(actor) === 0 && !pactFall(actor)) await addStatus(actor, statusId);
         }
     });
 }
@@ -352,3 +366,18 @@ Hooks.once("socketlib.ready", () => {
 Hooks.once("ready", initialize);
 Hooks.on("preUpdateActor", beforeHPUpdate);
 Hooks.on("updateActor", onHPUpdate);
+
+function onPactDeath(effect) {
+    if (!activeGM() || !effect.statuses.has("dead") || effect.disabled) return;
+    let actor = effect.parent;
+    if (actor?.documentName !== "Actor" || !hasBloodPact(actor)) return;
+    return enqueue(jobs, actor.uuid, async () => {
+        await damageLocks.get(actor.uuid);
+        if (actor.statuses.has("dead") && effect.active) await reviveBloodPact(actor);
+    }).catch(error => fail("the blood pact", error));
+}
+
+Hooks.on("createActiveEffect", onPactDeath);
+Hooks.on("updateActiveEffect", (effect, changes) => {
+    if (changes.disabled === false || changes.statuses) return onPactDeath(effect);
+});

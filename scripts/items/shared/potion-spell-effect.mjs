@@ -1,5 +1,5 @@
-import {requireRecipient, takeRecipient} from "../../lib/utilities/recipient.mjs?mmm=809d70322e7e450942f5";
-import {findConfiguredSpells} from "../../lib/utilities/compendium.mjs?mmm=809d70322e7e450942f5";
+import {requireRecipient, takeRecipient} from "../../lib/utilities/recipient.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {findConfiguredSpells} from "../../lib/utilities/compendium.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let pending = new WeakMap();
 

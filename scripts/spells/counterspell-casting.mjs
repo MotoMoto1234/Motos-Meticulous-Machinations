@@ -1,5 +1,5 @@
-import {castId, freeSetting, identifier, managed, moduleId, saveId} from "./counterspell-data.mjs?mmm=809d70322e7e450942f5";
-import {responseAfterCast} from "../feats/lightning-caster.mjs?mmm=809d70322e7e450942f5";
+import {castId, freeSetting, identifier, managed, moduleId, saveId} from "./counterspell-data.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {responseAfterCast} from "../feats/lightning-caster.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let locks = new Map();
 let receipts = new Map();
@@ -84,7 +84,15 @@ async function reserve(payload, sender) {
         !await authorized(payload, sender, reactor) || !actor || locks.has(actor.uuid) || MidiQOL.hasUsedReaction(actor) ||
         MidiQOL.checkIncapacitated(actor, false, false) ||
         !castingCosts(item, payload.free).some(cost => cost.key === payload.cost)) return false;
-    locks.set(actor.uuid, {id: payload.id, sender, combat, round: combat.round, turn: combat.turn});
+    let lock = {id: payload.id, sender, combat, round: combat.round, turn: combat.turn};
+    locks.set(actor.uuid, lock);
+    let wyrd = game.modules.get(moduleId)?.api?.pawnOfTheWyrd;
+    if (!payload.free && wyrd && (await wyrd.interrupt(actor, item.name, reactor.object) ||
+        locks.get(actor.uuid) !== lock || combat.round !== payload.round || combat.turn !== payload.turn ||
+        !combat.started || MidiQOL.hasUsedReaction(actor) || MidiQOL.checkIncapacitated(actor, false, false))) {
+        if (locks.get(actor.uuid) === lock) locks.delete(actor.uuid);
+        return false;
+    }
     return true;
 }
 

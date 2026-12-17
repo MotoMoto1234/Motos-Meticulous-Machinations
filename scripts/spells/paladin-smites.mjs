@@ -1,9 +1,9 @@
-import {ask, promptSession} from "../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
-import {inuredOption, withInuredApproval} from "../Races/arisen.mjs?mmm=809d70322e7e450942f5";
-import {isHealingShot} from "../items/uncommon/shared/healing-arrow.mjs?mmm=809d70322e7e450942f5";
-import {applySmiteRider, rollSmiteImpact, healFromSplattering} from "./smite-riders.mjs?mmm=809d70322e7e450942f5";
+import {ask, promptSession} from "../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {inuredOption, withInuredApproval} from "../Races/arisen.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {isHealingShot} from "../items/uncommon/shared/healing-arrow.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {applySmiteRider, rollSmiteImpact, healFromSplattering} from "./smite-riders.mjs?mmm=fcf2b8787cae4e4d8ac9";
 import {ballisticTypes, castSmiteId, divineSmiteUuid, freeSmiteId,
-    smiteFeature, smiteModule, smiteOptionPrefix, smiteRules} from "./smite-rules.mjs?mmm=809d70322e7e450942f5";
+    hitSpellRules, smiteFeature, smiteModule, smiteOptionPrefix, smiteRules} from "./smite-rules.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let cpr = "chris-premades";
 let permits = "mmmSmiteCasting";
@@ -103,7 +103,7 @@ function prepared(item) {
 }
 
 function sourceOptions(actor, key, feature, filters) {
-    let rule = smiteRules[key];
+    let rule = hitSpellRules[key];
     let list = [];
     let reserve = Math.max(0, Number(filters.reserveSlots) || 0);
     let copies = actor.items.filter(item => item.type === "spell" && spellKey(item) === key &&
@@ -132,10 +132,10 @@ function sourceOptions(actor, key, feature, filters) {
 }
 
 function smiteChoices(key, workflow, {manual = false, item} = {}) {
-    let rule = smiteRules[key];
+    let rule = hitSpellRules[key];
     if (!rule || !attackQualifies(workflow, rule) || plans.has(workflow)) return;
     let actor = workflow.actor;
-    let feature = actor.items.find(candidate => spellKey(candidate) === smiteFeature);
+    let feature = smiteRules[key] ? actor.items.find(candidate => spellKey(candidate) === smiteFeature) : undefined;
     let spell = item ?? actor.items.find(candidate => spellKey(candidate) === key);
     if (!feature && !spell) return;
     let filters = manual ? {} : medkit(feature ?? spell);
@@ -167,7 +167,7 @@ function warnLegacySmite(actor, legacy) {
 
 function eligible(key, workflow) {
     return Boolean(workflow?.actor && !activeActors.has(workflow.actor.uuid) &&
-        !legacySmiteOnActor(workflow.actor) && smiteChoices(key, workflow));
+        (!smiteRules[key] || !legacySmiteOnActor(workflow.actor)) && smiteChoices(key, workflow));
 }
 
 async function chooseDetails(session, options, canConvert) {
@@ -268,7 +268,7 @@ function resourceStillAvailable(resource, fresh) {
 async function selectSmite(key, workflow, {manual = false, item, late = false} = {}) {
     let actor = workflow.actor;
     if (activeActors.has(actor.uuid) || plans.has(workflow)) return;
-    let legacy = legacySmiteOnActor(actor);
+    let legacy = smiteRules[key] && legacySmiteOnActor(actor);
     if (legacy) return warnLegacySmite(actor, legacy);
     let options = smiteChoices(key, workflow, {manual, item});
     if (!options) return;
@@ -287,7 +287,7 @@ async function selectSmite(key, workflow, {manual = false, item, late = false} =
         let {target, resource, dice, type, convert} = choice;
         let fresh = smiteChoices(key, workflow, {manual, item});
         if (!valid() || !fresh?.targets.includes(target) || !resourceStillAvailable(resource, fresh) || !currentDice(actor, dice)) return;
-        let legacyAfterPrompt = legacySmiteOnActor(actor);
+        let legacyAfterPrompt = smiteRules[key] && legacySmiteOnActor(actor);
         if (legacyAfterPrompt) return warnLegacySmite(actor, legacyAfterPrompt);
         let formula = damageFormula(key, options.rule, resource.level, target, dice, type);
         let cast = await castForHit(workflow, resource);
@@ -311,7 +311,7 @@ async function selectSmite(key, workflow, {manual = false, item, late = false} =
 async function choose({args, workflow}) {
     let argument = args?.[0];
     let key = argument?.macroPass?.slice(smiteOptionPrefix.length).split(".")[0];
-    if (!smiteRules[key]) return argument?.roll;
+    if (!hitSpellRules[key]) return argument?.roll;
     await selectSmite(key, workflow);
     return argument.roll;
 }
@@ -438,7 +438,7 @@ function castGuard({activity, config}) {
     let mark = spellKey(activity.item);
     let feature = mark === smiteFeature && activity.id === freeSmiteId;
     let key = feature ? "divineSmite" : mark;
-    if ((!feature && activity.id !== castSmiteId) || !smiteRules[key] || config.midiOptions?.workflowOptions?.[permits]) return;
+    if ((!feature && activity.id !== castSmiteId) || !hitSpellRules[key] || config.midiOptions?.workflowOptions?.[permits]) return;
     let actor = activity.actor;
     let hit = recentHits.get(actor.uuid);
     let manual = {manual: true, item: activity.item, late: hit?.complete};

@@ -1,0 +1,122 @@
+{
+  "name": "Titanic Guard",
+  "type": "feat",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "<div class=\"ddb\"><p><em><strong>Titanic Guard.</strong></em> The AC of the [[lookup @name]] includes its Strength bonus.</p></div>",
+      "chat": ""
+    },
+    "identifier": "titanic-guard",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Titanic Guard",
+      "changes": [
+        {
+          "key": "system.attributes.ac.bonus",
+          "mode": 2,
+          "value": "+@abilities.str.mod",
+          "priority": 20
+        }
+      ],
+      "transfer": true,
+      "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+      "_id": "51af2f9ae52b7fb4",
+      "type": "base",
+      "system": {},
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "combat": null,
+        "seconds": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "<div class=\"ddb\"><p><em><strong>Titanic Guard.</strong></em> The AC of the [[lookup @name]] includes its Strength bonus.</p></div>",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {
+            "statuses": []
+          }
+        },
+        "dae": {
+          "enableCondition": "",
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": false,
+          "disableIncapacitated": false,
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!97f8efabff652837.51af2f9ae52b7fb4"
+    }
+  ],
+  "flags": {
+    "midiProperties": {
+      "saveDamage": "halfdam"
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "titanicGuard",
+        "rules": "modern",
+        "version": "1.0"
+      }
+    }
+  },
+  "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+  "folder": "63798fca5b07ef98",
+  "_id": "97f8efabff652837",
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "sort": 0,
+  "_key": "!items!97f8efabff652837"
+}

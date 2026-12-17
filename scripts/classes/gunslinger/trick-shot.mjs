@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
-import {claim} from "../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
-import {registerOptionalFilter} from "../../lib/utilities/optional-choices.mjs?mmm=809d70322e7e450942f5";
-import {animate, changeRisk, cpr, faces, feature, held, ownTurn, rangedAttack, risk, turn} from "./risk.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {claim} from "../../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerOptionalFilter} from "../../lib/utilities/optional-choices.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {animate, changeRisk, cpr, faces, feature, held, ownTurn, rangedAttack, risk, turn} from "./risk.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let ricochetKey = "flags.midi-qol.optional.mmmRicochet";
 let grazingKey = "flags.midi-qol.optional.mmmGrazingShot";

@@ -1,7 +1,7 @@
-import {withinFeet} from "../lib/utilities/distance.mjs?mmm=809d70322e7e450942f5";
-import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
-import {callCounterspell, castingCosts, isCounterspell, refundWorkflowSlots} from "./counterspell-casting.mjs?mmm=809d70322e7e450942f5";
-import {freeSetting, managed, moduleId} from "./counterspell-data.mjs?mmm=809d70322e7e450942f5";
+import {withinFeet} from "../lib/utilities/distance.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {callCounterspell, castingCosts, isCounterspell, refundWorkflowSlots} from "./counterspell-casting.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {freeSetting, managed, moduleId} from "./counterspell-data.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let pending = new WeakMap();
 let stopped = new WeakSet();
@@ -40,6 +40,7 @@ function canReact(reactor, source, rule) {
     let actor = reactor?.actor;
     if (!actor || actor.uuid === source.actor?.uuid || reactor.document.parent !== source.document.parent ||
         MidiQOL.hasUsedReaction(actor) || MidiQOL.checkIncapacitated(actor, false, false)) return false;
+    if (game.modules.get(moduleId)?.api?.pawnOfTheWyrd?.reserved(actor)) return false;
     let {FRIENDLY, HOSTILE, SECRET} = CONST.TOKEN_DISPOSITIONS;
     let side = reactor.document.disposition;
     let other = source.document.disposition;

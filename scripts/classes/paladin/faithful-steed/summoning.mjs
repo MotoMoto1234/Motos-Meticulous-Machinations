@@ -1,6 +1,6 @@
-import {itemBy, linkedTokens, reviewEffects, withLock} from "../../shared/permanent-companions.mjs?mmm=809d70322e7e450942f5";
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
-import {bondPath, forms, findSteedActivity, bondIdentifier, string, riderIds, rideable, panel, pendingNotice, pair, chooseForm, syncProfile, setInitiative, pickPosition, destination, animate} from "./faithful-steed.mjs?mmm=809d70322e7e450942f5";
+import {itemBy, linkedTokens, reviewEffects, withLock} from "../../shared/permanent-companions.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {bondPath, forms, findSteedActivity, bondIdentifier, string, riderIds, rideable, panel, pendingNotice, pair, chooseForm, syncProfile, setInitiative, pickPosition, destination, animate} from "./faithful-steed.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 async function reviewWounds(steed) {
     let effects = steed.effects.filter(effect => !effect.disabled && !effect.flags.world?.faithfulSteedProficiency);

@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
-import {useWonder, turnKey} from "../shared/wound-wonders.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {useWonder, turnKey} from "../shared/wound-wonders.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 registerItemMacros({
     identifier: "mmmUncommonDomesticWonder",

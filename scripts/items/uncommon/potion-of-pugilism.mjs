@@ -1,6 +1,6 @@
-import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=809d70322e7e450942f5";
-import {strikeDamage, unarmed} from "../../lib/utilities/damage.mjs?mmm=809d70322e7e450942f5";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {checkIntake} from "../../lib/utilities/recipient.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {strikeDamage, unarmed} from "../../lib/utilities/damage.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 async function applyPugilism(w) {
     if (!unarmed(w)) return;

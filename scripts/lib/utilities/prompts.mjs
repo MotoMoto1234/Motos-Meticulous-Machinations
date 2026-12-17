@@ -1,8 +1,8 @@
-import {notifyUser, registerNotice, registerRequest, requestUser} from "./user-requests.mjs?mmm=809d70322e7e450942f5";
-import {localPrompt, promptContent, promptParts, receivedPrompt} from "./prompt-data.mjs?mmm=809d70322e7e450942f5";
-import {allowSpend, spendButton} from "./spend-permissions.mjs?mmm=809d70322e7e450942f5";
-import {pendingDecision} from "./pending-notices.mjs?mmm=809d70322e7e450942f5";
-import {showSpellBrowser, warnCompendiumSetup} from "./spell-browser.mjs?mmm=809d70322e7e450942f5";
+import {notifyUser, registerNotice, registerRequest, requestUser} from "./user-requests.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {localPrompt, promptContent, promptParts, receivedPrompt} from "./prompt-data.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {allowSpend, spendButton} from "./spend-permissions.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {pendingDecision} from "./pending-notices.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {showSpellBrowser, warnCompendiumSetup} from "./spell-browser.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let moduleId = "motos-meticulous-machinations";
 let openWindows = new Map();

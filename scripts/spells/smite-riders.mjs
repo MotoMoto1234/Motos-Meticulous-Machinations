@@ -1,6 +1,7 @@
-import {sceneFeet} from "../lib/utilities/distance.mjs?mmm=809d70322e7e450942f5";
-import {ask} from "../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
-import {defaultImpact, smiteModule, smiteRules, smiteSaveId} from "./smite-rules.mjs?mmm=809d70322e7e450942f5";
+import {sceneFeet} from "../lib/utilities/distance.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {maximizesHitDice} from "../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {ask} from "../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {defaultImpact, hitSpellRules, smiteModule, smiteRules, smiteSaveId} from "./smite-rules.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let cpr = "chris-premades";
 let boneLedger = "boneChillingSmiteExhaustion";
@@ -12,7 +13,7 @@ let change = (key, value, mode = 0) => ({key, value: String(value), mode, priori
 export function rollSmiteImpact(workflow, plan) {
     return new CONFIG.Dice.DamageRoll(plan.formula, workflow.activity.getRollData(), {
         type: plan.type, isCritical: plan.critical, properties: ["mgc", "spell"],
-        flavor: smiteRules[plan.key].name
+        flavor: hitSpellRules[plan.key].name
     }).evaluate();
 }
 
@@ -112,6 +113,21 @@ async function repeatCondition(plan, status, ability) {
     let dc = saveDC(plan);
     if (!Number.isFinite(dc)) return;
     await effect(plan, {statuses: [status], changes: [overtime(smiteRules[plan.key].name, dc, ability)]});
+}
+
+async function serpentSting(plan) {
+    let victim = plan.target.actor;
+    if (immunity(victim, "poisoned")) return;
+    let dc = saveDC(plan);
+    let template = plan.spell.effects.find(entry => !entry.transfer && entry.statuses.has("poisoned"));
+    if (!template || !Number.isFinite(dc)) return;
+    let data = template.toObject();
+    data.origin = plan.spell.uuid;
+    data.duration = duration(plan);
+    for (let entry of data.changes) {
+        if (entry.key === "flags.midi-qol.OverTime") entry.value = entry.value.replace("@attributes.spell.dc", String(dc));
+    }
+    await chrisPremades.utils.effectUtils.createEffect(victim, data, {animate: false});
 }
 
 async function reveal(plan) {
@@ -285,7 +301,8 @@ export async function healFromSplattering(workflow, turn) {
             throw error;
         }
     }
-    let roll = await new CONFIG.Dice.DamageRoll(data.formula, {}, {type: "healing"}).evaluate();
+    let roll = await new CONFIG.Dice.DamageRoll(data.formula, {}, {type: "healing"})
+        .evaluate({maximize: maximizesHitDice(actor)});
     await roll.toMessage({speaker: ChatMessage.implementation.getSpeaker({token: workflow.token, actor}),
         flavor: "Splattering Smite — Healing"});
     if (workflow.token) await MidiQOL.applyTokenDamage([{type: "healing", value: roll.total, properties: new Set(["spell"])}],
@@ -295,8 +312,14 @@ export async function healFromSplattering(workflow, turn) {
 export async function applySmiteRider(workflow, plan, ownTurn, turn) {
     let target = plan.target.actor;
     let {effectUtils} = chrisPremades.utils;
-    void playImpact(plan.spell, plan.target);
+    if (plan.key !== "serpentSting" || (!plan.spell.flags.autoanimations?.isEnabled && !plan.target.document.hidden &&
+        !workflow.token?.document.hidden && !workflow.chatCard?.blind && !workflow.chatCard?.whisper?.length)) {
+        void playImpact(plan.spell, plan.target);
+    }
     switch (plan.key) {
+        case "serpentSting":
+            await serpentSting(plan);
+            break;
         case "searingSmite": {
             let dc = saveDC(plan);
             if (Number.isFinite(dc)) await effect(plan, {changes: [

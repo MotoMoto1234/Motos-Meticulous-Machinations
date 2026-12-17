@@ -24,3 +24,8 @@ export let smiteRules = {
     banishingSmite: {name: "Banishing Smite", level: 5, type: "force", dice: 5, faces: 10, save: "cha"},
     splatteringSmite: {name: "Splattering Smite", level: 5, type: "healing", hitDice: 5, reaction: true, weaponOnly: true}
 };
+
+export let hitSpellRules = {
+    ...smiteRules,
+    serpentSting: {name: "Serpent Sting", level: 3, type: "poison", dice: 4, faces: 6, anyWeapon: true}
+};

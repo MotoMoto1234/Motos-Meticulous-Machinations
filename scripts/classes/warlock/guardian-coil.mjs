@@ -1,7 +1,8 @@
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
-import {spendReaction} from "../../game-mechanics/reaction-casts.mjs?mmm=809d70322e7e450942f5";
-import {distanceInFeet} from "../../lib/utilities/token.mjs?mmm=809d70322e7e450942f5";
-import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {spendReaction} from "../../game-mechanics/reaction-casts.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {distanceInFeet} from "../../lib/utilities/token.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {rollAudience} from "../../lib/utilities/damage.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let cpr = "chris-premades";
 let coilId = "guardianCoil";
@@ -10,28 +11,6 @@ let handled = new WeakSet();
 
 let coilFor = actor => chrisPremades.utils.itemUtils.getItemByIdentifier(actor, coilId);
 let escape = text => foundry.utils.escapeHTML(text);
-
-function rollAudience(workflow) {
-    let card = workflow.chatCard;
-    let author = card?.author?.id ?? game.user.id;
-    let modes = [workflow.damageRolls?.[0]?.options?.rollMode, workflow.rollOptions?.rollMode,
-        workflow.activity?.midiProperties?.rollMode];
-    let mode = ["blindroll", "selfroll", "gmroll", "publicroll"].find(value => modes.includes(value))
-        ?? (card ? "publicroll" : game.settings.get("core", "rollMode"));
-    let whisper = card?.whisper ?? [];
-    if (card?.blind || mode === "blindroll") {
-        let gms = game.users.filter(user => user.isGM && (!whisper.length || whisper.includes(user.id)));
-        return {mode: "blindroll", viewers: gms.map(user => user.id)};
-    }
-    if (mode === "selfroll" || (whisper.length === 1 && whisper[0] === author)) {
-        return {mode: "selfroll", viewers: [author]};
-    }
-    if (whisper.length || mode === "gmroll") {
-        let recipients = whisper.length ? whisper : game.users.filter(user => user.isGM).map(user => user.id);
-        return {mode: "gmroll", viewers: [...new Set([...recipients, author])]};
-    }
-    return {mode: "publicroll"};
-}
 
 function tentaclesFor(source, scene) {
     let effect = chrisPremades.utils.effectUtils.getEffectByIdentifier(source.actor, summonId);

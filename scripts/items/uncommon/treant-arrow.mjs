@@ -1,8 +1,8 @@
-import {choose} from "../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
-import {applyRiderTemplate} from "../../lib/utilities/damage.mjs?mmm=809d70322e7e450942f5";
-import {remove} from "../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
-import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {choose} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {applyRiderTemplate} from "../../lib/utilities/damage.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {remove} from "../../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 async function applyTreantHit(w, ammo, t, actor) {
     let activity = ammo.system.activities.get(ammo.flags["chris-premades"].activityIdentifiers.ammunitionRider);

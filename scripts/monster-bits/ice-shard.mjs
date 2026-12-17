@@ -1,7 +1,7 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
-import {pick} from "../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
-import {confirmed} from "../lib/utilities/damage.mjs?mmm=809d70322e7e450942f5";
-import {claim} from "../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {pick} from "../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {confirmed} from "../lib/utilities/damage.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {claim} from "../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 async function iceShard({workflow}) {
     if (workflow.aborted || !workflow.attackRoll || !claim(workflow, "mmmIceShard")) return;

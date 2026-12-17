@@ -1,12 +1,12 @@
-import {registerMedkitFamily, keepMedkitFlags} from "../../lib/utilities/medkit.mjs?mmm=809d70322e7e450942f5";
-import {moduleId as mod, spendOne} from "../../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
-import {state, remove, update} from "../../lib/utilities/effect.mjs?mmm=809d70322e7e450942f5";
-import {companionTokens, linkedSummons} from "../../lib/utilities/token.mjs?mmm=809d70322e7e450942f5";
-import {prepareVox, unwindSeeker} from "../common/vox-seeker.mjs?mmm=809d70322e7e450942f5";
-import {prepareSeedMount} from "../common/shared/seed-companions.mjs?mmm=809d70322e7e450942f5";
-import {prepareRaven, trackRaven} from "../uncommon/feather-token-raven.mjs?mmm=809d70322e7e450942f5";
-import {clearSpentStone, markSpentStone, prepareSpiritToken} from "../uncommon/orc-stone.mjs?mmm=809d70322e7e450942f5";
-import {setWonderPower} from "./wound-wonders.mjs?mmm=809d70322e7e450942f5";
+import {registerMedkitFamily, keepMedkitFlags} from "../../lib/utilities/medkit.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {moduleId as mod, spendOne} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {state, remove, update} from "../../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {companionTokens, linkedSummons} from "../../lib/utilities/token.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {prepareVox, unwindSeeker} from "../common/vox-seeker.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {prepareSeedMount} from "../common/shared/seed-companions.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {prepareRaven, trackRaven} from "../uncommon/feather-token-raven.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {clearSpentStone, markSpentStone, prepareSpiritToken} from "../uncommon/orc-stone.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {setWonderPower} from "./wound-wonders.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let companionConfig = item => state(item).companion;
 let primaryGM = () => game.user.id === game.users.activeGM?.id;
@@ -80,7 +80,7 @@ function alreadyPlaced(activity, profile) {
             state(source).stoneRecipient !== activity.actor.uuid)
     )
         return true;
-    if ((recipe.broom || recipe.windDays || recipe.shareInitiative) && (!r || !source.system.uses.spent)) return true;
+    if ((recipe.broom || recipe.windDays || recipe.shareInitiative) && (!r || (!r.spendOnPlacement && !source.system.uses.spent))) return true;
     if (recipe.shareInitiative && profile && !source.system.activities.get(activity.id)?.profiles.some(entry => entry.uuid === profile.uuid))
         return true;
     if (recipe.ink && (!source || !source.system.attuned || state(source).inkLost || !state(source).boundUncommon || state(source).rechargeAt > game.time.worldTime))
@@ -153,6 +153,7 @@ Hooks.on("dnd5e.postSummon", async (activity, profile, tokens) => {
         if (r.knight)
             patch["flags." + mod + ".usedProfiles"] = [...(state(source).usedProfiles ?? []), profile.uuid];
         if (r.ink) patch["flags." + mod + ".rechargeAt"] = game.time.worldTime + 259200;
+        if (r.spendOnPlacement) patch["system.uses.spent"] = 1;
         await update(source, patch);
     }
     if (tokens.some(token => turnHolder(token))) {

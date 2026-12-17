@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
-import {itemBy, localToken, updateChanged, withLock} from "../../shared/permanent-companions.mjs?mmm=809d70322e7e450942f5";
-import {registerBond, pair, refresh, turn, state, field, living, identifier, feature, nearby, warn, escape, choose} from "./primal-spirit.mjs?mmm=809d70322e7e450942f5";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {itemBy, localToken, updateChanged, withLock} from "../../shared/permanent-companions.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerBond, pair, refresh, turn, state, field, living, identifier, feature, nearby, warn, escape, choose} from "./primal-spirit.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let active = actor => state(actor).active && living(actor);
 let dodge = actor => actor.effects.find(effect => effect.flags.world?.primalBenefit === "dodge");

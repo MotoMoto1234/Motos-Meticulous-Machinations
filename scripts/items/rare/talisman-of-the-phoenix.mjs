@@ -1,8 +1,8 @@
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=809d70322e7e450942f5";
-import {keepStockMaximum} from "../../lib/utilities/stock.mjs?mmm=809d70322e7e450942f5";
-import {registerD20Wrapper} from "../../lib/utilities/roll.mjs?mmm=809d70322e7e450942f5";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {keepStockMaximum} from "../../lib/utilities/stock.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerD20Wrapper} from "../../lib/utilities/roll.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let moduleId = "motos-meticulous-machinations";
 let offered = new WeakSet();

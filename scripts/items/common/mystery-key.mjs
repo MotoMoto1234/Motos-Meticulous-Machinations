@@ -1,8 +1,8 @@
-import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=809d70322e7e450942f5";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
-import {chat, dice, owned} from "../../lib/utilities/activity.mjs?mmm=809d70322e7e450942f5";
-import {spendOne} from "../../lib/utilities/item.mjs?mmm=809d70322e7e450942f5";
+import {chat, dice, owned} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {spendOne} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 async function applyKey(w, p) {
     let source = owned(w);

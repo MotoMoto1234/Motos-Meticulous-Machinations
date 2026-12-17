@@ -1,5 +1,5 @@
-import {distanceInFeet, feetLabel} from "../../../lib/utilities/distance.mjs?mmm=809d70322e7e450942f5";
-import {pickCompanionSpace, confirmSpace, placeCompanion, itemBy, localToken, setDefeated, updateLinkedTokens, updateChanged, linkCompanion, bondedPair, reviewEffects, withLock, keepCompanionOptions} from "../../shared/permanent-companions.mjs?mmm=809d70322e7e450942f5";
+import {distanceInFeet, feetLabel} from "../../../lib/utilities/distance.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {pickCompanionSpace, confirmSpace, placeCompanion, itemBy, localToken, setDefeated, updateLinkedTokens, updateChanged, linkCompanion, bondedPair, reviewEffects, withLock, keepCompanionOptions} from "../../shared/permanent-companions.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let bondKey = "persistentSteelDefender";
 export let state = document => document?.flags.world?.[bondKey] ?? {};

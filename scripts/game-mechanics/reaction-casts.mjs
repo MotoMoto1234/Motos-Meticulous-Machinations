@@ -1,11 +1,12 @@
-import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=809d70322e7e450942f5";
-import {canSpend, ownsActor, takeApprovedCast} from "../lib/utilities/spend-permissions.mjs?mmm=809d70322e7e450942f5";
-import {distanceInFeet} from "../lib/utilities/token.mjs?mmm=809d70322e7e450942f5";
-import {changeRisk, faces, held, reserve, risk} from "../classes/gunslinger/risk.mjs?mmm=809d70322e7e450942f5";
+import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {canSpend, ownsActor, takeApprovedCast} from "../lib/utilities/spend-permissions.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {distanceInFeet} from "../lib/utilities/token.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {changeRisk, faces, held, reserve, risk} from "../classes/gunslinger/risk.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let moduleId = "motos-meticulous-machinations";
 let spending = new Set();
 let spellRequests = new Map([
+    ["shieldMaidensFavor", "shieldMaidensFavorRequest"],
     ["shieldingWord", "shieldingWordRequest"],
     ["nobleSacrifice", "nobleSacrificeRequest"],
     ["orrosMarkOfFateCustom", "orrosRequest"]
@@ -71,6 +72,28 @@ export function shieldChoices(activity, distance) {
     return options.sort((a, b) => a.level - b.level || a.rangeLevels - b.rangeLevels || a.slotKey.localeCompare(b.slotKey));
 }
 
+export function favorChoices(activity, source, target) {
+    let actor = activity?.actor;
+    let item = activity?.item;
+    if (!actor || source?.actor !== actor || !target?.actor || activity.id !== "3yOmlh7efHCxI98t" ||
+        identifier(item) !== "shieldMaidensFavor" || source.document.parent !== target.document.parent ||
+        item.flags.dnd5e?.cachedFor || item.system.method === "spell" && !item.system.prepared ||
+        !activity.canUse || !available(actor) || !chrisPremades.utils.activityUtils.canUse(activity)) return [];
+    if (actor.uuid !== target.actor.uuid) {
+        let side = source.document.disposition;
+        if (item.flags["chris-premades"].config?.allyRequests !== true || side !== target.document.disposition ||
+            ![CONST.TOKEN_DISPOSITIONS.FRIENDLY, CONST.TOKEN_DISPOSITIONS.HOSTILE].includes(side)) return [];
+    }
+    let distance = reactionDistance(source, target);
+    if (!(distance >= 0 && distance <= 30)) return [];
+    let ability = item.abilityMod ?? actor.system.attributes.spellcasting;
+    let mod = Number(actor.system.abilities?.[ability]?.mod ?? actor.system.attributes.spell?.mod ?? 0);
+    return reactionSlots(activity).map(slot => {
+        let formula = `${slot.level ?? item.system.level}d10 ${mod < 0 ? "-" : "+"} ${Math.abs(mod)}`;
+        return {...slot, formula, label: `${slot.label} · ${formula}`};
+    }).sort((a, b) => a.level - b.level);
+}
+
 function prepareCast(spec, {activityUuid, targetUuid, sourceUuid, request}, sender) {
     let activity = fromUuidSync(activityUuid);
     let actor = activity?.actor;
@@ -82,6 +105,20 @@ function prepareCast(spec, {activityUuid, targetUuid, sourceUuid, request}, send
     let escape = foundry.utils.escapeHTML;
     let spell = identifier(activity.item);
     let cast = {activityUuid, targetUuid, actorUuid: actor.uuid, targetActorUuid: target.actor.uuid};
+    if (spell === "shieldMaidensFavor") {
+        let source = fromUuidSync(sourceUuid)?.object;
+        let choices = favorChoices(activity, source, target);
+        if (!choices.length || (target.document.hidden || source.document.hidden) && !game.user.isGM) return false;
+        spec.content += `<p>Spend ${escape(actor.name)}’s Reaction on Shield-Maiden’s Favor for ${escape(target.name)}.</p>`;
+        spec.inputs = [["button", [...choices.map(({label, key}) => ({label, name: key})),
+            {label: "Decline", name: "decline"}], {displayAsRows: true}]];
+        spec.buttons = undefined;
+        return response => {
+            let slotKey = response?.buttons;
+            if (choices.some(choice => choice.key === slotKey)) return {...cast, slotKey,
+                shieldMaidensFavorRequest: {sourceUuid, privateRoll: request?.privateRoll === true}};
+        };
+    }
     if (spell === "shieldingWord" && activity.id === "healShieldWordII") {
         let source = fromUuidSync(sourceUuid)?.object;
         if (source?.actor?.uuid !== actor.uuid || source.document.parent !== target.document.parent) return false;
@@ -145,6 +182,20 @@ async function useReaction(activity, target, slotKey, options) {
     let saved = Array.from(game.user.targets, token => token.id);
     try {
         let slot = slotKey !== "innate";
+        if (key === "shieldMaidensFavorRequest") {
+            let request = options[key];
+            let source = fromUuidSync(request.sourceUuid)?.object;
+            let choice = favorChoices(activity, source, target).find(entry => entry.key === slotKey);
+            if (!choice) return false;
+            let workflow = await MidiQOL.completeActivityUse(activity.uuid, {
+                spell: slot ? {slot: slotKey} : undefined,
+                scaling: slot ? choice.level - activity.item.system.level : false,
+                consume: {spellSlot: slot, resources: true},
+                midiOptions: {targetUuids: [target.document.uuid], ignoreUserTargets: true, configureDialog: false,
+                    workflowOptions: {[key]: true, targetConfirmation: "never"}}
+            }, {configure: false}, request.privateRoll ? {rollMode: "blindroll"} : {});
+            return workflow && !workflow.aborted ? {formula: choice.formula} : false;
+        }
         let result = await activity.use({
             spell: slot ? {slot: slotKey} : undefined,
             consume: {spellSlot: slot, resources: true},
@@ -171,6 +222,8 @@ async function claimReaction(sender, {actorUuid, feature, proof}) {
         if (actor?.documentName !== "Actor" || !await canSpend(sender, actor, feature, undefined, proof) || !available(actor)) return false;
         let source = actor[collection].find(document => identifier(document) === feature);
         if (!source) return false;
+        let wyrd = game.modules.get(moduleId)?.api?.pawnOfTheWyrd;
+        if (wyrd && (await wyrd.interrupt(actor, source.name) || !available(actor) || actor[collection].get(source.id) !== source)) return false;
         if (feature === "deftDeflectionManeuver" || feature === "riskGunslinger") {
             let canPay = () => available(actor) && faces(actor) > 1 && (feature === "riskGunslinger" ||
                 (held(actor) && risk(actor)?.system.uses.value > reserve(source)));

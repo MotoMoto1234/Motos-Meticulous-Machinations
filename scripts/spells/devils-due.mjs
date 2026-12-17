@@ -1,9 +1,10 @@
-import {withinFeet, feetLabel} from "../lib/utilities/distance.mjs?mmm=809d70322e7e450942f5";
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=809d70322e7e450942f5";
-import {qualifiedDamageTotal} from "../lib/utilities/damage.mjs?mmm=809d70322e7e450942f5";
-import {registerNotice, notifyUser} from "../lib/utilities/user-requests.mjs?mmm=809d70322e7e450942f5";
-import {animate} from "./necromancy-animation.mjs?mmm=809d70322e7e450942f5";
-import {ask, buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=809d70322e7e450942f5";
+import {withinFeet, feetLabel} from "../lib/utilities/distance.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {qualifiedDamageTotal} from "../lib/utilities/damage.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {maximizesHitDice} from "../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerNotice, notifyUser} from "../lib/utilities/user-requests.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {animate} from "./necromancy-animation.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {ask, buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 export let devilsDueCastId = "devilsDueCast001";
 export let devilsDueTrigger = "machinationsDevilsDue";
@@ -135,7 +136,8 @@ export async function offerDevilsDue(source, target, item, critical) {
         let ability = item.abilityMod ?? actor.system.attributes.spellcasting;
         let mod = Number(actor.system.abilities[ability]?.mod) || 0;
         let formula = plan.map(({faces, count}) => `${count}d${faces}`).join(" + ");
-        let roll = await new Roll(`(${formula} ${mod < 0 ? "-" : "+"} ${Math.abs(mod)})${critical ? " * 2" : ""}`).evaluate();
+        let roll = await new Roll(`(${formula} ${mod < 0 ? "-" : "+"} ${Math.abs(mod)})${critical ? " * 2" : ""}`)
+            .evaluate({maximize: maximizesHitDice(actor)});
         let amount = Math.max(0, roll.total);
         void animate(item, target, source, "beam");
         await roll.toMessage({speaker: ChatMessage.implementation.getSpeaker({token: source.document}),

@@ -1,7 +1,8 @@
-import {pointsLine} from "./metamagic-preferences.mjs?mmm=809d70322e7e450942f5";
-import {registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=809d70322e7e450942f5";
-import {addMetamagicCost, canChooseMetamagic, refundRejectedCast, reservedDistantPoint} from "./metamagic-options.mjs?mmm=809d70322e7e450942f5";
-import "./metamagic-cast-card.mjs?mmm=809d70322e7e450942f5";
+import {pointsLine} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {castId, managed} from "../../spells/counterspell-data.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {addMetamagicCost, canChooseMetamagic, refundRejectedCast, reservedDistantPoint} from "./metamagic-options.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import "./metamagic-cast-card.mjs?mmm=fcf2b8787cae4e4d8ac9";
 
 let moduleId = "motos-meticulous-machinations";
 let option = "mmmQuickenedSpell";
@@ -60,7 +61,10 @@ async function prepare({activity, config, message, trigger: {entity: feature}}) 
     let level = spellLevel(activity.item);
     if (level == null || activity.type === "cast" || workflow.aborted || plans.has(workflow) ||
         options.isOverTime || options.isTriggered || options.triggeringWorkflowId || options["chris-premades"]?.multiWorkflowAttack !== undefined ||
-        activity.isOverTimeFlag || activity.midiProperties?.automationOnly || chrisPremades.utils.workflowUtils.isSustainedRoll(workflow)) return;
+        activity.isOverTimeFlag) return;
+    if (options[managed]) {
+        if (activity.id !== castId) return;
+    } else if (activity.midiProperties?.automationOnly || chrisPremades.utils.workflowUtils.isSustainedRoll(workflow)) return;
 
     let checks = config.midiOptions?.proceedChecks;
     let split = activity.type === "attack" && options.targetConfirmation === "never" && config.midiOptions?.targetsToUse?.size === 1;
@@ -81,7 +85,7 @@ async function prepare({activity, config, message, trigger: {entity: feature}}) 
     plans.set(workflow, plan);
     if (split && config.sequenceId) splitAttacks.set(message, plan);
     let history = feature.flags[moduleId];
-    let eligible = activity.effectiveActivationType === "action" && Number(activity.activation.value ?? 1) === 1 &&
+    let eligible = !options[managed] && activity.effectiveActivationType === "action" && Number(activity.activation.value ?? 1) === 1 &&
         !options.castUsesReaction && !options.isReaction && !options.castUsesBonusAction &&
         canChooseMetamagic(workflow, option) && !!pointPool(feature, workflow);
     let picked = selected(workflow, "Quickened");

@@ -28,11 +28,28 @@ To compare two automations, use separate copies of the actor and verify the sele
 
 A change of priority affects source selection. To change an existing actor’s automation, use **Apply** on the chosen entry or use the Medkit’s update control when it offers a newer version. For linked sets such as [paladin smites](../README.md#paladin-smites), update the related features and spells together.
 
+## Upgrade from 1.0.2
+
+Back up your world and save any custom activities or effects. Install 1.0.3, restart the world and reload all clients. On actors using these spells, select **Machinations Spells** in the CPR Medkit and apply the following updates.
+
+| Spell | Version |
+| --- | --- |
+| Encase in Ice | 1.4 |
+| Mirror Image | 1.1 |
+| Moonbeam | 1.2.19 |
+| Rageful Nimbus | 1.4 |
+| Sand Structure | 1.2 |
+| Shillelagh | 1.2 |
+
+To switch an existing Potion of Vitality to the 2024 automation, choose **Machinations Items → Potion of Vitality 1.1.1**. The Hit Dice benefit works with CPR’s Arcane Vigor and Wither and Bloom. Keep those spells on their existing CPR entries.
+
 ## Upgrade from 1.0.1
 
-End any active Mislead spells. Back up your world and save custom activities or effects. Update MMM, restart the world and reload all clients. On existing copies of **Mislead**, apply **Machinations Spells → Mislead 1.10** in the CPR Medkit. Check the [GM setup](../FAQ.md#how-do-i-set-up-mislead). No other existing Medkits need updating from 1.0.1.
+End any active Mislead spells. Follow the [1.0.2 upgrade steps](#upgrade-from-102) above. On existing copies of **Mislead**, also apply **Machinations Spells → Mislead 1.10** in the CPR Medkit. Check the [GM setup](../FAQ.md#how-do-i-set-up-mislead).
 
 ## Upgrade from 1.0.0
+
+Include the [six spell updates](#upgrade-from-102) when upgrading directly to 1.0.3.
 
 Back up the world and save any custom activities and effects. Update MMM, restart the world and reload all clients. On actors using these automations, update **Risk 1.2**, **Mislead 1.10**, **Elixir of Life Protection 1.1** and **Culling Sickle 1.2** in the CPR Medkit. For **Touched by Vecna 1.3**, follow the rename steps below.
 
@@ -49,7 +66,7 @@ MMM renamed the **Touch of Death** Dark Gift to **Touched by Vecna**. Only renam
 
 ## Upgrade from a playtest build
 
-**Upgrading from 1.0.0-pre.4 to 1.0.0?** Back up the world, update MMM, restart the world, and reload all clients. The automation code and compendium contents are unchanged. You can skip the Medkit updates below.
+**Coming from a 1.0.2 preview?** Follow the [1.0.2 upgrade steps](#upgrade-from-102) and compare each spell’s version with the table. Skip copies that already have the listed version.
 
 **Coming from an earlier playtest?** Back up the world and save copies of any hand-edited activities and effects. Update MMM, restart the world, and reload connected clients. Script changes such as Guardian Coil and Tentacle Lash take effect on reload. Apply updated Medkits only to copies you use.
 

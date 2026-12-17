@@ -1,0 +1,147 @@
+{
+  "_id": "eQs4r5ezcGBHQ4Sc",
+  "name": "Blood Pact Pendants",
+  "type": "equipment",
+  "effects": [],
+  "system": {
+    "activities": {
+      "ForgeBloodPact01": {
+        "_id": "ForgeBloodPact01",
+        "name": "Forge Blood Pact",
+        "type": "utility",
+        "activation": {
+          "type": "minute",
+          "value": 1,
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "spec",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "prompt": true,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "blood-pact-pendants",
+    "source": {
+      "book": "GSB1",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 40000,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "bloodPactPendants",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmVeryRareBloodPactPendants"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmForgeBloodPact": "ForgeBloodPact01"
+      },
+      "config": {
+        "playAnimation": true,
+        "pactTether": "jb2a.energy_strands.range.standard.grey",
+        "lifeTransfer": "jb2a.energy_strands.range.standard.grey"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play blood pact animations",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "pactTether",
+          "label": "Ritual tether animation key or path",
+          "type": "text",
+          "default": "jb2a.energy_strands.range.standard.grey",
+          "category": "animation"
+        },
+        {
+          "value": "lifeTransfer",
+          "label": "Life transfer animation key or path",
+          "type": "text",
+          "default": "jb2a.energy_strands.range.standard.grey",
+          "category": "animation"
+        }
+      ]
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "img": "icons/equipment/neck/pendant-faceted-silver-red.webp",
+  "folder": "c030bc1936f2a23b",
+  "_key": "!items!eQs4r5ezcGBHQ4Sc"
+}

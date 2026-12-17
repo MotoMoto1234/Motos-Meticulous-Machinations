@@ -1,0 +1,258 @@
+{
+  "_id": "HwlhDSqvr4wpdapi",
+  "name": "Chronal Sphere",
+  "type": "equipment",
+  "system": {
+    "activities": {
+      "utilityChronSphe": {
+        "_id": "utilityChronSphe",
+        "name": "Toggle Spectral Clock",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "effects": []
+      },
+      "ChronalHaste0001": {
+        "_id": "ChronalHaste0001",
+        "name": "Haste",
+        "type": "cast",
+        "sort": 100000,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "1",
+          "concentration": false
+        },
+        "visibility": {
+          "requireMagic": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": []
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [],
+        "spell": {
+          "uuid": "Compendium.dnd5e.spells.Item.Szvk5FEVQW3uhJi5",
+          "level": 3,
+          "spellbook": true,
+          "challenge": {
+            "override": false
+          },
+          "properties": [
+            "vocal",
+            "somatic",
+            "material",
+            "concentration"
+          ]
+        }
+      },
+      "ChronalSlow00001": {
+        "_id": "ChronalSlow00001",
+        "name": "Slow",
+        "type": "cast",
+        "sort": 200000,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "duration": {
+          "override": true,
+          "units": "minute",
+          "value": "1",
+          "concentration": false
+        },
+        "visibility": {
+          "requireMagic": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": []
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "effects": [],
+        "spell": {
+          "uuid": "Compendium.dnd5e.spells.Item.yqUDoxk4x0NWG5Bz",
+          "level": 3,
+          "spellbook": true,
+          "challenge": {
+            "override": true,
+            "save": 18
+          },
+          "properties": [
+            "vocal",
+            "somatic",
+            "material",
+            "concentration"
+          ]
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "chronal-sphere",
+    "source": {
+      "book": "GSB2",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "chronalSphere",
+        "version": "1.0",
+        "rules": "legacy",
+        "hasAnimation": true
+      },
+      "macros": {
+        "item": [
+          "mmmConfiguredCastSpells"
+        ],
+        "midi": {
+          "item": [
+            "mmmChronalClock"
+          ],
+          "actor": [
+            "mmmChronalSphereSpells"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "mmmChronalClock": "utilityChronSphe"
+      },
+      "castActivities": [
+        {
+          "activityId": "ChronalHaste0001",
+          "name": "Haste"
+        },
+        {
+          "activityId": "ChronalSlow00001",
+          "name": "Slow"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "clockFlare": "jb2a.magic_signs.circle.02.evocation.loop.yellow"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Show the spectral dial and activation flare on the holder",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "clockFlare",
+          "label": "Clock activation animation key or path",
+          "type": "text",
+          "default": "jb2a.magic_signs.circle.02.evocation.loop.yellow",
+          "category": "animation"
+        }
+      ]
+    },
+    "motos-meticulous-machinations": {
+      "useConfiguredSpells": true
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "img": "icons/magic/time/clock-spinning-gold-pink.webp",
+  "folder": "c030bc1936f2a23b",
+  "effects": [],
+  "_key": "!items!HwlhDSqvr4wpdapi"
+}

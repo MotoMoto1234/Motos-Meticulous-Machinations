@@ -305,7 +305,7 @@
     "chris-premades": {
       "info": {
         "identifier": "shillelagh",
-        "version": "1.1"
+        "version": "1.2"
       },
       "embeddedMacros": [
         {
@@ -329,6 +329,12 @@
           "priority": 50,
           "macro": "if (trigger.item.type !== \"weapon\" || (trigger.item.system.equipped && trigger.item.system.quantity !== 0)) return;\nlet effects = trigger.item.effects.filter(effect => genericUtils.getIdentifier(effect) === \"shillelaghEnchantment\");\nfor (let effect of effects) await genericUtils.remove(effect);\n"
         }
+      ],
+      "activityIdentifiers": {
+        "shillelaghEnd": "shillEnd00000001"
+      },
+      "spellActivities": [
+        "shillelaghEnd"
       ]
     }
   },

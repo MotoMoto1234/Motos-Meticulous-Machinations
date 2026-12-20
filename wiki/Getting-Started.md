@@ -28,9 +28,25 @@ To compare two automations, use separate copies of the actor and verify the sele
 
 A change of priority affects source selection. To change an existing actor’s automation, use **Apply** on the chosen entry or use the Medkit’s update control when it offers a newer version. For linked sets such as [paladin smites](../README.md#paladin-smites), update the related features and spells together.
 
+## Upgrade from 1.0.3
+
+Restart the world and reload all clients. Check older actor and inventory copies in the **CPR Medkit**. Select **Machinations Items** for the first six rows or **Machinations Species Traits** for Magical Fortification. Apply only the updates you need.
+
+| Existing copy | Target version | What to check |
+| --- | --- | --- |
+| Spell Scroll, cantrip or level 9 | 1.3 | Choose Inscribed Spell and Random Inscribed Spell |
+| Spell Scroll, levels 1–3 | 1.4 | Both inscription activities |
+| Spell Scroll, levels 4–5 | 1.2 | Both inscription activities |
+| Spellwrought Tattoo, cantrip | 1.3 | Both inscription activities |
+| Spellwrought Tattoo, levels 1–3 or 4–5 | 1.4 for 1–3, 1.1 for 4–5 | Both inscription activities |
+| Unified Might | 1.5 | Drink Yourself and Feed To Other |
+| Magical Fortification (Arisen) | 1.1 | Saving Throw Ability in Configuration |
+
+GMs can roll or reroll a random inscription. Reapplying the Medkit preserves inscribed names. Unified Might now raises current HP by the amount gained when Constitution increases maximum HP. You can turn that off in Configuration. Magical Fortification handles actor preparation before the inventory is available and applies advantage to magical saves for the selected ability.
+
 ## Upgrade from 1.0.2
 
-Back up your world and save any custom activities or effects. Install 1.0.3, restart the world and reload all clients. On actors using these spells, select **Machinations Spells** in the CPR Medkit and apply the following updates.
+Back up your world and save any custom activities or effects. Follow the [1.0.3 upgrade steps](#upgrade-from-103) as well. On actors using these spells, select **Machinations Spells** in the CPR Medkit and apply the following updates.
 
 | Spell | Version |
 | --- | --- |
@@ -49,7 +65,7 @@ End any active Mislead spells. Follow the [1.0.2 upgrade steps](#upgrade-from-10
 
 ## Upgrade from 1.0.0
 
-Include the [six spell updates](#upgrade-from-102) when upgrading directly to 1.0.3.
+Include the [six spell updates](#upgrade-from-102) when upgrading directly to 1.0.4.
 
 Back up the world and save any custom activities and effects. Update MMM, restart the world and reload all clients. On actors using these automations, update **Risk 1.2**, **Mislead 1.10**, **Elixir of Life Protection 1.1** and **Culling Sickle 1.2** in the CPR Medkit. For **Touched by Vecna 1.3**, follow the rename steps below.
 
@@ -65,6 +81,8 @@ MMM renamed the **Touch of Death** Dark Gift to **Touched by Vecna**. Only renam
 4. Reopen the Medkit and confirm **Machinations Feats**, version **1.3**. Check the description and any **Touched by Vecna hit sound** selection under **Configuration**.
 
 ## Upgrade from a playtest build
+
+**Coming from a 1.0.3 preview?** Compare your copies with the [Medkit versions above](#upgrade-from-103). Since preview 3, only Magical Fortification changed.
 
 **Coming from a 1.0.2 preview?** Follow the [1.0.2 upgrade steps](#upgrade-from-102) and compare each spell’s version with the table. Skip copies that already have the listed version.
 

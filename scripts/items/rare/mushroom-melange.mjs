@@ -1,5 +1,5 @@
-import {prepareMealTrigger, serveMealTrigger} from "../shared/monster-meals.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {prepareMealTrigger, serveMealTrigger} from "../shared/monster-meals.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
 registerItemMacros({identifier: "mmmRareMushroomMelange", name: "Mushroom Mélange (Rare)",
     midi: {item: [{pass: "preItemRoll", priority: 50, macro: prepareMealTrigger},

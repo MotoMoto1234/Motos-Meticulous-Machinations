@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
-import {checkSummonPermission} from "../shared/titan-summons.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {checkSummonPermission} from "../shared/titan-summons.mjs?mmm=c2c558221e75cd487e16";
 
 registerItemMacros({
     identifier: "mmmLegendaryScrollOfTarrasqueSummoning",

@@ -1,0 +1,217 @@
+{
+  "_id": "xqPHtMi561J1IaF0",
+  "name": "Crowbar",
+  "type": "equipment",
+  "img": "icons/svg/lever.svg",
+  "folder": "c030bc1936f2a23b",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "utilityCrowbarII": {
+        "_id": "utilityCrowbarII",
+        "name": "Ready or Stow",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {}
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "crowbar",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": "",
+      "name": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 5,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2,
+      "denomination": "gp"
+    },
+    "rarity": "",
+    "attunement": "",
+    "attuned": false,
+    "equipped": true,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "mmmCrowbarLever1",
+      "name": "Crowbar · Leverage",
+      "img": "icons/svg/lever.svg",
+      "type": "base",
+      "system": {},
+      "transfer": true,
+      "disabled": false,
+      "description": "",
+      "origin": null,
+      "duration": {},
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmCrowbarCheck.label",
+          "value": "Crowbar · Apply leverage for Advantage",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmCrowbarCheck.count",
+          "value": "every",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmCrowbarCheck.activation",
+          "value": "CONFIG.MachinationsCrowbar?.eligible(options?.messageData, false) ?? false",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmCrowbarCheck.check.str",
+          "value": "function.CONFIG.MachinationsCrowbar.leverage",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmCrowbarSkill.label",
+          "value": "Crowbar · Apply leverage for Advantage",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmCrowbarSkill.count",
+          "value": "every",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmCrowbarSkill.activation",
+          "value": "CONFIG.MachinationsCrowbar?.eligible(options?.messageData, true) ?? false",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmCrowbarSkill.skill.all",
+          "value": "function.CONFIG.MachinationsCrowbar.leverage",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!xqPHtMi561J1IaF0.mmmCrowbarLever1"
+    }
+  ],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "crowbar",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "crowbar"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "equip": "utilityCrowbarII"
+      },
+      "config": {
+        "playAnimation": true,
+        "gearFile": "icons/svg/lever.svg",
+        "gearOpacity": 85
+      }
+    },
+    "motos-meticulous-machinations": {
+      "gear": "crowbar"
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "_key": "!items!xqPHtMi561J1IaF0"
+}

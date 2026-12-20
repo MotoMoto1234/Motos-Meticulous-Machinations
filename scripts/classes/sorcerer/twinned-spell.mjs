@@ -1,7 +1,7 @@
-import {pointsLine} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {configureCasting, registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {addMetamagicCost, canChooseMetamagic, refundRejectedCast, reservedDistantPoint} from "./metamagic-options.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {twinnedTargetChanges} from "./metamagic-cast-card.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {pointsLine} from "./metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
+import {configureCasting, prepaid, registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=c2c558221e75cd487e16";
+import {addMetamagicCost, canChooseMetamagic, refundRejectedCast, reservedDistantPoint} from "./metamagic-options.mjs?mmm=c2c558221e75cd487e16";
+import {twinnedTargetChanges} from "./metamagic-cast-card.mjs?mmm=c2c558221e75cd487e16";
 
 let moduleId = "motos-meticulous-machinations";
 let option = "mmmTwinnedSpell";
@@ -16,7 +16,7 @@ let modernSpells = new Set(["animal-friendship", "bane", "banishment", "bless", 
     "longstrider", "spider-climb"]);
 let creatureTypes = new Set(["creature", "ally", "enemy", "willing"]);
 
-function targetScaling(activity) {
+export function targetScaling(activity) {
     let item = activity.item, system = item.system;
     let target = activity._source.target.override ? activity._source.target : item._source.system.target;
     if (!target || target.template?.type || !["save", "heal", "utility", "damage", "attack"].includes(activity.type)) return;
@@ -39,6 +39,7 @@ function targetScaling(activity) {
 }
 
 function pointPool(feature, workflow) {
+    if (prepaid(feature)) return feature;
     let target = feature.system.activities.get("utilityMeTSclass")?.consumption.targets[0];
     if (target?.type !== "itemUses" || workflow.actor.items.get(feature.id) !== feature) return;
     let pool = workflow.actor.items.get(target.target);
@@ -120,7 +121,7 @@ async function commit(activity, config, card, consume, plan) {
         return false;
     }
     let previous = card.data?.flags?.dnd5e?.use?.consumed;
-    costs.set(config, pool);
+    if (!prepaid(pool)) costs.set(config, pool);
     try {
         let result = await consume(config, card);
         if (result === false) await refundRejectedCast(activity, card, previous);

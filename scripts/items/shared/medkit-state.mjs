@@ -1,5 +1,5 @@
-import {hasRegisteredItemMacros} from "./register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {restoreMedkitState} from "../../lib/utilities/medkit.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {hasRegisteredItemMacros} from "./register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {inscriptionIdentifier, restoreInscriptionName, restoreMedkitState} from "../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
 
 function isMachinationsMedkit(changes, info) {
     let scope = "motos-meticulous-machinations";
@@ -12,10 +12,18 @@ function isMachinationsMedkit(changes, info) {
 }
 
 function preserveMedkitState(item, changes, options) {
-    if (!item.actor || options?.diff !== false || options.recursive !== false || !changes.system) return;
+    let applied = changes.flags?.["==chris-premades"]?.info;
+    if (applied?.identifier && applied.identifier === inscriptionIdentifier(item) &&
+        (!applied.source || applied.source === "motos-meticulous-machinations.machinations-items")) {
+        restoreInscriptionName(item, changes);
+        return;
+    }
+    if (options?.diff !== false || options.recursive !== false || !changes.system) return;
     let next = changes.flags?.["chris-premades"]?.info;
     if (!next?.identifier || next.identifier !== item.flags?.["chris-premades"]?.info?.identifier) return;
     if (!isMachinationsMedkit(changes, next)) return;
+    if (inscriptionIdentifier(item)) restoreInscriptionName(item, changes);
+    else if (!item.actor) return;
 
     if (item.system.quantity != null) changes.system.quantity = item.system.quantity;
     if (changes.system.uses && item.system.uses) changes.system.uses.spent = item.system.uses.spent;

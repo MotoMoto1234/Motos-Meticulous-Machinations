@@ -7,12 +7,12 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 | Compendium | Entries |
 | --- | ---: |
 | [Machinations Granted Items](#machinations-granted-items) | 5 |
-| [Machinations Items](#machinations-items) | 705 |
-| [Machinations Spells](#machinations-spells) | 68 |
-| [Machinations Class & Subclass Features](#machinations-class-and-subclass-features) | 62 |
-| [Machinations Species Traits](#machinations-species-traits) | 9 |
-| [Machinations Feats](#machinations-feats) | 9 |
-| [Monster Bits](#monster-bits) | 17 |
+| [Machinations Items](#machinations-items) | 715 |
+| [Machinations Spells](#machinations-spells) | 83 |
+| [Machinations Class & Subclass Features](#machinations-class-and-subclass-features) | 70 |
+| [Machinations Species Traits](#machinations-species-traits) | 16 |
+| [Machinations Feats](#machinations-feats) | 12 |
+| [Monster Bits](#monster-bits) | 22 |
 | [Machinations Companions](#machinations-companions) | 12 |
 
 ## Machinations Granted Items
@@ -228,14 +228,18 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Blood Fury Tattoo
 - Blood Pact Pendants
 - Blue Chromatic Rose
+- Blue Dragon Mask
 - Book of Clothier's Croquis
 - Boots of Soft Landing
 - Bracelet of Rock Magic
 - Chime of Opening
 - Chronal Sphere
+- Cloak of Displacement
+- Crowbar
 - Deathloop Watch
 - Dimensional Shackles
 - Domestic Wonder
+- Dragon-Touched Focus (Stirring)
 - Dragonband
 - Enchanted Feather
 - Flammable Tincture
@@ -300,10 +304,12 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Soarsled
 - Soul Coin
 - Soulbond Stone
+- Strig Feather Robe
 - Suneater Steak and Eggs (Rare)
 - Suneater Steak and Eggs (Uncommon)
 - Talisman of the Phoenix
 - Tar-rasque Marrow Broth (Uncommon)
+- Tinderbox
 - Vilesmog Bomb
 - Waterskin of Voices
 - White Chromatic Rose
@@ -338,6 +344,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Bonfire Seed
 - Bottle of Boundless Coffee
 - Bridge Seed
+- Caltrops
 - Candy Xorn
 - Coin's Edge
 - Dispelling Stone
@@ -460,6 +467,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Mystery Key
 - Mythallar Bracelet
 - Oaken Candle
+- Oil
 - Paper Bird
 - Perfume of Bewitching
 - Perfume of Bewitching (Legacy)
@@ -471,6 +479,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Raging Henbane
 - Rakoyaki (Legendary)
 - Resuscitation Bomb
+- Rope
 - Scroll of Nightmares
 - Scroll of Protection (Aberrations)
 - Scroll of Protection (Beasts)
@@ -515,6 +524,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Tongue Twister Tart (Legendary)
 - Tongue Twister Tart (Rare)
 - Tongue Twister Tart (Uncommon)
+- Torch
 - Tossable Kernels
 - Tote of Tricky Treat Sugarbombs
 - Vox Seeker
@@ -825,7 +835,10 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 
 ### Level 0 - Cantrips
 
+- Friends
+- Message
 - Shillelagh
+- Vicious Mockery
 
 ### Level 1
 
@@ -834,6 +847,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Corrupting Ichor
 - Daydream
 - Devil's Due
+- Dissonant Whispers
 - Divine Smite
 - Entropic Embrace
 - Forced Hesitation
@@ -842,6 +856,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Protection from Evil and Good
 - Sand Structure
 - Searing Smite
+- Shadow Armor
 - Shield-Maiden's Favor
 - Thunderous Smite
 - Witch Bolt
@@ -857,9 +872,11 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Encase in Ice
 - Fiend Flesh
 - Find Steed
+- Lesser Restoration
 - Mirror Image
 - Moonbeam
 - Rageful Nimbus
+- Ray of Enfeeblement
 - Rime's Binding Ice
 - Sanguine Secrets
 - Shielding Word
@@ -875,6 +892,8 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Bone-Chilling Smite
 - Counterspell
 - Culling Sickle
+- Dispel Magic
+- Firther's Shadow
 - Lightning Arrow
 - Maelfa's Quickened Class
 - Mass Healing Word
@@ -882,9 +901,11 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Orros Mark of Fate
 - Serpent Sting
 - Spirit Guardians
+- Weave Detonation
 
 ### Level 4
 
+- Angrboda's Fury
 - Marrow Transplant
 - Noble Sacrifice
 - Pawn of the Wyrd
@@ -898,17 +919,21 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 
 - Banishing Smite
 - Conjure Elemental
+- Contagion
 - Fenris's Howl
 - Mass Cure Wounds
 - Mislead
+- Reflect Magic
 - Septic Shock
 - Splattering Smite
 - Tamh Gon's Fiery Festival Feast
 - Wall of Force
+- Waves of Exhaustion
 
 ### Level 6
 
 - Heal
+- Storm of Contamination
 - Vile Necrosis
 
 ### Level 7
@@ -934,6 +959,15 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Shape of the Wild
 - Shared Rage
 - Skinrider's Trance
+
+### Bard
+
+- Countercharm
+
+### Bard → College of Swords
+
+- Blade Flourish
+- Fighting Style: Two-Weapon Fighting
 
 ### Fighter
 
@@ -1005,6 +1039,14 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Metamagic: Transmuted Spell
 - Metamagic: Twinned Spell
 
+### Sorcerer → Apocalypse Sorcery
+
+- Arcane Apocrypha
+- Bear Witness
+- Forbidden Magic
+- The End is Nigh
+- Unhinged Asservations
+
 ### Sorcerer → Wild Magic
 
 - Bend Luck
@@ -1042,6 +1084,16 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 
 - Savant of Secrets
 
+### Dhampir
+
+- Climber
+- Draining Attack
+- Eager Deceiver
+- Magical Savant (Charm Person)
+- Magical Savvy (Friends)
+- Natural Attack (Fangs)
+- Well Protected
+
 [Back to the pack list](#compendium-catalog)
 
 ## Machinations Feats
@@ -1052,6 +1104,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 
 ### Feats
 
+- Blessing of Angrboda and Bergelmir
 - Boon: Severed Reaction
 - Charger
 - Cinematic Hero Points
@@ -1060,6 +1113,8 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Musician
 - Protected
 - Resolution of the Syndicate
+- Skirmisher
+- Spell Resistant
 
 [Back to the pack list](#compendium-catalog)
 
@@ -1067,6 +1122,8 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 
 ### Actions
 
+- Ball Lightning Breath
+- Cinderbarb Sting
 - Hide in Plain Sight
 - Ice Shard
 - Multiattack
@@ -1076,10 +1133,13 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 
 ### Reactions
 
+- Deadly Reach
+- Magic Reflection
 - Reactive Barrier
 
 ### Traits
 
+- Agile Predator
 - Arcane Aegis
 - Calculated Defense
 - Elusive Footwork

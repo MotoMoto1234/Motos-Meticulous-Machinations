@@ -1,6 +1,6 @@
-import {coordinateAbsorption} from "../../lib/utilities/damage.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {stoneActivities} from "../shared/painted-stones.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {coordinateAbsorption} from "../../lib/utilities/damage.mjs?mmm=c2c558221e75cd487e16";
+import {stoneActivities} from "../shared/painted-stones.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
 let moduleId = "motos-meticulous-machinations";
 

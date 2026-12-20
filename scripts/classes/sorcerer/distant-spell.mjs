@@ -1,7 +1,7 @@
-import {pointsLine} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import "./metamagic-cast-card.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {canChooseMetamagic} from "./metamagic-options.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {pointsLine} from "./metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
+import {prepaid, registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=c2c558221e75cd487e16";
+import "./metamagic-cast-card.mjs?mmm=c2c558221e75cd487e16";
+import {canChooseMetamagic} from "./metamagic-options.mjs?mmm=c2c558221e75cd487e16";
 
 let offered = new WeakSet();
 let extended = new WeakSet();
@@ -10,12 +10,13 @@ let spending;
 let moduleId = "motos-meticulous-machinations";
 
 function costActivity(feature) {
+    if (prepaid(feature)) return feature;
     let cost = feature?.system.activities.get("utilityMeDSclass");
     let target = cost?.consumption.targets[0];
     if (target?.type === "itemUses" && feature.actor.items.get(target.target)?.system.uses?.value >= 1) return cost;
 }
 
-function extendedRange(range) {
+export function extendedRange(range) {
     let {convertLength, defaultUnits} = dnd5e.utils;
     if (range.units !== "touch") {
         if (!Object.hasOwn(CONFIG.DND5E.movementUnits, range.units) || !Number.isFinite(range.value)) return;
@@ -76,7 +77,7 @@ async function offer({activity, config, trigger: {entity: feature}}) {
         return true;
     }
     config.mmmDistantSpellActivity = activity.uuid;
-    workflow.workflowOptions = {...workflow.workflowOptions, mmmDistantSpell: feature.id};
+    workflow.workflowOptions = {...workflow.workflowOptions, mmmDistantSpell: feature.id, ...(prepaid(feature) ? {mmmDistantSpellPaid: true} : {})};
     applyRange(activity, range);
 }
 

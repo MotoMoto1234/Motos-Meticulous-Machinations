@@ -1,7 +1,7 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {requireRecipient} from "../../lib/utilities/recipient.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {moduleId} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {isSpecialCondition} from "../../game-mechanics/special-conditions.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {requireRecipient} from "../../lib/utilities/recipient.mjs?mmm=c2c558221e75cd487e16";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
+import {isSpecialCondition} from "../../game-mechanics/special-conditions.mjs?mmm=c2c558221e75cd487e16";
 
 function protectMaximum(_speaker, actor, _token, _character, scope) {
     let hp = scope.lastArgValue.updates.system.attributes.hp;

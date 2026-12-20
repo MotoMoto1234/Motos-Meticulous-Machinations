@@ -1,8 +1,8 @@
-import {reactionDistance, reactionSlots} from "../game-mechanics/reaction-casts.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {rangeInFeet} from "../lib/utilities/distance.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {animate} from "./necromancy-animation.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {reactionDistance, reactionSlots} from "../game-mechanics/reaction-casts.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {rangeInFeet} from "../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
+import {animate} from "./necromancy-animation.mjs?mmm=c2c558221e75cd487e16";
+import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
 
 let title = "Forced Hesitation";
 let activityId = "saveForcedHesita";

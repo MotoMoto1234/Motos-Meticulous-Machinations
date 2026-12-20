@@ -1,9 +1,9 @@
-import {pointsLine} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {addMetamagicCost, canChooseMetamagic, refundRejectedCast, reservedDistantPoint} from "./metamagic-options.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {castingElements, elements, transmutedDamageUpdates} from "./transmuted-damage.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import "./metamagic-cast-card.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import "./metamagic-overtime.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {pointsLine} from "./metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
+import {prepaid, registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=c2c558221e75cd487e16";
+import {addMetamagicCost, canChooseMetamagic, refundRejectedCast, reservedDistantPoint} from "./metamagic-options.mjs?mmm=c2c558221e75cd487e16";
+import {castingElements, elements, transmutedDamageUpdates} from "./transmuted-damage.mjs?mmm=c2c558221e75cd487e16";
+import "./metamagic-cast-card.mjs?mmm=c2c558221e75cd487e16";
+import "./metamagic-overtime.mjs?mmm=c2c558221e75cd487e16";
 
 let moduleId = "motos-meticulous-machinations";
 let option = "mmmTransmutedSpell";
@@ -14,6 +14,7 @@ let costs = new WeakMap();
 let colors = {acid: "#c5f33b", cold: "#99ecff", fire: "#ff803f", lightning: "#ffe45c", poison: "#5cd278", thunder: "#be9dff"};
 
 function pointPool(feature, workflow) {
+    if (prepaid(feature)) return feature;
     let target = feature.system.activities.get("utilityMeTSclass")?.consumption.targets[0];
     if (target?.type !== "itemUses") return;
     let actor = workflow.actor;
@@ -106,7 +107,7 @@ async function commit(activity, config, card, consume, plan) {
         return false;
     }
     let previous = card.data?.flags?.dnd5e?.use?.consumed;
-    costs.set(config, pool);
+    if (!prepaid(pool)) costs.set(config, pool);
     try {
         let result = await consume(config, card);
         if (result === false) await refundRejectedCast(activity, card, previous);

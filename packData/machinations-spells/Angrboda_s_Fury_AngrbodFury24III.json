@@ -1,0 +1,418 @@
+{
+  "_id": "AngrbodFury24III",
+  "type": "spell",
+  "name": "Angrboda's Fury",
+  "img": "icons/creatures/magical/humanoid-giant-forest-blue.webp",
+  "folder": "21cdcaa3cf549c9d",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "saveAngrboFuryII": {
+        "type": "save",
+        "_id": "saveAngrboFuryII",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": [],
+          "onSave": "none"
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "formula": "",
+            "calculation": "spellcasting"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "angrbodas-fury",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "level": 4,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "method": "spell",
+    "prepared": 0,
+    "properties": [
+      "vocal",
+      "somatic",
+      "concentration"
+    ],
+    "range": {
+      "value": "30",
+      "units": "ft"
+    },
+    "school": "trs",
+    "target": {
+      "affects": {
+        "count": "1",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "angrbodasFury",
+        "rules": "modern",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmAngrbodasFury"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "label": "Play Angrboda’s Fury effects",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "label": "Impact and release opacity (%)",
+          "type": "number",
+          "default": 90
+        },
+        {
+          "category": "animation",
+          "value": "curseOpacity",
+          "label": "Curse opacity (%)",
+          "type": "number",
+          "default": 48
+        },
+        {
+          "category": "sound",
+          "value": "volume",
+          "label": "Volume (%)",
+          "type": "number",
+          "default": 40
+        },
+        {
+          "category": "sound",
+          "value": "impactSound",
+          "label": "Impact sound path or URL",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "category": "sound",
+          "value": "releaseSound",
+          "label": "Release sound path or URL",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "curseFile",
+          "label": "Curse key, path or URL",
+          "type": "text",
+          "default": "jb2a.magic_signs.circle.02.conjuration.loop.red"
+        },
+        {
+          "category": "animation",
+          "value": "releaseFile",
+          "label": "Release key, path or URL",
+          "type": "text",
+          "default": "jb2a.extras.tmfx.outpulse.circle.02.normal"
+        },
+        {
+          "category": "animation",
+          "value": "acidFile",
+          "label": "Acid key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.010.green"
+        },
+        {
+          "category": "animation",
+          "value": "bludgeoningFile",
+          "label": "Bludgeoning key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.earth.01.browngreen"
+        },
+        {
+          "category": "animation",
+          "value": "coldFile",
+          "label": "Cold key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.frost.blue.01"
+        },
+        {
+          "category": "animation",
+          "value": "fireFile",
+          "label": "Fire key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.fire.01.orange"
+        },
+        {
+          "category": "animation",
+          "value": "forceFile",
+          "label": "Force key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.011.blue"
+        },
+        {
+          "category": "animation",
+          "value": "lightningFile",
+          "label": "Lightning key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.004.blue"
+        },
+        {
+          "category": "animation",
+          "value": "necroticFile",
+          "label": "Necrotic key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.003.dark_red"
+        },
+        {
+          "category": "animation",
+          "value": "piercingFile",
+          "label": "Piercing key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.004.dark_red"
+        },
+        {
+          "category": "animation",
+          "value": "poisonFile",
+          "label": "Poison key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.010.green"
+        },
+        {
+          "category": "animation",
+          "value": "psychicFile",
+          "label": "Psychic key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.002.pinkpurple"
+        },
+        {
+          "category": "animation",
+          "value": "radiantFile",
+          "label": "Radiant key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.006.yellow"
+        },
+        {
+          "category": "animation",
+          "value": "slashingFile",
+          "label": "Slashing key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.010.orange"
+        },
+        {
+          "category": "animation",
+          "value": "thunderFile",
+          "label": "Thunder key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.008.blue"
+        },
+        {
+          "category": "animation",
+          "value": "otherFile",
+          "label": "Other key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.009.purple"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "opacity": 90,
+        "curseOpacity": 48,
+        "volume": 40,
+        "impactSound": "",
+        "releaseSound": "",
+        "curseFile": "jb2a.magic_signs.circle.02.conjuration.loop.red",
+        "releaseFile": "jb2a.extras.tmfx.outpulse.circle.02.normal",
+        "acidFile": "jb2a.impact.010.green",
+        "bludgeoningFile": "jb2a.impact.earth.01.browngreen",
+        "coldFile": "jb2a.impact.frost.blue.01",
+        "fireFile": "jb2a.impact.fire.01.orange",
+        "forceFile": "jb2a.impact.011.blue",
+        "lightningFile": "jb2a.impact.004.blue",
+        "necroticFile": "jb2a.impact.003.dark_red",
+        "piercingFile": "jb2a.impact.004.dark_red",
+        "poisonFile": "jb2a.impact.010.green",
+        "psychicFile": "jb2a.impact.002.pinkpurple",
+        "radiantFile": "jb2a.impact.006.yellow",
+        "slashingFile": "jb2a.impact.010.orange",
+        "thunderFile": "jb2a.impact.008.blue",
+        "otherFile": "jb2a.impact.009.purple"
+      }
+    },
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "forceCEOff": true
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [],
+  "_key": "!items!AngrbodFury24III"
+}

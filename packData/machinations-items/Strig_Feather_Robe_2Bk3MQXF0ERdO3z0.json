@@ -1,0 +1,244 @@
+{
+  "_id": "2Bk3MQXF0ERdO3z0",
+  "type": "equipment",
+  "name": "Strig Feather Robe",
+  "img": "icons/equipment/chest/robe-layered-teal.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "strig-feather-robe",
+    "source": {
+      "rules": "2014",
+      "revision": 1,
+      "page": ""
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "attunement": "required",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "strigFeatherRobe",
+        "rules": "legacy",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "mmmStrigFeatherRobe"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "category": "mechanics",
+          "value": "ability",
+          "type": "select",
+          "label": "Ability set to 22",
+          "default": "choose",
+          "options": [
+            {
+              "value": "choose",
+              "label": "Choose on attunement"
+            },
+            {
+              "value": "int",
+              "label": "Intelligence"
+            },
+            {
+              "value": "cha",
+              "label": "Charisma"
+            }
+          ]
+        },
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "type": "checkbox",
+          "label": "Play Feathered Protection",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "feathers",
+          "type": "text",
+          "label": "Feather animation key or path",
+          "default": "jb2a.swirling_feathers.outburst.01.orange.1"
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "type": "number",
+          "label": "Animation opacity (%)",
+          "default": 85
+        },
+        {
+          "category": "sound",
+          "value": "sound",
+          "type": "text",
+          "label": "Feather sound path",
+          "default": ""
+        },
+        {
+          "category": "sound",
+          "value": "volume",
+          "type": "number",
+          "label": "Sound volume (%)",
+          "default": 40
+        }
+      ],
+      "config": {
+        "ability": "choose",
+        "playAnimation": true,
+        "feathers": "jb2a.swirling_feathers.outburst.01.orange.1",
+        "opacity": 85,
+        "sound": "",
+        "volume": 40
+      }
+    },
+    "motos-meticulous-machinations": {
+      "strigFeatherRobe": true
+    },
+    "dae": {
+      "alwaysActive": false,
+      "activeEquipped": true
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [
+    {
+      "_id": "strigFeatherSave",
+      "name": "Strig Feather Robe • Feathered Protection",
+      "type": "base",
+      "img": "icons/equipment/chest/robe-layered-teal.webp",
+      "transfer": true,
+      "disabled": false,
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "benefit": "save"
+        }
+      },
+      "statuses": [],
+      "duration": {},
+      "changes": [
+        {
+          "key": "system.bonuses.abilities.save",
+          "value": "+1",
+          "mode": 2,
+          "priority": 20
+        }
+      ],
+      "_key": "!items.effects!2Bk3MQXF0ERdO3z0.strigFeatherSave"
+    },
+    {
+      "_id": "strigFeatherInt1",
+      "name": "Strig Feather Robe • Intelligence",
+      "type": "base",
+      "img": "icons/equipment/chest/robe-layered-teal.webp",
+      "transfer": true,
+      "disabled": true,
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "benefit": "int"
+        }
+      },
+      "statuses": [],
+      "duration": {},
+      "changes": [
+        {
+          "key": "system.abilities.int.value",
+          "value": "22",
+          "mode": 5,
+          "priority": 9999
+        }
+      ],
+      "_key": "!items.effects!2Bk3MQXF0ERdO3z0.strigFeatherInt1"
+    },
+    {
+      "_id": "strigFeatherCha1",
+      "name": "Strig Feather Robe • Charisma",
+      "type": "base",
+      "img": "icons/equipment/chest/robe-layered-teal.webp",
+      "transfer": true,
+      "disabled": true,
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "benefit": "cha"
+        }
+      },
+      "statuses": [],
+      "duration": {},
+      "changes": [
+        {
+          "key": "system.abilities.cha.value",
+          "value": "22",
+          "mode": 5,
+          "priority": 9999
+        }
+      ],
+      "_key": "!items.effects!2Bk3MQXF0ERdO3z0.strigFeatherCha1"
+    }
+  ],
+  "_key": "!items!2Bk3MQXF0ERdO3z0"
+}

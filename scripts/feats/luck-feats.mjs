@@ -1,10 +1,10 @@
-import {registerD20Wrapper} from "../lib/utilities/roll.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {getLuckFeat, luckPoints, spendLuckPoint} from "./luck-points.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {bendRolledD20, clearTides, hasTidesReady} from "../classes/sorcerer/wild-magic/wild-magic-luck.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {offerIndomitableDeathSave} from "../classes/fighter/indomitable.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {stampSaveReactionRolls} from "../game-mechanics/save-reactions.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerD20Wrapper} from "../lib/utilities/roll.mjs?mmm=c2c558221e75cd487e16";
+import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {getLuckFeat, luckPoints, spendLuckPoint} from "./luck-points.mjs?mmm=c2c558221e75cd487e16";
+import {bendRolledD20, clearTides, hasTidesReady} from "../classes/sorcerer/wild-magic/wild-magic-luck.mjs?mmm=c2c558221e75cd487e16";
+import {offerIndomitableDeathSave} from "../classes/fighter/indomitable.mjs?mmm=c2c558221e75cd487e16";
+import {stampSaveReactionRolls} from "../game-mechanics/save-reactions.mjs?mmm=c2c558221e75cd487e16";
 
 const moduleId = "motos-meticulous-machinations";
 const luckyId = "luckyOrigin";

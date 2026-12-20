@@ -1,0 +1,141 @@
+{
+  "_id": "5XH3Q8mf6xpiidkV",
+  "name": "Bear Witness",
+  "type": "feat",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-large-red.webp",
+  "folder": "ApocalypseSorcer",
+  "sort": 1000,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "bearWitness",
+        "rules": "modern",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "macros": {
+        "item": [
+          "bearWitness"
+        ],
+        "effect": [
+          "bearWitness"
+        ]
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Recite Scripture animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "scriptureCircle",
+          "label": "Golden circle key or path",
+          "type": "text",
+          "default": "jb2a.magic_signs.circle.02.evocation.loop.yellow",
+          "category": "animation"
+        },
+        {
+          "value": "scriptureRune",
+          "label": "Scripture rune key or path",
+          "type": "text",
+          "default": "jb2a.magic_signs.rune.necromancy.intro.red",
+          "category": "animation"
+        },
+        {
+          "value": "animationOpacity",
+          "label": "Animation opacity (%)",
+          "type": "number",
+          "default": 85,
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "scriptureCircle": "jb2a.magic_signs.circle.02.evocation.loop.yellow",
+        "scriptureRune": "jb2a.magic_signs.rune.necromancy.intro.red",
+        "animationOpacity": 85
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [
+    {
+      "_id": "5brPIhxKjNwKV7gR",
+      "name": "Bear Witness",
+      "img": "icons/magic/perception/eye-ringed-glow-angry-large-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "duration": {},
+      "flags": {
+        "dae": {
+          "showIcon": false,
+          "transfer": false
+        },
+        "motos-meticulous-machinations": {
+          "bearWitnessTemplate": true
+        }
+      },
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "force",
+          "priority": 20
+        },
+        {
+          "key": "system.traits.ci.value",
+          "mode": 2,
+          "value": "frightened",
+          "priority": 20
+        }
+      ],
+      "_key": "!items.effects!5XH3Q8mf6xpiidkV.5brPIhxKjNwKV7gR"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bear-witness",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 6,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "_key": "!items!5XH3Q8mf6xpiidkV"
+}

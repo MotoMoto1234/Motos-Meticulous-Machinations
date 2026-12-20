@@ -1,0 +1,99 @@
+{
+  "_id": "3fHY54JJqYUzIBvX",
+  "name": "Well Protected",
+  "type": "feat",
+  "img": "icons/skills/melee/shield-block-gray-yellow.webp",
+  "folder": "mmmDhampirTraits",
+  "sort": 3000,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "well-protected",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "motos-meticulous-machinations": {
+      "dhampirTrait": "dhampirWellProtected"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "dhampirWellProtected",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": false
+      }
+    },
+    "species": {
+      "fullRaceName": "Dhampir",
+      "baseRaceName": "Dhampir",
+      "groupName": "Dhampir",
+      "isLineage": false
+    }
+  },
+  "effects": [
+    {
+      "_id": "wqcAMoA3g7z8qFtm",
+      "name": "Well Protected",
+      "img": "icons/skills/melee/shield-block-gray-yellow.webp",
+      "type": "base",
+      "system": {},
+      "statuses": [],
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "origin": null,
+      "sort": 0,
+      "description": "",
+      "flags": {
+        "dae": {
+          "transfer": true,
+          "showIcon": false,
+          "stackable": "noneNameOnly"
+        }
+      },
+      "changes": [
+        {
+          "key": "system.attributes.ac.calc",
+          "mode": 0,
+          "value": "dhampirWellProtected",
+          "priority": 10
+        }
+      ],
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!3fHY54JJqYUzIBvX.wqcAMoA3g7z8qFtm"
+    }
+  ],
+  "_key": "!items!3fHY54JJqYUzIBvX"
+}

@@ -51,37 +51,37 @@
       "changes": [
         {
           "key": "flags.midi-qol.magicResistance.str",
-          "value": "(target?.items ?? items).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"str\")",
+          "value": "(target?.items ?? items ?? []).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"str\")",
           "mode": 0,
           "priority": 20
         },
         {
           "key": "flags.midi-qol.magicResistance.dex",
-          "value": "(target?.items ?? items).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"dex\")",
+          "value": "(target?.items ?? items ?? []).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"dex\")",
           "mode": 0,
           "priority": 20
         },
         {
           "key": "flags.midi-qol.magicResistance.con",
-          "value": "(target?.items ?? items).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"con\")",
+          "value": "(target?.items ?? items ?? []).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"con\")",
           "mode": 0,
           "priority": 20
         },
         {
           "key": "flags.midi-qol.magicResistance.int",
-          "value": "(target?.items ?? items).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"int\")",
+          "value": "(target?.items ?? items ?? []).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"int\")",
           "mode": 0,
           "priority": 20
         },
         {
           "key": "flags.midi-qol.magicResistance.wis",
-          "value": "(target?.items ?? items).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"wis\")",
+          "value": "(target?.items ?? items ?? []).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"wis\")",
           "mode": 0,
           "priority": 20
         },
         {
           "key": "flags.midi-qol.magicResistance.cha",
-          "value": "(target?.items ?? items).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"cha\")",
+          "value": "(target?.items ?? items ?? []).some(entry => entry.flags?.[\"chris-premades\"]?.info?.identifier === \"arisenMagicalFortification\" && entry.flags[\"chris-premades\"]?.config?.protectedAbility === \"cha\")",
           "mode": 0,
           "priority": 20
         }
@@ -103,7 +103,7 @@
     "chris-premades": {
       "info": {
         "identifier": "arisenMagicalFortification",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "modern",
         "hasAnimation": false
       },

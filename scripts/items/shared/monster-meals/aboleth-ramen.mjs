@@ -1,5 +1,5 @@
-import {data, mealValue} from "./recipes.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {data, mealValue} from "./recipes.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
 let adjustedUses = new WeakSet();
 

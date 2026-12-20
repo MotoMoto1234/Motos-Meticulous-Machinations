@@ -1,9 +1,9 @@
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {itemUse, roll, area, actionType, saveData, warn} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {damagePart} from "../../lib/utilities/damage.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {state, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {grantAction, grantedActivity, moduleId as mod} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
+import {itemUse, roll, area, actionType, saveData, warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {damagePart} from "../../lib/utilities/damage.mjs?mmm=c2c558221e75cd487e16";
+import {state, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
+import {grantAction, grantedActivity, moduleId as mod} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
 let determineAncestryId = "utilityPotioODBU";
 

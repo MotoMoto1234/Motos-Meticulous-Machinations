@@ -1,13 +1,13 @@
-import {dispelAmmunition} from "../uncommon/shared/dispelling-arrows.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {goadAmmunition} from "../uncommon/shared/goading-arrows.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {anchorAmmunition} from "../uncommon/arrow-of-anchoring.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {leechAmmunition} from "../uncommon/shared/dried-leech-arrows.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {treantAmmunition} from "../uncommon/treant-arrow.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {prismaticAmmunition} from "../uncommon/shared/prismatic-arrows.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {rustAmmunition} from "../uncommon/rust-arrow.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {voidAmmunition} from "../uncommon/shared/void-arrow.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {hasAttackDamagePart, confirmed} from "../../lib/utilities/damage.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {claim, state} from "../../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {dispelAmmunition} from "../uncommon/shared/dispelling-arrows.mjs?mmm=c2c558221e75cd487e16";
+import {goadAmmunition} from "../uncommon/shared/goading-arrows.mjs?mmm=c2c558221e75cd487e16";
+import {anchorAmmunition} from "../uncommon/arrow-of-anchoring.mjs?mmm=c2c558221e75cd487e16";
+import {leechAmmunition} from "../uncommon/shared/dried-leech-arrows.mjs?mmm=c2c558221e75cd487e16";
+import {treantAmmunition} from "../uncommon/treant-arrow.mjs?mmm=c2c558221e75cd487e16";
+import {prismaticAmmunition} from "../uncommon/shared/prismatic-arrows.mjs?mmm=c2c558221e75cd487e16";
+import {rustAmmunition} from "../uncommon/rust-arrow.mjs?mmm=c2c558221e75cd487e16";
+import {voidAmmunition} from "../uncommon/shared/void-arrow.mjs?mmm=c2c558221e75cd487e16";
+import {hasAttackDamagePart, confirmed} from "../../lib/utilities/damage.mjs?mmm=c2c558221e75cd487e16";
+import {claim, state} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
 
 let rules;
 let riders = new WeakMap();

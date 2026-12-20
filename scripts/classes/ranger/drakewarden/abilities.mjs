@@ -1,7 +1,7 @@
-import {itemBy, localToken, withLock} from "../../shared/permanent-companions.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {elements, flag, level, living, pair, choose, link, payment, spend, summon, refresh, mount, command} from "./drake-companion.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {findConfiguredSpell} from "../../../lib/utilities/compendium.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {itemBy, localToken, withLock} from "../../shared/permanent-companions.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {elements, flag, level, living, pair, choose, link, payment, spend, summon, refresh, mount, command} from "./drake-companion.mjs?mmm=c2c558221e75cd487e16";
+import {findConfiguredSpell} from "../../../lib/utilities/compendium.mjs?mmm=c2c558221e75cd487e16";
 
 async function breath(ranger, item, rangerToken) {
     let {drake} = await pair(ranger);

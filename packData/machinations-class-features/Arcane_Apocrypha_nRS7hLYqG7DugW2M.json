@@ -1,0 +1,156 @@
+{
+  "_id": "nRS7hLYqG7DugW2M",
+  "name": "Arcane Apocrypha",
+  "type": "feat",
+  "img": "icons/sundries/scrolls/scroll-writing-gold.webp",
+  "folder": "ApocalypseSorcer",
+  "sort": 2000,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "arcaneApocrypha",
+        "rules": "modern",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "macros": {
+        "rest": [
+          "arcaneApocrypha"
+        ]
+      },
+      "customConfig": [
+        {
+          "category": "mechanics",
+          "value": "promptAfterRest",
+          "label": "Offer scroll creation after a Long Rest",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "label": "Play scroll animations",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "inscriptionAnimation",
+          "label": "Inscription key or path",
+          "type": "text",
+          "default": "jb2a.magic_signs.circle.02.conjuration.intro.blue"
+        },
+        {
+          "category": "animation",
+          "value": "disintegrationAnimation",
+          "label": "Disintegration key or path",
+          "type": "text",
+          "default": "jb2a.particles.outward.purple.01.03"
+        },
+        {
+          "category": "animation",
+          "value": "animationOpacity",
+          "label": "Scroll animation opacity (%)",
+          "type": "number",
+          "default": 85
+        }
+      ],
+      "config": {
+        "promptAfterRest": true,
+        "playAnimation": true,
+        "inscriptionAnimation": "jb2a.magic_signs.circle.02.conjuration.intro.blue",
+        "disintegrationAnimation": "jb2a.particles.outward.purple.01.03",
+        "animationOpacity": 85
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [],
+  "system": {
+    "activities": {
+      "utilityCrSSclNe0": {
+        "_id": "utilityCrSSclNe0",
+        "name": "Create Spell Scroll",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": ""
+          },
+          "template": {}
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [],
+        "midiProperties": {
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "arcane-apocrypha",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 6,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "_key": "!items!nRS7hLYqG7DugW2M"
+}

@@ -1,5 +1,5 @@
-import {isHealingShot} from "../../items/uncommon/shared/healing-arrow.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerOptionalFilter} from "../../lib/utilities/optional-choices.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {isHealingShot} from "../../items/uncommon/shared/healing-arrow.mjs?mmm=c2c558221e75cd487e16";
+import {registerOptionalFilter} from "../../lib/utilities/optional-choices.mjs?mmm=c2c558221e75cd487e16";
 
 let prefix = "flags.midi-qol.optional.mmmTacticalMaster";
 let choice = "mmmTacticalMasterChoice";

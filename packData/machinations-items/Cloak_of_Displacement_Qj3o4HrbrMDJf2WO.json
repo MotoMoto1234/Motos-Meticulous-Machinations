@@ -1,0 +1,208 @@
+{
+  "name": "Cloak of Displacement",
+  "type": "equipment",
+  "effects": [
+    {
+      "img": "icons/equipment/back/cape-layered-violet-white-swirl.webp",
+      "changes": [
+        {
+          "key": "flags.motos-meticulous-machinations.displacement",
+          "mode": 5,
+          "value": "1",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.grants.disadvantage.attack.all",
+          "mode": 0,
+          "value": "CONFIG.MachinationsDisplacement.active(workflow)",
+          "priority": 20
+        }
+      ],
+      "duration": {},
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": false,
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "showIcon": false
+        },
+        "chris-premades": {
+          "rules": "modern",
+          "macros": {
+            "midi": {
+              "actor": [
+                "mmmRareCloakOfDisplacement"
+              ]
+            }
+          }
+        }
+      },
+      "name": "Displacement Illusion",
+      "statuses": [],
+      "_id": "5el2lHipVzj3rUVC",
+      "type": "base",
+      "system": {},
+      "description": "",
+      "origin": null,
+      "sort": 0,
+      "_key": "!items.effects!Qj3o4HrbrMDJf2WO.5el2lHipVzj3rUVC"
+    },
+    {
+      "origin": null,
+      "duration": {},
+      "disabled": false,
+      "name": "Displacement Disrupted",
+      "img": "icons/equipment/back/cape-layered-violet-white-swirl.webp",
+      "_id": "ldOYJlb9eTpZAfJj",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "flags.motos-meticulous-machinations.displacementLost",
+          "mode": 5,
+          "value": "1",
+          "priority": 20
+        }
+      ],
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "showIcon": true,
+          "specialDuration": [
+            "turnStart",
+            "combatEnd"
+          ]
+        }
+      },
+      "_key": "!items.effects!Qj3o4HrbrMDJf2WO.ldOYJlb9eTpZAfJj"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "cloak-of-displacement",
+    "source": {
+      "book": "DMG 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "required",
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "clothing",
+      "baseItem": ""
+    },
+    "crew": {
+      "value": []
+    },
+    "attuned": true,
+    "equipped": true,
+    "cover": null,
+    "hp": {
+      "value": null,
+      "max": null,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": "",
+      "units": "ft"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "cloakOfDisplacement",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "config": {
+        "playAnimation": true,
+        "playSound": false,
+        "displacementSound": "",
+        "displacementVolume": 80
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "CHRISPREMADES.Config.PlayAnimation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "playSound",
+          "label": "Play on the first NPC attack each turn",
+          "type": "checkbox",
+          "default": false,
+          "category": "sound"
+        },
+        {
+          "value": "displacementSound",
+          "label": "Displacement sound",
+          "type": "file",
+          "fileType": "audio",
+          "default": "",
+          "category": "sound"
+        },
+        {
+          "value": "displacementVolume",
+          "label": "Volume (%)",
+          "type": "number",
+          "default": 80,
+          "category": "sound"
+        }
+      ]
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "img": "icons/equipment/back/cape-layered-violet-white-swirl.webp",
+  "folder": "c030bc1936f2a23b",
+  "_id": "Qj3o4HrbrMDJf2WO",
+  "_key": "!items!Qj3o4HrbrMDJf2WO"
+}

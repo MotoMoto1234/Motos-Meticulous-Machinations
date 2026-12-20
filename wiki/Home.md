@@ -6,7 +6,7 @@
 
 **Using the Touch of Death Dark Gift?** Follow the [Touched by Vecna upgrade steps](Getting-Started.md#touched-by-vecna) to keep receiving Medkit updates.
 
-**Updating MMM?** Read the [1.0.3 release notes](../RELEASE_NOTES.md) and follow the upgrade steps for [1.0.2](Getting-Started.md#upgrade-from-102), [1.0.1](Getting-Started.md#upgrade-from-101), [1.0.0](Getting-Started.md#upgrade-from-100) or [a playtest build](Getting-Started.md#upgrade-from-a-playtest-build).
+**Updating MMM?** Read the [1.0.4 release notes](../RELEASE_NOTES.md) and follow the upgrade steps for [1.0.3](Getting-Started.md#upgrade-from-103), [1.0.2](Getting-Started.md#upgrade-from-102), [1.0.1](Getting-Started.md#upgrade-from-101), [1.0.0](Getting-Started.md#upgrade-from-100) or [a playtest build](Getting-Started.md#upgrade-from-a-playtest-build).
 
 ## Before the first session
 

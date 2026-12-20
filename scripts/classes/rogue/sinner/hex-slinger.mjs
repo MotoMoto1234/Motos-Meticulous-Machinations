@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerMedkitRule} from "../../../lib/utilities/medkit.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerRequest, requestUser} from "../../../lib/utilities/user-requests.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {ownsActor} from "../../../lib/utilities/spend-permissions.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {ask, buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {registerMedkitRule} from "../../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
+import {registerRequest, requestUser} from "../../../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
+import {ownsActor} from "../../../lib/utilities/spend-permissions.mjs?mmm=c2c558221e75cd487e16";
+import {ask, buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
 
 let cpr = "chris-premades";
 let rolls = new WeakMap();

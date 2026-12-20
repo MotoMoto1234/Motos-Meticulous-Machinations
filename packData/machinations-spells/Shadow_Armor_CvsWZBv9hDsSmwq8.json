@@ -1,0 +1,348 @@
+{
+  "type": "spell",
+  "system": {
+    "activities": {
+      "utilityShadoArmo": {
+        "type": "utility",
+        "_id": "utilityShadoArmo",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "HzGvlpSi6RORmxUj",
+            "level": {
+              "min": null,
+              "max": null
+            }
+          },
+          {
+            "_id": "TQ1OQS97ROnBbjJn",
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "reaction === \"preAttack\"",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "shadow-armor",
+    "source": {
+      "rules": "2014",
+      "revision": 1
+    },
+    "activation": {
+      "type": "reaction",
+      "value": 1,
+      "condition": "When an attack targets you, before the attack roll"
+    },
+    "duration": {
+      "value": "",
+      "units": "inst"
+    },
+    "level": 1,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "somatic"
+    ],
+    "range": {
+      "units": "self"
+    },
+    "school": "abj",
+    "target": {
+      "affects": {
+        "count": "",
+        "type": "self",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "prepared": 0
+  },
+  "effects": [
+    {
+      "img": "icons/magic/defensive/shield-barrier-glowing-triangle-magenta.webp",
+      "name": "Shadow Armor: Attack Disadvantage",
+      "statuses": [],
+      "changes": [
+        {
+          "key": "flags.midi-qol.grants.disadvantage.attack.all",
+          "value": "1",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "duration": {
+        "seconds": 1,
+        "startTime": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null,
+        "combat": null
+      },
+      "tint": "#ffffff",
+      "transfer": false,
+      "disabled": false,
+      "flags": {
+        "dae": {
+          "showIcon": null,
+          "transfer": false,
+          "stackable": "noneNameOnly",
+          "specialDuration": [
+            "isAttacked",
+            "combatEnd"
+          ]
+        },
+        "midi-qol": {
+          "forceCEOff": true
+        },
+        "core": {}
+      },
+      "description": "",
+      "_id": "HzGvlpSi6RORmxUj",
+      "type": "base",
+      "system": {},
+      "origin": null,
+      "sort": 0,
+      "_key": "!items.effects!CvsWZBv9hDsSmwq8.HzGvlpSi6RORmxUj"
+    },
+    {
+      "img": "icons/magic/defensive/shield-barrier-glowing-triangle-magenta.webp",
+      "name": "Shadow Armor: Radiant Resistance",
+      "statuses": [],
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "radiant",
+          "priority": 20
+        }
+      ],
+      "duration": {
+        "seconds": 6,
+        "startTime": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null,
+        "combat": null
+      },
+      "tint": "#ffffff",
+      "transfer": false,
+      "disabled": false,
+      "flags": {
+        "dae": {
+          "showIcon": null,
+          "transfer": false,
+          "stackable": "noneNameOnly",
+          "specialDuration": [
+            "turnStart",
+            "combatEnd"
+          ]
+        },
+        "midi-qol": {
+          "forceCEOff": true
+        },
+        "core": {}
+      },
+      "description": "",
+      "_id": "TQ1OQS97ROnBbjJn",
+      "type": "base",
+      "system": {},
+      "origin": null,
+      "sort": 0,
+      "_key": "!items.effects!CvsWZBv9hDsSmwq8.TQ1OQS97ROnBbjJn"
+    }
+  ],
+  "name": "Shadow Armor",
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "forceCEOff": true
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "shadowArmor",
+        "version": "1.1",
+        "rules": "legacy",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmShadowArmor"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play shadows around the caster",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "animation",
+          "label": "Shadow animation key, path or URL",
+          "type": "text",
+          "default": "jb2a.smoke.puff.centered.dark_black",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "animation": "jb2a.smoke.puff.centered.dark_black"
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "img": "icons/magic/defensive/shield-barrier-glowing-triangle-magenta.webp",
+  "folder": "66d212b9e6a813e2",
+  "_id": "CvsWZBv9hDsSmwq8",
+  "_key": "!items!CvsWZBv9hDsSmwq8"
+}

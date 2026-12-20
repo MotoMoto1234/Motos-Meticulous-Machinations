@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {animationSource, audioSource} from "../lib/utilities/local-media.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {animationSource, audioSource} from "../lib/utilities/local-media.mjs?mmm=c2c558221e75cd487e16";
 
 let played = new WeakSet();
 

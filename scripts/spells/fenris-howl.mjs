@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {feetLabel, rangeInFeet, sceneFeet} from "../lib/utilities/distance.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {animationSource} from "../lib/utilities/local-media.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {ask} from "../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {canSeePoint} from "../lib/utilities/token.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {feetLabel, rangeInFeet, sceneFeet} from "../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
+import {animationSource} from "../lib/utilities/local-media.mjs?mmm=c2c558221e75cd487e16";
+import {ask} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
+import {canSeePoint} from "../lib/utilities/token.mjs?mmm=c2c558221e75cd487e16";
 
 let moduleId = "motos-meticulous-machinations";
 let title = "Fenris's Howl";

@@ -1,0 +1,321 @@
+{
+  "_id": "J7RCXbM66n3SZrCf",
+  "name": "Spell Resistant",
+  "img": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
+  "type": "feat",
+  "folder": "59077598723f1e06",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "spellResistant",
+        "rules": "modern",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "category": "mechanics",
+          "value": "resistance",
+          "label": "Magical Resilience",
+          "type": "select",
+          "default": "choose",
+          "options": [
+            {
+              "value": "choose",
+              "label": "Choose when gained"
+            },
+            {
+              "value": "necrotic",
+              "label": "Necrotic"
+            },
+            {
+              "value": "psychic",
+              "label": "Psychic"
+            },
+            {
+              "value": "radiant",
+              "label": "Radiant"
+            },
+            {
+              "value": "thunder",
+              "label": "Thunder"
+            }
+          ]
+        },
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "label": "Play protective ward",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "ward",
+          "label": "Ward key or path",
+          "type": "text",
+          "default": "jb2a.shield.02.complete.01.white"
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "label": "Ward opacity (%)",
+          "type": "number",
+          "default": 85
+        },
+        {
+          "category": "sound",
+          "value": "sound",
+          "label": "Ward sound path",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "category": "sound",
+          "value": "volume",
+          "label": "Sound volume (%)",
+          "type": "number",
+          "default": 40
+        }
+      ],
+      "config": {
+        "resistance": "choose",
+        "playAnimation": true,
+        "ward": "jb2a.shield.02.complete.01.white",
+        "opacity": 85,
+        "sound": "",
+        "volume": 40
+      }
+    },
+    "motos-meticulous-machinations": {
+      "spellResistant": true
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [
+    {
+      "_id": "sUHY2kQLv97IYSFZ",
+      "name": "Magical Resilience: Necrotic",
+      "img": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "necrotic",
+          "priority": 20
+        }
+      ],
+      "type": "base",
+      "transfer": true,
+      "disabled": true,
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "resilience": "necrotic"
+        }
+      },
+      "_key": "!items.effects!J7RCXbM66n3SZrCf.sUHY2kQLv97IYSFZ"
+    },
+    {
+      "_id": "1BsD3E6iN9dL8O5x",
+      "name": "Magical Resilience: Psychic",
+      "img": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "psychic",
+          "priority": 20
+        }
+      ],
+      "type": "base",
+      "transfer": true,
+      "disabled": true,
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "resilience": "psychic"
+        }
+      },
+      "_key": "!items.effects!J7RCXbM66n3SZrCf.1BsD3E6iN9dL8O5x"
+    },
+    {
+      "_id": "SEZLSXP2jcOU6Puq",
+      "name": "Magical Resilience: Radiant",
+      "img": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "radiant",
+          "priority": 20
+        }
+      ],
+      "type": "base",
+      "transfer": true,
+      "disabled": true,
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "resilience": "radiant"
+        }
+      },
+      "_key": "!items.effects!J7RCXbM66n3SZrCf.SEZLSXP2jcOU6Puq"
+    },
+    {
+      "_id": "EKksZVLgHcy0ixD5",
+      "name": "Magical Resilience: Thunder",
+      "img": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "thunder",
+          "priority": 20
+        }
+      ],
+      "type": "base",
+      "transfer": true,
+      "disabled": true,
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "motos-meticulous-machinations": {
+          "resilience": "thunder"
+        }
+      },
+      "_key": "!items.effects!J7RCXbM66n3SZrCf.EKksZVLgHcy0ixD5"
+    }
+  ],
+  "system": {
+    "activities": {
+      "utilitySpeRefeat": {
+        "_id": "utilitySpeRefeat",
+        "type": "utility",
+        "name": "Magic Resistant",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "condition": "When you would fail a save against a spell or magical effect",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          },
+          "template": {}
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "roll": {
+          "formula": "1d6",
+          "name": "Save Bonus",
+          "prompt": false,
+          "visible": true
+        },
+        "midiProperties": {
+          "otherActivityCompatible": false,
+          "confirmTargets": "never"
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "@prof",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [
+      {
+        "_id": "16kImr5ZADsZ14aE",
+        "type": "AbilityScoreImprovement",
+        "configuration": {
+          "cap": 1,
+          "fixed": {},
+          "locked": [
+            "str",
+            "int",
+            "wis",
+            "cha"
+          ],
+          "max": 20,
+          "points": 1,
+          "recommendation": null
+        },
+        "level": 0,
+        "hint": "Increase your Dexterity or Constitution score by 1, to a maximum of 20.",
+        "value": {
+          "type": "asi"
+        }
+      }
+    ],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "spell-resistant",
+    "source": {
+      "rules": "2024",
+      "revision": 1,
+      "page": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 4,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    }
+  },
+  "_key": "!items!J7RCXbM66n3SZrCf"
+}

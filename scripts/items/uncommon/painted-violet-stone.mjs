@@ -1,5 +1,5 @@
-import {stoneActivities} from "../shared/painted-stones.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {stoneActivities} from "../shared/painted-stones.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
 function willingTarget(workflow) {
     let target = workflow.targets.size === 1 && workflow.targets.first()?.actor;

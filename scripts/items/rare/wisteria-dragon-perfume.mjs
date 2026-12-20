@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {placeThrownArea, resolveExposure} from "../shared/thrown-area.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {placeThrownArea, resolveExposure} from "../shared/thrown-area.mjs?mmm=c2c558221e75cd487e16";
 
 registerItemMacros({identifier: "mmmRareWisteriaPerfume", name: "Wisteria Dragon Perfume",
     midi: {item: [{pass: "rollFinished", priority: 50, macro: ({workflow}) => placeThrownArea(workflow, "mmmWisteriaRegion")}]}

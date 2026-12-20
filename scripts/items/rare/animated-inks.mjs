@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {prepareTattoo} from "../uncommon/animated-inks.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {prepareTattoo} from "../uncommon/animated-inks.mjs?mmm=c2c558221e75cd487e16";
 
 registerItemMacros({
     identifier: "mmmRareAnimatedInks",

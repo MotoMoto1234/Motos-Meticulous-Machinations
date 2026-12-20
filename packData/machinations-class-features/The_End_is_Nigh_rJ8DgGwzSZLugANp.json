@@ -1,0 +1,388 @@
+{
+  "_id": "rJ8DgGwzSZLugANp",
+  "name": "The End is Nigh",
+  "type": "feat",
+  "img": "icons/magic/death/skull-trio-badge-purple.webp",
+  "folder": "ApocalypseSorcer",
+  "sort": 4000,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "theEndIsNigh",
+        "rules": "modern",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "theEndIsNigh"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "label": "Play The End is Nigh animations",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "circle",
+          "label": "Ritual circle key or path",
+          "type": "text",
+          "default": "jb2a.magic_signs.circle.02.conjuration.loop.red"
+        },
+        {
+          "category": "animation",
+          "value": "crimson",
+          "label": "Crimson wave key or path",
+          "type": "text",
+          "default": "jb2a.impact.ground_crack.02.dark_red"
+        },
+        {
+          "category": "animation",
+          "value": "violet",
+          "label": "Violet wave key or path",
+          "type": "text",
+          "default": "jb2a.template_circle.vortex.intro.purple"
+        },
+        {
+          "category": "animation",
+          "value": "psychic",
+          "label": "Psychic impact key or path",
+          "type": "text",
+          "default": "jb2a.impact.009.purple"
+        },
+        {
+          "category": "animation",
+          "value": "force",
+          "label": "Force impact key or path",
+          "type": "text",
+          "default": "jb2a.impact.003.dark_red"
+        },
+        {
+          "category": "animation",
+          "value": "doom",
+          "label": "Zero HP key or path",
+          "type": "text",
+          "default": "jb2a.toll_the_dead.red.skull_smoke"
+        },
+        {
+          "category": "animation",
+          "value": "animationOpacity",
+          "label": "Animation opacity (%)",
+          "type": "number",
+          "default": 85
+        },
+        {
+          "category": "sound",
+          "value": "sound",
+          "label": "Doom sound path",
+          "type": "text",
+          "default": "sounds/drums.wav"
+        },
+        {
+          "category": "sound",
+          "value": "volume",
+          "label": "Sound volume (%)",
+          "type": "number",
+          "default": 45
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "circle": "jb2a.magic_signs.circle.02.conjuration.loop.red",
+        "crimson": "jb2a.impact.ground_crack.02.dark_red",
+        "violet": "jb2a.template_circle.vortex.intro.purple",
+        "psychic": "jb2a.impact.009.purple",
+        "force": "jb2a.impact.003.dark_red",
+        "doom": "jb2a.toll_the_dead.red.skull_smoke",
+        "animationOpacity": 85,
+        "sound": "sounds/drums.wav",
+        "volume": 45
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [
+    {
+      "_id": "FrightNigh2024AE",
+      "name": "The End is Nigh — Frightened",
+      "type": "base",
+      "img": "icons/magic/control/fear-fright-shadow-monster-purple.webp",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [
+        "frightened"
+      ],
+      "duration": {
+        "seconds": 60
+      },
+      "flags": {
+        "dae": {
+          "transfer": false,
+          "stackable": "none"
+        }
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.ActivityOverTime",
+          "mode": 0,
+          "priority": 20,
+          "value": "the-end-is-nigh-repeat"
+        }
+      ],
+      "_key": "!items.effects!rJ8DgGwzSZLugANp.FrightNigh2024AE"
+    }
+  ],
+  "system": {
+    "activities": {
+      "saveTheEnINclNe0": {
+        "_id": "saveTheEnINclNe0",
+        "type": "save",
+        "name": "The End is Nigh",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "Magic",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "value": "30",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creature",
+            "choice": true,
+            "count": ""
+          },
+          "template": {}
+        },
+        "damage": {
+          "onSave": "half",
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "number": 6,
+              "denomination": 6,
+              "types": [
+                "psychic"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": 1
+              }
+            },
+            {
+              "number": 6,
+              "denomination": 6,
+              "types": [
+                "force"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": 1
+              }
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "effects": [
+          {
+            "_id": "FrightNigh2024AE",
+            "onSave": false,
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
+        "effectConditionText": "target.failedSave && !target.system.traits.ci.value.has(\"frightened\")",
+        "midiProperties": {
+          "otherActivityCompatible": false,
+          "confirmTargets": "never",
+          "magicEffect": true
+        },
+        "otherActivityId": "none"
+      },
+      "NighRepeatSave24": {
+        "_id": "NighRepeatSave24",
+        "type": "save",
+        "name": "End Frightened",
+        "sort": 1000,
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "template": {}
+        },
+        "range": {
+          "override": true,
+          "units": "spec"
+        },
+        "duration": {
+          "override": true,
+          "units": "inst"
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "effects": [],
+        "otherActivityId": "none",
+        "midiProperties": {
+          "otherActivityCompatible": false,
+          "confirmTargets": "never",
+          "magicEffect": true,
+          "automationOnly": true,
+          "identifier": "the-end-is-nigh-repeat"
+        },
+        "isOverTimeFlag": true,
+        "overTimeProperties": {
+          "turnChoice": "end",
+          "rollAs": "source",
+          "saveRemoves": true
+        }
+      },
+      "RestoreNighUse24": {
+        "_id": "RestoreNighUse24",
+        "name": "Restore The End is Nigh",
+        "type": "utility",
+        "sort": 2000,
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": ""
+          },
+          "template": {}
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [],
+        "midiProperties": {
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "the-end-is-nigh",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 18,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "_key": "!items!rJ8DgGwzSZLugANp"
+}

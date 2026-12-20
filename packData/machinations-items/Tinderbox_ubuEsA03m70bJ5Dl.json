@@ -1,0 +1,229 @@
+{
+  "_id": "ubuEsA03m70bJ5Dl",
+  "name": "Tinderbox",
+  "type": "equipment",
+  "img": "icons/containers/boxes/crate-worn-brown.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "utilityTinderbox": {
+        "_id": "utilityTinderbox",
+        "name": "Kindle Exposed Fuel",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {}
+      },
+      "mmmtindefire0000": {
+        "_id": "mmmtindefire0000",
+        "name": "Build a Fire",
+        "type": "utility",
+        "activation": {
+          "type": "minute",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {}
+      },
+      "mmmtindedouse000": {
+        "_id": "mmmtindedouse000",
+        "name": "Extinguish",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {}
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "tinderbox",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": "",
+      "name": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 1,
+      "units": "lb"
+    },
+    "price": {
+      "value": 5,
+      "denomination": "sp"
+    },
+    "rarity": "",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "tinderbox",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "tinderbox"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "kindle": "utilityTinderbox",
+        "fire": "mmmtindefire0000",
+        "douse": "mmmtindedouse000"
+      },
+      "config": {
+        "playAnimation": true,
+        "gearFile": "icons/svg/fire.svg",
+        "gearOpacity": 85
+      }
+    },
+    "motos-meticulous-machinations": {
+      "gear": "tinderbox"
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "_key": "!items!ubuEsA03m70bJ5Dl"
+}

@@ -1,8 +1,8 @@
-import {maximizesHitDice, remove, update} from "../../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {animationSource} from "../../lib/utilities/local-media.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {prepareIntake, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {maximizesHitDice, remove, update} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
+import {animationSource} from "../../lib/utilities/local-media.mjs?mmm=c2c558221e75cd487e16";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
+import {prepareIntake, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
 async function prepare(context) {
     if (await prepareIntake(context)) return true;

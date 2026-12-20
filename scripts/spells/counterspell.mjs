@@ -1,7 +1,7 @@
-import {withinFeet} from "../lib/utilities/distance.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {callCounterspell, castingCosts, isCounterspell, refundWorkflowSlots} from "./counterspell-casting.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {freeSetting, managed, moduleId} from "./counterspell-data.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {withinFeet} from "../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
+import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
+import {callCounterspell, castingCosts, isCounterspell, refundWorkflowSlots} from "./counterspell-casting.mjs?mmm=c2c558221e75cd487e16";
+import {freeSetting, managed, moduleId} from "./counterspell-data.mjs?mmm=c2c558221e75cd487e16";
 
 let pending = new WeakMap();
 let stopped = new WeakSet();
@@ -229,7 +229,7 @@ Hooks.once("ready", () => {
         libWrapper.register(moduleId, "MidiQOL.activityTypes.attack.documentClass.prototype." + method,
             function (wrapped, config, ...args) {
                 let workflow = config?.workflow;
-                if (pending.has(workflow) || stopped.has(workflow)) return Promise.resolve([]);
+                if (pending.has(workflow) || stopped.has(workflow) || workflow?.workflowOptions?.mmmReflectPending) return Promise.resolve([]);
                 return wrapped(config, ...args);
             }, "MIXED");
     }

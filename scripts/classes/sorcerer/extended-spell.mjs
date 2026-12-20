@@ -1,7 +1,7 @@
-import {pointsLine} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {configureCasting, registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {extendMatchingEffect} from "./metamagic-cast-card.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {addMetamagicCost, canChooseMetamagic, refundRejectedCast, reservedDistantPoint} from "./metamagic-options.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {pointsLine} from "./metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
+import {configureCasting, prepaid, registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=c2c558221e75cd487e16";
+import {extendMatchingEffect} from "./metamagic-cast-card.mjs?mmm=c2c558221e75cd487e16";
+import {addMetamagicCost, canChooseMetamagic, refundRejectedCast, reservedDistantPoint} from "./metamagic-options.mjs?mmm=c2c558221e75cd487e16";
 
 let moduleId = "motos-meticulous-machinations";
 let pending = new WeakMap();
@@ -10,6 +10,7 @@ let costs = new WeakMap();
 let concentrations = new WeakSet();
 
 function pointPool(feature, workflow) {
+    if (prepaid(feature)) return feature;
     let target = feature?.system.activities.get("utilityMeESclass")?.consumption.targets[0];
     if (target?.type !== "itemUses") return;
     let pool = feature.actor?.items.get(target.target);
@@ -29,7 +30,7 @@ function prepare({activity, config, trigger: {entity: feature}}) {
     if (selected(w, "Extended") !== false) pending.set(w, feature);
 }
 
-function durationPlan(activity) {
+export function durationPlan(activity) {
     let {value, units, concentration} = activity.duration;
     let scale = CONFIG.DND5E.timeUnits[units]?.conversion * 60;
     let original = Number(value) * scale;
@@ -67,7 +68,7 @@ async function commit(activity, config, message, consume, plan, feature) {
         ui.notifications.warn("Extended Spell is no longer available. Cast again to choose your duration.");
         return false;
     }
-    costs.set(config, pool);
+    if (!prepaid(pool)) costs.set(config, pool);
     try {
         let previous = message.data?.flags?.dnd5e?.use?.consumed;
         let result = await consume(config, message);

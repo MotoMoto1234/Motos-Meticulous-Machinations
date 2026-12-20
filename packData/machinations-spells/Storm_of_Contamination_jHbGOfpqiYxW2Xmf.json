@@ -1,0 +1,332 @@
+{
+  "_id": "jHbGOfpqiYxW2Xmf",
+  "type": "spell",
+  "name": "Storm of Contamination",
+  "img": "icons/magic/lightning/bolts-forked-large-teal-purple.webp",
+  "folder": "d92a41be7a8895bb",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "saveStorOfContII": {
+        "type": "save",
+        "_id": "saveStorOfContII",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "damage": {
+          "parts": [
+            {
+              "number": 10,
+              "denomination": 12,
+              "bonus": "",
+              "types": [
+                "lightning"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ],
+          "onSave": "half",
+          "critical": {
+            "allow": false
+          }
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "formula": "",
+            "calculation": "spellcasting"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "ignoreFullCover": true,
+          "removeChatButtons": "default",
+          "magicEffect": true,
+          "magicDamage": true,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "friendlySave": "default",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "storm-of-contamination",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": "inst"
+    },
+    "level": 6,
+    "materials": {
+      "value": "a delerium fragment worth 100 gp, which the spell consumes",
+      "consumed": true,
+      "cost": 100,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "range": {
+      "value": "150",
+      "units": "ft"
+    },
+    "school": "evo",
+    "target": {
+      "affects": {
+        "count": "6",
+        "type": "creatureOrObject",
+        "choice": true,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "prepared": 0
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "stormOfContamination",
+        "rules": "modern",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmStormOfContamination"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "label": "Play Storm of Contamination effects",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "label": "Lightning and pulse opacity (%)",
+          "type": "number",
+          "default": 90
+        },
+        {
+          "category": "sound",
+          "value": "volume",
+          "label": "Volume (%)",
+          "type": "number",
+          "default": 40
+        },
+        {
+          "category": "sound",
+          "value": "primarySound",
+          "label": "Primary sound path or URL",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "category": "sound",
+          "value": "branchSound",
+          "label": "Branch sound path or URL",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "category": "sound",
+          "value": "pulseSound",
+          "label": "Pulse sound path or URL",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "primaryFile",
+          "label": "Primary key, path or URL",
+          "type": "text",
+          "default": "jb2a.chain_lightning.primary.blue"
+        },
+        {
+          "category": "animation",
+          "value": "branchFile",
+          "label": "Branch key, path or URL",
+          "type": "text",
+          "default": "jb2a.chain_lightning.secondary.blue"
+        },
+        {
+          "category": "animation",
+          "value": "pulseFile",
+          "label": "Pulse key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact.009.purple"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "opacity": 90,
+        "volume": 40,
+        "primarySound": "",
+        "branchSound": "",
+        "pulseSound": "",
+        "primaryFile": "jb2a.chain_lightning.primary.blue",
+        "branchFile": "jb2a.chain_lightning.secondary.blue",
+        "pulseFile": "jb2a.impact.009.purple"
+      }
+    },
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "forceCEOff": true
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [],
+  "_key": "!items!jHbGOfpqiYxW2Xmf"
+}

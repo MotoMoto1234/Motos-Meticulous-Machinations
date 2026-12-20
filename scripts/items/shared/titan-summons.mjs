@@ -1,4 +1,4 @@
-import {identifier, moduleId} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {identifier, moduleId} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
 
 export function checkSummonPermission({workflow}) {
     if (workflow.activity.type === "summon" && !workflow.activity.canSummon) {

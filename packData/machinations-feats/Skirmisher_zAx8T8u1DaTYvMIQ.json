@@ -1,0 +1,299 @@
+{
+  "_id": "zAx8T8u1DaTYvMIQ",
+  "name": "Skirmisher",
+  "type": "feat",
+  "img": "icons/weapons/fist/claw-hooked-grey.webp",
+  "folder": "59077598723f1e06",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "damageStAnFafNe0": {
+        "name": "Strike and Fade",
+        "type": "damage",
+        "_id": "damageStAnFafNe0",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "value": "5",
+          "units": "ft",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "prompt": false,
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "override": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "bludgeoning",
+                "piercing",
+                "slashing"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "@prof"
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": true,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "skirmisher",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "feat",
+      "subtype": "fightingStyle"
+    }
+  },
+  "flags": {
+    "motos-meticulous-machinations": {
+      "skirmisher": true
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "skirmisher",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "config": {
+        "automatic": false
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "skirmisher"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "strikeAndFade": "damageStAnFafNe0"
+      },
+      "hiddenActivities": [
+        "strikeAndFade"
+      ]
+    },
+    "dae": {
+      "alwaysActive": false,
+      "activeEquipped": false
+    },
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "forceCEOff": true
+    }
+  },
+  "effects": [
+    {
+      "name": "Skirmisher",
+      "statuses": [],
+      "changes": [
+        {
+          "key": "system.attributes.movement.walk",
+          "value": "dae.eval(attributes.movement.units === \"m\" ? 3 : 10)",
+          "mode": 2,
+          "priority": 9
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSkirmisher.damage.all",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsSkirmisher.choose",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSkirmisher.activation",
+          "mode": 5,
+          "value": "CONFIG.MachinationsSkirmisher?.eligible(workflow, options.damageRolls) ?? false",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSkirmisher.count",
+          "mode": 5,
+          "value": "every",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmSkirmisher.label",
+          "mode": 5,
+          "value": "Skirmisher · Strike and Fade",
+          "priority": 20
+        }
+      ],
+      "duration": {},
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": false,
+      "flags": {
+        "dae": {
+          "showIcon": false,
+          "transfer": true,
+          "stackable": "noneNameOnly"
+        },
+        "ddbimporter": {
+          "disabled": false,
+          "passive": true,
+          "itemId": 2331863,
+          "itemEntityTypeId": 1088085227
+        },
+        "midi-qol": {
+          "forceCEOff": true
+        },
+        "core": {}
+      },
+      "description": "",
+      "img": "icons/weapons/fist/claw-hooked-grey.webp",
+      "_id": "WCqNAWupzVmCjJeD",
+      "type": "base",
+      "system": {},
+      "origin": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!zAx8T8u1DaTYvMIQ.WCqNAWupzVmCjJeD"
+    }
+  ],
+  "_key": "!items!zAx8T8u1DaTYvMIQ"
+}

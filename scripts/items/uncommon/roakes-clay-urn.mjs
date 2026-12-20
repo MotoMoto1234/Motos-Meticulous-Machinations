@@ -1,10 +1,10 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {buttons} from "../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {moduleId} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {warn} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {distanceInFeet} from "../../lib/utilities/token.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {currentClientId, registerRequest, requestUser} from "../../lib/utilities/user-requests.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
+import {buttons} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {distanceInFeet} from "../../lib/utilities/token.mjs?mmm=c2c558221e75cd487e16";
+import {currentClientId, registerRequest, requestUser} from "../../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
 
 let present = "saveRoakClayUrnI";
 let breakSeal = "1429cbd4d6c84ceb";

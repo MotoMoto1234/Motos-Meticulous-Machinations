@@ -1,0 +1,408 @@
+{
+  "_id": "Kk4ltkKgxgDBhAvn",
+  "type": "equipment",
+  "name": "Blue Dragon Mask",
+  "img": "icons/equipment/head/mask-carved-bird-grey-pink.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "blueDragonSight1": {
+        "_id": "blueDragonSight1",
+        "name": "Dragon Sight",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": ""
+          },
+          "template": {},
+          "prompt": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "lr",
+              "type": "recoverAll"
+            }
+          ]
+        }
+      },
+      "utilityBluDraMas": {
+        "_id": "utilityBluDraMas",
+        "name": "Legendary Resistance (Manual)",
+        "type": "utility",
+        "sort": 1000,
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": ""
+          },
+          "template": {},
+          "prompt": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "blueBreathReview": {
+        "_id": "blueBreathReview",
+        "name": "Review Breath Weapons",
+        "type": "utility",
+        "sort": 2000,
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": ""
+          },
+          "template": {},
+          "prompt": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "blueBreathRoll01": {
+        "_id": "blueBreathRoll01",
+        "name": "Dragon Breath Recharge",
+        "type": "utility",
+        "sort": 3000,
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": ""
+          },
+          "template": {},
+          "prompt": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "blue-dragon-mask",
+    "source": {
+      "rules": "2014",
+      "revision": 1,
+      "page": ""
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "attunement": "required",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "blueDragonMask",
+        "rules": "legacy",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "mmmBlueDragonMask"
+          ],
+          "item": [
+            "mmmBlueDragonMask"
+          ]
+        },
+        "check": [
+          "mmmBlueDragonMask"
+        ],
+        "skill": [
+          "mmmBlueDragonMask"
+        ],
+        "toolCheck": [
+          "mmmBlueDragonMask"
+        ]
+      },
+      "customConfig": [
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "type": "checkbox",
+          "label": "Play mask effects",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "type": "number",
+          "label": "Animation opacity (%)",
+          "default": 85
+        },
+        {
+          "category": "sound",
+          "value": "volume",
+          "type": "number",
+          "label": "Sound volume (%)",
+          "default": 40
+        },
+        {
+          "category": "animation",
+          "value": "absorption",
+          "type": "text",
+          "label": "Damage Absorption key or path",
+          "default": "jb2a.impact.004.blue"
+        },
+        {
+          "category": "sound",
+          "value": "absorptionSound",
+          "type": "text",
+          "label": "Damage Absorption sound path",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "sight",
+          "type": "text",
+          "label": "Dragon Sight key or path",
+          "default": "jb2a.magic_signs.rune.02.complete.06.blue"
+        },
+        {
+          "category": "sound",
+          "value": "sightSound",
+          "type": "text",
+          "label": "Dragon Sight sound path",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "legendary",
+          "type": "text",
+          "label": "Legendary Resistance key or path",
+          "default": "jb2a.shield.01.outro_explode.blue"
+        },
+        {
+          "category": "sound",
+          "value": "legendarySound",
+          "type": "text",
+          "label": "Legendary Resistance sound path",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "shock",
+          "type": "text",
+          "label": "Lingering Shock key or path",
+          "default": "jb2a.chain_lightning.primary.blue"
+        },
+        {
+          "category": "sound",
+          "value": "shockSound",
+          "type": "text",
+          "label": "Lingering Shock sound path",
+          "default": ""
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "opacity": 85,
+        "volume": 40,
+        "absorption": "jb2a.impact.004.blue",
+        "absorptionSound": "",
+        "sight": "jb2a.magic_signs.rune.02.complete.06.blue",
+        "sightSound": "",
+        "legendary": "jb2a.shield.01.outro_explode.blue",
+        "legendarySound": "",
+        "shock": "jb2a.chain_lightning.primary.blue",
+        "shockSound": ""
+      }
+    },
+    "motos-meticulous-machinations": {
+      "blueDragonMask": true
+    },
+    "dae": {
+      "alwaysActive": false,
+      "activeEquipped": true
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [
+    {
+      "_id": "p2r0uqEy9WwZ9Xjd",
+      "name": "Blue Dragon Mask",
+      "type": "base",
+      "img": "icons/equipment/head/mask-carved-bird-grey-pink.webp",
+      "disabled": false,
+      "transfer": true,
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "statuses": [],
+      "duration": {},
+      "changes": [
+        {
+          "key": "system.traits.languages.value",
+          "value": "draconic",
+          "mode": 2,
+          "priority": 20
+        },
+        {
+          "key": "ATL.sight.range",
+          "value": "60",
+          "mode": 2,
+          "priority": 60
+        },
+        {
+          "key": "ATL.sight.visionMode",
+          "value": "darkvision",
+          "mode": 5,
+          "priority": 6
+        },
+        {
+          "key": "system.attributes.ac.value",
+          "value": "0",
+          "mode": 0,
+          "priority": 9999
+        }
+      ],
+      "_key": "!items.effects!Kk4ltkKgxgDBhAvn.p2r0uqEy9WwZ9Xjd"
+    }
+  ],
+  "_key": "!items!Kk4ltkKgxgDBhAvn"
+}

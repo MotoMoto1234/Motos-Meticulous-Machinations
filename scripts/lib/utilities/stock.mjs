@@ -1,8 +1,8 @@
-import {roll} from "./activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {state, update} from "./effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerMedkitFamily, keepMedkitFlags} from "./medkit.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {chat, owned, warn} from "./activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {moduleId as mod} from "./item.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {roll} from "./activity.mjs?mmm=c2c558221e75cd487e16";
+import {state, update} from "./effect.mjs?mmm=c2c558221e75cd487e16";
+import {registerMedkitFamily, keepMedkitFlags} from "./medkit.mjs?mmm=c2c558221e75cd487e16";
+import {chat, owned, warn} from "./activity.mjs?mmm=c2c558221e75cd487e16";
+import {moduleId as mod} from "./item.mjs?mmm=c2c558221e75cd487e16";
 
 function bagRoll(formula) {
     let [, n, d, add] = /^(\d+)d(\d+)\+(\d+)$/.exec(formula);

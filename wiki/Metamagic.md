@@ -37,8 +37,12 @@ For example, a sorcerer who usually wants quick turns can turn **Prompt when cas
 | Transmuted Spell | 1 | Choose the original elemental damage type and its replacement. The choice applies to later rays from this cast. |
 | Twinned Spell | 1 | Choose a slot for an eligible spell. The effective level increases by one, up to 9. Confirm the targets. |
 
+## Read an option during play
+
+Use any individual Metamagic option on your sheet to open its **How to Use** window. It shows when the option applies, what it costs, your available Sorcery Points and the bypass shortcut. You can leave the window open while casting. Opening it spends no points and leaves **Use on next spell** ready if you selected it.
+
 ## If an option is missing
 
-Check that the option itself has the MMM automation, that the spell qualifies, and that the character has enough points. The opening chooser skips triggered follow-ups, sustained rolls, and automatic Counterspell attempts. Seeking and Empowered Spell have their own switches and appear later. Using the individual option on its own can show a reminder of when to use it.
+Check that the option itself has the MMM automation, that the spell qualifies, and that the character has enough points. The opening chooser skips triggered follow-ups, sustained rolls, and automatic Counterspell attempts. Seeking and Empowered Spell have their own switches and appear later.
 
 See also [Wild Magic and Tides of Chaos](Wild-Magic.md) and [Bend Luck](Combat-and-Reactions.md#bend-luck).

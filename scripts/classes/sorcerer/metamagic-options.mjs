@@ -11,10 +11,13 @@ export function metamagicLimit(workflow) {
     let actor = workflow.actor;
     let feats = actor?.itemTypes?.feat ?? [];
     if (!feats.some(item => item.system.identifier === "sorcery-incarnate")) return 1;
-    let innate = feats.filter(item => item.system.identifier === "innate-sorcery");
-    return actor.appliedEffects.some(effect => innate.some(item => effect.parent === item ||
-        effect.origin === item.uuid || effect.origin?.startsWith(item.uuid + ".") ||
-        (effect.name === item.name && !effect.origin))) ? 2 : 1;
+    return actor.appliedEffects.some(effect => isInnateSorcery(actor, effect)) ? 2 : 1;
+}
+
+export function isInnateSorcery(actor, effect) {
+    return actor.itemTypes.feat.some(item => item.system.identifier === "innate-sorcery" &&
+        (effect.parent === item || effect.origin === item.uuid || effect.origin?.startsWith(item.uuid + ".") ||
+            (effect.name === item.name && !effect.origin)));
 }
 
 export function remainingMetamagic(workflow) {

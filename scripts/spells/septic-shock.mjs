@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {animate} from "./necromancy-animation.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {visibleTarget} from "./drakkenheim-helpers.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {animate} from "./necromancy-animation.mjs?mmm=c2c558221e75cd487e16";
+import {visibleTarget} from "./drakkenheim-helpers.mjs?mmm=c2c558221e75cd487e16";
 
 let hp = actor => actor.system.attributes.hp;
 let maximumHP = actor => hp(actor).effectiveMax ?? hp(actor).max;

@@ -1,8 +1,32 @@
-import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {balance, held, nextCast, preferences, remind} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {remainingMetamagic} from "./metamagic-options.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {balance, held, nextCast, preferences, remind} from "./metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
+import {remainingMetamagic} from "./metamagic-options.mjs?mmm=c2c558221e75cd487e16";
 
 let casts = new WeakMap();
+let handlers = new Map();
+let inscriptions = new WeakMap();
+let prepaidScrolls = new WeakSet();
+
+export function prepaid(feature) {
+    return prepaidScrolls.has(feature);
+}
+
+export async function inscribedPass(workflow, pass, context = {}) {
+    let entry = inscriptions.get(workflow);
+    if (!entry || workflow.aborted || entry.done.has(pass)) return;
+    entry.done.add(pass);
+    for (let handler of handlers.get(entry.key)) {
+        if (handler.pass !== pass) continue;
+        if (await handler.macro({...context, workflow, trigger: {entity: entry.scroll}})) return false;
+    }
+}
+
+export function bindInscription(workflow, scroll, key, change) {
+    if (!handlers.has(key)) throw new Error("Unknown Metamagic option");
+    prepaidScrolls.add(scroll);
+    inscriptions.set(workflow, {scroll, key, done: new Set()});
+    casts.set(workflow, {skip: true, selected: new Map([[key, {key, change, targets: []}]])});
+}
 
 let configurations = new WeakMap();
 
@@ -43,7 +67,7 @@ function followup(activity, config) {
 
 async function collect(context, key, describe) {
     let {activity, config, trigger: {entity: feature}} = context, workflow = config.workflow;
-    if (activity.item.id === feature.id && activity.item.type === "feat" && remind(activity)) return true;
+    if (activity.item.id === feature.id && activity.item.type === "feat" && await remind(activity)) return true;
     if (!describe || activity.type === "cast" ||
         (activity.item.type !== "spell" && !activity.item.flags?.dnd5e?.spellLevel)) return;
     let cast = casts.get(workflow);
@@ -78,7 +102,7 @@ function targetFields(option, workflow) {
 
 async function show({config}) {
     let workflow = config.workflow, cast = casts.get(workflow);
-    if (!cast || cast.shown || !cast.candidates.size || workflow.aborted) return;
+    if (!cast || cast.skip || cast.shown || !cast.candidates.size || workflow.aborted) return;
     cast.shown = true;
     let options = [...cast.candidates.values()].filter(o => balance(workflow.actor, o.feature) >= o.cost)
         .sort((a, b) => a.key.localeCompare(b.key));
@@ -137,6 +161,10 @@ async function show({config}) {
 
 export function registerMetamagic(definition, describe) {
     let key = definition.identifier.slice("metamagic".length, -"Spell".length);
+    handlers.set(key, definition.midi.actor.slice());
+    definition.midi.actor = definition.midi.actor.map(handler => ({...handler, macro: context => {
+        if (!inscriptions.has(context.config?.workflow ?? context.workflow)) return handler.macro(context);
+    }}));
     definition.midi.actor.push({pass: "preTargeting", priority: -101, macro: context => collect(context, key, describe)});
     if (describe) definition.midi.actor.push({pass: "preTargeting", priority: -100, unique: "mmmMetamagicChooser", macro: show});
     registerItemMacros(definition);

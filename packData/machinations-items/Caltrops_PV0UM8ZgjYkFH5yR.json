@@ -1,0 +1,319 @@
+{
+  "_id": "PV0UM8ZgjYkFH5yR",
+  "name": "Caltrops",
+  "type": "consumable",
+  "img": "icons/weapons/thrown/bomb-spiked-purple.webp",
+  "folder": "2e0abee0c8ba9f3f",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "utilityCaltropsI": {
+        "_id": "utilityCaltropsI",
+        "name": "Spread 20 Caltrops",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {}
+      },
+      "mmmcaltrrecover0": {
+        "_id": "mmmcaltrrecover0",
+        "name": "Gather Caltrops · 10 minutes",
+        "type": "utility",
+        "activation": {
+          "type": "minute",
+          "value": 10,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {}
+      },
+      "addCaltroSave1II": {
+        "_id": "addCaltroSave1II",
+        "name": "Caltrops · Entry",
+        "type": "save",
+        "activation": {
+          "type": "special",
+          "value": 1,
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "effects": [
+          {
+            "_id": "YRTgjmBsuC0xI5PR",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "onSave": false
+          }
+        ],
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {},
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "15"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "1",
+              "types": [
+                "piercing"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ],
+          "onSave": "none",
+          "critical": {
+            "allow": false,
+            "bonus": ""
+          }
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "caltrops",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": "",
+      "name": ""
+    },
+    "container": null,
+    "quantity": 20,
+    "weight": {
+      "value": 0.1,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1,
+      "denomination": "gp"
+    },
+    "rarity": "",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [],
+    "type": {
+      "value": "trinket",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "YRTgjmBsuC0xI5PR",
+      "name": "Caltrops · Speed 0",
+      "img": "icons/weapons/thrown/bomb-spiked-purple.webp",
+      "type": "base",
+      "system": {},
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "origin": null,
+      "duration": {
+        "seconds": 6,
+        "rounds": 1
+      },
+      "changes": [
+        {
+          "key": "system.attributes.movement.all",
+          "value": "*0",
+          "mode": 0,
+          "priority": 50
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "turnStart"
+          ],
+          "stackable": "noneNameOnly"
+        }
+      },
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!PV0UM8ZgjYkFH5yR.YRTgjmBsuC0xI5PR"
+    }
+  ],
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "caltrops",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "caltrops"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "spread": "utilityCaltropsI",
+        "recover": "mmmcaltrrecover0",
+        "save": "addCaltroSave1II"
+      },
+      "config": {
+        "playAnimation": true,
+        "gearFile": "icons/svg/trap.svg",
+        "gearOpacity": 85
+      },
+      "hiddenActivities": [
+        "addCaltroSave1II"
+      ]
+    },
+    "motos-meticulous-machinations": {
+      "gear": "caltrops"
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "_key": "!items!PV0UM8ZgjYkFH5yR"
+}

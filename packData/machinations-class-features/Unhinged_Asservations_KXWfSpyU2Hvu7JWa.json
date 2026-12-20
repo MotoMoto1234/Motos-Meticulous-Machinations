@@ -1,0 +1,159 @@
+{
+  "_id": "KXWfSpyU2Hvu7JWa",
+  "name": "Unhinged Asservations",
+  "type": "feat",
+  "img": "icons/sundries/scrolls/scroll-bound-red-gold.webp",
+  "folder": "ApocalypseSorcer",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "unhingedAsservations",
+        "rules": "modern",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "macros": {
+        "rest": [
+          "unhingedAsservations"
+        ]
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play inscription animation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "inscriptionAnimation",
+          "label": "Inscription animation key or path",
+          "type": "text",
+          "default": "jb2a.magic_signs.circle.02.conjuration.intro.blue",
+          "category": "animation"
+        },
+        {
+          "value": "animationOpacity",
+          "label": "Inscription opacity (%)",
+          "type": "number",
+          "default": 85,
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "inscriptionAnimation": "jb2a.magic_signs.circle.02.conjuration.intro.blue",
+        "animationOpacity": 85
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [
+    {
+      "_id": "CalligrapherTool",
+      "name": "Calligrapher’s Supplies",
+      "type": "base",
+      "img": "icons/sundries/scrolls/scroll-bound-red-gold.webp",
+      "transfer": true,
+      "disabled": false,
+      "statuses": [],
+      "duration": {},
+      "flags": {
+        "dae": {
+          "showIcon": false
+        }
+      },
+      "changes": [
+        {
+          "key": "system.tools.calligrapher.ability",
+          "mode": 0,
+          "value": "dex",
+          "priority": 10
+        },
+        {
+          "key": "system.tools.calligrapher.value",
+          "mode": 4,
+          "value": "1",
+          "priority": 11
+        }
+      ],
+      "_key": "!items.effects!KXWfSpyU2Hvu7JWa.CalligrapherTool"
+    }
+  ],
+  "system": {
+    "activities": {
+      "ScribeScroll2024": {
+        "_id": "ScribeScroll2024",
+        "name": "Create Spell Scroll",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": ""
+          },
+          "template": {}
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [],
+        "midiProperties": {
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "unhinged-asservations",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "_key": "!items!KXWfSpyU2Hvu7JWa"
+}

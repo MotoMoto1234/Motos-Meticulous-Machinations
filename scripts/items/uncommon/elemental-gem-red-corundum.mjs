@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {prepareElementalGem, finishElementalGem} from "../../lib/utilities/token.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {prepareElementalGem, finishElementalGem} from "../../lib/utilities/token.mjs?mmm=c2c558221e75cd487e16";
 
 function breakGem(context) {
     return prepareElementalGem(context, "Fire Elemental", "Compendium.dnd5e.actors24.Actor.mmFireElemental0");

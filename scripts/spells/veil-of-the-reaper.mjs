@@ -1,7 +1,7 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {confirmed} from "../lib/utilities/damage.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {active, state} from "../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {animate} from "./necromancy-animation.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {confirmed} from "../lib/utilities/damage.mjs?mmm=c2c558221e75cd487e16";
+import {active, state} from "../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
+import {animate} from "./necromancy-animation.mjs?mmm=c2c558221e75cd487e16";
 
 let moduleId = "motos-meticulous-machinations";
 

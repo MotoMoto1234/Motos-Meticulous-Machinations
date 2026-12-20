@@ -1,4 +1,4 @@
-import {transmutedDamageUpdates} from "./transmuted-damage.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {transmutedDamageUpdates} from "./transmuted-damage.mjs?mmm=c2c558221e75cd487e16";
 
 let moduleId = "motos-meticulous-machinations";
 

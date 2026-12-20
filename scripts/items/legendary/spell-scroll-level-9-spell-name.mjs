@@ -1,9 +1,9 @@
-import {registerMedkitRule, keepBoundActivities} from "../../lib/utilities/medkit.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {chooseInscribedSpell, getInscribedSpell, inscribedCast} from "../../lib/utilities/inscription.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {action, warn} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {identifier, moduleId} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerMedkitRule, keepBoundActivities} from "../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
+import {inscribeSpell, getInscribedSpell, inscribedCast} from "../../lib/utilities/inscription.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {action, warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {identifier, moduleId} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
 
 async function bindScroll({workflow}) {
     let item = workflow.actor.items.get(workflow.item.id);
@@ -17,23 +17,21 @@ async function bindScroll({workflow}) {
         workflow.mmmCopySource = roll.total >= 19 ? spell : null;
         return;
     }
-    if (workflow.activity.name !== "Choose Inscribed Spell") return;
-    let spell = await chooseInscribedSpell(workflow, 9);
-    if (!spell || !item || workflow.actor.items.get(item.id) !== item || !item.system.activities.get(workflow.activity.id)) return true;
+    return inscribeSpell(workflow, 9, "6b8d5fb237b3279b", "ReadBoundScroll9", spellPatch);
+}
+
+function spellPatch(spell) {
     let cast = inscribedCast("ReadBoundScroll9", spell, 11, 19);
     let copy = action("CopyBoundScroll9", "Copy into Spellbook");
     let lost = action("LoseBoundScroll9", "Failed Casting Check");
     lost.midiProperties = {automationOnly: true};
     for (let a of [copy, lost])
         a.consumption = {targets: [{type: "itemUses", target: "", value: "1"}], spellSlot: false};
-    await item.update({
-        name: "Spell Scroll (Level 9) · " + spell.name,
-        ["system.activities.-=" + workflow.activity.id]: null,
+    return {
         ...Object.fromEntries([cast, copy, lost].map((a) => ["system.activities." + a._id, a])),
         "flags.chris-premades.activityIdentifiers.mmmCopyInscribedSpell": copy._id,
         ["flags." + moduleId + ".inscription"]: spell.uuid
-    });
-    return true;
+    };
 }
 
 async function copyScroll({workflow}) {

@@ -33,7 +33,7 @@ export function checkBrowserSource(pack) {
 }
 
 export async function showSpellBrowser(spec, control) {
-    let {collection, min, max} = spec.spellBrowser;
+    let {collection, min, max, allowed} = spec.spellBrowser;
     let id = chrisPremades.utils.genericUtils.getCPRSetting("spellCompendium");
     let pack = game.packs.get(id);
     let closed = {status: "closed"};
@@ -50,7 +50,7 @@ export async function showSpellBrowser(spec, control) {
     }
     if (control.expired()) return {status: "expired"};
     let eligible = new Set(index.filter(entry => entry.type === "spell" && Number.isInteger(entry.system?.level) &&
-        entry.system.level >= min && entry.system.level <= max).map(entry => pack.getUuid(entry._id)));
+        entry.system.level >= min && entry.system.level <= max && (!allowed || allowed.has(entry._id))).map(entry => pack.getUuid(entry._id)));
     if (!eligible.size) {
         ui.notifications.warn("No eligible spells in CPR’s Spell Compendium for level " + min + (min === max ? "" : "–" + max) + ".");
         return closed;

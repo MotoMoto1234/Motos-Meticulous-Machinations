@@ -1,0 +1,154 @@
+{
+  "_id": "DVSBYK8nkwshH5sL",
+  "name": "Forbidden Magic",
+  "type": "feat",
+  "img": "icons/sundries/books/book-eye-red.webp",
+  "folder": "ApocalypseSorcer",
+  "sort": 3000,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "forbiddenMagic",
+        "rules": "modern",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "forbiddenMagic"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "category": "mechanics",
+          "value": "automaticPrompt",
+          "label": "Offer Forbidden Magic on eligible casts",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "label": "Play Forbidden Magic animations",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "excessiveAnimation",
+          "label": "Excessive key or path",
+          "type": "text",
+          "default": "jb2a.particles.outward.orange.01.03"
+        },
+        {
+          "category": "animation",
+          "value": "inexorableAnimation",
+          "label": "Inexorable key or path",
+          "type": "text",
+          "default": "jb2a.magic_signs.circle.02.conjuration.intro.blue"
+        },
+        {
+          "category": "animation",
+          "value": "pyrrhicAnimation",
+          "label": "Pyrrhic key or path",
+          "type": "text",
+          "default": "jb2a.magic_signs.rune.necromancy.intro.red"
+        },
+        {
+          "category": "animation",
+          "value": "animationOpacity",
+          "label": "Animation opacity (%)",
+          "type": "number",
+          "default": 85
+        }
+      ],
+      "config": {
+        "automaticPrompt": true,
+        "playAnimation": true,
+        "excessiveAnimation": "jb2a.particles.outward.orange.01.03",
+        "inexorableAnimation": "jb2a.magic_signs.circle.02.conjuration.intro.blue",
+        "pyrrhicAnimation": "jb2a.magic_signs.rune.necromancy.intro.red",
+        "animationOpacity": 85
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [],
+  "system": {
+    "activities": {
+      "ArmForbidden2024": {
+        "_id": "ArmForbidden2024",
+        "name": "Toggle Forbidden Magic Prompt",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": ""
+          },
+          "template": {}
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [],
+        "midiProperties": {
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "forbidden-magic",
+    "source": {
+      "page": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 14,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "_key": "!items!DVSBYK8nkwshH5sL"
+}

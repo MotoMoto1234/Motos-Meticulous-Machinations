@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {binding, bindingLabel, castingItem, moduleId, nextCast, pointsLine, preferences, remind, stampCast} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {binding, bindingLabel, castingItem, moduleId, nextCast, pointsLine, preferences, remind, stampCast} from "./metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
 
 Hooks.once("init", () => game.keybindings.register(moduleId, binding, {
     name: "Bypass Metamagic for this cast", hint: "Hold while starting a cast to skip the opening Metamagic chooser.",
@@ -21,7 +21,7 @@ Hooks.once("ready", () => {
                     await settings({activity: this});
                     return false;
                 }
-                if (/^metamagic\w+Spell$/.test(id) && remind(this)) return false;
+                if (/^metamagic\w+Spell$/.test(id) && await remind(this)) return false;
             }
             return wrapped(castingItem(this.item) ? stampCast(config) : config, ...args);
         }, type === "utility" ? "MIXED" : "WRAPPER");

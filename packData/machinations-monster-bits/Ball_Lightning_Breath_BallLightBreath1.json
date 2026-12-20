@@ -1,0 +1,215 @@
+{
+  "_id": "BallLightBreath1",
+  "name": "Ball Lightning Breath",
+  "type": "feat",
+  "img": "icons/magic/lightning/orb-ball-spiral-blue.webp",
+  "folder": "7ba4da05e5a073b9",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    },
+    "identifier": "ball-lightning-breath",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "description": {
+      "value": "<p><em><strong>Ball Lightning Breath (Recharge 5–6).</strong></em> [[lookup @name]] exhales a ball of lightning that bursts in a 10-foot-radius sphere centered on a point within 120 feet of it. Each creature in the sphere must make a [[/save ability=dex/con dc=@abilities.dex.dc format=long]], choosing which ability to use.</p><p>On a failed save, a creature takes [[/damage 3d10 type=lightning average=true]] damage plus [[/damage 3d10 type=thunder average=true]] damage and is pushed 20 feet directly away from the center of the sphere. On a successful save, it takes half as much damage and is pushed 10 feet in the same direction.</p><p>If a pushed creature strikes a wall, it stops and takes [[/damage 2d6 type=bludgeoning]] damage. If it strikes another creature, the pushed creature stops and both creatures take [[/damage 1d6 type=bludgeoning]] damage each.</p>",
+      "chat": ""
+    },
+    "activities": {
+      "BallLightSave001": {
+        "_id": "BallLightSave001",
+        "name": "Ball Lightning Breath",
+        "type": "save",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "range": {
+          "value": "120",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "choice": false
+          },
+          "template": {
+            "type": "sphere",
+            "size": "10",
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "effects": [],
+        "save": {
+          "ability": [
+            "dex",
+            "con"
+          ],
+          "dc": {
+            "calculation": "dex",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "number": 3,
+              "denomination": 10,
+              "bonus": "",
+              "types": [
+                "lightning"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "number": 1
+              }
+            },
+            {
+              "number": 3,
+              "denomination": 10,
+              "bonus": "",
+              "types": [
+                "thunder"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        },
+        "midiProperties": {
+          "autoConsume": true,
+          "autoTargetAction": "always",
+          "autoTargetType": "any",
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "recharge",
+          "type": "recoverAll",
+          "formula": "5"
+        }
+      ]
+    },
+    "advancement": [],
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": ""
+  },
+  "effects": [],
+  "flags": {
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "ballLightningBreath",
+        "version": "1.1",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "type": "checkbox",
+          "label": "Animate Ball Lightning Breath",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "boltFile",
+          "type": "text",
+          "label": "Lightning arc key, path or URL",
+          "default": "jb2a.chain_lightning.primary.blue"
+        },
+        {
+          "category": "animation",
+          "value": "burstFile",
+          "type": "text",
+          "label": "Burst key, path or URL",
+          "default": "jb2a.static_electricity.01.blue"
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "type": "number",
+          "label": "Animation opacity (%)",
+          "default": 90
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "boltFile": "jb2a.chain_lightning.primary.blue",
+        "burstFile": "jb2a.static_electricity.01.blue",
+        "opacity": 90
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmBallLightningBreath"
+          ]
+        }
+      }
+    }
+  },
+  "_key": "!items!BallLightBreath1"
+}

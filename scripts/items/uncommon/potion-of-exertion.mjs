@@ -1,4 +1,20 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+
+function exertionUserLevel(wrapped, user) {
+    let level = wrapped(user);
+    let state = this.flags?.["chris-premades"]?.exertion;
+    if (!state?.recipientUuid || this.actorId || this.tokenId) return level;
+    let combat = this.combat;
+    if (!combat?.isActive || !combat.started || combat.round !== state.round || combat.combatant !== this) return level;
+    let recipient = combat.combatants.find(entry => entry.actor?.uuid === state.recipientUuid);
+    let owner = CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER;
+    return recipient?.actor.getUserLevel(user) === owner ? owner : level;
+}
+
+Hooks.once("ready", function registerExertionOwnership() {
+    libWrapper.register("motos-meticulous-machinations", "CONFIG.Combatant.documentClass.prototype.getUserLevel",
+        exertionUserLevel, "WRAPPER");
+});
 
 export async function validateExertion(workflow, socketUtils) {
     if (!["utilityPotOfExeI", "feedExertion0001"].includes(workflow.activity?.id)) return;

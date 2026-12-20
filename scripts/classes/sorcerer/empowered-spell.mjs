@@ -1,5 +1,5 @@
-import {castingItem, pointsLine, preferences, stampCast} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerMetamagic} from "./metamagic-chooser.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {castingItem, pointsLine, preferences, stampCast} from "./metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
+import {prepaid, registerMetamagic} from "./metamagic-chooser.mjs?mmm=c2c558221e75cd487e16";
 
 let identifier = "metamagicEmpoweredSpell";
 let workflowBudgets = new WeakMap();
@@ -8,6 +8,12 @@ let pendingUses = new Map();
 let queues = new WeakMap();
 let seenRolls = new WeakMap();
 let deferredFeatures = new WeakMap();
+let deferredObservers = new WeakMap();
+let deferredAdjustments = new WeakMap();
+
+export function afterDeferredDamage(workflow, adjust) {
+    deferredAdjustments.set(workflow, adjust);
+}
 
 // Midi clones a use per target. CPR starts each indexed bolt from its parent cast's spell copy.
 async function useSpell(wrapped, usage = {}, ...args) {
@@ -18,7 +24,10 @@ async function useSpell(wrapped, usage = {}, ...args) {
     let budget = Number.isInteger(index) ? parentItems.get(this.item) : undefined;
     if (!budget) {
         if (Number.isInteger(index) || this.type !== "attack" ||
-            !chrisPremades.utils.itemUtils.getItemByIdentifier(this.actor, identifier)) return wrapped(usage, ...args);
+            (!this.item.system?.linkedActivity?.item?.flags?.["motos-meticulous-machinations"]?.inscriptionCreator &&
+                !chrisPremades.utils.itemUtils.getItemByIdentifier(this.actor, identifier) &&
+                !chrisPremades.utils.itemUtils.getItemByIdentifier(this.actor, "dragonTouchedFocusStirring") &&
+                !chrisPremades.utils.itemUtils.getItemByIdentifier(this.actor, "strigFeatherRobe"))) return wrapped(usage, ...args);
         budget = {};
     }
     let key = foundry.utils.randomID();
@@ -37,12 +46,16 @@ Hooks.once("ready", () => {
     libWrapper.register("motos-meticulous-machinations", "MidiQOL.Workflow.prototype.rollDeferredOtherDamage",
         async function (wrapped, ...args) {
             let feature = deferredFeatures.get(this);
-            if (!this.otherDamageConfig || !feature) return wrapped(...args);
+            let observer = deferredObservers.get(this);
+            let adjust = deferredAdjustments.get(this);
+            if (!this.otherDamageConfig || !(feature || observer || adjust)) return wrapped(...args);
             let before = this.otherDamageRolls;
             let value = await wrapped(...args);
             let after = this.otherDamageRolls;
             if (after?.length && after !== before) {
-                await damage({workflow: this, trigger: {entity: feature}});
+                if (observer) await observer(this);
+                if (feature) await damage({workflow: this, trigger: {entity: feature}});
+                if (adjust) await adjust(this);
                 if (after !== this.otherDamageRolls) await this.displayDamageRolls();
             }
             return value;
@@ -53,11 +66,17 @@ function bindCast({config, trigger: {entity: feature}}) {
     let workflow = config.workflow;
     if (workflow.item?.type !== "spell") return;
     deferredFeatures.set(workflow, feature);
+    spellDamageGroup(workflow);
+}
+
+export function spellDamageGroup(workflow, observer) {
+    if (observer) deferredObservers.set(workflow, observer);
     let options = workflow.workflowOptions;
     let parent = options.triggeringWorkflowId && MidiQOL.Workflow.getWorkflow(options.triggeringWorkflowId);
     let budget = parent && parent.actor === workflow.actor && parent.item?.uuid === workflow.item?.uuid
         ? budgetFor(parent) : pendingUses.get(options.mmmEmpoweredUse);
     if (budget) workflowBudgets.set(workflow, budget);
+    return budgetFor(workflow);
 }
 
 function budgetFor(workflow) {
@@ -68,7 +87,7 @@ function budgetFor(workflow) {
     return workflowBudgets.get(workflow);
 }
 
-function linkBolts({workflow}) {
+export function linkBolts({workflow}) {
     if (workflow.item.type !== "spell" || workflow.item === workflow.actor.items.get(workflow.item.id)) return;
     let budget = budgetFor(workflow);
     if (budget) parentItems.set(workflow.item, budget);
@@ -163,6 +182,7 @@ async function pickDice(choices, max, spell, paid, feature) {
 }
 
 async function offer(workflow, feature, budget) {
+    if (prepaid(feature)) budget.remaining ??= Math.max(1, workflow.actor.system.abilities.cha.mod);
     if (budget.remaining === undefined && preferences(workflow.actor).empowered === false) return;
     let max = budget.remaining ?? Math.max(1, workflow.actor.system.abilities.cha.mod);
     if (!max || workflow.aborted || (budget.remaining === undefined && !costActivity(feature))) return;
@@ -187,7 +207,7 @@ async function offer(workflow, feature, budget) {
     if (!choices.length) return;
     let phase = workflow.currentAction;
     let selected = await pickDice(choices, max, workflow.item.name, budget.remaining !== undefined, feature);
-    let valid = () => !workflow.aborted && workflow.currentAction === phase && workflow.actor.items.get(feature.id) === feature &&
+    let valid = () => !workflow.aborted && workflow.currentAction === phase && (prepaid(feature) || workflow.actor.items.get(feature.id) === feature) &&
         rolls.every(({field, i, original, snapshot}) => workflow[field]?.[i] === original && JSON.stringify(original) === snapshot);
     if (!selected.length || selected.length > max || !valid()) return;
     if (budget.remaining === undefined && (!costActivity(feature) || selected.length > Math.max(1, workflow.actor.system.abilities.cha.mod))) return;

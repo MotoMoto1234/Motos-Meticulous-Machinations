@@ -1,8 +1,8 @@
-import {pointsLine} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {castId, managed} from "../../spells/counterspell-data.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {addMetamagicCost, canChooseMetamagic, refundRejectedCast, reservedDistantPoint} from "./metamagic-options.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import "./metamagic-cast-card.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {pointsLine} from "./metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
+import {castId, managed} from "../../spells/counterspell-data.mjs?mmm=c2c558221e75cd487e16";
+import {prepaid, registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=c2c558221e75cd487e16";
+import {addMetamagicCost, canChooseMetamagic, refundRejectedCast, reservedDistantPoint} from "./metamagic-options.mjs?mmm=c2c558221e75cd487e16";
+import "./metamagic-cast-card.mjs?mmm=c2c558221e75cd487e16";
 
 let moduleId = "motos-meticulous-machinations";
 let option = "mmmQuickenedSpell";
@@ -23,13 +23,14 @@ function spellLevel(item) {
 }
 
 function pointPool(feature, workflow) {
+    if (prepaid(feature)) return feature;
     let cost = feature.system.activities.get("utilityMeQSclass")?.consumption.targets[0];
     if (cost?.type !== "itemUses") return;
     let pool = feature.actor.items.get(cost.target);
     if (pool?.system.uses?.value >= 2 + reservedDistantPoint(workflow)) return pool;
 }
 
-function accelerate(activity) {
+export function accelerate(activity) {
     Object.assign(activity.activation, {override: true, type: "bonus", value: 1});
     activity.labels.activation = "1 " + CONFIG.DND5E.activityActivationTypes.bonus.label;
     if (activity.item.system.activation) {
@@ -140,7 +141,7 @@ async function consumeCast(activity, config, message, consume, plan) {
             ui.notifications.warn("This casting needs 2 Sorcery Points for Quickened Spell.");
             return false;
         }
-        costs.set(config, pool);
+        if (!prepaid(pool)) costs.set(config, pool);
     }
     let previous = message.data?.flags?.dnd5e?.use?.consumed;
     try {

@@ -1,5 +1,5 @@
-import {buttons} from "../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {notifyUser, registerNotice} from "../lib/utilities/user-requests.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {buttons} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
+import {notifyUser, registerNotice} from "../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
 
 let moduleId = "motos-meticulous-machinations";
 let setting = "reviewConcentration";

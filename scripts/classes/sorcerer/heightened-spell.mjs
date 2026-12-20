@@ -1,7 +1,7 @@
-import {pointsLine} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {effectMark} from "./metamagic-overtime.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {canChooseMetamagic, reservedDistantPoint} from "./metamagic-options.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {pointsLine} from "./metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
+import {effectMark} from "./metamagic-overtime.mjs?mmm=c2c558221e75cd487e16";
+import {prepaid, registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=c2c558221e75cd487e16";
+import {canChooseMetamagic, reservedDistantPoint} from "./metamagic-options.mjs?mmm=c2c558221e75cd487e16";
 
 let moduleId = "motos-meticulous-machinations";
 let offered = new WeakSet();
@@ -9,6 +9,7 @@ let castItems = new WeakMap();
 let spending;
 
 function costActivity(feature, workflow) {
+    if (prepaid(feature)) return feature;
     let activity = feature.system.activities.get("utilityMeHSclass");
     let cost = activity?.consumption.targets[0];
     let pool = feature.actor.items.get(cost?.target);
@@ -34,7 +35,7 @@ async function chooseTarget(feature, spell, targets) {
     return foundry.applications.api.DialogV2.wait({window: {title: feature.name, icon: "fa-solid fa-eye"},
         classes: ["mmm-heightened-dialog"], position: {width: 460}, modal: false, rejectClose: false, content,
         buttons: [{action: "skip", label: "Skip", default: true, callback: () => null},
-            {action: "curse", label: "Curse · 2 Sorcery Points", disabled: targets.length !== 1,
+            {action: "curse", label: prepaid(feature) ? "Curse" : "Curse · 2 Sorcery Points", disabled: targets.length !== 1,
                 callback: (_event, button) => targets[button.form.querySelector("input[name=curse]:checked")?.value]}],
         render: (_event, dialog) => {
             let confirm = dialog.element.querySelector("button[data-action=curse]");
@@ -70,11 +71,11 @@ async function heighten({workflow, trigger: {entity: feature}}) {
     await spending.add(async () => {
         if (workflow.aborted || workflow.currentAction !== phase || !workflow.targets.has(target) ||
             !target.document.parent.tokens.has(target.id) || !eligible(target) ||
-            workflow.actor.items.get(feature.id) !== feature || !canChooseMetamagic(workflow, "mmmHeightenedSpell")) return;
+            (!prepaid(feature) && workflow.actor.items.get(feature.id) !== feature) || !canChooseMetamagic(workflow, "mmmHeightenedSpell")) return;
         let activity = costActivity(feature, workflow);
         if (!activity) return;
         let message = {};
-        if (!await activity.consume({consume: {resources: true}}, message) && !message.data?.flags?.dnd5e?.use?.consumed) return;
+        if (!prepaid(feature) && !await activity.consume({consume: {resources: true}}, message) && !message.data?.flags?.dnd5e?.use?.consumed) return;
         let mark = {tokenUuid: target.document.uuid, actorUuid: target.actor.uuid, spellUuid: workflow.item.uuid,
             castId: workflow.itemCardUuid || workflow.id};
         workflow.workflowOptions = {...workflow.workflowOptions, mmmHeightenedSpell: mark};
@@ -87,7 +88,7 @@ async function heighten({workflow, trigger: {entity: feature}}) {
     });
 }
 
-async function hasDelayedSave(activity) {
+export async function hasDelayedSave(activity) {
     for (let link of activity.effects ?? []) {
         if (!link.effect || link.effect.transfer || link.effect.type === "enchantment" ||
             activity.relevantLevel < (link.level?.min ?? -Infinity) || activity.relevantLevel > (link.level?.max ?? Infinity)) continue;

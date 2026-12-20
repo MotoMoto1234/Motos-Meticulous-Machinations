@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {pick, warn} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {moduleId} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {pick, warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
 
 let weapons = new WeakMap();
 let pending = new WeakSet();

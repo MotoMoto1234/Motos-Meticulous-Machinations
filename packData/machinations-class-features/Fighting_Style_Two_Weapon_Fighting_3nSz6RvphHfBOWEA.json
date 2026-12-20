@@ -1,0 +1,61 @@
+{
+  "_id": "3nSz6RvphHfBOWEA",
+  "name": "Fighting Style: Two-Weapon Fighting",
+  "type": "feat",
+  "img": "icons/weapons/thrown/daggers-guard-gold.webp",
+  "folder": "mmmCollegeSwords",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "fighting-style-two-weapon-fighting",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": "fightingStyle"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "twoWeaponFighting",
+        "rules": "modern",
+        "version": "1.0"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "twoWeaponFighting": true
+    }
+  },
+  "effects": [],
+  "_key": "!items!3nSz6RvphHfBOWEA"
+}

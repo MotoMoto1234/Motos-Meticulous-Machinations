@@ -169,7 +169,7 @@
     "chris-premades": {
       "info": {
         "identifier": "unifiedMight",
-        "version": "1.4",
+        "version": "1.5",
         "rules": "modern"
       },
       "macros": {
@@ -178,6 +178,18 @@
             "mmmRareUnifiedMight"
           ]
         }
+      },
+      "customConfig": [
+        {
+          "value": "increaseCurrentHP",
+          "label": "Increase Current HP When Constitution Raises Maximum HP",
+          "type": "checkbox",
+          "default": true,
+          "category": "mechanics"
+        }
+      ],
+      "config": {
+        "increaseCurrentHP": true
       }
     }
   },

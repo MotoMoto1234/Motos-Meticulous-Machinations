@@ -1,6 +1,6 @@
-import {pointsLine} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {canChooseMetamagic, reservedDistantPoint} from "./metamagic-options.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {pointsLine} from "./metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
+import {prepaid, registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=c2c558221e75cd487e16";
+import {canChooseMetamagic, reservedDistantPoint} from "./metamagic-options.mjs?mmm=c2c558221e75cd487e16";
 
 let offered = new WeakSet();
 let spending;
@@ -34,6 +34,7 @@ export async function resolveCarefulSave(workflow, target, roll, dc) {
 }
 
 function costActivity(feature, workflow) {
+    if (prepaid(feature)) return feature;
     let activity = feature.system.activities.get("utilityMeCSclass");
     let cost = activity?.consumption.targets[0];
     let pool = feature.actor.items.get(cost?.target);
@@ -65,7 +66,7 @@ async function chooseWards(title, spell, candidates, max, feature) {
         position: {width: 480}, modal: false, rejectClose: false, content,
         buttons: [
             {action: "skip", label: "Skip", default: true, callback: () => []},
-            {action: "protect", label: "Protect · 1 Sorcery Point", disabled: true,
+            {action: "protect", label: prepaid(feature) ? "Protect" : "Protect · 1 Sorcery Point", disabled: true,
                 callback: (_event, button) => Array.from(button.form.querySelectorAll("input[name=ward]:checked"), input => candidates[Number(input.value)])}
         ],
         render: (_event, dialog) => {
@@ -108,14 +109,14 @@ async function protect({workflow, trigger: {entity: feature}}) {
 
     spending ??= new foundry.utils.Semaphore(1);
     await spending.add(async () => {
-        if (workflow.aborted || workflow.currentAction !== phase || workflow.actor.items.get(feature.id) !== feature ||
+        if (workflow.aborted || workflow.currentAction !== phase || (!prepaid(feature) && workflow.actor.items.get(feature.id) !== feature) ||
             wards.length > limit() || !wards.every(token => workflow.targets.has(token) && eligible(token) &&
                 token.document.parent.tokens.has(token.id))) return;
         if (!canChooseMetamagic(workflow, "mmmCarefulSpellTargets")) return;
         let activity = costActivity(feature, workflow);
         if (!activity) return;
         let message = {};
-        let paid = await activity.consume({consume: {resources: true}}, message);
+        let paid = prepaid(feature) || await activity.consume({consume: {resources: true}}, message);
         if (!paid && !message.data?.flags?.dnd5e?.use?.consumed) return;
         workflow.workflowOptions = {...workflow.workflowOptions,
             mmmCarefulSpellTargets: wards.map(token => token.document.uuid)};

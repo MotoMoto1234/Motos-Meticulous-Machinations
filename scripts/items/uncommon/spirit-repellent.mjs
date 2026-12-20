@@ -1,10 +1,10 @@
-import {aimInScene, feetLabel} from "../../lib/utilities/distance.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {ask, buttons} from "../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {warn} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {distanceInFeet} from "../../lib/utilities/token.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {currentClientId, registerRequest, requestUser} from "../../lib/utilities/user-requests.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {aimInScene, feetLabel} from "../../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {ask, buttons} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {distanceInFeet} from "../../lib/utilities/token.mjs?mmm=c2c558221e75cd487e16";
+import {currentClientId, registerRequest, requestUser} from "../../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
 
 let drink = "saveSpiritRepell";
 let feed = "a457c6227fca77b5";

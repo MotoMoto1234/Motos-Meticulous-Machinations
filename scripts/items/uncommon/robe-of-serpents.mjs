@@ -1,8 +1,8 @@
-import {owned, warn} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {linkedSummons, openSummon, dismissSummon} from "../../lib/utilities/token.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {bindMonsterProfile} from "../../lib/utilities/compendium.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {checkStock} from "../../lib/utilities/stock.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {owned, warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {linkedSummons, openSummon, dismissSummon} from "../../lib/utilities/token.mjs?mmm=c2c558221e75cd487e16";
+import {bindMonsterProfile} from "../../lib/utilities/compendium.mjs?mmm=c2c558221e75cd487e16";
+import {checkStock} from "../../lib/utilities/stock.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
 async function prepareSummon({workflow}) {
     let item = owned(workflow);

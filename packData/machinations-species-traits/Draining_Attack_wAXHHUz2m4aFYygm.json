@@ -1,0 +1,78 @@
+{
+  "_id": "wAXHHUz2m4aFYygm",
+  "name": "Draining Attack",
+  "type": "feat",
+  "img": "icons/magic/death/mouth-bite-fangs-vampire.webp",
+  "folder": "mmmDhampirTraits",
+  "sort": 1000,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "draining-attack",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "motos-meticulous-machinations": {
+      "dhampirTrait": "dhampirDrainingAttack"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "dhampirDrainingAttack",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "dhampirDrainingAttack"
+          ]
+        }
+      },
+      "config": {
+        "needNaturalAttack": true,
+        "limitToLoss": false,
+        "announceDrain": true,
+        "playAnimation": true,
+        "drainFile": "icons/svg/blood.svg",
+        "drainOpacity": 85
+      }
+    },
+    "species": {
+      "fullRaceName": "Dhampir",
+      "baseRaceName": "Dhampir",
+      "groupName": "Dhampir",
+      "isLineage": false
+    }
+  },
+  "effects": [],
+  "_key": "!items!wAXHHUz2m4aFYygm"
+}

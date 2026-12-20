@@ -1,0 +1,441 @@
+{
+  "_id": "nWI8pvqX1xp4uSfg",
+  "type": "equipment",
+  "name": "Dragon-Touched Focus (Stirring)",
+  "img": "icons/commodities/gems/gem-faceted-hexagon-blue.webp",
+  "folder": "c030bc1936f2a23b",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "utilityDraFocSti": {
+        "type": "utility",
+        "_id": "utilityDraFocSti",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "special": "",
+          "override": true,
+          "concentration": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "value": "30",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "prompt": false,
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "template": {},
+          "override": true
+        },
+        "uses": {
+          "spent": null,
+          "recovery": []
+        },
+        "visibility": {
+          "requireAttunement": true
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "useConditionText": "false",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": true,
+          "identifier": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Metallic • Grant Advantage"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "dragon-touched-focus-stirring",
+    "source": {
+      "rules": "2014",
+      "revision": 1,
+      "page": ""
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "required",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc",
+      "foc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "dragonTouchedFocusStirring",
+        "rules": "legacy",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "mmmDragonTouchedFocusStirring"
+          ],
+          "item": [
+            "mmmDragonTouchedFocusStirring"
+          ]
+        },
+        "save": [
+          "mmmDragonTouchedFocusStirring"
+        ]
+      },
+      "customConfig": [
+        {
+          "category": "mechanics",
+          "value": "family",
+          "type": "select",
+          "label": "Dragon family",
+          "default": "choose",
+          "options": [
+            {
+              "value": "choose",
+              "label": "Choose on attunement"
+            },
+            {
+              "value": "chromatic",
+              "label": "Chromatic"
+            },
+            {
+              "value": "gem",
+              "label": "Gem"
+            },
+            {
+              "value": "metallic",
+              "label": "Metallic"
+            }
+          ]
+        },
+        {
+          "category": "mechanics",
+          "value": "chooseDamage",
+          "type": "checkbox",
+          "label": "Chromatic • Choose the damage roll",
+          "default": false
+        },
+        {
+          "category": "mechanics",
+          "value": "self",
+          "type": "checkbox",
+          "label": "Metallic • Allow self-assistance",
+          "default": true
+        },
+        {
+          "category": "mechanics",
+          "value": "allowRequests",
+          "type": "checkbox",
+          "label": "Metallic • Allow other creatures to request assistance",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "type": "checkbox",
+          "label": "Play focus effects",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "type": "number",
+          "label": "Animation opacity (%)",
+          "default": 85
+        },
+        {
+          "category": "sound",
+          "value": "volume",
+          "type": "number",
+          "label": "Sound volume (%)",
+          "default": 40
+        },
+        {
+          "category": "animation",
+          "value": "acid",
+          "type": "text",
+          "label": "Acid key or path",
+          "default": "jb2a.impact.010.green"
+        },
+        {
+          "category": "sound",
+          "value": "acidSound",
+          "type": "text",
+          "label": "Acid sound path",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "cold",
+          "type": "text",
+          "label": "Cold key or path",
+          "default": "jb2a.impact.frost.blue"
+        },
+        {
+          "category": "sound",
+          "value": "coldSound",
+          "type": "text",
+          "label": "Cold sound path",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "fire",
+          "type": "text",
+          "label": "Fire key or path",
+          "default": "jb2a.impact.fire.01.orange"
+        },
+        {
+          "category": "sound",
+          "value": "fireSound",
+          "type": "text",
+          "label": "Fire sound path",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "lightning",
+          "type": "text",
+          "label": "Lightning key or path",
+          "default": "jb2a.impact.004.blue"
+        },
+        {
+          "category": "sound",
+          "value": "lightningSound",
+          "type": "text",
+          "label": "Lightning sound path",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "poison",
+          "type": "text",
+          "label": "Poison key or path",
+          "default": "jb2a.impact.009.purple"
+        },
+        {
+          "category": "sound",
+          "value": "poisonSound",
+          "type": "text",
+          "label": "Poison sound path",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "departure",
+          "type": "text",
+          "label": "Gem departure key or path",
+          "default": "jb2a.misty_step.01.blue"
+        },
+        {
+          "category": "sound",
+          "value": "departureSound",
+          "type": "text",
+          "label": "Gem departure sound path",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "arrival",
+          "type": "text",
+          "label": "Gem arrival key or path",
+          "default": "jb2a.misty_step.02.blue"
+        },
+        {
+          "category": "sound",
+          "value": "arrivalSound",
+          "type": "text",
+          "label": "Gem arrival sound path",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "ward",
+          "type": "text",
+          "label": "Metallic ward key or path",
+          "default": "jb2a.shield.02.complete.01.white"
+        },
+        {
+          "category": "sound",
+          "value": "wardSound",
+          "type": "text",
+          "label": "Metallic ward sound path",
+          "default": ""
+        }
+      ],
+      "config": {
+        "family": "choose",
+        "chooseDamage": false,
+        "self": true,
+        "allowRequests": true,
+        "playAnimation": true,
+        "opacity": 85,
+        "volume": 40,
+        "acid": "jb2a.impact.010.green",
+        "acidSound": "",
+        "cold": "jb2a.impact.frost.blue",
+        "coldSound": "",
+        "fire": "jb2a.impact.fire.01.orange",
+        "fireSound": "",
+        "lightning": "jb2a.impact.004.blue",
+        "lightningSound": "",
+        "poison": "jb2a.impact.009.purple",
+        "poisonSound": "",
+        "departure": "jb2a.misty_step.01.blue",
+        "departureSound": "",
+        "arrival": "jb2a.misty_step.02.blue",
+        "arrivalSound": "",
+        "ward": "jb2a.shield.02.complete.01.white",
+        "wardSound": ""
+      }
+    },
+    "motos-meticulous-machinations": {
+      "stirringFocus": true
+    },
+    "dae": {
+      "alwaysActive": false,
+      "activeEquipped": true
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [
+    {
+      "_id": "stirringFocusIni",
+      "name": "Slumbering • Initiative",
+      "type": "base",
+      "img": "icons/commodities/gems/gem-faceted-hexagon-blue.webp",
+      "disabled": false,
+      "transfer": true,
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "statuses": [],
+      "duration": {},
+      "changes": [
+        {
+          "key": "system.attributes.init.roll.mode",
+          "value": "1",
+          "mode": 2,
+          "priority": 20
+        }
+      ],
+      "_key": "!items.effects!nWI8pvqX1xp4uSfg.stirringFocusIni"
+    }
+  ],
+  "_key": "!items!nWI8pvqX1xp4uSfg"
+}

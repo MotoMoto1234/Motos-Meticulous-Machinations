@@ -1,4 +1,5 @@
-import {localImagePath} from "./local-media.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {localImagePath} from "./local-media.mjs?mmm=c2c558221e75cd487e16";
+import {rolliesPrompt} from "./rollies-prompt.mjs?mmm=c2c558221e75cd487e16";
 
 let layout = new Set(["section", "aside", "div", "p", "h2", "h3", "h4", "strong", "em", "b", "i", "ul", "ol", "li", "br", "span", "small"]);
 let fieldTypes = new Set(["button", "checkbox", "radio", "selectAmount", "selectOption", "text", "number"]);
@@ -6,6 +7,32 @@ let shortText = value => typeof value === "string" ? value.slice(0, 512) : "";
 let escaped = value => foundry.utils.escapeHTML(value);
 
 let reactionFeatures = new Map([
+    ["caltrops", {name: "Caltrops", steps: {use: {label: "Adventuring gear", subtitle: "Scatter or gather the spikes"}}}],
+    ["oil", {name: "Oil", steps: {use: {label: "Adventuring gear", subtitle: "Prepare a flask"}}}],
+    ["rope", {name: "Rope", steps: {use: {label: "Adventuring gear", subtitle: "Knots and bindings"}}}],
+    ["crowbar", {name: "Crowbar", steps: {use: {label: "Adventuring gear", subtitle: "Find a point of leverage"}}}],
+    ["torch", {name: "Torch", steps: {use: {label: "Adventuring gear", subtitle: "Tend the flame"}}}],
+    ["tinderbox", {name: "Tinderbox", steps: {use: {label: "Adventuring gear", subtitle: "Strike flint against steel"}}}],
+    ["dispelMagic", {name: "Dispel Magic", steps: {
+        review: {label: "Abjuration · GM", subtitle: "Identify the lingering magic"}
+    }}],
+    ["lesserRestoration", {name: "Lesser Restoration", steps: {
+        choose: {label: "Abjuration · Touch", subtitle: "Choose one affliction to lift"}
+    }}],
+    ["friends", {name: "Friends", steps: {
+        combat: {label: "Enchantment · GM", subtitle: "Are these creatures fighting each other?"}
+    }}],
+    ["message", {name: "Message", steps: {
+        compose: {label: "Transmutation · Private", subtitle: "Send a whisper"},
+        reply: {label: "Private whisper", subtitle: "Reply in a whisper"},
+        listen: {label: "Private whisper", subtitle: "A voice returns"}
+    }}],
+    ["dissonantWhispers", {name: "Dissonant Whispers", steps: {
+        flee: {label: "Enchantment · Reaction", subtitle: "Flee the discordant melody"}
+    }}],
+    ["viciousMockery", {name: "Vicious Mockery", steps: {
+        insult: {label: "Enchantment · Optional", subtitle: "Make it sting"}
+    }}],
     ["forcedHesitation", {name: "Forced Hesitation", owner: "Pull the threads of awareness", ownerLabel: "Enchantment · 1 reaction"}],
     ["pawnOfTheWyrd", {name: "Pawn of the Wyrd", owner: "Let the Norns cut the thread", ownerLabel: "Divination · 1 reaction"}],
     ["deftDeflectionManeuver", {name: "Deft Deflection", request: "Call for covering fire", owner: "Deflect the attack"}],
@@ -40,7 +67,77 @@ let reactionFeatures = new Map([
     ["guardianCoil", {name: "Guardian Coil", request: "Call to the Deep", owner: "Interpose the Tentacle"}],
     ["shieldMaidensFavor", {name: "Shield-Maiden’s Favor", request: "Call for a shield", owner: "Interpose the spectral shield", ownerLabel: "Abjuration · 1 reaction"}],
     ["flashOfGenius", {name: "Flash of Genius", request: "A Spark of Insight", owner: "A Spark of Insight"}],
+    ["countercharm", {name: "Countercharm", request: "Call for a counterpoint", owner: "Break the spell with a song",
+        ownerLabel: "Bard · 1 reaction", steps: {self: {label: "Bard · 1 reaction", subtitle: "Find your voice"}}}],
+    ["bladeFlourish", {name: "Blade Flourish", steps: {
+        choose: {label: "College of Swords · On hit", subtitle: "Choose your flourish"},
+        die: {label: "Master’s Flourish", subtitle: "Choose your die"},
+        slash: {label: "Slashing Flourish", subtitle: "Choose who else the blade reaches"},
+        push: {label: "Mobile Flourish", subtitle: "Drive your foe back"},
+        follow: {label: "Mobile Flourish · 1 reaction", subtitle: "Follow the opening"}
+    }}],
     ["bendLuck", {name: "Bend Luck", request: "A Twist of Fate", owner: "A Twist of Fate"}],
+    ["weaveDetonation", {name: "Weave Detonation", steps: {
+        exclude: {label: "Divination · Higher-level cast", subtitle: "Spare threads of fate"},
+        repeat: {label: "End of turn · No action", subtitle: "Break free of the weave"}
+    }}],
+    ["wavesOfExhaustion", {name: "Waves of Exhaustion", steps: {
+        wave: {label: "Necromancy · Magic action", subtitle: "Send out a wave of gray light"}
+    }}],
+    ["stormOfContamination", {name: "Storm of Contamination", steps: {
+        primary: {label: "Evocation · 1 action", subtitle: "Choose the first strike"},
+        branches: {label: "Delerium lightning", subtitle: "Choose up to five more targets"}
+    }}],
+    ["magicReflection", {name: "Magic Reflection", owner: "Turn the magic back on its source", ownerLabel: "Mirror magic · 1 reaction"}],
+    ["reflectMagic", {name: "Reflect Magic", steps: {
+        owner: {label: "Abjuration · Reaction", subtitle: "Raise the silver hexagons"},
+        redirect: {label: "Deflection · Your choice", subtitle: "Turn the spell from your space"},
+        review: {label: "GM · Resolution", subtitle: "Resolve the intercepted spell"}
+    }}],
+    ["rayOfEnfeeblement", {name: "Ray of Enfeeblement", steps: {
+        save: {label: "Necromancy · End of turn", subtitle: "Shake off the draining magic"}
+    }}],
+    ["firthersShadow", {name: "Firther’s Shadow", steps: {
+        probe: {label: "Enchantment · 1 action", subtitle: "Reach into the linked mind"}
+    }}],
+    ["contagion", {name: "Contagion", steps: {
+        choose: {label: "Necromancy · Touch", subtitle: "Choose the ability the disease weakens"}
+    }}],
+    ["angrbodasFury", {
+        name: "Angrboda’s Fury", steps: {
+            choose: {label: "ᚨ  ·  Wrath of the giant goddess  ·  ᚨ", subtitle: "Choose the damage that breaks through"},
+            save: {label: "ᚨ  ·  End of turn  ·  ᚨ", subtitle: "Resist the giant goddess’s curse"}
+        }
+    }],
+    ["strigFeatherRobe", {
+        name: "Strig Feather Robe", steps: {
+            attune: {label: "First attunement", subtitle: "A single feather, a thousand plumes"}
+        }
+    }],
+    ["dragonTouchedFocusStirring", {
+        name: "Dragon-Touched Focus", request: "Call for a metallic ward", owner: "Shelter a creature in golden scales",
+        steps: {
+            family: {label: "Stirring · Attunement", subtitle: "Choose the dragon’s hoard"},
+            chromatic: {label: "Chromatic · Once per casting", subtitle: "Infuse one damage roll"},
+            gem: {label: "Gem · Teleport", subtitle: "Step through the crystal"},
+            aid: {label: "Metallic · Saving throw", subtitle: "Choose a protective ward"}
+        }
+    }],
+    ["blueDragonMask", {
+        name: "Blue Dragon Mask", steps: {
+            legendary: {label: "Legendary Resistance · No reaction", subtitle: "Defy a failed saving throw"},
+            sight: {label: "Dragon Sight", subtitle: "See beyond the veil"},
+            review: {label: "Dragon Breath · GM", subtitle: "Review a breath weapon"},
+            recharge: {label: "Dragon Breath", subtitle: "Roll for Recharge 6"},
+            tongue: {label: "Dragon Tongue", subtitle: "Speak with draconic authority"}
+        }
+    }],
+    ["spellResistant", {
+        name: "Spell Resistant", steps: {
+            choose: {label: "Magical Resilience", subtitle: "Choose the damage your ward resists"},
+            resist: {label: "Magic Resistant · No reaction", subtitle: "Strengthen your ward"}
+        }
+    }],
     ["defenderHoney", {name: "Defender Honey", request: "Someone Can Stand With You", owner: "Stand Between Them and Harm"}],
     ["persistentSteelDeflect", {
         name: "Deflect Attack", request: "Incoming Strike", owner: "Interpose the Defender", ownerLabel: "Use the defender’s reaction"
@@ -168,7 +265,8 @@ function localField(field) {
 
 export function localPrompt(spec) {
     let inputs = (spec.inputs ?? []).map(([type, fields, options]) => [type, fields.map(localField), options]);
-    return {...spec, content: promptContent(spec), inputs};
+    let prompt = {...spec, content: promptContent(spec), inputs};
+    return spec.rollies && game.user.isGM ? rolliesPrompt(prompt, spec) : prompt;
 }
 
 function receivedInputs(groups = []) {
@@ -220,5 +318,8 @@ export function receivedPrompt(spec, sender, countdown) {
     }
     if (spec.point) result.point = receivedPoint(spec.point);
     if (spec.spellBrowser) result.spellBrowser = receivedSpellBrowser(spec.spellBrowser);
+    if (spec.rollies && sender.isGM && sender.id === game.users.activeGM?.id && !game.user.isGM) {
+        return rolliesPrompt(result, spec);
+    }
     return result;
 }

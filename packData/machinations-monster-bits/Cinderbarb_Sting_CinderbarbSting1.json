@@ -1,0 +1,261 @@
+{
+  "_id": "CinderbarbSting1",
+  "name": "Cinderbarb Sting",
+  "type": "feat",
+  "img": "icons/creatures/abilities/stinger-spine-horn-blood.webp",
+  "folder": "7ba4da05e5a073b9",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    },
+    "identifier": "cinderbarb-sting",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "description": {
+      "value": "<p><strong><em>Cinderbarb Sting (Bonus Action, Recharge 6).</em></strong> [[lookup @name]] lashes out with its ember-tipped tail at one creature within 15 feet. The target chooses a <strong>Dexterity</strong> or <strong>Constitution</strong> saving throw against DC [[lookup @abilities.con.dc]].</p><p><strong>Failure.</strong> The target takes 16 (3d10) Piercing damage plus 16 (3d10) Fire damage. The barb leaves a smoldering wound that deals 3d10 Fire damage at the start of each of the target’s next three turns. Another failed save refreshes the wound.</p><p><strong>Success.</strong> The target takes no damage and suffers no new wound.</p>",
+      "chat": ""
+    },
+    "activities": {
+      "CinderbarbSave01": {
+        "_id": "CinderbarbSave01",
+        "type": "save",
+        "name": "Cinderbarb Sting",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "duration": {
+          "units": "spec",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "value": "15",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false
+          },
+          "template": {
+            "type": ""
+          },
+          "prompt": false,
+          "override": true
+        },
+        "effects": [
+          {
+            "_id": "CinderbarbBurn01",
+            "level": {},
+            "onSave": false
+          }
+        ],
+        "save": {
+          "ability": [
+            "dex",
+            "con"
+          ],
+          "dc": {
+            "calculation": "con",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": [
+            {
+              "number": 3,
+              "denomination": 10,
+              "bonus": "",
+              "types": [
+                "piercing"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "number": 1
+              }
+            },
+            {
+              "number": 3,
+              "denomination": 10,
+              "bonus": "",
+              "types": [
+                "fire"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        },
+        "midiProperties": {
+          "autoConsume": true,
+          "confirmTargets": "never",
+          "otherActivityCompatible": false,
+          "toggleEffect": false
+        }
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "recharge",
+          "type": "recoverAll",
+          "formula": "6"
+        }
+      ]
+    },
+    "advancement": [],
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": ""
+  },
+  "effects": [
+    {
+      "_id": "CinderbarbBurn01",
+      "name": "Cinderbarb Sting: Smoldering Wound",
+      "type": "base",
+      "img": "icons/magic/fire/flame-burning-embers-orange.webp",
+      "description": "<p>At the start of each of your next three turns, take 3d10 Fire damage. Another failed save restarts the three turns.</p>",
+      "system": {},
+      "disabled": false,
+      "transfer": false,
+      "changes": [],
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "autoanimations": {
+          "isEnabled": false,
+          "isCustomized": false,
+          "fromAmmo": false,
+          "version": 5
+        },
+        "chris-premades": {
+          "info": {
+            "identifier": "cinderbarbWound"
+          },
+          "effect": {
+            "noAnimation": true
+          },
+          "macros": {
+            "combat": [
+              "mmmCinderbarbSting"
+            ]
+          },
+          "cinderbarb": {
+            "remaining": 3,
+            "lastTurn": ""
+          }
+        }
+      },
+      "_key": "!items.effects!CinderbarbSting1.CinderbarbBurn01"
+    }
+  ],
+  "flags": {
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "cinderbarbSting",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmCinderbarbSting"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "type": "checkbox",
+          "label": "Animate the sting and wound",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "stingFile",
+          "type": "text",
+          "label": "Sting animation key, path or URL",
+          "default": "jb2a.scorching_ray.01.orange"
+        },
+        {
+          "category": "animation",
+          "value": "woundFile",
+          "type": "text",
+          "label": "Wound animation key, path or URL",
+          "default": "jb2a.impact.fire.01.orange"
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "type": "number",
+          "label": "Animation opacity (%)",
+          "default": 90
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "stingFile": "jb2a.scorching_ray.01.orange",
+        "woundFile": "jb2a.impact.fire.01.orange",
+        "opacity": 90
+      }
+    }
+  },
+  "_key": "!items!CinderbarbSting1"
+}

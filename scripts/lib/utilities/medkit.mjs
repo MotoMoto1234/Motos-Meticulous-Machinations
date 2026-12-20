@@ -2,6 +2,25 @@ let itemRules = new Map();
 let familyRules = new Map();
 let scope = "motos-meticulous-machinations";
 
+export function inscriptionIdentifier(item) {
+    let state = item?.flags?.[scope];
+    if (!state?.inscribed && !state?.inscription) return;
+    let id = item.flags["chris-premades"]?.info?.identifier;
+    if (id?.startsWith("spellScroll") || id?.startsWith("spellwroughtTattoo")) return id;
+}
+
+export function restoreInscriptionName(item, changes) {
+    let name = item.name;
+    if (!name) return;
+    changes.name = name;
+    let activities = item.system.activities;
+    let cast = activities.get("CastCommonSpell1") ?? activities.get("CastRareSpell001") ?? activities.get("ReadBoundScroll9");
+    if (!cast) return;
+    let spell = cast.name?.startsWith("Cast ") ? cast.name.slice(5) :
+        item.flags["chris-premades"]?.castActivities?.find(link => link.activityId === cast.id)?.name ?? cast.cachedSpell?.name;
+    if (spell && !name.endsWith(" · " + spell)) changes.name = name + " · " + spell;
+}
+
 export function registerMedkitRule(identifier, fields, restore) {
     itemRules.set(identifier, {fields, restore});
 }

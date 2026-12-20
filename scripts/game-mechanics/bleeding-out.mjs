@@ -1,10 +1,10 @@
-import {offerNobleSacrifice} from "../spells/noble-sacrifice.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {reviewScytheDeath} from "../items/legendary/soul-searing-scythe.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {remindAboutAnkh} from "../items/uncommon/life-tether-ankh.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {hasBloodPact, pactFall, reviveBloodPact} from "../items/very-rare/blood-pact-pendants.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {moduleId} from "../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {offerNobleSacrifice} from "../spells/noble-sacrifice.mjs?mmm=c2c558221e75cd487e16";
+import {reviewScytheDeath} from "../items/legendary/soul-searing-scythe.mjs?mmm=c2c558221e75cd487e16";
+import {remindAboutAnkh} from "../items/uncommon/life-tether-ankh.mjs?mmm=c2c558221e75cd487e16";
+import {hasBloodPact, pactFall, reviveBloodPact} from "../items/very-rare/blood-pact-pendants.mjs?mmm=c2c558221e75cd487e16";
+import {moduleId} from "../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
+import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
+import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=c2c558221e75cd487e16";
 
 let statusId = "bleeding-out";
 let setting = "manageBleedingOut";

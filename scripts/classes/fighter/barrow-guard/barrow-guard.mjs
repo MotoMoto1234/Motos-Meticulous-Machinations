@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerDarkRider, riderPower} from "./dark-rider.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {registerDarkRider, riderPower} from "./dark-rider.mjs?mmm=c2c558221e75cd487e16";
 import {activityIds, animate, authoritative, canReact, castellan, cpr, damage, dc, draugrDie,
     escape, feature, graveLord, inRange, moduleId, necropolis, notify, offer, pool, powerSave, siphoning,
-    tell, useResource, utils} from "./draugr-dice.mjs?mmm=fcf2b8787cae4e4d8ac9";
+    tell, useResource, utils} from "./draugr-dice.mjs?mmm=c2c558221e75cd487e16";
 
 let guarded = new WeakSet();
 let deathOffers = new Map();

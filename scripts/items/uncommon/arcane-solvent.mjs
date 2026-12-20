@@ -1,6 +1,6 @@
-import {itemUse, selectDocument, failed} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {selectAttunementItem, setItemAttuned} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {itemUse, selectDocument, failed} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {selectAttunementItem, setItemAttuned} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
 let applyToUnattendedItemId = "cdc4f37a473a614e";
 

@@ -1,7 +1,7 @@
-import {pointsLine} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {castId, managed} from "../../spells/counterspell-data.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {addMetamagicCost, canChooseMetamagic, refundRejectedCast, reservedDistantPoint} from "./metamagic-options.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {pointsLine} from "./metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
+import {prepaid, registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=c2c558221e75cd487e16";
+import {castId, managed} from "../../spells/counterspell-data.mjs?mmm=c2c558221e75cd487e16";
+import {addMetamagicCost, canChooseMetamagic, refundRejectedCast, reservedDistantPoint} from "./metamagic-options.mjs?mmm=c2c558221e75cd487e16";
 
 let option = "mmmSubtleSpell";
 let plans = new WeakMap();
@@ -10,6 +10,7 @@ let spending = new WeakMap();
 let names = {vocal: "Verbal", somatic: "Somatic", material: "Material"};
 
 function pointPool(feature, workflow) {
+    if (prepaid(feature)) return feature;
     let cost = feature.system.activities.get("utilityMeSSclass")?.consumption.targets[0];
     if (cost?.type !== "itemUses") return;
     let pool = workflow.actor.items.get(cost.target);
@@ -111,7 +112,7 @@ Hooks.on("dnd5e.preUseActivity", (activity, config) => {
 
 Hooks.on("dnd5e.activityConsumption", (activity, config, _message, updates) => {
     let workflow = config.workflow, plan = plans.get(workflow);
-    if (!plan?.removed || plan.uuid !== activity.uuid) return;
+    if (!plan?.removed || plan.uuid !== activity.uuid || prepaid(plan.feature)) return;
     let pool = pointPool(plan.feature, workflow);
     if (workflow.aborted || workflow.actor.items.get(plan.feature.id) !== plan.feature || !pool ||
         !canChooseMetamagic(workflow, option, {alreadySelected: true}) ||

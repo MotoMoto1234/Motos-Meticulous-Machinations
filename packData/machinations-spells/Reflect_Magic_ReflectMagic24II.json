@@ -1,0 +1,332 @@
+{
+  "_id": "ReflectMagic24II",
+  "type": "spell",
+  "name": "Reflect Magic",
+  "img": "icons/magic/defensive/barrier-shield-dome-deflect-blue.webp",
+  "folder": "13f1ce47ac426845",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "saveReflecMagicI": {
+        "type": "save",
+        "_id": "saveReflecMagicI",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false,
+            "special": ""
+          },
+          "override": true,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": [],
+          "onSave": "half"
+        },
+        "save": {
+          "ability": [
+            "int"
+          ],
+          "dc": {
+            "formula": "",
+            "calculation": "spellcasting"
+          }
+        },
+        "useConditionText": "false",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "none",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": true,
+          "removeChatButtons": "default",
+          "magicEffect": true,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "reflect-magic",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "reaction",
+      "value": 1,
+      "condition": "which you take when you are targeted by, or within the area of, a spell"
+    },
+    "duration": {
+      "value": "",
+      "units": "inst"
+    },
+    "level": 5,
+    "materials": {
+      "value": "a polished silver mirror worth 100+ GP, which this spell consumes",
+      "consumed": true,
+      "cost": 100,
+      "supply": 0
+    },
+    "method": "spell",
+    "prepared": 0,
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "range": {
+      "units": "self"
+    },
+    "school": "abj",
+    "target": {
+      "affects": {
+        "count": "",
+        "type": "self",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "reflectMagic",
+        "rules": "modern",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmReflectMagic"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "label": "Play Reflect Magic effects",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "label": "Barrier, beams and shatter opacity (%)",
+          "type": "number",
+          "default": 90
+        },
+        {
+          "category": "sound",
+          "value": "volume",
+          "label": "Volume (%)",
+          "type": "number",
+          "default": 40
+        },
+        {
+          "category": "sound",
+          "value": "barrierSound",
+          "label": "Barrier sound path or URL",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "category": "sound",
+          "value": "interceptSound",
+          "label": "Intercept sound path or URL",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "category": "sound",
+          "value": "redirectSound",
+          "label": "Redirect sound path or URL",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "category": "sound",
+          "value": "shatterSound",
+          "label": "Shatter sound path or URL",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "barrierFile",
+          "label": "Barrier key, path or URL",
+          "type": "text",
+          "default": "jb2a.shield.02.complete.01.white"
+        },
+        {
+          "category": "animation",
+          "value": "interceptFile",
+          "label": "Intercept key, path or URL",
+          "type": "text",
+          "default": "jb2a.energy_strands.range.standard.blue.04"
+        },
+        {
+          "category": "animation",
+          "value": "redirectFile",
+          "label": "Redirect key, path or URL",
+          "type": "text",
+          "default": "jb2a.energy_strands.range.standard.blue.04"
+        },
+        {
+          "category": "animation",
+          "value": "shatterFile",
+          "label": "Shatter key, path or URL",
+          "type": "text",
+          "default": "jb2a.impact_themed.ice_shard.blue"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "opacity": 90,
+        "volume": 40,
+        "barrierSound": "",
+        "interceptSound": "",
+        "redirectSound": "",
+        "shatterSound": "",
+        "barrierFile": "jb2a.shield.02.complete.01.white",
+        "interceptFile": "jb2a.energy_strands.range.standard.blue.04",
+        "redirectFile": "jb2a.energy_strands.range.standard.blue.04",
+        "shatterFile": "jb2a.impact_themed.ice_shard.blue"
+      }
+    },
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "forceCEOff": true
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [],
+  "_key": "!items!ReflectMagic24II"
+}

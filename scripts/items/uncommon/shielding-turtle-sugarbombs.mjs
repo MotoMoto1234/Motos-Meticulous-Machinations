@@ -1,7 +1,7 @@
-import {prepareSugarbomb, resolveSugarbomb} from "../shared/sugarbombs.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {choose} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {change} from "../../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {prepareSugarbomb, resolveSugarbomb} from "../shared/sugarbombs.mjs?mmm=c2c558221e75cd487e16";
+import {choose} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {change} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
 async function chooseShieldBonus(actor, item) {
     let choice = await choose(actor, item.name, "Trained with shields and wearing one on your back?", [

@@ -1,8 +1,8 @@
-import "./chronal-clock.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {failed, roll, warn} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {active, change, claim, state, update} from "../../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {identifier, moduleId} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import "./chronal-clock.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {failed, roll, warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {active, change, claim, state, update} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
+import {identifier, moduleId} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
 
 let haste = "ChronalHaste0001";
 let slow = "ChronalSlow00001";

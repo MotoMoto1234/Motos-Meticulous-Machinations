@@ -28,6 +28,34 @@
           "targets": [],
           "spellSlot": false
         }
+      },
+      "RandomInscribe01": {
+        "_id": "RandomInscribe01",
+        "name": "Random Inscribed Spell",
+        "type": "utility",
+        "sort": 100000,
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false
+        },
+        "midiProperties": {
+          "automationOnly": true
+        }
       }
     },
     "uses": {
@@ -91,7 +119,7 @@
     "chris-premades": {
       "info": {
         "identifier": "spellwroughtTattoo5thLevel",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "legacy"
       },
       "macros": {

@@ -1,8 +1,8 @@
-import {itemUse, failed, area, actionType, saveData} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {state, change, update, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {lightEffect, restoreLights} from "../../lib/utilities/token.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {grantAction, makeFeature, grantedAction, grantedActivity, moduleId as mod} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {itemUse, failed, area, actionType, saveData} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {state, change, update, remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
+import {lightEffect, restoreLights} from "../../lib/utilities/token.mjs?mmm=c2c558221e75cd487e16";
+import {grantAction, makeFeature, grantedAction, grantedActivity, moduleId as mod} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
 async function extendedBenefitsGlowskin(w, p) {
     let {item} = p;

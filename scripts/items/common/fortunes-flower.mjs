@@ -1,7 +1,7 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {chat, dice} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {moduleId} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {findConfiguredSpell} from "../../lib/utilities/compendium.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {chat, dice} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
+import {findConfiguredSpell} from "../../lib/utilities/compendium.mjs?mmm=c2c558221e75cd487e16";
 
 let plucks = new WeakMap();
 

@@ -1,0 +1,316 @@
+{
+  "_id": "DfEUAiIVEF15kkAN",
+  "name": "Blessing of Angrboda and Bergelmir",
+  "img": "icons/magic/symbols/rune-sigil-horned-blue.webp",
+  "type": "feat",
+  "folder": "59077598723f1e06",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "blessingOfAngrbodaAndBergelmir",
+        "rules": "modern",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "category": "mechanics",
+          "value": "visionRule",
+          "type": "select",
+          "label": "Prophetic Vision spell level",
+          "default": "strict",
+          "options": [
+            {
+              "value": "strict",
+              "label": "Rules as written (casting ability and half level)"
+            },
+            {
+              "value": "half",
+              "label": "Half character level (including noncasters)"
+            }
+          ]
+        },
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "label": "Play blessing animations",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "thunder",
+          "label": "Thunderous Strike key or path",
+          "type": "text",
+          "default": "jb2a.thunderwave.center.blue"
+        },
+        {
+          "category": "animation",
+          "value": "rune",
+          "label": "Prophetic rune key or path",
+          "type": "text",
+          "default": "jb2a.magic_signs.rune.02.complete.06.blue"
+        },
+        {
+          "category": "animation",
+          "value": "vision",
+          "label": "Vision key or path",
+          "type": "text",
+          "default": "jb2a.template_circle.vortex.intro.purple"
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "label": "Animation opacity (%)",
+          "type": "number",
+          "default": 85
+        },
+        {
+          "category": "sound",
+          "value": "thunderSound",
+          "label": "Thunderous Strike sound path",
+          "type": "text",
+          "default": "sounds/drums.wav"
+        },
+        {
+          "category": "sound",
+          "value": "visionSound",
+          "label": "Prophetic Vision sound path",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "category": "sound",
+          "value": "volume",
+          "label": "Sound volume (%)",
+          "type": "number",
+          "default": 40
+        }
+      ],
+      "config": {
+        "visionRule": "strict",
+        "playAnimation": true,
+        "thunder": "jb2a.thunderwave.center.blue",
+        "rune": "jb2a.magic_signs.rune.02.complete.06.blue",
+        "vision": "jb2a.template_circle.vortex.intro.purple",
+        "opacity": 85,
+        "thunderSound": "sounds/drums.wav",
+        "visionSound": "",
+        "volume": 40
+      }
+    },
+    "motos-meticulous-machinations": {
+      "giantBlessing": true
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [
+    {
+      "_id": "BergelmirStrike1",
+      "name": "Thunderous Strike",
+      "type": "base",
+      "img": "icons/magic/symbols/rune-sigil-horned-blue.webp",
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        }
+      },
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmBergelmir.damage.mwak",
+          "mode": 5,
+          "value": "function.CONFIG.MachinationsGiantBlessing.strike",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmBergelmir.activation",
+          "mode": 5,
+          "value": "CONFIG.MachinationsGiantBlessing?.eligible(workflow) ?? false",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmBergelmir.count",
+          "mode": 5,
+          "value": "every",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmBergelmir.label",
+          "mode": 5,
+          "value": "Thunderous Strike · 1d6 Thunder",
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmBergelmir.criticalDamage",
+          "mode": 5,
+          "value": "true",
+          "priority": 20
+        }
+      ],
+      "_key": "!items.effects!DfEUAiIVEF15kkAN.BergelmirStrike1"
+    }
+  ],
+  "system": {
+    "activities": {
+      "attackProVisfNe1": {
+        "_id": "attackProVisfNe1",
+        "name": "Prophetic Vision",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": ""
+          },
+          "template": {},
+          "prompt": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      },
+      "damageThuStrfNe0": {
+        "_id": "damageThuStrfNe0",
+        "name": "Thunderous Strike",
+        "type": "damage",
+        "sort": 1000,
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "template": {},
+          "prompt": false
+        },
+        "range": {
+          "units": "spec",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "damage": {
+          "critical": {
+            "allow": true
+          },
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 6,
+              "types": [
+                "thunder"
+              ],
+              "scaling": {
+                "mode": ""
+              }
+            }
+          ]
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "max": "@prof",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": [
+      {
+        "_id": "A0gPPBokNLgJawKX",
+        "type": "AbilityScoreImprovement",
+        "configuration": {
+          "cap": 1,
+          "fixed": {},
+          "locked": [
+            "dex",
+            "con",
+            "int",
+            "cha"
+          ],
+          "max": 20,
+          "points": 1,
+          "recommendation": null
+        },
+        "level": 0,
+        "hint": "Increase your Strength or Wisdom score by 1, to a maximum of 20.",
+        "value": {
+          "type": "asi"
+        }
+      }
+    ],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "blessing-of-angrboda-and-bergelmir",
+    "source": {
+      "rules": "2024",
+      "revision": 1,
+      "page": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 4,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Giantkin, Trollkin, or GM permission",
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    }
+  },
+  "_key": "!items!DfEUAiIVEF15kkAN"
+}

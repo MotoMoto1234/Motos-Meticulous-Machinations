@@ -1,4 +1,4 @@
-import {hasAttackDamagePart, workflowDamageReaction} from "../../../lib/utilities/damage.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {hasAttackDamagePart, workflowDamageReaction} from "../../../lib/utilities/damage.mjs?mmm=c2c558221e75cd487e16";
 
 let mod = "motos-meticulous-machinations";
 let rolling = new Set();

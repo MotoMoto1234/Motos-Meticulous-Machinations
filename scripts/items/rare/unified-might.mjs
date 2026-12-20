@@ -1,6 +1,6 @@
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {requireRecipient, takeRecipient} from "../../lib/utilities/recipient.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {requireRecipient, takeRecipient} from "../../lib/utilities/recipient.mjs?mmm=c2c558221e75cd487e16";
 
 let choices = new WeakMap();
 
@@ -22,11 +22,20 @@ async function apply({workflow}) {
     let plan = choices.get(workflow);
     choices.delete(workflow);
     if (!actor || actor !== plan?.actor) return;
-    await chrisPremades.utils.effectUtils.createEffect(actor, {
+    let {effectUtils, genericUtils, itemUtils} = chrisPremades.utils;
+    let increaseHP = plan.abilities.includes("con") && itemUtils.getConfig(workflow.item, "increaseCurrentHP") !== false;
+    let previousMax = actor.system.attributes.hp.effectiveMax;
+    let effect = await effectUtils.createEffect(actor, {
         name: workflow.item.name, img: workflow.item.img, origin: workflow.item.uuid,
         transfer: false, duration: {seconds: 3600},
         changes: plan.abilities.map(key => ({key: "system.abilities." + key + ".value", mode: CONST.ACTIVE_EFFECT_MODES.UPGRADE, value: "25", priority: 20}))
     });
+    if (!effect || !increaseHP) return;
+    let hp = actor.system.attributes.hp;
+    let gain = hp.effectiveMax - previousMax;
+    if (gain > 0 && hp.value < hp.effectiveMax) {
+        await genericUtils.update(actor, {"system.attributes.hp.value": Math.min(hp.effectiveMax, hp.value + gain)});
+    }
 }
 
 registerItemMacros({

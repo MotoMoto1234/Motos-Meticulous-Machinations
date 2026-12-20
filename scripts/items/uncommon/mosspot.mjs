@@ -1,8 +1,8 @@
-import {transformPotionToken, revertPotionForm} from "../../lib/utilities/polymorph.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {transformPotionToken, revertPotionForm} from "../../lib/utilities/polymorph.mjs?mmm=c2c558221e75cd487e16";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
-import {buttons,promptSession} from "../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {buttons,promptSession} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
 
 let mod="motos-meticulous-machinations";
 

@@ -1,7 +1,7 @@
-import {registerMedkitRule, keepBoundActivities} from "../../lib/utilities/medkit.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {findConfiguredSpell} from "../../lib/utilities/compendium.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerMedkitRule, keepBoundActivities} from "../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {findConfiguredSpell} from "../../lib/utilities/compendium.mjs?mmm=c2c558221e75cd487e16";
 
 async function capture({workflow}) {
     if (workflow.activity.id !== "BindSoulFragment") return;

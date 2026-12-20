@@ -1,4 +1,4 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
 async function testExhaustion({trigger}) {
     if (trigger.options?.["expiry-reason"] !== "times-up:expired") return;

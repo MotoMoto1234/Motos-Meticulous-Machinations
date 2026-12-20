@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerInscription} from "../../lib/utilities/inscription.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {registerInscription} from "../../lib/utilities/inscription.mjs?mmm=c2c558221e75cd487e16";
 
 let prepareInscribe = registerInscription("spellScrollLevel3SpellName", "cf4a5d3c45e100c7");
 

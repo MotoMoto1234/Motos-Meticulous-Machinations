@@ -1,21 +1,20 @@
-import {registerMedkitRule, keepBoundActivities} from "../../../lib/utilities/medkit.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {chooseInscribedSpell, getInscribedSpell, inscribedCast} from "../../../lib/utilities/inscription.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerMedkitRule, keepBoundActivities} from "../../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
+import {inscribeSpell, getInscribedSpell, inscribedCast} from "../../../lib/utilities/inscription.mjs?mmm=c2c558221e75cd487e16";
+import {buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
 
 let moduleId = "motos-meticulous-machinations";
 let copied = new WeakSet();
-let binding = new WeakSet();
 
-export async function chooseSpell({workflow}, level, tattoo) {
-    if (workflow.activity.id !== "ChooseRareSpell1") return;
-    let spell = await chooseInscribedSpell(workflow, level);
-    let item = workflow.actor.items.get(workflow.item.id);
-    if (!item?.system.activities.has(workflow.activity.id) || !spell) return true;
+export function chooseSpell({workflow}, level, tattoo) {
+    return inscribeSpell(workflow, level, "ChooseRareSpell1", "CastRareSpell001",
+        spell => spellPatch(spell, level, tattoo));
+}
+
+function spellPatch(spell, level, tattoo) {
     let challenge = level === 4 ? {save: 15, attack: 7} : {save: 17, attack: 9};
     let consume = {targets: [{type: "itemUses", target: "", value: "1"}], spellSlot: false};
     let cast = inscribedCast("CastRareSpell001", spell, challenge.attack, challenge.save);
     let patch = {
-        ["system.activities.-=" + workflow.activity.id]: null,
         ["system.activities." + cast._id]: cast,
         ["flags." + moduleId + ".inscription"]: spell.uuid
     };
@@ -24,27 +23,7 @@ export async function chooseSpell({workflow}, level, tattoo) {
         patch["system.activities.CopyRareScroll01"] = {...utility, _id: "CopyRareScroll01", name: "Copy into Spellbook"};
         patch["system.activities.LoseRareScroll01"] = {...utility, _id: "LoseRareScroll01", name: "Failed Casting Check", midiProperties: {automationOnly: true}};
     }
-    if (binding.has(item)) return true;
-    binding.add(item);
-    try {
-        if (item.system.quantity === 1) await item.update(patch);
-        else if (item.system.quantity > 1) {
-            let data = item.toObject();
-            delete data._id;
-            data.system.quantity = 1;
-            data.system.activities = {[cast._id]: cast};
-            for (let id of ["CopyRareScroll01", "LoseRareScroll01"]) {
-                if (patch["system.activities." + id]) data.system.activities[id] = patch["system.activities." + id];
-            }
-            (data.flags[moduleId] ??= {}).inscription = spell.uuid;
-            let [bound] = await item.actor.createEmbeddedDocuments("Item", [data]);
-            if (bound) {
-                try { await item.update({"system.quantity": item.system.quantity - 1}); }
-                catch (error) { await bound.delete(); throw error; }
-            }
-        }
-    } finally { binding.delete(item); }
-    return true;
+    return patch;
 }
 
 export async function checkCopy({workflow}, level) {

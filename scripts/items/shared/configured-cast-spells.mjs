@@ -1,10 +1,10 @@
-import {stampCast} from "../../classes/sorcerer/metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {findConfiguredSpell, findConfiguredSpells} from "../../lib/utilities/compendium.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {getInscribedSpell} from "../../lib/utilities/inscription.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "./register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {prepareIntake, requireRecipient, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {grantConsumableAction} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {notifyUser, registerNotice} from "../../lib/utilities/user-requests.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {stampCast} from "../../classes/sorcerer/metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
+import {findConfiguredSpell, findConfiguredSpells} from "../../lib/utilities/compendium.mjs?mmm=c2c558221e75cd487e16";
+import {getInscribedSpell} from "../../lib/utilities/inscription.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "./register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {prepareIntake, requireRecipient, takeDrinker} from "../../lib/utilities/recipient.mjs?mmm=c2c558221e75cd487e16";
+import {grantConsumableAction} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
+import {notifyUser, registerNotice} from "../../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
 
 let mod = "motos-meticulous-machinations";
 let busy = new Set();
@@ -88,6 +88,7 @@ export function registerSpellDose(identifier, name) {
 
 function castSource(activity) {
     let state = activity.item.flags?.[mod];
+    if (state?.scribedSpell && activity.id === "ReadScribedSpell") return {uuid: state.scribedSpell, level: state.level};
     if ((state?.inscribed || state?.inscription) && ["CastCommonSpell1", "CastRareSpell001", "ReadBoundScroll9"].includes(activity.id)) {
         return {uuid: activity.spell.uuid, level: activity.spell.level};
     }
@@ -125,7 +126,7 @@ async function checkLinkedSpell({workflow}) {
     return false;
 }
 
-function waitForLinkedSpell(activity) {
+export function waitForLinkedSpell(activity) {
     if (activity.cachedSpell) return true;
     return new Promise(resolve => {
         let hook = Hooks.on("createItem", spell => {

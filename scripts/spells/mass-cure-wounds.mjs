@@ -1,6 +1,6 @@
-import {registerMassHealing} from "./mass-healing-word.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {convertDistance, withinFeet} from "../lib/utilities/distance.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {canSeePoint} from "../lib/utilities/token.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerMassHealing} from "./mass-healing-word.mjs?mmm=c2c558221e75cd487e16";
+import {convertDistance, withinFeet} from "../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
+import {canSeePoint} from "../lib/utilities/token.mjs?mmm=c2c558221e75cd487e16";
 
 async function placeSphere(activity, caster, scene, range) {
     let {size, units} = activity.target.template;

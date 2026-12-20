@@ -1,5 +1,5 @@
-import {pointsLine, preferences} from "./metamagic-preferences.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerMetamagic} from "./metamagic-chooser.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {pointsLine, preferences} from "./metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
+import {prepaid, registerMetamagic} from "./metamagic-chooser.mjs?mmm=c2c558221e75cd487e16";
 
 let armed = new WeakSet();
 let payments = new WeakMap();
@@ -22,6 +22,7 @@ Hooks.on("midi-qol.ReactionFilter", (activities, {workflow}, type, uuids) => {
 });
 
 function costActivity(feature) {
+    if (prepaid(feature)) return feature;
     let activity = feature.system.activities.get("utilityMeSSclass");
     let cost = activity?.consumption.targets[0];
     if (cost?.type !== "itemUses") return;
@@ -50,7 +51,7 @@ async function chooseDie(workflow, target, roll, choices, feature) {
         window: {title: "Seeking Spell", icon: "fa-solid fa-compass"}, classes: ["mmm-seeking-dialog"],
         modal: false, rejectClose: false, position: {width: 435},
         content: `<section>${pointsLine(workflow.actor, feature)}<strong>${escape(workflow.item.name)}</strong><p>Your attack total of <b>${roll.total}</b> missed ${escape(target.name)}.</p>
-            <p>Spend 1 Sorcery Point to reroll one d20. ${choices.length > 1 ? "Choose a die. The original keep rule still applies." : "You must use the new roll."}</p></section>`,
+            <p>${prepaid(feature) ? "Reroll one d20 with the scroll." : "Spend 1 Sorcery Point to reroll one d20."} ${choices.length > 1 ? "Choose a die. The original keep rule still applies." : "You must use the new roll."}</p></section>`,
         buttons: [{action: "skip", label: "Keep the miss", default: true},
             ...choices.map(i => ({action: "die" + i, icon: "fa-solid fa-dice-d20",
                 label: `Reroll ${roll.terms[0].results[i].result}${choices.length > 1 && roll.terms[0].results[i].active ? " (kept)" : ""}`}))]};
@@ -110,7 +111,7 @@ async function offer(workflow, feature, target, original, seen) {
         workflow.currentAction === phase && workflow.attackRoll === original && JSON.stringify(original) === snapshot &&
         workflow.targets.size === 1 && workflow.targets.has(target) && !workflow.hitTargets.size && !workflow.hitTargetsEC.size &&
         target.actor?.system.attributes.ac.value === targetAC &&
-        workflow.actor.items.get(feature.id) === feature;
+        (prepaid(feature) || workflow.actor.items.get(feature.id) === feature);
     let choices = dieChoices(original);
     if (!choices.length || !valid() || !costActivity(feature)) return false;
     let index = await chooseDie(workflow, target, original, choices, feature);
@@ -122,7 +123,7 @@ async function offer(workflow, feature, target, original, seen) {
         let cost = costActivity(feature);
         if (!valid() || !cost) return false;
         let card = {};
-        let paid = await cost.consume({consume: {resources: true}}, card);
+        let paid = prepaid(feature) || await cost.consume({consume: {resources: true}}, card);
         let receipt = card.data?.flags?.dnd5e?.use?.consumed;
         if (!paid || !valid()) {
             if (receipt) await cost.refund(receipt);
@@ -143,7 +144,7 @@ async function offer(workflow, feature, target, original, seen) {
 
 async function checkAttack(workflow, feature, checkHits, options, seen) {
     let original = workflow.attackRoll;
-    if (preferences(workflow.actor).seeking === false || !original || seen.has(original) || options.noTargetOnUseMacro || workflow.targets.size !== 1 ||
+    if ((!prepaid(feature) && preferences(workflow.actor).seeking === false) || !original || seen.has(original) || options.noTargetOnUseMacro || workflow.targets.size !== 1 ||
         workflow.useActiveDefence || !costActivity(feature)) return checkHits(options);
     seen.add(original);
     let target = workflow.targets.first();

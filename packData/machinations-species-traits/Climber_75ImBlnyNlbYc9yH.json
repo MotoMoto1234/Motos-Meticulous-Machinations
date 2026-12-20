@@ -1,0 +1,99 @@
+{
+  "_id": "75ImBlnyNlbYc9yH",
+  "name": "Climber",
+  "type": "feat",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "mmmDhampirTraits",
+  "sort": 4000,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "climber",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "motos-meticulous-machinations": {
+      "dhampirTrait": "dhampirClimber"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "dhampirClimber",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": false
+      }
+    },
+    "species": {
+      "fullRaceName": "Dhampir",
+      "baseRaceName": "Dhampir",
+      "groupName": "Dhampir",
+      "isLineage": false
+    }
+  },
+  "effects": [
+    {
+      "_id": "mmmDhampirClimb1",
+      "name": "Climber",
+      "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+      "type": "base",
+      "system": {},
+      "statuses": [],
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "origin": null,
+      "sort": 0,
+      "description": "",
+      "flags": {
+        "dae": {
+          "transfer": true,
+          "showIcon": false,
+          "stackable": "noneNameOnly"
+        }
+      },
+      "changes": [
+        {
+          "key": "system.attributes.movement.climb",
+          "mode": 5,
+          "value": "@attributes.movement.walk",
+          "priority": 20
+        }
+      ],
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5"
+      },
+      "_key": "!items.effects!75ImBlnyNlbYc9yH.mmmDhampirClimb1"
+    }
+  ],
+  "_key": "!items!75ImBlnyNlbYc9yH"
+}

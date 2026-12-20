@@ -1,0 +1,68 @@
+{
+  "_id": "Sw3MEfMIBnJe8EJx",
+  "name": "Agile Predator",
+  "type": "feat",
+  "img": "icons/creatures/mammals/rodent-rat-green.webp",
+  "folder": "63798fca5b07ef98",
+  "sort": 0,
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "<p><em><strong>Agile Predator.</strong></em> Creatures who attack this creature on its turn do so with a -10 to their attack rolls.</p>",
+      "chat": ""
+    },
+    "identifier": "agile-predator",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "midiProperties": {
+      "saveDamage": "halfdam"
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "agilePredator",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "mmmAgilePredator"
+          ]
+        }
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "_key": "!items!Sw3MEfMIBnJe8EJx"
+}

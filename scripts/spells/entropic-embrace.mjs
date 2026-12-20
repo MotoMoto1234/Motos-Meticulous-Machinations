@@ -1,4 +1,4 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
 export async function offerEmbrace(spell, roll) {
     if (!roll || roll.hasAdvantage === roll.hasDisadvantage) return;

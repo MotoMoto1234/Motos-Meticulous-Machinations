@@ -1,6 +1,6 @@
-import {itemUse, selectDocument, warn} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {update} from "../../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {itemUse, selectDocument, warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {update} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
 async function extendedPreparationReadyGunk(w, p) {
     let eligible = w.actor.items.filter(gear => !gear.system.equipped &&
@@ -24,30 +24,22 @@ registerItemMacros({
 
 let readyPack = "motos-meticulous-machinations.machinations-items";
 let readyId = "qLdm80Sgg2QpGvvl";
-function isReadyGunk(item) {
+export function isReadyGunk(item) {
     return item?.flags?.["chris-premades"]?.info?.identifier === "readyGunk" ||
         (["equipment","consumable"].includes(item?.type) && ["Ready Gunk","Ready Gunk (Legacy)"].includes(item.name));
 }
 
-Hooks.once("ready", () => {
-    let path = "chrisPremades.utils.compendiumUtils.";
-    libWrapper.register("motos-meticulous-machinations",path+"getAllAutomations",async function(wrapped,item,options = {}) {
-        let entries = await wrapped(item,options);
-        if (!isReadyGunk(item) || (item.actor && !["character","npc"].includes(item.actor.type))) return entries;
-        let {genericUtils} = chrisPremades.utils;
-        let priority = genericUtils.getCPRSetting("additionalCompendiums")?.[readyPack];
-        if (priority == null) return entries;
-        let matching = entries.filter(row => !(row.source === readyPack && row.document.id === readyId));
-        if (options.rules && options.rules !== genericUtils.getRules(item)) return matching;
-        let doc = await game.packs.get(readyPack)?.getDocument(readyId);
-        if (doc) matching.push({document:doc,source:readyPack,priority,version:doc.flags["chris-premades"].info.version});
-        return matching.sort((a,b)=>a.priority-b.priority);
-    },"WRAPPER");
-    libWrapper.register("motos-meticulous-machinations",path+"getPreferredAutomation",async function(wrapped,item,options) {
-        if (!isReadyGunk(item)) return wrapped(item,options);
-        return (await chrisPremades.utils.compendiumUtils.getAllAutomations(item,options))[0]?.document;
-    },"MIXED");
-});
+export async function includeReadyGunk(entries, item, options) {
+    let {genericUtils} = chrisPremades.utils;
+    let priority = genericUtils.getCPRSetting("additionalCompendiums")?.[readyPack];
+    if (priority == null) return entries;
+    let matching = entries.filter(row => !(row.source === readyPack && row.document.id === readyId));
+    if (options.rules && options.rules !== genericUtils.getRules(item)) return matching;
+    let doc = await game.packs.get(readyPack)?.getDocument(readyId);
+    if (doc) matching.push({document:doc,source:readyPack,priority,version:doc.flags["chris-premades"].info.version});
+    return matching.sort((a,b)=>a.priority-b.priority);
+}
+
 Hooks.on("preUpdateItem",(item,delta,options) => {
     if (!item.actor || options?.diff !== false || options.recursive !== false || delta.flags?.["chris-premades"]?.info?.identifier !== "readyGunk") return;
     if (delta.system?.source) delta.system.source.rules = item.system.source.rules;

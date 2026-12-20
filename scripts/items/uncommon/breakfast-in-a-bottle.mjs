@@ -1,7 +1,7 @@
-import {itemUse, warn} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {state, kind, update, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {manualStock} from "../../lib/utilities/stock.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {itemUse, warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {state, kind, update, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
+import {manualStock} from "../../lib/utilities/stock.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
 
 function prepareBreakfast(w, {item, target}) {
     if (game.time.worldTime - state(item).opened >= 86400 || kind(target, "breakfast"))

@@ -1,7 +1,7 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {prepareIntake} from "../../lib/utilities/recipient.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {grantDrinkerAction, checkGrantedAction} from "../../lib/utilities/item.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {labels, pick} from "../../lib/utilities/activity.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {prepareIntake} from "../../lib/utilities/recipient.mjs?mmm=c2c558221e75cd487e16";
+import {grantDrinkerAction, checkGrantedAction} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
+import {labels, pick} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
 
 async function manualSave(context) {
     if (await checkGrantedAction(context)) return true;

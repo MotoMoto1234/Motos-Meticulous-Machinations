@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=fcf2b8787cae4e4d8ac9";
-import {placeThrownArea, resolveExposure} from "../shared/thrown-area.mjs?mmm=fcf2b8787cae4e4d8ac9";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {placeThrownArea, resolveExposure} from "../shared/thrown-area.mjs?mmm=c2c558221e75cd487e16";
 
 function check({workflow}) {
     if (workflow.targets.size === 1 && workflow.targets.first().document) return;

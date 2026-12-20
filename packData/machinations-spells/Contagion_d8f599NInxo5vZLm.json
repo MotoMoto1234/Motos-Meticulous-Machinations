@@ -1,0 +1,386 @@
+{
+  "_id": "d8f599NInxo5vZLm",
+  "type": "spell",
+  "name": "Contagion",
+  "img": "icons/magic/acid/pouring-gas-smoke-liquid.webp",
+  "folder": "13f1ce47ac426845",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "activities": {
+      "ddbContagionSave": {
+        "name": "Save",
+        "type": "save",
+        "_id": "ddbContagionSave",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": true,
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "damage": {
+          "parts": [
+            {
+              "number": 11,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "necrotic"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ],
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          }
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "formula": "",
+            "calculation": "spellcasting"
+          }
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "skipConcentrationCheck": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "friendlySave": "default",
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "contagion",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "7",
+      "units": "day"
+    },
+    "level": 5,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "somatic"
+    ],
+    "range": {
+      "units": "touch"
+    },
+    "school": "nec",
+    "target": {
+      "affects": {
+        "count": "1",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "prepared": 0
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "contagion",
+        "rules": "modern",
+        "version": "1.0",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmContagion"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "label": "Play Contagion effects",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "label": "Burst opacity (%)",
+          "type": "number",
+          "default": 90
+        },
+        {
+          "category": "animation",
+          "value": "auraOpacity",
+          "label": "Disease aura opacity (%)",
+          "type": "number",
+          "default": 45
+        },
+        {
+          "category": "sound",
+          "value": "volume",
+          "label": "Sound volume (%)",
+          "type": "number",
+          "default": 40
+        },
+        {
+          "category": "animation",
+          "value": "impactFile",
+          "type": "text",
+          "label": "Necrotic impact key, path or URL",
+          "default": "jb2a.impact.009.purple"
+        },
+        {
+          "category": "sound",
+          "value": "impactSound",
+          "type": "text",
+          "label": "Necrotic impact sound path or URL",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "auraFile",
+          "type": "text",
+          "label": "Disease aura key, path or URL",
+          "default": "jb2a.magic_signs.circle.02.transmutation.loop.dark_green"
+        },
+        {
+          "category": "sound",
+          "value": "auraSound",
+          "type": "text",
+          "label": "Disease aura sound path or URL",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "recoveryFile",
+          "type": "text",
+          "label": "Recovery key, path or URL",
+          "default": "jb2a.extras.tmfx.outpulse.circle.02.normal"
+        },
+        {
+          "category": "sound",
+          "value": "recoverySound",
+          "type": "text",
+          "label": "Recovery sound path or URL",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "establishedFile",
+          "type": "text",
+          "label": "Established disease key, path or URL",
+          "default": "jb2a.impact.010.green"
+        },
+        {
+          "category": "sound",
+          "value": "establishedSound",
+          "type": "text",
+          "label": "Established disease sound path or URL",
+          "default": ""
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "opacity": 90,
+        "auraOpacity": 45,
+        "volume": 40,
+        "impactFile": "jb2a.impact.009.purple",
+        "impactSound": "",
+        "auraFile": "jb2a.magic_signs.circle.02.transmutation.loop.dark_green",
+        "auraSound": "",
+        "recoveryFile": "jb2a.extras.tmfx.outpulse.circle.02.normal",
+        "recoverySound": "",
+        "establishedFile": "jb2a.impact.010.green",
+        "establishedSound": ""
+      }
+    },
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "onUseMacroName": "[postActiveEffects]function.DDBImporter.lib.DDBMacros.macroFunction.spell(\"contagion2024.js\")",
+      "forceCEOff": true
+    },
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    }
+  },
+  "effects": [
+    {
+      "_id": "d8lCD40KL8fdW7MB",
+      "name": "Contagion",
+      "type": "base",
+      "img": "icons/magic/acid/pouring-gas-smoke-liquid.webp",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [
+        "poisoned"
+      ],
+      "changes": [],
+      "duration": {
+        "seconds": 604800
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        },
+        "chris-premades": {
+          "rules": "modern",
+          "macros": {
+            "combat": [
+              "mmmContagion"
+            ]
+          }
+        }
+      },
+      "_key": "!items.effects!d8f599NInxo5vZLm.d8lCD40KL8fdW7MB"
+    }
+  ],
+  "_key": "!items!d8f599NInxo5vZLm"
+}

@@ -1,11 +1,11 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {spendReaction} from "../game-mechanics/reaction-casts.mjs?mmm=c2c558221e75cd487e16";
-import {rangeInFeet, withinFeet} from "../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
-import {claim} from "../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
-import {animationSource} from "../lib/utilities/local-media.mjs?mmm=c2c558221e75cd487e16";
-import {registerMedkitRule} from "../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
-import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {managed} from "../spells/counterspell-data.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {spendReaction} from "../game-mechanics/reaction-casts.mjs?mmm=4f20b322f76d35425579";
+import {rangeInFeet, withinFeet} from "../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {claim} from "../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {animationSource} from "../lib/utilities/local-media.mjs?mmm=4f20b322f76d35425579";
+import {registerMedkitRule} from "../lib/utilities/medkit.mjs?mmm=4f20b322f76d35425579";
+import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {managed} from "../spells/counterspell-data.mjs?mmm=4f20b322f76d35425579";
 
 let identifier = "magicReflection", cpr = "chris-premades";
 

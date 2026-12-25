@@ -1,4 +1,4 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
 async function wear({workflow}) {
     if (!workflow.item.system.equipped) {

@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {registerD20Wrapper} from "../lib/utilities/roll.mjs?mmm=c2c558221e75cd487e16";
-import {buttons} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {registerD20Wrapper} from "../lib/utilities/roll.mjs?mmm=4f20b322f76d35425579";
+import {buttons} from "../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
 
 let moduleId = "motos-meticulous-machinations";
 let icon = "icons/creatures/reptiles/chameleon-camouflage-green-brown.webp";

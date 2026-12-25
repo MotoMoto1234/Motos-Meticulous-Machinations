@@ -1,7 +1,7 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {moduleId} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {ask, promptSession} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {dice} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {ask, promptSession} from "../../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {dice} from "../../lib/utilities/activity.mjs?mmm=4f20b322f76d35425579";
 
 let colors = new WeakMap();
 

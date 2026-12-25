@@ -2,7 +2,7 @@
   "id": "motos-meticulous-machinations",
   "title": "Moto's Meticulous Machinations",
   "description": "Foundry VTT automation for spells, items, and features through the CPR Medkit.",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "socket": true,
   "compatibility": {
     "minimum": "13",
@@ -69,12 +69,14 @@
     ]
   },
   "esmodules": [
-    "scripts/lib/mmm-startup-c2c558221e75cd487e16.mjs"
+    "scripts/lib/mmm-startup-4f20b322f76d35425579.mjs"
   ],
   "styles": [
     "styles/midi-dialog-theme.3bd7321196c67ad8121a.css",
-    "styles/dialog-layout.cbcf3e57c972031f41f3.css",
-    "styles/apocalypse-sorcery.407c45e62c99f3ab7d60.css"
+    "styles/dialog-layout.7920ce8efae87c8bc56b.css",
+    "styles/apocalypse-sorcery.407c45e62c99f3ab7d60.css",
+    "styles/settings-sections.d6cce8d2ae9c4387a4d2.css",
+    "styles/medkit-colors.cac631386b3f27a9e754.css"
   ],
   "languages": [
     {
@@ -191,5 +193,5 @@
   ],
   "url": "https://github.com/MotoMoto1234/Motos-Meticulous-Machinations",
   "manifest": "https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/download/latest-v13/module.json",
-  "download": "https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/download/v1.0.4/module.zip"
+  "download": "https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/download/v1.0.5/module.zip"
 }

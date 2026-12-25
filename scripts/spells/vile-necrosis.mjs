@@ -1,5 +1,6 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {animate} from "./necromancy-animation.mjs?mmm=c2c558221e75cd487e16";
+import {applySpellCurse} from "../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {animate} from "./necromancy-animation.mjs?mmm=4f20b322f76d35425579";
 
 let moduleId = "motos-meticulous-machinations";
 
@@ -22,6 +23,7 @@ export async function finishVile(workflow) {
         delete data._id;
         data.origin = workflow.item.uuid;
         if (weakened) data.statuses = ["weakened"];
+        applySpellCurse(workflow.item, data);
         data.changes.push({key:"flags.midi-qol.OverTime",mode:5,priority:20,
             value:`turn=end,saveDC=${dc},saveAbility=con,saveCount=1-,saveMagic=true,allowIncapacitated=true,killAnim=true,label=Vile Necrosis`});
         await effectUtils.createEffect(target.actor,data);

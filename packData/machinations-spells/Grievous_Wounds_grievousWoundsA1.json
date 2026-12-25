@@ -274,7 +274,7 @@
     "chris-premades": {
       "info": {
         "identifier": "grievousWounds",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "modern",
         "hasAnimation": false
       },
@@ -286,7 +286,19 @@
           "priority": 50,
           "macro": "const options = config.midiOptions ?? {};\nconst targets = options.targetsToUse?.size ? options.targetsToUse :\n    options.targetUuids?.length ? options.targetUuids : game.user.targets;\nconst picked = Array.from(targets ?? [], entry => {\n    const document = typeof entry === \"string\" ? fromUuidSync(entry) : entry;\n    return document?.object ?? document;\n});\nif (picked.length !== 1 || !picked[0]?.actor) {\n    ui.notifications.warn(\"Grievous Wounds requires one creature as its target.\");\n    return true;\n}\nconst [target] = picked;\nconst caster = token?.object ?? token;\nif (!caster || caster.document?.parent !== target.document?.parent || !MidiQOL.canSee(caster, target)) {\n    ui.notifications.warn(\"Grievous Wounds requires a creature the caster can see.\");\n    return true;\n}"
         }
-      ]
+      ],
+      "customConfig": [
+        {
+          "value": "applyCurse",
+          "label": "Apply Cursed",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        }
+      ],
+      "config": {
+        "applyCurse": false
+      }
     }
   },
   "img": "icons/skills/wounds/injury-triple-slash-bleed.webp",

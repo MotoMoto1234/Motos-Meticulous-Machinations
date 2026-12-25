@@ -369,13 +369,14 @@
     "chris-premades": {
       "info": {
         "identifier": "vileNecrosis",
-        "version": "1.1",
+        "version": "1.2",
         "rules": "modern",
         "hasAnimation": true
       },
       "config": {
         "playAnimation": true,
-        "animation": "jb2a.energy_strands.range.standard.green.04"
+        "animation": "jb2a.energy_strands.range.standard.green.04",
+        "applyCurse": false
       },
       "customConfig": [
         {
@@ -391,6 +392,13 @@
           "type": "text",
           "default": "jb2a.energy_strands.range.standard.green.04",
           "category": "animation"
+        },
+        {
+          "value": "applyCurse",
+          "label": "Apply Cursed",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
         }
       ],
       "macros": {

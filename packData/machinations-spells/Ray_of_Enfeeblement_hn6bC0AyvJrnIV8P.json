@@ -202,7 +202,7 @@
       "info": {
         "identifier": "rayOfEnfeeblement",
         "rules": "modern",
-        "version": "1.0",
+        "version": "1.1",
         "hasAnimation": true
       },
       "macros": {
@@ -289,6 +289,13 @@
           "label": "Release key, path or URL",
           "type": "text",
           "default": "jb2a.extras.tmfx.outpulse.circle.02.normal"
+        },
+        {
+          "value": "applyCurse",
+          "label": "Apply Cursed",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
         }
       ],
       "config": {
@@ -302,7 +309,8 @@
         "beamFile": "jb2a.disintegrate.green",
         "auraFile": "jb2a.magic_signs.circle.02.transmutation.loop.dark_green",
         "drainFile": "jb2a.energy_strands.in.green.01",
-        "releaseFile": "jb2a.extras.tmfx.outpulse.circle.02.normal"
+        "releaseFile": "jb2a.extras.tmfx.outpulse.circle.02.normal",
+        "applyCurse": false
       }
     },
     "midi-qol": {

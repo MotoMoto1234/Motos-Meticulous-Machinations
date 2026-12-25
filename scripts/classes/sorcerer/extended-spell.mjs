@@ -1,7 +1,7 @@
-import {pointsLine} from "./metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
-import {configureCasting, prepaid, registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=c2c558221e75cd487e16";
-import {extendMatchingEffect} from "./metamagic-cast-card.mjs?mmm=c2c558221e75cd487e16";
-import {addMetamagicCost, canChooseMetamagic, refundRejectedCast, reservedDistantPoint} from "./metamagic-options.mjs?mmm=c2c558221e75cd487e16";
+import {pointsLine} from "./metamagic-preferences.mjs?mmm=4f20b322f76d35425579";
+import {configureCasting, prepaid, registerMetamagic, selected} from "./metamagic-chooser.mjs?mmm=4f20b322f76d35425579";
+import {extendMatchingEffect} from "./metamagic-cast-card.mjs?mmm=4f20b322f76d35425579";
+import {addMetamagicCost, canChooseMetamagic, refundRejectedCast, reservedDistantPoint} from "./metamagic-options.mjs?mmm=4f20b322f76d35425579";
 
 let moduleId = "motos-meticulous-machinations";
 let pending = new WeakMap();

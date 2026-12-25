@@ -1,5 +1,5 @@
-import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {animate, banner, cpr, escape, mod, registerSpell, single, utils} from "./spell-prompts.mjs?mmm=c2c558221e75cd487e16";
+import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {animate, banner, cpr, escape, mod, registerSpell, single, utils} from "./spell-prompts.mjs?mmm=4f20b322f76d35425579";
 
 let choices = new WeakMap();
 let conditions = ["blinded", "deafened", "paralyzed", "poisoned"];

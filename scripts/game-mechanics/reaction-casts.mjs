@@ -1,7 +1,7 @@
-import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
-import {canSpend, ownsActor, takeApprovedCast} from "../lib/utilities/spend-permissions.mjs?mmm=c2c558221e75cd487e16";
-import {distanceInFeet} from "../lib/utilities/token.mjs?mmm=c2c558221e75cd487e16";
-import {changeRisk, faces, held, reserve, risk} from "../classes/gunslinger/risk.mjs?mmm=c2c558221e75cd487e16";
+import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=4f20b322f76d35425579";
+import {canSpend, ownsActor, takeApprovedCast} from "../lib/utilities/spend-permissions.mjs?mmm=4f20b322f76d35425579";
+import {distanceInFeet} from "../lib/utilities/token.mjs?mmm=4f20b322f76d35425579";
+import {changeRisk, faces, held, reserve, risk} from "../classes/gunslinger/risk.mjs?mmm=4f20b322f76d35425579";
 
 let moduleId = "motos-meticulous-machinations";
 let spending = new Set();
@@ -17,6 +17,7 @@ let reactionSources = new Map([
     ["riskGunslinger", "items"],
     ["dragonTouchedFocusStirring", "items"],
     ["guardianCoil", "items"],
+    ["shieldMaster", "items"],
     ["defenderHoneyEffect", "effects"],
     ["persistentDrakeInfusedStrikes", "items"],
     ["persistentSteelDeflect", "items"],
@@ -222,7 +223,9 @@ async function claimReaction(sender, {actorUuid, feature, proof}) {
     try {
         let actor = await fromUuid(actorUuid);
         if (actor?.documentName !== "Actor" || !await canSpend(sender, actor, feature, undefined, proof) || !available(actor)) return false;
-        let eligible = document => identifier(document) === feature && (feature !== "dragonTouchedFocusStirring" ||
+        let eligible = document => identifier(document) === feature &&
+            (feature !== "shieldMaster" || chrisPremades.utils.actorUtils.getEquippedShield(actor)) &&
+            (feature !== "dragonTouchedFocusStirring" ||
             document.system.equipped && document.system.attuned && document.system.quantity > 0 &&
             chrisPremades.utils.itemUtils.getConfig(document, "family") === "metallic");
         let source = actor[collection].find(eligible);
@@ -245,7 +248,7 @@ async function claimReaction(sender, {actorUuid, feature, proof}) {
 export async function spendReaction(actor, feature, proof) {
     let gm = game.users.activeGM;
     let data = {actorUuid: actor.uuid, feature, proof};
-    if (!gm?.active) return ["guardianCoil", "riskGunslinger", "deftDeflectionManeuver", "dragonTouchedFocusStirring"].includes(feature) &&
+    if (!gm?.active) return ["guardianCoil", "shieldMaster", "riskGunslinger", "deftDeflectionManeuver", "dragonTouchedFocusStirring"].includes(feature) &&
         ownsActor(game.user, actor) && claimReaction(game.user, data);
     return game.user.id === gm.id ? claimReaction(game.user, data) : requestUser(gm.id, "claimReaction", data);
 }

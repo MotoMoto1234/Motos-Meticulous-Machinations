@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {castReaction, favorChoices} from "../game-mechanics/reaction-casts.mjs?mmm=c2c558221e75cd487e16";
-import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {confirmed, qualifiedDamageTotal, reduceCalculatedDamage, rollAudience} from "../lib/utilities/damage.mjs?mmm=c2c558221e75cd487e16";
-import {animate} from "./necromancy-animation.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {castReaction, favorChoices} from "../game-mechanics/reaction-casts.mjs?mmm=4f20b322f76d35425579";
+import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {confirmed, qualifiedDamageTotal, reduceCalculatedDamage, rollAudience} from "../lib/utilities/damage.mjs?mmm=4f20b322f76d35425579";
+import {animate} from "./necromancy-animation.mjs?mmm=4f20b322f76d35425579";
 
 let title = "Shield-Maiden’s Favor";
 let feature = "shieldMaidensFavor";

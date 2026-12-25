@@ -1,7 +1,7 @@
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {grantConsumableAction} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {requireRecipient, takeRecipient} from "../../lib/utilities/recipient.mjs?mmm=c2c558221e75cd487e16";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {grantConsumableAction} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {requireRecipient, takeRecipient} from "../../lib/utilities/recipient.mjs?mmm=4f20b322f76d35425579";
 
 let plans = new WeakMap();
 let exploded = new WeakSet();

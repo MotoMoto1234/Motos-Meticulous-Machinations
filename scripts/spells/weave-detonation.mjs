@@ -1,7 +1,8 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {ask, buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {registerMedkitRule} from "../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
-import {feetLabel, rangeInFeet, sceneFeet, withinFeet} from "../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
+import {applySpellCurse} from "../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {ask, buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {registerMedkitRule} from "../lib/utilities/medkit.mjs?mmm=4f20b322f76d35425579";
+import {feetLabel, rangeInFeet, sceneFeet, withinFeet} from "../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
 
 let mod = "motos-meticulous-machinations", cpr = "chris-premades", identifier = "weaveDetonation";
 let title = "Weave Detonation", activityId = "saveWeaveDetonaI", templateId = "weaveD20Burden01";
@@ -205,6 +206,7 @@ async function bind({workflow}) {
         data.duration = {seconds: 60};
         data.flags[mod] = {[identifier]: {dc, target: uuid, item: item.uuid, img: item.img,
             private: !!chatCard?.whisper?.length, blind: !!chatCard?.blind}};
+        applySpellCurse(item, data);
         try {
             let effect = await chrisPremades.utils.effectUtils.createEffect(target.actor, data,
                 {identifier: "weaveDetonationBound", rules: "modern", animate: false});

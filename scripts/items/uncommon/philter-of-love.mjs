@@ -1,7 +1,7 @@
-import {itemUse, useRange, warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
-import {remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
-import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {itemUse, useRange, warn} from "../../lib/utilities/activity.mjs?mmm=4f20b322f76d35425579";
+import {remove, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {grantAction, grantedAction} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
 async function itemBenefitsLove(w, p) {
     let {item} = p;

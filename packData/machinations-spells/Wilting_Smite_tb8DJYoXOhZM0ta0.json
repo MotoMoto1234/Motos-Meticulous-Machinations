@@ -170,7 +170,7 @@
     "chris-premades": {
       "info": {
         "identifier": "wiltingSmite",
-        "version": "1.1.15",
+        "version": "1.1.16",
         "rules": "modern",
         "hasAnimation": true
       },
@@ -237,6 +237,13 @@
           "type": "text",
           "default": "jb2a.impact.010.green",
           "category": "animation"
+        },
+        {
+          "value": "applyCurse",
+          "label": "Apply Cursed",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
         }
       ],
       "config": {
@@ -248,7 +255,8 @@
         "minCR": 0,
         "reserveSlots": 0,
         "playAnimation": true,
-        "impactAnimation": "jb2a.impact.010.green"
+        "impactAnimation": "jb2a.impact.010.green",
+        "applyCurse": false
       }
     },
     "midi-qol": {

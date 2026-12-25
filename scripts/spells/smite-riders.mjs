@@ -1,7 +1,7 @@
-import {sceneFeet} from "../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
-import {maximizesHitDice} from "../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
-import {ask} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {defaultImpact, hitSpellRules, smiteModule, smiteRules, smiteSaveId} from "./smite-rules.mjs?mmm=c2c558221e75cd487e16";
+import {sceneFeet} from "../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {applySpellCurse, maximizesHitDice, spellCurseEnabled} from "../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {ask} from "../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {defaultImpact, hitSpellRules, smiteModule, smiteRules, smiteSaveId} from "./smite-rules.mjs?mmm=4f20b322f76d35425579";
 
 let cpr = "chris-premades";
 let boneLedger = "boneChillingSmiteExhaustion";
@@ -46,9 +46,11 @@ async function failedSave(plan) {
     }
     definition.save.dc = {calculation: "", formula: String(dc)};
     definition.midiProperties = {...definition.midiProperties, magicEffect: true, automationOnly: false};
+    let flags = {"midi-qol": {noProvokeReaction: true}};
+    if (plan.key === "boneChillingSmite" && spellCurseEnabled(plan.spell)) flags[smiteModule] = {spellCurseSave: true};
     let save = new CONFIG.Item.documentClass({
         _id: foundry.utils.randomID(), name: definition.name, type: "feat", img: plan.spell.img,
-        system: {activities: {[smiteSaveId]: definition}}, flags: {"midi-qol": {noProvokeReaction: true}}
+        system: {activities: {[smiteSaveId]: definition}}, flags
     }, {parent: plan.spell.actor});
     let activity = save.system.activities.get(smiteSaveId);
     let result = await MidiQOL.completeActivityUse(activity, {
@@ -103,10 +105,12 @@ async function effect(plan, {actor = plan.target.actor, statuses = [], changes =
     if (statuses.some(status => immunity(actor, status))) return;
     let flags = {[smiteModule]: extra};
     if (special) flags.dae = {specialDuration: [special]};
-    return chrisPremades.utils.effectUtils.createEffect(actor, {
+    let data = {
         name: smiteRules[plan.key].name, img: plan.spell.img, origin: plan.spell.uuid,
         description: "", duration: duration(plan, special), statuses, changes, flags
-    }, {animate: false, concentrationItem: concentration ? plan.spell : undefined});
+    };
+    if (plan.key === "wiltingSmite") applySpellCurse(plan.spell, data);
+    return chrisPremades.utils.effectUtils.createEffect(actor, data, {animate: false, concentrationItem: concentration ? plan.spell : undefined});
 }
 
 async function repeatCondition(plan, status, ability) {
@@ -201,6 +205,7 @@ async function boneChill(workflow, plan) {
     data.origin = plan.spell.uuid;
     data.duration = duration(plan);
     data.flags[cpr].boneChillingSmite = {dc, targetUuid: plan.target.document.uuid};
+    applySpellCurse(plan.spell, data);
     data.changes = [change("flags.dae.onUpdateTarget", [plan.spell.uuid, plan.target.document.uuid,
         workflow.token?.document.uuid ?? "", workflow.actor.uuid, boneLedger, "ItemMacro",
         "system.attributes.exhaustion", `smiteEffectId=${id}`].join(","))];

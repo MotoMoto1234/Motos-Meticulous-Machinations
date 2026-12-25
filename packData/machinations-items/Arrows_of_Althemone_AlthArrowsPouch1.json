@@ -1,0 +1,300 @@
+{
+  "_id": "AlthArrowsPouch1",
+  "name": "Arrows of Althemone",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "AlthOpenPouch001": {
+        "_id": "AlthOpenPouch001",
+        "name": "Open Pouch",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "self"
+          }
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "arrows-of-althemone",
+    "source": {
+      "rules": "2014",
+      "custom": "MMM"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "magicalBonus": null,
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "trinket",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "midi-qol": {
+      "removeAttackDamageButtons": "default"
+    },
+    "midiProperties": {
+      "confirmTargets": "default"
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "arrowsOfAlthemone",
+        "version": "1.0",
+        "rules": "legacy",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmAlthemonePouch"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "openPouch": "AlthOpenPouch001"
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Althemone animations",
+          "category": "animation",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "value": "banishmentAnimation",
+          "label": "Banishment",
+          "category": "animation",
+          "type": "text",
+          "default": "jb2a.misty_step.01.blue"
+        },
+        {
+          "value": "fulgurationAnimation",
+          "label": "Fulguration",
+          "category": "animation",
+          "type": "text",
+          "default": "jb2a.impact.004.blue"
+        },
+        {
+          "value": "stunningAnimation",
+          "label": "Stunning",
+          "category": "animation",
+          "type": "text",
+          "default": "jb2a.impact.006.yellow"
+        },
+        {
+          "value": "trackingAnimation",
+          "label": "Glowing rune (24 hours)",
+          "category": "animation",
+          "type": "text",
+          "default": "jb2a.magic_signs.rune.02.complete.06.blue"
+        },
+        {
+          "value": "opacity",
+          "label": "Animation opacity (0 to 1)",
+          "category": "animation",
+          "type": "number",
+          "default": 0.9
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "banishmentAnimation": "jb2a.misty_step.01.blue",
+        "fulgurationAnimation": "jb2a.impact.004.blue",
+        "stunningAnimation": "jb2a.impact.006.yellow",
+        "trackingAnimation": "jb2a.magic_signs.rune.02.complete.06.blue",
+        "opacity": 0.9
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false
+    },
+    "motos-meticulous-machinations": {
+      "althemone": {
+        "subtype": "arrow",
+        "img": "icons/weapons/ammunition/arrowhead-glowing-blue.webp",
+        "label": "Arrows",
+        "banishment": {
+          "_id": "saveSliBulOfAltI",
+          "name": "Banishment",
+          "type": "save",
+          "save": {
+            "ability": [
+              "cha"
+            ],
+            "dc": {
+              "calculation": "",
+              "formula": "15"
+            }
+          },
+          "activation": {
+            "type": "special",
+            "override": true
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": []
+          },
+          "duration": {
+            "units": "minute",
+            "value": "1",
+            "concentration": false,
+            "override": true
+          },
+          "range": {
+            "units": "any",
+            "override": true
+          },
+          "target": {
+            "override": true,
+            "prompt": false,
+            "affects": {
+              "type": "creature",
+              "count": "1"
+            }
+          },
+          "effects": [],
+          "damage": {
+            "parts": [],
+            "critical": {
+              "allow": false
+            },
+            "onSave": "none"
+          },
+          "midiProperties": {
+            "automationOnly": true,
+            "otherActivityCompatible": false,
+            "magicEffect": true,
+            "magicDamage": true
+          }
+        },
+        "fulguration": {
+          "_id": "AlthThunderSave1",
+          "name": "Thunder Burst",
+          "type": "save",
+          "save": {
+            "ability": [
+              "con"
+            ],
+            "dc": {
+              "calculation": "",
+              "formula": "15"
+            }
+          },
+          "activation": {
+            "type": "special",
+            "override": true
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": []
+          },
+          "duration": {
+            "units": "inst",
+            "value": "",
+            "concentration": false,
+            "override": true
+          },
+          "range": {
+            "units": "any",
+            "override": true
+          },
+          "target": {
+            "override": true,
+            "prompt": false,
+            "affects": {
+              "type": "creature",
+              "count": ""
+            }
+          },
+          "effects": [],
+          "damage": {
+            "parts": [
+              {
+                "number": 1,
+                "denomination": 8,
+                "types": [
+                  "thunder"
+                ]
+              }
+            ],
+            "critical": {
+              "allow": false
+            },
+            "onSave": "none"
+          },
+          "midiProperties": {
+            "automationOnly": true,
+            "otherActivityCompatible": false,
+            "magicEffect": true,
+            "magicDamage": true
+          }
+        },
+        "onUseMacroName": "[preDamageApplication]function.CONFIG.MachinationsAmmunition.althemone,[postRollFinished]function.CONFIG.MachinationsAmmunition.althemone"
+      }
+    }
+  },
+  "img": "icons/containers/ammunition/arrows-quiver-purple-gold.webp",
+  "folder": "31e9da14a1a0a8be",
+  "sort": 10500000,
+  "_key": "!items!AlthArrowsPouch1"
+}

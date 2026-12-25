@@ -1,6 +1,6 @@
-import {utility} from "./activity.mjs?mmm=c2c558221e75cd487e16";
-import {claim, timedEffect} from "./effect.mjs?mmm=c2c558221e75cd487e16";
-import {takeDrinker} from "./recipient.mjs?mmm=c2c558221e75cd487e16";
+import {utility} from "./activity.mjs?mmm=4f20b322f76d35425579";
+import {claim, timedEffect} from "./effect.mjs?mmm=4f20b322f76d35425579";
+import {takeDrinker} from "./recipient.mjs?mmm=4f20b322f76d35425579";
 
 export let moduleId = "motos-meticulous-machinations";
 export let identifier = item => item?.flags?.["chris-premades"]?.info?.identifier;

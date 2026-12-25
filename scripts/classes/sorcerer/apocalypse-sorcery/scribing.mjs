@@ -1,11 +1,11 @@
-import {moduleId} from "../metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
-import {showSpellBrowser, checkBrowserSource} from "../../../lib/utilities/spell-browser.mjs?mmm=c2c558221e75cd487e16";
-import {getInscribedSpell, inscribedCast} from "../../../lib/utilities/inscription.mjs?mmm=c2c558221e75cd487e16";
-import {extendedRange} from "../distant-spell.mjs?mmm=c2c558221e75cd487e16";
-import {durationPlan} from "../extended-spell.mjs?mmm=c2c558221e75cd487e16";
-import {hasDelayedSave} from "../heightened-spell.mjs?mmm=c2c558221e75cd487e16";
-import {targetScaling} from "../twinned-spell.mjs?mmm=c2c558221e75cd487e16";
-import {castingElements} from "../transmuted-damage.mjs?mmm=c2c558221e75cd487e16";
+import {moduleId} from "../metamagic-preferences.mjs?mmm=4f20b322f76d35425579";
+import {showSpellBrowser, checkBrowserSource} from "../../../lib/utilities/spell-browser.mjs?mmm=4f20b322f76d35425579";
+import {getInscribedSpell, inscribedCast} from "../../../lib/utilities/inscription.mjs?mmm=4f20b322f76d35425579";
+import {extendedRange} from "../distant-spell.mjs?mmm=4f20b322f76d35425579";
+import {durationPlan} from "../extended-spell.mjs?mmm=4f20b322f76d35425579";
+import {hasDelayedSave} from "../heightened-spell.mjs?mmm=4f20b322f76d35425579";
+import {targetScaling} from "../twinned-spell.mjs?mmm=4f20b322f76d35425579";
+import {castingElements} from "../transmuted-damage.mjs?mmm=4f20b322f76d35425579";
 
 let days = [1, 1, 3, 5, 10, 25, 40, 50, 60, 120];
 let gold = [15, 25, 100, 150, 1000, 1500, 10000, 12500, 15000, 50000];

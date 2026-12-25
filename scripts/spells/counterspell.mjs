@@ -1,7 +1,8 @@
-import {withinFeet} from "../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
-import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {callCounterspell, castingCosts, isCounterspell, refundWorkflowSlots} from "./counterspell-casting.mjs?mmm=c2c558221e75cd487e16";
-import {freeSetting, managed, moduleId} from "./counterspell-data.mjs?mmm=c2c558221e75cd487e16";
+import {withinFeet} from "../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {withAbjurationBreaker} from "../classes/gunslinger/abjuration-breaker.mjs?mmm=4f20b322f76d35425579";
+import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {callCounterspell, castingCosts, isCounterspell, refundWorkflowSlots} from "./counterspell-casting.mjs?mmm=4f20b322f76d35425579";
+import {freeSetting, managed, moduleId} from "./counterspell-data.mjs?mmm=4f20b322f76d35425579";
 
 let pending = new WeakMap();
 let stopped = new WeakSet();
@@ -230,6 +231,7 @@ Hooks.once("ready", () => {
             function (wrapped, config, ...args) {
                 let workflow = config?.workflow;
                 if (pending.has(workflow) || stopped.has(workflow) || workflow?.workflowOptions?.mmmReflectPending) return Promise.resolve([]);
+                if (method === "rollAttack") return withAbjurationBreaker(wrapped, config, ...args);
                 return wrapped(config, ...args);
             }, "MIXED");
     }

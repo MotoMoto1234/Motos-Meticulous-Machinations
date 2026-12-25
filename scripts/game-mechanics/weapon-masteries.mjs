@@ -1,8 +1,8 @@
-import {configureVexVisuals, sequencerAvailable} from "../visuals/vex-visuals.mjs?mmm=c2c558221e75cd487e16";
-import {configureAttrition} from "./weapon-masteries/attrition.mjs?mmm=c2c558221e75cd487e16";
-import {configureBrutal} from "./weapon-masteries/brutal.mjs?mmm=c2c558221e75cd487e16";
-import {configureEthereal} from "./weapon-masteries/ethereal.mjs?mmm=c2c558221e75cd487e16";
-import {configureScatter} from "./weapon-masteries/scatter.mjs?mmm=c2c558221e75cd487e16";
+import {configureVexVisuals, sequencerAvailable} from "../visuals/vex-visuals.mjs?mmm=4f20b322f76d35425579";
+import {configureAttrition} from "./weapon-masteries/attrition.mjs?mmm=4f20b322f76d35425579";
+import {configureBrutal} from "./weapon-masteries/brutal.mjs?mmm=4f20b322f76d35425579";
+import {configureEthereal} from "./weapon-masteries/ethereal.mjs?mmm=4f20b322f76d35425579";
+import {configureScatter} from "./weapon-masteries/scatter.mjs?mmm=4f20b322f76d35425579";
 
 let moduleId = "motos-meticulous-machinations";
 let setting = "weaponMasteryEnhancements";

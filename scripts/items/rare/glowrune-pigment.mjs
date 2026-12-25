@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {requireRecipient} from "../../lib/utilities/recipient.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {requireRecipient} from "../../lib/utilities/recipient.mjs?mmm=4f20b322f76d35425579";
 
 Hooks.on("dnd5e.activityConsumption", (activity, usage, message, updates) => {
     let pots = activity.item;

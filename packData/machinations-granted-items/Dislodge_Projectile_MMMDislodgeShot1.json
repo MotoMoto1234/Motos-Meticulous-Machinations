@@ -1,0 +1,101 @@
+{
+  "_id": "MMMDislodgeShot1",
+  "name": "Dislodge Projectile",
+  "type": "feat",
+  "folder": null,
+  "sort": 0,
+  "effects": [],
+  "img": "icons/skills/wounds/injury-stapled-flesh-tan.webp",
+  "system": {
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    },
+    "identifier": "dislodge-projectile",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "activities": {
+      "GutShotDislodge1": {
+        "_id": "GutShotDislodge1",
+        "name": "Dislodge Projectile",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "Replaces one attack",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1"
+          },
+          "prompt": false,
+          "override": true
+        },
+        "effects": [],
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "midiProperties": {
+          "confirmTargets": "never",
+          "otherActivityCompatible": false,
+          "automationOnly": false
+        }
+      }
+    },
+    "properties": [],
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "dislodgeProjectile",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "dislodgeProjectile"
+          ]
+        },
+        "combat": [
+          "dislodgeProjectile"
+        ]
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "_key": "!items!MMMDislodgeShot1"
+}

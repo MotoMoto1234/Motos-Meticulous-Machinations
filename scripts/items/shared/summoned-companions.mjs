@@ -1,12 +1,12 @@
-import {registerMedkitFamily, keepMedkitFlags} from "../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
-import {moduleId as mod, spendOne} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {state, remove, update} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
-import {companionTokens, linkedSummons} from "../../lib/utilities/token.mjs?mmm=c2c558221e75cd487e16";
-import {prepareVox, unwindSeeker} from "../common/vox-seeker.mjs?mmm=c2c558221e75cd487e16";
-import {prepareSeedMount} from "../common/shared/seed-companions.mjs?mmm=c2c558221e75cd487e16";
-import {prepareRaven, trackRaven} from "../uncommon/feather-token-raven.mjs?mmm=c2c558221e75cd487e16";
-import {clearSpentStone, markSpentStone, prepareSpiritToken} from "../uncommon/orc-stone.mjs?mmm=c2c558221e75cd487e16";
-import {setWonderPower} from "./wound-wonders.mjs?mmm=c2c558221e75cd487e16";
+import {registerMedkitFamily, keepMedkitFlags} from "../../lib/utilities/medkit.mjs?mmm=4f20b322f76d35425579";
+import {moduleId as mod, spendOne} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {state, remove, update} from "../../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {companionTokens, linkedSummons} from "../../lib/utilities/token.mjs?mmm=4f20b322f76d35425579";
+import {prepareVox, unwindSeeker} from "../common/vox-seeker.mjs?mmm=4f20b322f76d35425579";
+import {prepareSeedMount} from "../common/shared/seed-companions.mjs?mmm=4f20b322f76d35425579";
+import {prepareRaven, trackRaven} from "../uncommon/feather-token-raven.mjs?mmm=4f20b322f76d35425579";
+import {clearSpentStone, markSpentStone, prepareSpiritToken} from "../uncommon/orc-stone.mjs?mmm=4f20b322f76d35425579";
+import {setWonderPower} from "./wound-wonders.mjs?mmm=4f20b322f76d35425579";
 
 let companionConfig = item => state(item).companion;
 let primaryGM = () => game.user.id === game.users.activeGM?.id;

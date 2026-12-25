@@ -1,5 +1,6 @@
-import {inscriptionIdentifier} from "../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
-import {includeReadyGunk, isReadyGunk} from "../uncommon/ready-gunk.mjs?mmm=c2c558221e75cd487e16";
+import {inscriptionIdentifier} from "../../lib/utilities/medkit.mjs?mmm=4f20b322f76d35425579";
+import {includeReadyGunk, isReadyGunk} from "../uncommon/ready-gunk.mjs?mmm=4f20b322f76d35425579";
+import {shareMedkitCheck} from "../../visuals/medkit-colors.mjs?mmm=4f20b322f76d35425579";
 
 let moduleId = "motos-meticulous-machinations";
 let pack = moduleId + ".machinations-items";
@@ -38,14 +39,20 @@ Hooks.once("ready", function registerMedkitLookup() {
         if (doc?.pack !== pack || doc.flags["chris-premades"].info.source) return doc;
         return doc.clone({"flags.chris-premades.info.source": pack}, {keepId: true});
     }, "MIXED");
-    libWrapper.register(moduleId, "chrisPremades.utils.itemUtils.isUpToDate", async function(wrapped, item) {
-        let status = await wrapped(item);
-        if (status !== -1 || !inscriptionIdentifier(item)) return status;
-        let info = item.flags["chris-premades"].info;
-        if (info.source !== pack || !info.version) return status;
-        let doc = await inscriptionTemplate(item);
-        let version = doc?.flags["chris-premades"].info.version;
-        if (!version) return status;
-        return chrisPremades.utils.genericUtils.isNewerVersion(version, info.version) ? 0 : 1;
+    libWrapper.register(moduleId, "chrisPremades.utils.itemUtils.isUpToDate", function(wrapped, item) {
+        let check = checkVersion(wrapped, item);
+        shareMedkitCheck(item, check);
+        return check;
     }, "WRAPPER");
 });
+
+async function checkVersion(wrapped, item) {
+    let status = await wrapped(item);
+    if (status !== -1 || !inscriptionIdentifier(item)) return status;
+    let info = item.flags["chris-premades"].info;
+    if (info.source !== pack || !info.version) return status;
+    let doc = await inscriptionTemplate(item);
+    let version = doc?.flags["chris-premades"].info.version;
+    if (!version) return status;
+    return chrisPremades.utils.genericUtils.isNewerVersion(version, info.version) ? 0 : 1;
+}

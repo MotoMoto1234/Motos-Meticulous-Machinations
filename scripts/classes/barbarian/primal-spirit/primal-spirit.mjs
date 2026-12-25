@@ -1,6 +1,6 @@
-import {sceneFeet} from "../../../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
-import {bondedPair, itemBy, linkCompanion, localToken, pickCompanionSpace, confirmSpace, placeCompanion, updateChanged, updateLinkedTokens, setDefeated, withLock, reviewEffects, keepCompanionOptions} from "../../shared/permanent-companions.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {sceneFeet} from "../../../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {bondedPair, itemBy, linkCompanion, localToken, pickCompanionSpace, confirmSpace, placeCompanion, updateChanged, updateLinkedTokens, setDefeated, withLock, reviewEffects, keepCompanionOptions} from "../../shared/permanent-companions.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
 export let state = actor => actor?.flags?.world?.primalSpirit ?? {};
 export let field = key => "flags.world.primalSpirit." + key;

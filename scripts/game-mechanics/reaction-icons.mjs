@@ -10,6 +10,9 @@ let defaults = {
 let labels = ["Final reaction spent", "One reaction left", "Two or more reactions left"];
 let settings = defaults;
 let originals = new WeakMap();
+let corrections;
+let usedKey = "flags.midi-qol.actions.reactionsUsed";
+let spentKey = "flags.midi-qol.actions.reaction";
 
 function imagePath(value) {
     let path = value?.trim() || defaultIcon;
@@ -17,16 +20,21 @@ function imagePath(value) {
     return path;
 }
 
-function reaction(actor) {
-    let effect = actor?.effects.get(trackerId);
-    if (!effect?.active || !effect.img) return;
+function reactionCounts(actor, effect) {
     let actions = actor.getFlag("midi-qol", "actions");
-    let count = effect.changes.find(change => change.key === "flags.midi-qol.actions.reactionsUsed" &&
+    let count = effect?.changes.find(change => change.key === usedKey &&
         change.mode === CONST.ACTIVE_EFFECT_MODES.OVERRIDE);
-    let used = Number(count?.value ?? actions?.reactionsUsed);
+    let used = Number(count?.value ?? actions?.reactionsUsed ?? 0);
     let max = Number(actions?.reactionsMax ?? actor.appliedEffects.find(entry =>
         entry.flags?.[moduleId]?.severedReactionBoon || entry.name === "Boon: Severed Reaction"
     )?.changes?.find(change => change.key === "flags.midi-qol.actions.reactionsMax")?.value ?? 1);
+    return {used, max};
+}
+
+function reaction(actor) {
+    let effect = actor?.effects.get(trackerId);
+    if (!effect?.active || !effect.img) return;
+    let {used, max} = reactionCounts(actor, effect);
     if (!Number.isInteger(used) || used < 1 || !Number.isInteger(max) || max < 1) return;
     let remaining = Math.max(0, max - used);
     let icon = settings.icons[Math.min(remaining, 2)];
@@ -126,14 +134,55 @@ Hooks.on("renderActorSheetV2", (app, html) => {
     }
 });
 
+async function adjustReaction(actor, delta) {
+    if (!settings.enabled || !actor.isOwner) return;
+    let effect = actor.effects.get(trackerId);
+    if (effect && !effect.active) return;
+    let {used, max} = reactionCounts(actor, effect);
+    if (!Number.isInteger(used) || used < 0 || !Number.isInteger(max) || max < 0) return;
+    if ((delta > 0 && used >= max) || (delta < 0 && !used)) return;
+    if (!effect) {
+        if (!used) await chrisPremades.utils.actorUtils.setReactionUsed(actor);
+        return;
+    }
+    let next = used + delta;
+    if (!next) return effect.delete();
+
+    let changes = effect.toObject().changes;
+    for (let [key, value] of [[usedKey, next], [spentKey, next >= max]]) {
+        let change = changes.find(entry => entry.key === key);
+        let data = {key, mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE, value: String(value)};
+        if (change) Object.assign(change, data);
+        else changes.push(data);
+    }
+    await effect.update({changes});
+}
+
 Hooks.on("renderTokenHUD", (app, html) => {
     if (!settings.enabled) return;
-    let state = reaction(app.actor);
-    if (!state) return;
-    let image = html.querySelector("img.active[data-status-id=reaction]");
+    let actor = app.actor;
+    if (!actor) return;
+    let image = html.querySelector("img[data-status-id=reaction]");
     if (!image) return;
-    displayIcon(image, state.icon, state.fallback);
-    image.dataset.tooltipText = state.title;
+    let state = reaction(actor);
+    if (state) {
+        displayIcon(image, state.icon, state.fallback);
+        image.dataset.tooltipText = state.title;
+    }
+    if (!actor.isOwner || !["all", "displayOnly", actor.type].includes(MidiQOL.configSettings().enforceReactions)) return;
+    if (actor.effects.get(trackerId)?.active === false) return;
+    image.dataset.tooltipText += " · Left-click to spend one · Right-click to restore one";
+    let adjust = event => {
+        event.preventDefault();
+        event.stopPropagation();
+        corrections ??= new foundry.utils.Semaphore();
+        return corrections.add(adjustReaction, actor, event.type === "click" ? 1 : -1).catch(error => {
+            console.error("MMM could not adjust Reaction Used", error);
+            ui.notifications.warn("Could not adjust Reaction Used for " + actor.name + ".");
+        });
+    };
+    image.addEventListener("click", adjust);
+    image.addEventListener("contextmenu", adjust);
 });
 
 Hooks.on("renderCombatTracker", (app, html) => {
@@ -201,7 +250,7 @@ Hooks.once("init", () => {
             content.innerHTML = `<div class="form-group">
                 <label for="mmm-track-reactions">Enable multi-reaction icons</label>
                 <input type="checkbox" name="enabled" id="mmm-track-reactions">
-                <p class="hint">Icons count down as reactions are spent. Severed Reaction shows icon 2 after the first use and icon 1 after the second. A single reaction uses only icon 1.</p>
+                <p class="hint">On the token HUD, left-click Reaction Used to spend one or right-click to restore one. Severed Reaction shows icon 2 after the first use and icon 1 after the second.</p>
             </div>
             ${labels.map((label, i) => `<fieldset>
                 <legend>Icon ${i + 1} · ${label}</legend>
@@ -252,7 +301,7 @@ Hooks.once("init", () => {
     });
     game.settings.registerMenu(moduleId, "reactionIconMenu", {
         name: "Reaction Used Icons", label: "Configure Reaction Icons", icon: "fa-solid fa-rotate-left",
-        hint: "Set the icon and tint shown as creatures spend their reactions.",
+        hint: "Customize reaction icons and adjust reactions spent from the token HUD.",
         type: ReactionIcons, restricted: true
     });
     settings = game.settings.get(moduleId, setting);

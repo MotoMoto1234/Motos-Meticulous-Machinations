@@ -1,7 +1,7 @@
-import {withinFeet, feetLabel} from "../../../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
-import {itemBy, localToken} from "../../shared/permanent-companions.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {state, forms, bondIdentifier, health, active, string, riderIds, pendingNotice, pair, syncProfile, pickPosition, animate, featureUse, maintainAtTurn, resetPowers} from "./faithful-steed.mjs?mmm=c2c558221e75cd487e16";
+import {withinFeet, feetLabel} from "../../../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {itemBy, localToken} from "../../shared/permanent-companions.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {state, forms, bondIdentifier, health, active, string, riderIds, pendingNotice, pair, syncProfile, pickPosition, animate, featureUse, maintainAtTurn, resetPowers} from "./faithful-steed.mjs?mmm=4f20b322f76d35425579";
 
 function recordHealing(workflow, token, damage) {
     if (workflow.item?.type !== "spell" || !token?.actor || state(token.actor).role !== "paladin" ||

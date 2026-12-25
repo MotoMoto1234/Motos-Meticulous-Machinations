@@ -1,10 +1,10 @@
-import {registerMedkitRule, keepSummonProfiles} from "../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {registerMedkitRule, keepSummonProfiles} from "../../lib/utilities/medkit.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {checkSummonPermission} from "../shared/titan-summons.mjs?mmm=c2c558221e75cd487e16";
-import {moduleId} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {checkSummonPermission} from "../shared/titan-summons.mjs?mmm=4f20b322f76d35425579";
+import {moduleId} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {warn} from "../../lib/utilities/activity.mjs?mmm=4f20b322f76d35425579";
 
 async function selectTitan({workflow}) {
     if (checkSummonPermission({workflow})) return true;

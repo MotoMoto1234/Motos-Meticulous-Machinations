@@ -36,6 +36,11 @@ export function keepMedkitFlags(state, changes, fields) {
 }
 
 export function restoreMedkitState(item, changes, identifier) {
+    let incoming = changes.flags["chris-premades"];
+    if (incoming?.customConfig?.some(field => field.value === "applyCurse")) {
+        let previous = item.flags["chris-premades"]?.config;
+        (incoming.config ??= {}).applyCurse = previous?.applyCurse ?? false;
+    }
     let state = item.flags[scope] ?? {};
     for (let flag of Object.keys(changes.flags[scope] ?? {})) {
         familyRules.get(flag)?.(item, changes, state);

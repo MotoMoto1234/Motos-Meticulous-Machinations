@@ -1,5 +1,5 @@
-import {withinFeet, feetLabel} from "../../../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
-import {pickCompanionSpace, confirmSpace, placeCompanion, itemBy, linkedTokens, localToken, setDefeated, updateLinkedTokens, updateChanged, linkCompanion, bondedPair, reviewEffects, withLock} from "../../shared/permanent-companions.mjs?mmm=c2c558221e75cd487e16";
+import {withinFeet, feetLabel} from "../../../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {pickCompanionSpace, confirmSpace, placeCompanion, itemBy, linkedTokens, localToken, setDefeated, updateLinkedTokens, updateChanged, linkCompanion, bondedPair, reviewEffects, withLock} from "../../shared/permanent-companions.mjs?mmm=4f20b322f76d35425579";
 
 export let elements = ["acid", "cold", "fire", "lightning", "poison"];
 let key = "drakewardenPersistent";

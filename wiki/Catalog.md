@@ -6,19 +6,21 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 
 | Compendium | Entries |
 | --- | ---: |
-| [Machinations Granted Items](#machinations-granted-items) | 5 |
-| [Machinations Items](#machinations-items) | 715 |
-| [Machinations Spells](#machinations-spells) | 83 |
-| [Machinations Class & Subclass Features](#machinations-class-and-subclass-features) | 70 |
+| [Machinations Granted Items](#machinations-granted-items) | 7 |
+| [Machinations Items](#machinations-items) | 731 |
+| [Machinations Spells](#machinations-spells) | 84 |
+| [Machinations Class & Subclass Features](#machinations-class-and-subclass-features) | 72 |
 | [Machinations Species Traits](#machinations-species-traits) | 16 |
-| [Machinations Feats](#machinations-feats) | 12 |
-| [Monster Bits](#monster-bits) | 22 |
+| [Machinations Feats](#machinations-feats) | 13 |
+| [Monster Bits](#monster-bits) | 30 |
 | [Machinations Companions](#machinations-companions) | 12 |
 
 ## Machinations Granted Items
 
+- Dislodge Projectile
 - Echoing Step
 - End Turn Inside an Object
+- Escape the Keelmaw
 - Fire Breath
 - Stored Elixir Spell
 - Whiskey Bottle - Pick Up Item
@@ -32,9 +34,24 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Arrow of Anchoring
 - Arrow of Echoed Wounds
 - Arrow of Ice-Trapping
+- Arrow of Slaying
+- Arrows of Althemone
+- Bloodseeker Arrows
+- Bloodseeker Blowgun Needles
+- Bloodseeker Crossbow Bolts
+- Bloodseeker Firearm Bullets
+- Bloodseeker Sling Bullets
+- Blowgun Needles of Althemone
+- Bolt of Slaying
+- Bolts of Althemone
 - Chainbreaker Bolt
+- Firearm Bullet of Slaying
+- Firearm Bullets of Althemone
+- Needle of Slaying
 - Portable Cannonballs
 - Rust Arrow
+- Sling Bullet of Slaying
+- Sling Bullets of Althemone
 - Starfall Bullet
 - Treant Arrow
 
@@ -231,6 +248,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Blue Dragon Mask
 - Book of Clothier's Croquis
 - Boots of Soft Landing
+- Boots of Speed
 - Bracelet of Rock Magic
 - Chime of Opening
 - Chronal Sphere
@@ -894,6 +912,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Culling Sickle
 - Dispel Magic
 - Firther's Shadow
+- Hypnotic Pattern
 - Lightning Arrow
 - Maelfa's Quickened Class
 - Mass Healing Word
@@ -991,10 +1010,12 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 
 ### Gunslinger
 
+- Counter-Mage
 - Creative Trajectory
 - Deft Deflection \[Maneuver\]
 - Dire Gambit
 - Fancy Gunplay
+- Gut Shot
 - Overkill
 - Pinball Shot
 - Ricochet \[Maneuver\]
@@ -1113,6 +1134,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Musician
 - Protected
 - Resolution of the Syndicate
+- Shield Master
 - Skirmisher
 - Spell Resistant
 
@@ -1122,14 +1144,21 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 
 ### Actions
 
+- Anchor Smash
 - Ball Lightning Breath
+- Broadside
 - Cinderbarb Sting
 - Hide in Plain Sight
 - Ice Shard
+- Keelmaw Bite
 - Multiattack
 - Slick Floor
 - Squirt
+- Strangling Sails
+- Swallow
+- Tail Strike
 - Thunderous Toot
+- Undertow of the Damned
 
 ### Reactions
 
@@ -1148,6 +1177,7 @@ Use **Ctrl+F** or **Cmd+F** to find an entry. Counts include each rarity and amm
 - Freeze
 - Invisible in Water
 - Iron Hide
+- Legendary Resolve
 - Titanic Guard
 - Watchful Instinct
 

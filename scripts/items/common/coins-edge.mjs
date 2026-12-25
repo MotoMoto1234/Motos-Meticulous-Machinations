@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {owned, warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {owned, warn} from "../../lib/utilities/activity.mjs?mmm=4f20b322f76d35425579";
 
 let daggers = new WeakMap();
 

@@ -1,4 +1,5 @@
-import {sceneFeet} from "../../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
+import {sceneFeet} from "../../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {animationSource} from "../../lib/utilities/local-media.mjs?mmm=4f20b322f76d35425579";
 let resolved = new WeakSet();
 let outcomes = {
     fire: {color: "#ffad68", icon: "fa-fire", rule: "3d8 fire damage to the target and creatures within 5 feet."},
@@ -23,11 +24,11 @@ async function showResult(ammo, activity, target, roll, outcome) {
 
 async function animate(ammo, target, outcome) {
     let {itemUtils} = chrisPremades.utils;
-    if (!itemUtils.getConfig(ammo, "playAnimation")) return;
-    let key = itemUtils.getConfig(ammo, outcome + "Animation");
-    if (!key || !globalThis.Sequencer?.Database?.entryExists(key)) return;
+    if (!globalThis.Sequence || !itemUtils.getConfig(ammo, "playAnimation")) return;
+    let file = animationSource(itemUtils.getConfig(ammo, outcome + "Animation"));
+    if (!file) return;
     let opacity = Number(itemUtils.getConfig(ammo, "opacity") ?? 1);
-    await new Sequence().effect().file(key).atLocation(target)
+    await new Sequence().effect().file(file).atLocation(target)
         .scaleToObject(outcome === "fire" || outcome === "ice" ? 3 : 1.5)
         .opacity(Number.isFinite(opacity) ? Math.clamp(opacity, 0, 1) : 1).play();
 }
@@ -73,7 +74,6 @@ export async function cataclysmImpact({workflow, macroItem: ammo}) {
             }
         } else {
             await use(activity, targets);
-            if (outcome === "necrotic") await use(ammo.system.activities.get(ids.stun), targets);
         }
     }
 }

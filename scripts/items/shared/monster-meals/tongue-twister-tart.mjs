@@ -1,5 +1,5 @@
-import {moduleId as mod} from "../../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {data, mealValue} from "./recipes.mjs?mmm=c2c558221e75cd487e16";
+import {moduleId as mod} from "../../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {data, mealValue} from "./recipes.mjs?mmm=4f20b322f76d35425579";
 
 let changedUses = new WeakSet();
 

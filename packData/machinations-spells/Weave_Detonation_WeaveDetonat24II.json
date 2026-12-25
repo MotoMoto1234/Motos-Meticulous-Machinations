@@ -201,7 +201,7 @@
       "info": {
         "identifier": "weaveDetonation",
         "rules": "modern",
-        "version": "1.0",
+        "version": "1.1",
         "hasAnimation": true
       },
       "macros": {
@@ -253,6 +253,13 @@
           "label": "Marker opacity (%)",
           "type": "number",
           "default": 35
+        },
+        {
+          "value": "applyCurse",
+          "label": "Apply Cursed",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
         }
       ],
       "config": {
@@ -261,7 +268,8 @@
         "opacity": 45,
         "gmIndicators": false,
         "markerFile": "jb2a.particles.outward.purple.01.03",
-        "markerOpacity": 35
+        "markerOpacity": 35,
+        "applyCurse": false
       }
     },
     "midi-qol": {

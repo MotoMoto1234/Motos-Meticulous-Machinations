@@ -5,7 +5,7 @@
 
 [![Buy me a coffee on Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/motomoto0295)
 
-[Install MMM](#install-and-apply-an-automation) · [1.0.4 release notes](RELEASE_NOTES.md) · [V13 wiki](wiki/Home.md) · [Browse all eight packs](wiki/Catalog.md) · [First automation](wiki/Getting-Started.md) · [FAQ](FAQ.md) · [Report an issue](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues)
+[Install MMM](#install-and-apply-an-automation) · [1.0.5 release notes](RELEASE_NOTES.md) · [V13 wiki](wiki/Home.md) · [Browse all eight packs](wiki/Catalog.md) · [First automation](wiki/Getting-Started.md) · [FAQ](FAQ.md) · [Report an issue](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues)
 
 Moto’s Meticulous Machinations (MMM) adds D&D 5e automations to the items, spells, and features already on your actors. Choose a Machinations entry in the **Cauldron of Plentiful Resources (CPR) Medkit**. Midi-QOL handles the rolls, and MMM brings decisions to the people who can make them.
 
@@ -33,7 +33,7 @@ For example, a fighter misses a saving throw by one. The fighter’s player can 
 
 ## Compatibility
 
-MMM 1.0.4 targets **Foundry VTT 13.351** and **D&D 5e 5.2.5**. This build is for Foundry V13.
+MMM 1.0.5 targets **Foundry VTT 13.351** and **D&D 5e 5.2.5**. This build is for Foundry V13.
 
 I’m not testing D&D 5e **5.3.3** myself. If you run into a compatibility issue, please [report it](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues) with steps to reproduce it. I expect most fixes to be straightforward.
 
@@ -96,6 +96,10 @@ Install these add-ons for the features listed below. Some individual automations
 3. When a GM opens the world, MMM adds its five automation packs to CPR’s **Additional Compendiums**. To give them first priority, turn on **Configure Settings → Moto’s Meticulous Machinations → Prefer MMM before all others**.
 4. Open an existing actor item, spell, or feature. In its **Medkit**, choose the Machinations entry under **Selected Automation** and click **Apply**. Check **Configuration** for automation-specific settings.
 
+To spot applied MMM automations at a glance, enable [Custom Medkit Colors](wiki/GM-Settings.md#custom-medkit-colors) under **CPR, Compendiums & Summons**. Turquoise marks a current MMM automation, a blue dot indicates configuration options, and orange flags an update.
+
+In the same section, enable [Medkit Shortcuts](wiki/GM-Settings.md#medkit-shortcuts) to give GMs quick access to item tools. Right-click the Medkit for **Embedded Macros**, Shift-click for **Dev Tools**, or Shift-right-click for **Generic Features** on NPC items. If you use the standalone shortcut script, disable it and reload first.
+
 For manual installation, extract the release’s `module.zip` into Foundry’s `Data/modules` directory. Its top-level folder is `motos-meticulous-machinations`.
 
 See the [FAQ](FAQ.md) for Midi-QOL settings, pack priority, and troubleshooting.
@@ -125,17 +129,31 @@ Monster Bits entries include their item descriptions. The other item packs are a
 
 ## Tools for the GM
 
-Open **Configure Settings → Moto’s Meticulous Machinations**. The [GM settings guide](wiki/GM-Settings.md) covers defaults, dependencies, and interactions with CPR and Midi-QOL.
+Open **Configure Settings → Moto’s Meticulous Machinations** and expand a section or search for a setting. The [GM settings guide](wiki/GM-Settings.md) covers defaults, dependencies, and interactions with CPR and Midi-QOL.
 
+- **[Encounters & Combat Tracker](wiki/GM-Settings.md#encounters--combat-tracker)** has seven independent options for adding tokens, linking scenes, clearing token selection, opening and closing the tracker, skipping Dead turns and displaying individual combatants. All seven start off.
 - **Combat Ammunition Reminder** shows each eligible player their inventory when combat begins. The GM sees participating characters together, with low and empty stacks highlighted.
 - **Review Concentration Loss** lets the GM resolve selected causes of Concentration loss. Set up the corresponding Midi-QOL options first.
-- **Configure Reaction Icons** distinguishes the last Reaction spent from one or several still available. **Configure Weapon Masteries** controls Vex markers and [optional masteries](FAQ.md#how-do-i-configure-optional-weapon-masteries). Homebrew and third-party masteries have separate switches. Both default to off.
+- **[Configure Reaction Icons](wiki/GM-Settings.md#reaction-used-on-the-token-hud)** is under **Reactions**. Turn on **Enable multi-reaction icons** to show how many Reactions a creature has left. On the token’s status HUD, **left-click Reaction Used** to mark one spent or **right-click** to restore one. With three Reactions, successive left-clicks go from no marker to **blue → purple → red**. Right-click to step back.
+- **Configure Weapon Masteries** controls Vex markers and [optional masteries](FAQ.md#how-do-i-configure-optional-weapon-masteries). Homebrew and third-party masteries have separate switches. Both default to off.
 
 ## Enhanced Dialogs
 
 The GM can enable **Enhanced Dialogs** in **Configure Settings → Moto’s Meticulous Machinations**. This world setting applies to everyone and starts off. It styles Midi-QOL’s reaction and optional bonus dialogs, including the shared smite menu, plus the activity pickers and roll configuration dialogs used by D&D 5e and Midi-QOL. Attack, damage, saving throw, and ability check dialogs keep their existing controls and shortcuts.
 
 When an attack dialog offers a throw option, an amber panel highlights the **Attack Mode** selector and names the available throw options.
+
+## Cast Activity Spell Tooltips
+
+Enable **Cast Activity Spell Tooltips** in MMM’s world settings to preview spells when hovering over Cast options in the D&D 5e or Midi-QOL activity picker. This setting starts off and works independently of **Enhanced Dialogs**.
+
+MMM looks for a visible linked spell, then the actor’s cached copy. If neither is available, MMM checks only the **Spell Compendium** selected in CPR. The player must have access to that pack and the activity name must match exactly one spell in it. A preview leaves the activity’s spell link and casting costs unchanged.
+
+## Activity-Only Chat Card Titles
+
+Enable **Activity-Only Chat Card Titles** in MMM’s world settings and check **Display Activity Name** on the activity’s Midi-QOL tab. For example, a new **Spirit Guardians: Manual Save** card will show **Manual Save**. The header uses the activity’s icon when it has distinct artwork and keeps the item icon otherwise.
+
+This setting starts off. It leaves existing messages, item names and roll labels unchanged and works independently of **Enhanced Dialogs**.
 
 ## Paladin smites
 

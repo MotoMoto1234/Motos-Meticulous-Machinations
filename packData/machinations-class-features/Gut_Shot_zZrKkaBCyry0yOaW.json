@@ -1,0 +1,92 @@
+{
+  "name": "Gut Shot",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "gut-shot",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 5,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "gutShot",
+        "version": "1.1",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "gutShot"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "value": "promptAtTurnStart",
+          "label": "Prompt victims to dislodge at turn start",
+          "type": "checkbox",
+          "default": true,
+          "category": "mechanics"
+        },
+        {
+          "value": "playAnimation",
+          "label": "Play Gut Shot impact",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "impactAnimation",
+          "label": "Impact animation key or file",
+          "type": "text",
+          "default": "jb2a.impact.004.dark_red",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "promptAtTurnStart": true,
+        "playAnimation": true,
+        "impactAnimation": "jb2a.impact.004.dark_red"
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "folder": "e201bffcff541fc9",
+  "img": "icons/skills/wounds/injury-pain-body-orange.webp",
+  "_id": "zZrKkaBCyry0yOaW",
+  "_key": "!items!zZrKkaBCyry0yOaW"
+}

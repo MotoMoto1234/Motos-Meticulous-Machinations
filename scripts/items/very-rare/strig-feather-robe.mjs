@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {consumedSlots} from "../../spells/counterspell-casting.mjs?mmm=c2c558221e75cd487e16";
-import {spellDamageGroup} from "../../classes/sorcerer/empowered-spell.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=4f20b322f76d35425579";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {consumedSlots} from "../../spells/counterspell-casting.mjs?mmm=4f20b322f76d35425579";
+import {spellDamageGroup} from "../../classes/sorcerer/empowered-spell.mjs?mmm=4f20b322f76d35425579";
 
 let mod = "motos-meticulous-machinations", cpr = "chris-premades", identifier = "strigFeatherRobe";
 let choices = new Map([["int", "Intelligence"], ["cha", "Charisma"]]);

@@ -1,9 +1,10 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {registerMedkitRule} from "../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
-import {requireRecipient} from "../lib/utilities/recipient.mjs?mmm=c2c558221e75cd487e16";
-import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
-import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=c2c558221e75cd487e16";
+import {applySpellCurse} from "../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {registerMedkitRule} from "../lib/utilities/medkit.mjs?mmm=4f20b322f76d35425579";
+import {requireRecipient} from "../lib/utilities/recipient.mjs?mmm=4f20b322f76d35425579";
+import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=4f20b322f76d35425579";
+import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=4f20b322f76d35425579";
 
 let mod = "motos-meticulous-machinations", cpr = "chris-premades", identifier = "contagion";
 let abilities = ["str", "dex", "con", "int", "wis", "cha"];
@@ -127,6 +128,7 @@ async function resolve({workflow}) {
     effectData.flags[mod] = {contagion: data};
     effectData.changes = [{key: "flags.midi-qol.disadvantage.save." + ability, mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM,
         value: `hasCondition(${JSON.stringify(actor.uuid)}, "poisoned")`, priority: 20}];
+    applySpellCurse(item, effectData);
     let effect = await chrisPremades.utils.effectUtils.createEffect(actor, effectData,
         {identifier: "contagionDisease", rules: "modern", animate: false});
     if (!effect) return ui.notifications.warn("Contagion could not apply the disease.");
@@ -218,6 +220,7 @@ async function cure(sender, {uuid}) {
 registerRequest("cureContagion", cure);
 
 function intercept(effect, options, userId) {
+    if (options.mmmRemoveCurse && effect.flags?.[mod]?.spellCurse === identifier) return;
     if (userId !== game.user.id || options.isUndo || options["expiry-reason"] === "times-up:expired" ||
         (options.mmmEndContagion && (game.user.isGM || ending.has(effect)))) return;
     let actor = effect.parent;

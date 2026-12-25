@@ -1,0 +1,181 @@
+{
+  "_id": "StranglingSails1",
+  "name": "Strangling Sails",
+  "type": "feat",
+  "img": "icons/skills/trades/profession-sailing-pirate.webp",
+  "folder": "7ba4da05e5a073b9",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    },
+    "identifier": "strangling-sails",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "description": {
+      "value": "<p><strong><em>Strangling Sails.</em></strong> [[lookup @name]] unfurls its sails to fill a 30-foot Cube extending from its hull. Each other creature in the Cube must succeed on a [[/save dex dc=@abilities.str.dc format=long]] or have the &Reference[Restrained] condition. At the end of each restrained creature’s turn, the sail wrapped around it tightens, dealing [[/damage 2d10 type=bludgeoning]] damage to that creature.</p><p>If [[lookup @name]] takes <strong>40 or more slashing damage from a single hit</strong>, the sails immediately release every creature they hold. The sails also release all captives when [[lookup @name]] dies.</p>",
+      "chat": ""
+    },
+    "activities": {
+      "SailsDexSave0001": {
+        "_id": "SailsDexSave0001",
+        "name": "Strangling Sails",
+        "type": "save",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": []
+        },
+        "duration": {
+          "units": "spec",
+          "override": true,
+          "concentration": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "choice": false,
+            "special": "-self"
+          },
+          "template": {
+            "type": "cube",
+            "size": "30",
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "effects": [],
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "str",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        },
+        "midiProperties": {
+          "autoConsume": false,
+          "autoTargetAction": "always",
+          "autoTargetType": "any",
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": ""
+  },
+  "effects": [],
+  "flags": {
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "massiveGargantuanMimicStranglingSails",
+        "version": "1.1",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "sails": "SailsDexSave0001"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmStranglingSails"
+          ],
+          "actor": [
+            "mmmStranglingSails"
+          ]
+        },
+        "death": [
+          "mmmStranglingSails"
+        ]
+      },
+      "customConfig": [
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "type": "checkbox",
+          "label": "Animate the sail bindings",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "bindingFile",
+          "type": "text",
+          "label": "Binding key, path or URL (blank for canvas sails)",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "bindingSize",
+          "type": "number",
+          "label": "Binding size as a percentage of the token (50–250)",
+          "default": 120
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "type": "number",
+          "label": "Sail opacity (%)",
+          "default": 80
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "bindingFile": "",
+        "bindingSize": 120,
+        "opacity": 80
+      }
+    }
+  },
+  "_key": "!items!StranglingSails1"
+}

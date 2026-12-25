@@ -1,9 +1,9 @@
-import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {spendReaction} from "../../game-mechanics/reaction-casts.mjs?mmm=c2c558221e75cd487e16";
-import {claim} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
-import {withinFeet} from "../../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
-import {animate, config, faces, feature, held, moduleId, privateRoll, reserve, risk} from "./risk.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {spendReaction} from "../../game-mechanics/reaction-casts.mjs?mmm=4f20b322f76d35425579";
+import {claim} from "../../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {withinFeet} from "../../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {animate, config, faces, feature, held, moduleId, privateRoll, reserve, risk} from "./risk.mjs?mmm=4f20b322f76d35425579";
 
 let deft = "deftDeflectionManeuver";
 let skin = "riskGunslinger";

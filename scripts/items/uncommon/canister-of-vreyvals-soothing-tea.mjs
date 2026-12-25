@@ -1,8 +1,8 @@
-import {itemUse, roll} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
-import {update, resumeSuppressed, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
-import {manualStock} from "../../lib/utilities/stock.mjs?mmm=c2c558221e75cd487e16";
-import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {itemUse, roll} from "../../lib/utilities/activity.mjs?mmm=4f20b322f76d35425579";
+import {update, resumeSuppressed, timedEffect as effect} from "../../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {manualStock} from "../../lib/utilities/stock.mjs?mmm=4f20b322f76d35425579";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros, registerEffectEnd} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
 let drinkHotTeaId = "3e25c46168f76d90";
 

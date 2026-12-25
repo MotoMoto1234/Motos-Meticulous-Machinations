@@ -1,5 +1,5 @@
-import {resolveCarefulSave} from "../classes/sorcerer/careful-spell.mjs?mmm=c2c558221e75cd487e16";
-import {bendRolledD20} from "../classes/sorcerer/wild-magic/wild-magic-luck.mjs?mmm=c2c558221e75cd487e16";
+import {resolveCarefulSave} from "../classes/sorcerer/careful-spell.mjs?mmm=4f20b322f76d35425579";
+import {bendRolledD20} from "../classes/sorcerer/wild-magic/wild-magic-luck.mjs?mmm=4f20b322f76d35425579";
 
 let moduleId = "motos-meticulous-machinations";
 let requestKey = "mmmAcceptedSaveReactions";
@@ -7,8 +7,14 @@ let pendingRequest = Symbol("pendingSaveReaction");
 let offerFlash;
 let offerCountercharm;
 let offerResistance;
+let offerInured;
 let offerLegendary;
+let offerResolve;
 let simulated = new WeakSet();
+
+export function registerLegendaryResolve(handler) {
+    offerResolve = handler;
+}
 
 export function registerLegendaryResistance(handler) {
     offerLegendary = handler;
@@ -16,6 +22,10 @@ export function registerLegendaryResistance(handler) {
 
 export function registerSpellResistance(handler) {
     offerResistance = handler;
+}
+
+export function registerInuredToMagic(handler) {
+    offerInured = handler;
 }
 
 export function registerAcceptedFlash(handler) {
@@ -109,8 +119,9 @@ async function offerSaveReactions(workflow, target, result, context, receipt) {
             console.warn("Machinations could not apply Flash of Genius to the accepted save", error);
         }
     }
-    if (!details || context.rollType !== "save" || !valid()) return;
-    if (receipt) {
+    if (!details || !valid()) return;
+    let save = context.rollType === "save";
+    if (save && receipt) {
         try {
             await offerCountercharm?.({workflow, target, result, details, mode, rollerId, valid,
                 getSave: () => assessSave(workflow, target, result, context, true)});
@@ -119,7 +130,14 @@ async function offerSaveReactions(workflow, target, result, context, receipt) {
         }
     }
     if (!valid()) return;
-    if (details.isMagicSave) {
+    if (save && details.isMagicSave) {
+        try {
+            await offerInured?.({workflow, target, result, details, mode, rollerId, valid,
+                getSave: () => assessSave(workflow, target, result, context)});
+        } catch (error) {
+            console.warn("Machinations could not apply Inured to Magic to the accepted save", error);
+        }
+        if (!valid()) return;
         try {
             await offerResistance?.({workflow, target, result, details, mode, rollerId, valid,
                 getSave: () => assessSave(workflow, target, result, context)});
@@ -127,12 +145,21 @@ async function offerSaveReactions(workflow, target, result, context, receipt) {
             console.warn("Machinations could not apply Spell Resistant to the accepted save", error);
         }
     }
-    if (valid()) {
+    if (save && valid()) {
         try {
-            return await offerLegendary?.({workflow, target, result, details, mode, rollerId, valid,
-                getSave: () => assessSave(workflow, target, result, context, true)});
+            if (await offerLegendary?.({workflow, target, result, details, mode, rollerId, valid,
+                getSave: () => assessSave(workflow, target, result, context, true)})) return true;
         } catch (error) {
             console.warn("Machinations could not apply Legendary Resistance", error);
+        }
+    }
+    if (offerResolve && valid()) {
+        let current = result[0];
+        try {
+            return await offerResolve({target, details, roll: current, context, valid: () => valid() && result[0] === current,
+                getSave: () => assessSave(workflow, target, result, context, true)});
+        } catch (error) {
+            console.warn("Machinations could not apply Legendary Resolve", error);
         }
     }
 }
@@ -145,8 +172,8 @@ Hooks.once("ready", () => {
             let accepted = !!receipt?.request && receipt.request === details?.[pendingRequest];
             if (accepted) delete details[pendingRequest];
             if (await resolveCarefulSave(this, target, result[0], context.rollDC)) return;
-            let alternate = details && context.rollType === "save" && !receipt?.request &&
-                (offerLegendary || (offerResistance && details.isMagicSave)) && !simulated.has(details) && !this.simulateSave;
+            let alternate = details && !receipt?.request && !simulated.has(details) && !this.simulateSave &&
+                (offerResolve || (context.rollType === "save" && (offerLegendary || ((offerInured || offerResistance) && details.isMagicSave))));
             let success = (accepted || alternate) && await offerSaveReactions(this, target, result, context, receipt);
             if (!success) return wrapped(target, result, context);
             let original = this.checkSculptOrCarefulSpells;

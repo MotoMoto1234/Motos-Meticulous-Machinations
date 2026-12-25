@@ -1,6 +1,6 @@
-import {animate, gear, state, warn} from "../shared/adventuring-gear.mjs?mmm=c2c558221e75cd487e16";
-import {selectSquare} from "../shared/gear-hazards.mjs?mmm=c2c558221e75cd487e16";
-import {lit, tend} from "../shared/gear-lights.mjs?mmm=c2c558221e75cd487e16";
+import {animate, gear, state, warn} from "../shared/adventuring-gear.mjs?mmm=4f20b322f76d35425579";
+import {selectSquare} from "../shared/gear-hazards.mjs?mmm=4f20b322f76d35425579";
+import {lit, tend} from "../shared/gear-lights.mjs?mmm=4f20b322f76d35425579";
 
 Hooks.on("dnd5e.preRollAttackV2", config => {
     let item = config.subject?.item;

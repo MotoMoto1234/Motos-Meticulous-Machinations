@@ -1,10 +1,10 @@
-import {getInscribedSpell} from "../../../lib/utilities/inscription.mjs?mmm=c2c558221e75cd487e16";
-import {moduleId} from "../metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
-import {bindInscription, inscribedPass} from "../metamagic-chooser.mjs?mmm=c2c558221e75cd487e16";
-import {castingElements, elements} from "../transmuted-damage.mjs?mmm=c2c558221e75cd487e16";
-import {animateScroll, eligible} from "./scribing.mjs?mmm=c2c558221e75cd487e16";
-import {registerRequest, requestUser} from "../../../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
-import {ownsActor} from "../../../lib/utilities/spend-permissions.mjs?mmm=c2c558221e75cd487e16";
+import {getInscribedSpell} from "../../../lib/utilities/inscription.mjs?mmm=4f20b322f76d35425579";
+import {moduleId} from "../metamagic-preferences.mjs?mmm=4f20b322f76d35425579";
+import {bindInscription, inscribedPass} from "../metamagic-chooser.mjs?mmm=4f20b322f76d35425579";
+import {castingElements, elements} from "../transmuted-damage.mjs?mmm=4f20b322f76d35425579";
+import {animateScroll, eligible} from "./scribing.mjs?mmm=4f20b322f76d35425579";
+import {registerRequest, requestUser} from "../../../lib/utilities/user-requests.mjs?mmm=4f20b322f76d35425579";
+import {ownsActor} from "../../../lib/utilities/spend-permissions.mjs?mmm=4f20b322f76d35425579";
 
 let casting = new WeakMap();
 

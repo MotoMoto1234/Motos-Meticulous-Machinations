@@ -1,8 +1,8 @@
-import {sceneFeet, feetLabel} from "../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {animate} from "./necromancy-animation.mjs?mmm=c2c558221e75cd487e16";
-import {calculatedNecroticDamage, visibleTarget} from "./drakkenheim-helpers.mjs?mmm=c2c558221e75cd487e16";
-import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
+import {sceneFeet, feetLabel} from "../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {animate} from "./necromancy-animation.mjs?mmm=4f20b322f76d35425579";
+import {calculatedNecroticDamage, visibleTarget} from "./drakkenheim-helpers.mjs?mmm=4f20b322f76d35425579";
+import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=4f20b322f76d35425579";
 
 let moduleId = "motos-meticulous-machinations";
 let lifts = new WeakMap();

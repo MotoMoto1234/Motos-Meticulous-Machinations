@@ -1,9 +1,9 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {failed, warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
-import {active, change, remove, state, update} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
-import {identifier, moduleId, wearing} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
-import {buttons} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {failed, warn} from "../../lib/utilities/activity.mjs?mmm=4f20b322f76d35425579";
+import {active, change, remove, state, update} from "../../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {identifier, moduleId, wearing} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=4f20b322f76d35425579";
+import {buttons} from "../../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
 
 let feature = "braceletOfRockMagic";
 let macro = "mmmVeryRareBraceletOfRockMagic";

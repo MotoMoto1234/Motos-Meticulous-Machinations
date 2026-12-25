@@ -1,4 +1,4 @@
-import {moduleId as mod} from "./item.mjs?mmm=c2c558221e75cd487e16";
+import {moduleId as mod} from "./item.mjs?mmm=4f20b322f76d35425579";
 
 let changing = new Set();
 let authority = actor => game.users.activeGM?.id === game.user.id || !game.users.activeGM && actor.isOwner;

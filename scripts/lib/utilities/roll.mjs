@@ -1,4 +1,4 @@
-import {moduleId} from "./item.mjs?mmm=c2c558221e75cd487e16";
+import {moduleId} from "./item.mjs?mmm=4f20b322f76d35425579";
 
 let handlers = {
     selectedAmmo: null,

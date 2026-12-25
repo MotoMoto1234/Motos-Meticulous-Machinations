@@ -1,3 +1,23 @@
+.application.mmm-undertow-save {
+    --color-border-highlight: #83eadb;
+    --color-shadow-primary: #208399;
+    .window-header { background: #071c2d; color: #a4f0e6; }
+    .window-content {
+        background: radial-gradient(ellipse at top left, #15445a, transparent 72%), #071926;
+        color: #e3f9fa;
+        &::before {
+            content: "Resist the pull with Strength or evade the drowned with Dexterity.";
+            display: block;
+            padding: 12px 14px 12px 60px;
+            margin-bottom: 8px;
+            font: 16px/1.35 var(--font-serif, Georgia, serif);
+            background: url("../../../icons/magic/unholy/hand-claw-fire-blue.webp") left 8px center / 42px no-repeat, #071926a8;
+            border-block: 1px solid #71dac680;
+            color: #b6f4e9;
+        }
+    }
+}
+
 .mmm-shadow-memory {
     padding: 16px;
     color: #f7ecff;
@@ -146,6 +166,77 @@
     }
     button[name="true"] { background: var(--landing-glow); color: #102d32; font-weight: 650; }
     button[data-action="confirm"]:hover { border-color: #ffdb9c; box-shadow: 0 0 6px #ffdb9c66; }
+}
+
+.application[data-mmm-prompt-theme="gutShot"] {
+    color-scheme: dark;
+    border: 1px solid #be8951;
+    border-radius: 9px;
+    box-shadow: 0 12px 36px #12070499;
+    > .window-header {
+        background: linear-gradient(110deg, #592919, #221612);
+        color: #ffdeab;
+        border-bottom: 1px solid #bc8b55;
+    }
+    > .window-content {
+        color: #fae7cc;
+        background: radial-gradient(ellipse at top left, #532d20, transparent 70%), #201512;
+    }
+    .cpr-dialog {
+        color: #fae7cc;
+        line-height: 1.45;
+        h3 {
+            min-height: 54px;
+            padding: 3px 0 10px 60px;
+            margin: 0 0 10px;
+            border-bottom: 3px double #b47b4c;
+            background: url("../../../icons/skills/wounds/injury-pain-body-orange.webp") left top / 46px no-repeat;
+            color: #ffdc9c;
+            font: bold 21px/1.25 var(--font-serif, Georgia, serif);
+            overflow-wrap: anywhere;
+        }
+        h3 small { display: block; font: 11px/1.7 var(--font-sans, sans-serif); letter-spacing: .2em; color: #e6a277; }
+        strong { color: #ffcc82; }
+        aside { padding: 8px 12px; background: #150d0b88; border-left: 2px solid #bb7847; margin: 10px 0; }
+        button { background: #38241e; color: #fce6ca; border: 1px solid #946a4a; height: auto; min-height: 36px; white-space: normal; }
+        button[name="dislodge"] { background: #80331f; color: #ffe6ba; border-color: #d69a60; font-weight: bold; }
+        button:hover, button:focus-visible { background: #9b492c; outline-color: #ffc277; }
+    }
+}
+
+.application[data-mmm-prompt-theme="counterMage"] {
+    color-scheme: dark;
+    border: 1px solid #d8ad73;
+    border-radius: 10px;
+    box-shadow: 0 10px 36px #040519aa;
+    > .window-header {
+        background: linear-gradient(110deg, #402d62, #131937);
+        color: #ffe2ac;
+        border-bottom: 1px solid #bb9669;
+    }
+    > .window-content {
+        background: radial-gradient(ellipse at 12% 0, #343567, transparent 70%), #121328;
+    }
+    .cpr-dialog {
+        color: #f2eefc;
+        line-height: 1.5;
+        h3 {
+            min-height: 58px;
+            padding: 2px 0 10px 62px;
+            margin: 0 0 12px;
+            background: url("../../../icons/magic/defensive/barrier-shield-dome-deflect-blue.webp") left top / 49px no-repeat;
+            border-bottom: 3px double #9875b1;
+            color: #ffdc97;
+            font: bold 21px/1.25 var(--font-serif, Georgia, serif);
+            overflow-wrap: anywhere;
+        }
+        h3 small { display: block; font: 11px/1.7 var(--font-sans, sans-serif); letter-spacing: .16em; color: #9ce5ff; }
+        strong { color: #ffe2a0; }
+        aside { padding: 9px 12px; background: #090f22aa; border-left: 2px solid #9ce5ff; margin: 12px 0; }
+        button { background: #252342; color: #f5efff; border: 1px solid #8878af; min-height: 36px; height: auto; white-space: normal; }
+        button:is([name="inured"], [name="dislodge"]) { background: #354675; color: #ffe6ae; border-color: #dcaf71; font-weight: bold; }
+        button:hover, button:focus-visible { background: #574588; outline-color: #9ce5ff; }
+    }
 }
 
 .application[data-mmm-prompt-theme="lightningCaster"] {
@@ -445,6 +536,26 @@
     color-scheme: dark;
 
     &:has([data-feature="guardianCoil"]) { --reaction-accent: #a5f1df; --reaction-glow: #164c53; }
+    &:has([data-feature="legendaryResolve"]) {
+        --reaction-accent: #ffe0a0;
+        --reaction-glow: #563689;
+        .window-content { background: radial-gradient(ellipse at 50% 0%, #593e83, transparent 75%), #171323; }
+        .mmm-reaction-banner header { border-block: 3px double #eec68388; padding-block: .7rem; }
+        .mmm-reaction-banner header img { border: 2px solid #eec683; }
+        .mmm-reaction-banner strong { color: #ffe0a0; }
+    }
+    &:has([data-feature="keelmaw"], [data-feature="nauticalResolve"]) {
+        --reaction-accent: #f0c782;
+        --reaction-glow: #145762;
+        .window-content {
+            background: radial-gradient(ellipse at 12% 0%, #14626b99, transparent 70%),
+                repeating-linear-gradient(175deg, #ffffff03 0 2px, transparent 2px 9px), #091d29;
+        }
+        .mmm-reaction-banner header { border-block: 3px double #cfaa7080; padding-block: .7rem; }
+        .mmm-reaction-banner header img { border-radius: 50%; border: 2px solid #dfb673; }
+        .mmm-reaction-banner h2::after { content: "  ⚓︎"; color: #f0c782; }
+        .mmm-reaction-banner strong { color: #abe9d7; }
+    }
     &:has([data-feature="countercharm"], [data-feature="bladeFlourish"], [data-feature="dispelMagic"],
         [data-feature="lesserRestoration"], [data-feature="friends"], [data-feature="message"],
         [data-feature="dissonantWhispers"], [data-feature="viciousMockery"]) {
@@ -1398,4 +1509,62 @@
     .mmm-ink-list img { width: 40px; height: 40px; object-fit: cover; border-radius: 50%; background: #362c45; }
     .mmm-ink-list input { margin: 0; width: 16px; accent-color: #e9bcea; }
     .form-footer button { min-width: 0; white-space: normal; }
+}
+
+.application:has(.mmm-althemone) {
+    --color-border-highlight: #f4cf87;
+    --color-shadow-primary: #45b7ae;
+    .window-header { background: #071922; color: #e9cd96; }
+    .window-content {
+        background: radial-gradient(ellipse at 50% 0, #17454b, #0b222d 48%, #08151e);
+        color: #e2eeea;
+    }
+    .form-footer button { color: #f4e4be; background: #1a3940; border-color: #aa915f; }
+    .form-footer button:disabled { opacity: .45; }
+    .form-footer button:enabled:hover { background: #28615f; }
+}
+
+.mmm-althemone {
+    border: 1px solid #ae925b;
+    box-shadow: inset 0 0 0 3px #0a2026, inset 0 0 0 4px #a8874b55;
+    padding: 16px;
+    border-radius: 7px;
+    header, footer { text-align: center; line-height: 1.5; color: #aad8d0; }
+    header { margin-bottom: 14px; }
+    header small { color: #e6c58b; letter-spacing: .23em; }
+    h2 { font: 25px/1.2 var(--font-serif, Georgia, serif); color: #ffe5b2; margin: 5px 0; border: 0; overflow-wrap: anywhere; }
+    label {
+        display: grid;
+        grid-template-columns: 32px 1fr auto;
+        gap: 10px;
+        align-items: center;
+        margin: 6px 0;
+        padding: 10px;
+        background: #06161f99;
+        border: 1px solid #ffffff1c;
+        border-left: 2px solid var(--sigil);
+        border-radius: 5px;
+        line-height: 1.4;
+        &:focus-within, &:hover { border-color: var(--sigil); background: #16343e; }
+        i { text-align: center; font-size: 22px; text-shadow: 0 0 14px var(--sigil); }
+        i, b, strong { color: var(--sigil); }
+        small { color: #c2d5d7; }
+        input { width: 55px; color: #fff2cf; background: #091a22; border-color: #8ba8a3; text-align: center; }
+    }
+    footer { padding-top: 8px; }
+    footer strong { color: #ffdb96; font-variant-numeric: tabular-nums; }
+    .mmm-bearing {
+        display: grid;
+        place-items: center;
+        margin: 16px auto;
+        width: 142px;
+        height: 142px;
+        color: #8bf9d9;
+        font-size: 72px;
+        border-radius: 50%;
+        border: 3px double #c1a265;
+        background: radial-gradient(circle, #11323b 63%, transparent 64%), repeating-conic-gradient(#ecd19b 0 1deg, transparent 1deg 10deg);
+        box-shadow: 0 0 25px #62dec72b;
+        text-shadow: 0 0 16px #61f9cba1;
+    }
 }

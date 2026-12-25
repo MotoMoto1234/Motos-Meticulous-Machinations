@@ -1,5 +1,5 @@
-import {gear} from "../shared/adventuring-gear.mjs?mmm=c2c558221e75cd487e16";
-import {place, selectSquare} from "../shared/gear-hazards.mjs?mmm=c2c558221e75cd487e16";
+import {gear} from "../shared/adventuring-gear.mjs?mmm=4f20b322f76d35425579";
+import {place, selectSquare} from "../shared/gear-hazards.mjs?mmm=4f20b322f76d35425579";
 
 gear("Caltrops", "trap", w => {
     if (w.key === "spread") return place(w, 20);

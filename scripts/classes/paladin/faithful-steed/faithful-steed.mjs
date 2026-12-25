@@ -1,6 +1,6 @@
-import {withinFeet, feetLabel} from "../../../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
-import {changedFields, updateChanged, copyCompanionOptions, itemBy, linkedTokens, localToken, setDefeated, updateLinkedTokens, linkCompanion, bondedPair, withLock, keepCompanionOptions} from "../../shared/permanent-companions.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {withinFeet, feetLabel} from "../../../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {changedFields, updateChanged, copyCompanionOptions, itemBy, linkedTokens, localToken, setDefeated, updateLinkedTokens, linkCompanion, bondedPair, withLock, keepCompanionOptions} from "../../shared/permanent-companions.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
 let bondKey = "faithfulSteedBond";
 export let bondPath = "flags.world." + bondKey;

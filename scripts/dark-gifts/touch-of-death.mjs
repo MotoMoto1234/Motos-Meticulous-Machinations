@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {moduleId, identifier} from "../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {unarmed} from "../lib/utilities/damage.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {moduleId, identifier} from "../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {unarmed} from "../lib/utilities/damage.mjs?mmm=4f20b322f76d35425579";
 
 let cprId = "chris-premades";
 let featureId = "touchOfDeath";
@@ -84,7 +84,16 @@ function inRange(activity, source, target) {
 }
 
 async function useAttack(activity, target, cause, attackId) {
-    return MidiQOL.completeActivityUse(activity.uuid, {
+    let strike = activity.uuid;
+    if (cause !== deathTouchId) {
+        let activation = `system.activities.${activity.id}.activation`;
+        let weapon = cpr().itemUtils.cloneItem(activity.item, {
+            [activation + ".override"]: true,
+            [activation + ".type"]: "special"
+        });
+        strike = weapon.system.activities.get(activity.id);
+    }
+    return MidiQOL.completeActivityUse(strike, {
         consume: {action: false, spellSlot: false, resources: true},
         midiOptions: {
             ignoreUserTargets: true,

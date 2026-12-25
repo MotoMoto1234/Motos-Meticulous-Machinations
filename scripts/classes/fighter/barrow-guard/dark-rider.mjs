@@ -1,8 +1,8 @@
-import {sceneFeet, convertDistance, feetLabel} from "../../../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {ask, buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
+import {sceneFeet, convertDistance, feetLabel} from "../../../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {ask, buttons, promptSession} from "../../../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
 import {activityIds, animate, castellan, damage, draugrDie, escape, feature, graveLord, inRange,
-    moduleId, offer, panel, pool, powerSave, tell, useResource, utils} from "./draugr-dice.mjs?mmm=c2c558221e75cd487e16";
+    moduleId, offer, panel, pool, powerSave, tell, useResource, utils} from "./draugr-dice.mjs?mmm=4f20b322f76d35425579";
 
 let cpr = "chris-premades";
 let summonId = "barrowGuardDarkRider";

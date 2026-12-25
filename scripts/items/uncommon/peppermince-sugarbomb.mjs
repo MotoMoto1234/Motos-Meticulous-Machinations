@@ -1,9 +1,9 @@
-import {prepareSugarbomb, resolveSugarbomb} from "../shared/sugarbombs.mjs?mmm=c2c558221e75cd487e16";
-import {roll} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
-import {strikeDamage, unarmed} from "../../lib/utilities/damage.mjs?mmm=c2c558221e75cd487e16";
-import {update, remove} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
-import {grantAction, grantedAction, moduleId as mod} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {prepareSugarbomb, resolveSugarbomb} from "../shared/sugarbombs.mjs?mmm=4f20b322f76d35425579";
+import {roll} from "../../lib/utilities/activity.mjs?mmm=4f20b322f76d35425579";
+import {strikeDamage, unarmed} from "../../lib/utilities/damage.mjs?mmm=4f20b322f76d35425579";
+import {update, remove} from "../../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {grantAction, grantedAction, moduleId as mod} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
 function grantCrunchCandy(actor, item, parent) {
     return grantAction(actor, item, parent, "Crunch Candy", {activation: {type: "bonus", override: true}}, "mmmGrantCrunch");

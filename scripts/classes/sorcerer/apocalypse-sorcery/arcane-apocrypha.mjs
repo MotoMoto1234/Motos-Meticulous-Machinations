@@ -1,10 +1,10 @@
-import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {registerMedkitRule} from "../../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
-import {registerRequest, requestUser} from "../../../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
-import {ownsActor} from "../../../lib/utilities/spend-permissions.mjs?mmm=c2c558221e75cd487e16";
-import {moduleId} from "../metamagic-preferences.mjs?mmm=c2c558221e75cd487e16";
-import {browse, configure, createScroll} from "./scribing.mjs?mmm=c2c558221e75cd487e16";
-import {expireScrolls} from "./scroll-casting.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../../../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {registerMedkitRule} from "../../../lib/utilities/medkit.mjs?mmm=4f20b322f76d35425579";
+import {registerRequest, requestUser} from "../../../lib/utilities/user-requests.mjs?mmm=4f20b322f76d35425579";
+import {ownsActor} from "../../../lib/utilities/spend-permissions.mjs?mmm=4f20b322f76d35425579";
+import {moduleId} from "../metamagic-preferences.mjs?mmm=4f20b322f76d35425579";
+import {browse, configure, createScroll} from "./scribing.mjs?mmm=4f20b322f76d35425579";
+import {expireScrolls} from "./scroll-casting.mjs?mmm=4f20b322f76d35425579";
 
 let identifier = "arcaneApocrypha";
 let activityId = "utilityCrSSclNe0";

@@ -1,7 +1,7 @@
-import {registerMedkitRule} from "../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
-import {checkBrowserSource, showSpellBrowser} from "../lib/utilities/spell-browser.mjs?mmm=c2c558221e75cd487e16";
-import {waitForLinkedSpell} from "../items/shared/configured-cast-spells.mjs?mmm=c2c558221e75cd487e16";
-import {refundRejectedCast} from "../classes/sorcerer/metamagic-options.mjs?mmm=c2c558221e75cd487e16";
+import {registerMedkitRule} from "../lib/utilities/medkit.mjs?mmm=4f20b322f76d35425579";
+import {checkBrowserSource, showSpellBrowser} from "../lib/utilities/spell-browser.mjs?mmm=4f20b322f76d35425579";
+import {waitForLinkedSpell} from "../items/shared/configured-cast-spells.mjs?mmm=4f20b322f76d35425579";
+import {refundRejectedCast} from "../classes/sorcerer/metamagic-options.mjs?mmm=4f20b322f76d35425579";
 
 let mod = "motos-meticulous-machinations";
 let identifier = "blessingOfAngrbodaAndBergelmir";

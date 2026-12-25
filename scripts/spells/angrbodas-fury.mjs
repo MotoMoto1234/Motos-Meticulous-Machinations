@@ -1,7 +1,8 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {registerMedkitRule} from "../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
-import {requireRecipient} from "../lib/utilities/recipient.mjs?mmm=c2c558221e75cd487e16";
+import {applySpellCurse} from "../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {registerMedkitRule} from "../lib/utilities/medkit.mjs?mmm=4f20b322f76d35425579";
+import {requireRecipient} from "../lib/utilities/recipient.mjs?mmm=4f20b322f76d35425579";
 
 let mod = "motos-meticulous-machinations", cpr = "chris-premades", identifier = "angrbodasFury";
 let macro = "mmmAngrbodasFury", casts = new WeakMap(), turns = new WeakMap(), ended = new WeakSet();
@@ -139,6 +140,7 @@ async function resolve({workflow}) {
                 media: media(item, type, workflow, target)}}
         }
     };
+    applySpellCurse(item, data);
     let effect = await effectUtils.createEffect(target.actor, data,
         {identifier, rules: "modern", parentEntity: focus, animate: false});
     if (!effect) return ui.notifications.warn("Angrboda’s Fury could not apply its curse.");

@@ -1,4 +1,5 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {applySpellCurse} from "../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
 export async function siphonTime({workflow}) {
     if (workflow.aborted || workflow.siphonTimeResolved) return;
@@ -24,7 +25,7 @@ export async function siphonTime({workflow}) {
     }
     for (let target of failed) {
         let other = target.actor.uuid !== actor.uuid;
-        await chrisPremades.utils.effectUtils.createEffect(target.actor, {
+        let data = {
             name: "Siphon Time · Time Stolen", img: workflow.item.img, origin: workflow.item.uuid,
             duration: {seconds: 60}, transfer: false,
             description: "On your turn choose movement, an action, or a bonus action. Spend your action to attempt the Wisdom save again.",
@@ -33,7 +34,10 @@ export async function siphonTime({workflow}) {
                 {key: "flags.midi-qol.OverTime", mode: 0, priority: 20,
                     value: "turn=start,label=Pull Back the Threads of Time,actionSave=dialog,rollType=save,saveAbility=wis,saveMagic=true,saveDC=" + dc}
             ]
-        }, {parentEntity: other ? casterEffect ?? concentration : concentration, interdependent: other && !!casterEffect, animate: false});
+        };
+        applySpellCurse(workflow.item, data);
+        await chrisPremades.utils.effectUtils.createEffect(target.actor, data,
+            {parentEntity: other ? casterEffect ?? concentration : concentration, interdependent: other && !!casterEffect, animate: false});
     }
 }
 

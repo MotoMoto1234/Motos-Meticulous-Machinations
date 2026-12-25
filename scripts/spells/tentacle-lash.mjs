@@ -1,7 +1,7 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {sceneFeet} from "../items/shared/placement-resources.mjs?mmm=c2c558221e75cd487e16";
-import {ask, buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {sceneFeet} from "../items/shared/placement-resources.mjs?mmm=4f20b322f76d35425579";
+import {ask, buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=4f20b322f76d35425579";
 
 function transferable(entry) {
     return Number.isInteger(entry.system.quantity) && entry.system.quantity > 0 && !entry.system.container &&

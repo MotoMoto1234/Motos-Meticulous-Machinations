@@ -1,0 +1,258 @@
+{
+  "_id": "FourBellsMimic01",
+  "name": "Legendary Resolve",
+  "type": "feat",
+  "img": "icons/commodities/treasure/crown-blue-gold.webp",
+  "folder": "63798fca5b07ef98",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    },
+    "identifier": "legendary-resolve",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "description": {
+      "value": "<p><strong><em>Legendary Resolve.</em></strong> Each round, [[lookup @name]] takes 4 turns on initiative counts 20, 15, 10, and 5 in place of its normal initiative turn.</p><p>At the start of combat, [[lookup @name]] has no uses of Legendary Resistance. At the start of any of its turns, it can forgo that entire turn to regain [[/heal 50]] and gain 1 use of Legendary Resistance.</p><p>When [[lookup @name]] fails a saving throw or an ability check, it can expend one use of Legendary Resistance to succeed instead.</p>",
+      "chat": ""
+    },
+    "activities": {},
+    "uses": {
+      "max": "0",
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": ""
+  },
+  "effects": [
+    {
+      "_id": "FourBellsRoll001",
+      "name": "Legendary Resolve · Legendary Resistance",
+      "img": "icons/commodities/treasure/crown-blue-gold.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "description": "",
+      "duration": {},
+      "changes": [
+        {
+          "key": "flags.midi-qol.optional.mmmFourBells.label",
+          "value": "Legendary Resolve · Legendary Resistance",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmFourBells.count",
+          "value": "every",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmFourBells.activation",
+          "value": "CONFIG.MachinationsFourBells?.eligible(options?.messageData) ?? false",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmFourBells.check.all",
+          "value": "function.CONFIG.MachinationsFourBells.succeed",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmFourBells.skill.all",
+          "value": "function.CONFIG.MachinationsFourBells.succeed",
+          "mode": 5,
+          "priority": 20
+        },
+        {
+          "key": "flags.midi-qol.optional.mmmFourBells.save.all",
+          "value": "function.CONFIG.MachinationsFourBells.succeed",
+          "mode": 5,
+          "priority": 20
+        }
+      ],
+      "statuses": [],
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "_key": "!items.effects!FourBellsMimic01.FourBellsRoll001"
+    }
+  ],
+  "flags": {
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "fourBellsOfTheLeviathan",
+        "version": "1.3",
+        "rules": "modern",
+        "hasAnimation": true,
+        "aliases": [
+          "Four Bells of the Leviathan"
+        ]
+      },
+      "customConfig": [
+        {
+          "category": "mechanics",
+          "value": "initiativeCounts",
+          "type": "text",
+          "label": "Initiative counts, separated by commas (changes apply next combat)",
+          "default": "20, 15, 10, 5"
+        },
+        {
+          "category": "mechanics",
+          "value": "inLair",
+          "type": "checkbox",
+          "label": "In lair (changes apply next combat)",
+          "default": false
+        },
+        {
+          "category": "mechanics",
+          "value": "lairInitiative",
+          "type": "number",
+          "label": "Additional initiative count in the lair",
+          "default": 25
+        },
+        {
+          "category": "mechanics",
+          "value": "lairStartingResistances",
+          "type": "number",
+          "label": "Starting Legendary Resistance uses in the lair",
+          "default": 2
+        },
+        {
+          "category": "mechanics",
+          "value": "healing",
+          "type": "number",
+          "label": "HP regained per turn forgone",
+          "default": 50
+        },
+        {
+          "category": "mechanics",
+          "value": "resistanceGain",
+          "type": "number",
+          "label": "Legendary Resistance uses gained per turn forgone",
+          "default": 1
+        },
+        {
+          "category": "mechanics",
+          "value": "startingResistances",
+          "type": "number",
+          "label": "Starting Legendary Resistance uses outside the lair",
+          "default": 0
+        },
+        {
+          "category": "mechanics",
+          "value": "maximumResistances",
+          "type": "number",
+          "label": "Maximum Legendary Resistance uses (0 for unlimited)",
+          "default": 0
+        },
+        {
+          "category": "mechanics",
+          "value": "abilityChecks",
+          "type": "checkbox",
+          "label": "Allow Legendary Resistance on failed ability checks with a known DC",
+          "default": true
+        },
+        {
+          "category": "mechanics",
+          "value": "dialogTheme",
+          "type": "select",
+          "label": "Dialog theme",
+          "default": "legendary",
+          "options": [
+            {
+              "value": "legendary",
+              "label": "Legendary"
+            },
+            {
+              "value": "nautical",
+              "label": "Nautical"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            }
+          ]
+        },
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "type": "checkbox",
+          "label": "Animate a turn forgone",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "bellFile",
+          "type": "text",
+          "label": "Animation key, path or URL (blank for the themed emblem)",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "size",
+          "type": "number",
+          "label": "Size as a percentage of the token (50–300)",
+          "default": 130
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "type": "number",
+          "label": "Opacity (%)",
+          "default": 95
+        }
+      ],
+      "config": {
+        "initiativeCounts": "20, 15, 10, 5",
+        "inLair": false,
+        "lairInitiative": 25,
+        "lairStartingResistances": 2,
+        "healing": 50,
+        "resistanceGain": 1,
+        "startingResistances": 0,
+        "maximumResistances": 0,
+        "abilityChecks": true,
+        "dialogTheme": "legendary",
+        "playAnimation": true,
+        "bellFile": "",
+        "size": 130,
+        "opacity": 95
+      }
+    },
+    "motos-meticulous-machinations": {
+      "legendaryResolve": true
+    }
+  },
+  "_key": "!items!FourBellsMimic01"
+}

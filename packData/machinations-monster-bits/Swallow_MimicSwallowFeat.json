@@ -1,0 +1,174 @@
+{
+  "_id": "MimicSwallowFeat",
+  "name": "Swallow",
+  "type": "feat",
+  "img": "icons/creatures/abilities/mouth-teeth-tongue-purple.webp",
+  "folder": "7ba4da05e5a073b9",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    },
+    "identifier": "swallow",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "description": {
+      "value": "<p><strong><em>Swallow.</em></strong> [[lookup @name]] swallows one creature grappled by its Keelmaw Bite, ending the grapple. If the creature is held by this mimic’s Strangling Sails, the sails release it immediately. While swallowed, the creature has the &Reference[Blinded] and &Reference[Restrained] conditions, has Total Cover, and moves with [[lookup @name]]. At the end of each of its turns, the swallowed creature takes [[/damage 3d10 type=acid]] damage if it is still inside the mimic.</p><p>A swallowed creature can use its action to make a [[/save ability=str/dex dc=@abilities.str.dc format=long]], choosing which ability to use. On a successful save, it escapes into an unoccupied space within 5 feet of [[lookup @name]]. On a failed save, it remains swallowed and immediately takes [[/damage 6d10 type=acid]] damage in addition to the damage at the end of its turn. If [[lookup @name]] dies, each swallowed creature can escape without making a save.</p>",
+      "chat": ""
+    },
+    "activities": {
+      "MimicSwallowUse1": {
+        "_id": "MimicSwallowUse1",
+        "name": "Swallow",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": []
+        },
+        "duration": {
+          "units": "spec",
+          "override": true,
+          "concentration": false
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "type": ""
+          },
+          "prompt": false,
+          "override": true
+        },
+        "effects": [],
+        "midiProperties": {
+          "autoConsume": false,
+          "confirmTargets": "default",
+          "otherActivityCompatible": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": ""
+  },
+  "effects": [],
+  "flags": {
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "massiveGargantuanMimicSwallow",
+        "version": "1.1",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "swallow": "MimicSwallowUse1"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmMimicSwallow"
+          ]
+        },
+        "death": [
+          "mmmMimicSwallow"
+        ]
+      },
+      "customConfig": [
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "type": "checkbox",
+          "label": "Animate Swallow",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "mawFile",
+          "type": "text",
+          "label": "Jaw animation key, path or URL (blank for hooked teeth)",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "acidFile",
+          "type": "text",
+          "label": "Acid animation key, path or URL (blank for bubbles)",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "size",
+          "type": "number",
+          "label": "Animation size as a percentage of the target (50–300)",
+          "default": 145
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "type": "number",
+          "label": "Animation opacity (%)",
+          "default": 95
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "mawFile": "",
+        "acidFile": "",
+        "size": 145,
+        "opacity": 95
+      }
+    }
+  },
+  "_key": "!items!MimicSwallowFeat"
+}

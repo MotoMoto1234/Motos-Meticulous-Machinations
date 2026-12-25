@@ -1,10 +1,10 @@
-import {withinFeet, feetLabel} from "../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {qualifiedDamageTotal} from "../lib/utilities/damage.mjs?mmm=c2c558221e75cd487e16";
-import {maximizesHitDice} from "../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
-import {registerNotice, notifyUser} from "../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
-import {animate} from "./necromancy-animation.mjs?mmm=c2c558221e75cd487e16";
-import {ask, buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
+import {withinFeet, feetLabel} from "../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {qualifiedDamageTotal} from "../lib/utilities/damage.mjs?mmm=4f20b322f76d35425579";
+import {maximizesHitDice} from "../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {registerNotice, notifyUser} from "../lib/utilities/user-requests.mjs?mmm=4f20b322f76d35425579";
+import {animate} from "./necromancy-animation.mjs?mmm=4f20b322f76d35425579";
+import {ask, buttons, promptSession} from "../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
 
 export let devilsDueCastId = "devilsDueCast001";
 export let devilsDueTrigger = "machinationsDevilsDue";

@@ -1,5 +1,5 @@
-import {prepareSugarbomb, resolveSugarbomb} from "../shared/sugarbombs.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {prepareSugarbomb, resolveSugarbomb} from "../shared/sugarbombs.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
 registerItemMacros({
     identifier: "mmmUncommonFrefilsTinyTastyTongueTwistySugarbombs",

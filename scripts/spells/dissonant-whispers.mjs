@@ -1,8 +1,8 @@
-import {ask, buttons} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
-import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=c2c558221e75cd487e16";
-import {convertDistance} from "../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
-import {animate, banner, escape, mod, registerSpell, single, utils} from "./spell-prompts.mjs?mmm=c2c558221e75cd487e16";
+import {ask, buttons} from "../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=4f20b322f76d35425579";
+import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=4f20b322f76d35425579";
+import {convertDistance} from "../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {animate, banner, escape, mod, registerSpell, single, utils} from "./spell-prompts.mjs?mmm=4f20b322f76d35425579";
 
 let resolved = new WeakSet();
 

@@ -1,6 +1,6 @@
-import {registerMedkitRule, keepBoundActivities} from "../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {findConfiguredSpell} from "../../lib/utilities/compendium.mjs?mmm=c2c558221e75cd487e16";
+import {registerMedkitRule, keepBoundActivities} from "../../lib/utilities/medkit.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {findConfiguredSpell} from "../../lib/utilities/compendium.mjs?mmm=4f20b322f76d35425579";
 
 async function findSpell({workflow}) {
     let activity = workflow.activity;

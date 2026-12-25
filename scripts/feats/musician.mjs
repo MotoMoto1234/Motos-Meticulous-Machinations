@@ -1,8 +1,8 @@
-import {ask, promptSession} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {requestUser, registerRequest} from "../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
-import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=c2c558221e75cd487e16";
-import {audioSource} from "../lib/utilities/local-media.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {ask, promptSession} from "../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {requestUser, registerRequest} from "../lib/utilities/user-requests.mjs?mmm=4f20b322f76d35425579";
+import {ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=4f20b322f76d35425579";
+import {audioSource} from "../lib/utilities/local-media.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
 let moduleId = "motos-meticulous-machinations";
 let rerollFlag = "flags.midi-qol.optional.mmmEncouragingSong";

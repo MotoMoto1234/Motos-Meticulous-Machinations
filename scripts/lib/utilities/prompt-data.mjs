@@ -1,5 +1,5 @@
-import {localImagePath} from "./local-media.mjs?mmm=c2c558221e75cd487e16";
-import {rolliesPrompt} from "./rollies-prompt.mjs?mmm=c2c558221e75cd487e16";
+import {localImagePath} from "./local-media.mjs?mmm=4f20b322f76d35425579";
+import {rolliesPrompt} from "./rollies-prompt.mjs?mmm=4f20b322f76d35425579";
 
 let layout = new Set(["section", "aside", "div", "p", "h2", "h3", "h4", "strong", "em", "b", "i", "ul", "ol", "li", "br", "span", "small"]);
 let fieldTypes = new Set(["button", "checkbox", "radio", "selectAmount", "selectOption", "text", "number"]);
@@ -7,6 +7,18 @@ let shortText = value => typeof value === "string" ? value.slice(0, 512) : "";
 let escaped = value => foundry.utils.escapeHTML(value);
 
 let reactionFeatures = new Map([
+    ["legendaryResolve", {name: "Legendary Resolve", steps: {
+        turn: {label: "Start of turn", subtitle: "Act now or recover your strength"},
+        resist: {label: "Legendary Resistance", subtitle: "Turn failure into success"}
+    }}],
+    ["nauticalResolve", {name: "Legendary Resolve", steps: {
+        turn: {label: "The ship’s bell · Start of turn", subtitle: "Take the helm or mend the hull"},
+        resist: {label: "Legendary Resistance", subtitle: "Weather the storm"}
+    }}],
+    ["keelmaw", {name: "Escape the Keelmaw", steps: {
+        save: {label: "Below decks · 1 action", subtitle: "Choose how to break through the hull"},
+        exit: {label: "Overboard · Placement", subtitle: "Choose a clear space beside the hull"}
+    }}],
     ["caltrops", {name: "Caltrops", steps: {use: {label: "Adventuring gear", subtitle: "Scatter or gather the spikes"}}}],
     ["oil", {name: "Oil", steps: {use: {label: "Adventuring gear", subtitle: "Prepare a flask"}}}],
     ["rope", {name: "Rope", steps: {use: {label: "Adventuring gear", subtitle: "Knots and bindings"}}}],
@@ -132,6 +144,11 @@ let reactionFeatures = new Map([
             tongue: {label: "Dragon Tongue", subtitle: "Speak with draconic authority"}
         }
     }],
+    ["shieldMaster", {name: "Shield Master", steps: {
+        bash: {label: "Shield Bash · Once on your turn", subtitle: "Follow through on the hit"},
+        impact: {label: "Shield Bash · Strength save failed", subtitle: "Choose how to drive them back"},
+        interpose: {label: "Interpose Shield · 1 reaction", subtitle: "Turn aside the blow"}
+    }}],
     ["spellResistant", {
         name: "Spell Resistant", steps: {
             choose: {label: "Magical Resilience", subtitle: "Choose the damage your ward resists"},
@@ -309,7 +326,7 @@ export function receivedPrompt(spec, sender, countdown) {
         content: promptContent({content, reaction: spec.reaction, point: spec.point}),
         inputs: receivedInputs(spec.inputs),
         buttons: ["yesNo", "okCancel", "ok", "cancel"].includes(spec.buttons) ? spec.buttons : undefined,
-        presentation: ["optional", "lightningCaster"].includes(spec.presentation) ? spec.presentation : undefined
+        presentation: ["optional", "lightningCaster", "gutShot", "counterMage"].includes(spec.presentation) ? spec.presentation : undefined
     };
     if (spec.requiredRadio) {
         let {name, buttons} = spec.requiredRadio;

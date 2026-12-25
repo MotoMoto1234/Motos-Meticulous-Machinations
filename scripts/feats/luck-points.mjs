@@ -1,5 +1,5 @@
-import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=c2c558221e75cd487e16";
-import {canSpend, ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=c2c558221e75cd487e16";
+import {registerRequest, requestUser} from "../lib/utilities/user-requests.mjs?mmm=4f20b322f76d35425579";
+import {canSpend, ownsActor} from "../lib/utilities/spend-permissions.mjs?mmm=4f20b322f76d35425579";
 
 const moduleId = "motos-meticulous-machinations";
 const cpr = "chris-premades";

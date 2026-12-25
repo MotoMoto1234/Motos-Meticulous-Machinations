@@ -1,7 +1,7 @@
-import {withinFeet, sceneFeet, lengthUnit, feetLabel} from "../../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
+import {withinFeet, sceneFeet, lengthUnit, feetLabel} from "../../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
 
 let grantUuid = "Compendium." + mod + ".machinations-granted-items.Item.MMMEchoingStep01";
 let pending = new Map();

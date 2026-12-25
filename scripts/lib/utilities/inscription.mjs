@@ -1,8 +1,8 @@
-import {keepBoundActivities, registerMedkitRule} from "./medkit.mjs?mmm=c2c558221e75cd487e16";
-import {moduleId as mod} from "./item.mjs?mmm=c2c558221e75cd487e16";
-import {owned, pick} from "./activity.mjs?mmm=c2c558221e75cd487e16";
-import {ask, promptSession} from "./prompts.mjs?mmm=c2c558221e75cd487e16";
-import {checkBrowserSource} from "./spell-browser.mjs?mmm=c2c558221e75cd487e16";
+import {keepBoundActivities, registerMedkitRule} from "./medkit.mjs?mmm=4f20b322f76d35425579";
+import {moduleId as mod} from "./item.mjs?mmm=4f20b322f76d35425579";
+import {owned, pick} from "./activity.mjs?mmm=4f20b322f76d35425579";
+import {ask, promptSession} from "./prompts.mjs?mmm=4f20b322f76d35425579";
+import {checkBrowserSource} from "./spell-browser.mjs?mmm=4f20b322f76d35425579";
 
 function spellPack() {
     let collection = chrisPremades.utils.genericUtils.getCPRSetting("spellCompendium");

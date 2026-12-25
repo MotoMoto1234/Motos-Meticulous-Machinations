@@ -1,5 +1,50 @@
 {
   "MMM": {
+    "SettingsSections": {
+      "Encounters": "Encounters & Combat Tracker",
+      "Dialogs": "Dialogs, Chat & Sound",
+      "Reactions": "Reactions",
+      "Health": "Health & Conditions",
+      "Rules": "Rules & Weapon Masteries",
+      "CPR": "CPR, Compendiums & Summons"
+    },
+    "SpellCurses": {
+      "Name": "Force Cursed on Supported Spells",
+      "Hint": "Apply Cursed to new harmful effects from all MMM spells with an Apply Cursed option. Remove Curse ends those effects. Turn this off to use each spell’s saved Medkit choice."
+    },
+    "Encounters": {
+      "excludeZeroHP": {
+        "Name": "Exclude 0 HP Tokens Before Combat",
+        "Hint": "When a GM adds tokens before round one, leave out anyone at exactly 0 HP, including unconscious characters. Reinforcements can still join after combat starts."
+      },
+      "linkCombatScene": {
+        "Name": "Link Combat to the Viewed Scene",
+        "Hint": "When the GM starts combat, link the encounter to the scene they are viewing. Warn and leave the link unchanged if no scene is open or a combatant belongs elsewhere."
+      },
+      "deselectCombatTokens": {
+        "Name": "Deselect Tokens on Encounter Creation",
+        "Hint": "Clear each GM’s token selection when a new encounter is created."
+      },
+      "openCombatTracker": {
+        "Name": "Open Combat Tracker Automatically",
+        "Hint": "Open the floating tracker for everyone when an encounter is created, before the first round."
+      },
+      "closeCombatTracker": {
+        "Name": "Close Combat Tracker Automatically",
+        "Hint": "Close everyone’s floating tracker when any encounter is deleted, even if another encounter remains."
+      },
+      "skipDeadTurns": {
+        "Name": "Skip Dead Combatants",
+        "Hint": "When moving forward, advance half a second after a Dead combatant’s turn begins. Start-of-turn effects can still run. Unconsciousness or 0 HP alone won’t trigger this."
+      },
+      "disableTrackerGrouping": {
+        "Name": "Show Combatants Individually",
+        "Hint": "Remove collapsible D&D 5e groups in the sidebar and floating tracker for everyone. Initiative and turn order stay the same."
+      },
+      "noScene": "View a scene before starting combat to link the encounter.",
+      "mixedScenes": "Combat could not be linked because some combatants belong to a different scene.",
+      "noGroups": "MMM could not disable grouping because this tracker has no renderGroups method."
+    },
     "PreferMMM": {
       "Name": "Prefer MMM before all others",
       "Hint": "Give enabled MMM automation packs first priority in CPR’s Additional Compendiums. Turn this off to restore their previous priorities. Packs you uncheck in CPR stay off."
@@ -18,6 +63,24 @@
       "ThrownOnly": "This attack uses {thrown}.",
       "ThrownChoice": "Throwing this weapon? Select {thrown} before you roll.",
       "ThrownOffhandChoice": "Throwing this weapon? Select {thrown} or {offhand} before you roll."
+    },
+    "CastActivitySpellTooltips": {
+      "Name": "Cast Activity Spell Tooltips",
+      "Hint": "Show spell details when anyone hovers over a Cast option in the activity picker. Works independently of Enhanced Dialogs."
+    },
+    "ActivityChatCardTitles": {
+      "Name": "Activity-Only Chat Card Titles",
+      "Hint": "When Midi-QOL’s Display Activity Name is checked, show only the activity name on new chat cards. Use the activity’s icon when available and keep the item icon for default artwork."
+    },
+    "CustomMedkitColors": {
+      "Name": "Custom Medkit Colors",
+      "Hint": "Show applied MMM automations in turquoise. A blue dot marks configurable MMM items. Other configurable custom automations appear blue. Orange means an update is available. CPR’s own colors stay unchanged."
+    },
+    "MedkitShortcuts": {
+      "Name": "Medkit Shortcuts",
+      "Hint": "GMs can right-click an item’s Medkit for Embedded Macros, Shift-click for Dev Tools in that window, or Shift-right-click for Generic Features on NPC items. A normal click still opens the Medkit.",
+      "NoGenericFeatures": "Generic Features are available only on items owned by an NPC.",
+      "Error": "MMM could not open the Medkit shortcut. See the console for details."
     },
     "SummonArt": {
       "Name": "CPR Summon Token Art",

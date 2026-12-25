@@ -1,8 +1,8 @@
-import {notifyUser, registerNotice, registerRequest, requestUser} from "./user-requests.mjs?mmm=c2c558221e75cd487e16";
-import {localPrompt, promptContent, promptParts, receivedPrompt} from "./prompt-data.mjs?mmm=c2c558221e75cd487e16";
-import {allowSpend, spendButton} from "./spend-permissions.mjs?mmm=c2c558221e75cd487e16";
-import {pendingDecision} from "./pending-notices.mjs?mmm=c2c558221e75cd487e16";
-import {showSpellBrowser, warnCompendiumSetup} from "./spell-browser.mjs?mmm=c2c558221e75cd487e16";
+import {notifyUser, registerNotice, registerRequest, requestUser} from "./user-requests.mjs?mmm=4f20b322f76d35425579";
+import {localPrompt, promptContent, promptParts, receivedPrompt} from "./prompt-data.mjs?mmm=4f20b322f76d35425579";
+import {allowSpend, spendButton} from "./spend-permissions.mjs?mmm=4f20b322f76d35425579";
+import {pendingDecision} from "./pending-notices.mjs?mmm=4f20b322f76d35425579";
+import {showSpellBrowser, warnCompendiumSetup} from "./spell-browser.mjs?mmm=4f20b322f76d35425579";
 
 let moduleId = "motos-meticulous-machinations";
 let openWindows = new Map();
@@ -139,7 +139,7 @@ function showDialog(spec, control) {
             }
             control.opened?.();
             if (spec.presentation === "optional") styleOptionalPrompt(dialog.element);
-            if (spec.presentation === "lightningCaster") dialog.element.dataset.mmmPromptTheme = "lightningCaster";
+            if (["lightningCaster", "gutShot", "counterMage"].includes(spec.presentation)) dialog.element.dataset.mmmPromptTheme = spec.presentation;
             if (control.countdown) {
                 timerLine = dialog.element.querySelector("[data-mmm-prompt-timer]");
                 if (timerLine) {
@@ -273,6 +273,7 @@ async function deliverPrompt(payload, pending) {
         return await requestUser(recipient, "displayPrompt", {...payload, reportOpen: !!opened,
             spec: {...fields, parts: promptParts(content)}});
     } catch (error) {
+        if (spec.spellBrowser && recipient !== game.user.id) requestClose(recipient, id);
         if (game.users.get(recipient)?.active) console.warn("Machinations prompt recipient unavailable", error);
         return {status: "unavailable"};
     }
@@ -364,14 +365,14 @@ async function askDecision(session, spec, {
 }, pending) {
     let recipient = game.users.get(session.userId);
     if (recipient?.active && !session.fallback) {
-        let timeout = recipient.isGM ? undefined : playerTimeout(timeoutMultiplier);
+        let timeout = recipient.isGM || spec.spellBrowser ? undefined : playerTimeout(timeoutMultiplier);
         let reply = await sendPrompt(recipient.id, spec, {timeout, signal, onTimer, spend, pending});
         if (recipient.isGM || notice || reply?.status === "answered" || reply?.status === "closed") return reply;
     }
     if (notice || signal?.aborted || !session.valid()) return null;
     let gm = game.users.activeGM;
     if (!gm?.active) {
-        ui.notifications.warn("Machinations needs an active GM to answer the timed-out prompt.");
+        ui.notifications.warn("Machinations needs an active GM to answer this prompt.");
         return null;
     }
     session.ownerName ??= recipient?.name ?? session.actorName;

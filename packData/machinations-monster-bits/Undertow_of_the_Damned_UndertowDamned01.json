@@ -1,0 +1,228 @@
+{
+  "_id": "UndertowDamned01",
+  "name": "Undertow of the Damned",
+  "type": "feat",
+  "img": "icons/magic/water/vortex-water-whirlpool-blue.webp",
+  "folder": "7ba4da05e5a073b9",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    },
+    "identifier": "undertow-of-the-damned",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "description": {
+      "value": "<p><strong><em>Undertow of the Damned.</em></strong> [[lookup @name]] exhales a sphere of freezing seawater infused with the tormented souls of the drowned at a point within 120 feet. Upon impact, the sphere erupts into a violent whirlpool as spectral hands reach out to drag the living into its depths.</p><p>Each creature in a 20-foot-radius Sphere centered on that point must make a [[/save ability=str/dex dc=@abilities.con.dc format=long]], choosing which ability to use. On a failed save, a creature takes [[/damage 3d10 type=cold average=true]] damage plus [[/damage 3d10 type=necrotic average=true]] damage and is pulled up to 15 feet toward the center of the Sphere. On a successful save, a creature takes half as much damage only.</p><p>If a creature <strong>fails the saving throw by more than 5</strong>, the spectral hands cling to its soul, preventing it from taking Reactions until the end of its next turn.</p>",
+      "chat": ""
+    },
+    "activities": {
+      "UndertowSave0001": {
+        "_id": "UndertowSave0001",
+        "name": "Undertow of the Damned",
+        "type": "save",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "range": {
+          "value": "120",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "choice": false
+          },
+          "template": {
+            "type": "sphere",
+            "size": "20",
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": true
+        },
+        "effects": [],
+        "save": {
+          "ability": [
+            "str",
+            "dex"
+          ],
+          "dc": {
+            "calculation": "con",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "number": 3,
+              "denomination": 10,
+              "bonus": "",
+              "types": [
+                "cold"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "number": 1
+              }
+            },
+            {
+              "number": 3,
+              "denomination": 10,
+              "bonus": "",
+              "types": [
+                "necrotic"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        },
+        "midiProperties": {
+          "autoTargetAction": "always",
+          "autoTargetType": "any",
+          "confirmTargets": "never",
+          "otherActivityCompatible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": ""
+  },
+  "effects": [],
+  "flags": {
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "undertowOfTheDamned",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "customConfig": [
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "type": "checkbox",
+          "label": "Animate Undertow of the Damned",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "orbFile",
+          "type": "text",
+          "label": "Water projectile key, path or URL (blank for a freezing sphere)",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "flightTime",
+          "type": "number",
+          "label": "Projectile travel time in milliseconds (150–1500)",
+          "default": 500
+        },
+        {
+          "category": "animation",
+          "value": "vortexFile",
+          "type": "text",
+          "label": "Whirlpool key, path or URL (blank for swirling currents)",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "spirits",
+          "type": "checkbox",
+          "label": "Show spectral hands",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "vortexTime",
+          "type": "number",
+          "label": "Whirlpool duration in milliseconds (1000–6000)",
+          "default": 2400
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "type": "number",
+          "label": "Animation opacity (%)",
+          "default": 90
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "orbFile": "",
+        "flightTime": 500,
+        "vortexFile": "",
+        "spirits": true,
+        "vortexTime": 2400,
+        "opacity": 90
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmUndertowOfTheDamned"
+          ]
+        }
+      },
+      "activityIdentifiers": {
+        "undertow": "UndertowSave0001"
+      }
+    }
+  },
+  "_key": "!items!UndertowDamned01"
+}

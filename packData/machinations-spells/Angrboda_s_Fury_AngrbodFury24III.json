@@ -201,7 +201,7 @@
       "info": {
         "identifier": "angrbodasFury",
         "rules": "modern",
-        "version": "1.0",
+        "version": "1.1",
         "hasAnimation": true
       },
       "macros": {
@@ -365,6 +365,13 @@
           "label": "Other key, path or URL",
           "type": "text",
           "default": "jb2a.impact.009.purple"
+        },
+        {
+          "value": "applyCurse",
+          "label": "Apply Cursed",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
         }
       ],
       "config": {
@@ -389,7 +396,8 @@
         "radiantFile": "jb2a.impact.006.yellow",
         "slashingFile": "jb2a.impact.010.orange",
         "thunderFile": "jb2a.impact.008.blue",
-        "otherFile": "jb2a.impact.009.purple"
+        "otherFile": "jb2a.impact.009.purple",
+        "applyCurse": false
       }
     },
     "midi-qol": {

@@ -1,0 +1,103 @@
+{
+  "name": "Counter-Mage",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "counter-mage",
+    "source": {
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 10,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "counterMage",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "actor": [
+            "counterMage"
+          ]
+        },
+        "save": [
+          "counterMage"
+        ]
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "Play Counter-Mage animations",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "breakerAnimation",
+          "label": "Abjuration-Breaker key or file",
+          "type": "text",
+          "default": "jb2a.impact.004.blue",
+          "category": "animation"
+        },
+        {
+          "value": "impactAnimation",
+          "label": "Antimagic Shot key or file",
+          "type": "text",
+          "default": "jb2a.impact.009.purple",
+          "category": "animation"
+        },
+        {
+          "value": "wardAnimation",
+          "label": "Inured to Magic key or file",
+          "type": "text",
+          "default": "jb2a.shield.02.complete.01.white",
+          "category": "animation"
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "breakerAnimation": "jb2a.impact.004.blue",
+        "impactAnimation": "jb2a.impact.009.purple",
+        "wardAnimation": "jb2a.shield.02.complete.01.white"
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "folder": "e201bffcff541fc9",
+  "img": "icons/magic/defensive/barrier-shield-dome-deflect-blue.webp",
+  "_id": "HInMKBlR5jWocOZu",
+  "_key": "!items!HInMKBlR5jWocOZu"
+}

@@ -1,0 +1,135 @@
+{
+  "_id": "KeelmawEscapeAct",
+  "name": "Escape the Keelmaw",
+  "type": "feat",
+  "img": "icons/tools/nautical/anchor-blue-orange.webp",
+  "folder": null,
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    },
+    "identifier": "escape-the-keelmaw",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "description": {
+      "value": "<p>Use an action to make a Strength or Dexterity saving throw against the mimic’s Strength DC. On a success, escape into an unoccupied space within 5 feet of the mimic. On a failure, take [[/damage 6d10 type=acid]] damage immediately. While swallowed, take [[/damage 3d10 type=acid]] damage at the end of each of your turns. If the mimic dies, you can leave without a save.</p>",
+      "chat": ""
+    },
+    "activities": {
+      "KeelmawEscape001": {
+        "_id": "KeelmawEscape001",
+        "name": "Escape the Keelmaw",
+        "type": "save",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "type": ""
+          },
+          "prompt": false,
+          "override": true
+        },
+        "effects": [],
+        "save": {
+          "ability": [
+            "str",
+            "dex"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "10"
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        },
+        "midiProperties": {
+          "autoConsume": false,
+          "confirmTargets": "never",
+          "otherActivityCompatible": false,
+          "ignoreFullCover": true
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": ""
+  },
+  "effects": [],
+  "flags": {
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "escapeTheKeelmaw",
+        "version": "1.0",
+        "rules": "modern"
+      },
+      "activityIdentifiers": {
+        "escape": "KeelmawEscape001"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmEscapeKeelmaw"
+          ]
+        }
+      }
+    }
+  },
+  "_key": "!items!KeelmawEscapeAct"
+}

@@ -123,55 +123,6 @@
       "524e2c5c4bc7f335": {
         "_id": "524e2c5c4bc7f335",
         "name": "Necrotic Pulse",
-        "type": "damage",
-        "activation": {
-          "type": "special",
-          "override": true
-        },
-        "consumption": {
-          "spellSlot": false,
-          "targets": []
-        },
-        "duration": {
-          "units": "inst",
-          "override": true
-        },
-        "range": {
-          "units": "any",
-          "override": true
-        },
-        "target": {
-          "override": true,
-          "prompt": false,
-          "affects": {
-            "type": "creatureOrObject"
-          }
-        },
-        "effects": [],
-        "damage": {
-          "parts": [
-            {
-              "number": 2,
-              "denomination": 6,
-              "types": [
-                "necrotic"
-              ]
-            }
-          ],
-          "critical": {
-            "allow": false
-          }
-        },
-        "midiProperties": {
-          "automationOnly": true,
-          "otherActivityCompatible": false,
-          "magicEffect": true,
-          "magicDamage": true
-        }
-      },
-      "58b3a2f866de07bf": {
-        "_id": "58b3a2f866de07bf",
-        "name": "Resist Necrotic Stun",
         "type": "save",
         "activation": {
           "type": "special",
@@ -203,11 +154,19 @@
           }
         ],
         "damage": {
-          "parts": [],
+          "parts": [
+            {
+              "number": 2,
+              "denomination": 6,
+              "types": [
+                "necrotic"
+              ]
+            }
+          ],
           "critical": {
             "allow": false
           },
-          "onSave": "none"
+          "onSave": "full"
         },
         "midiProperties": {
           "automationOnly": true,
@@ -404,7 +363,7 @@
     "chris-premades": {
       "info": {
         "identifier": "cataclysmFirearmBullets",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "legacy",
         "hasAnimation": true
       },
@@ -412,7 +371,6 @@
         "fire": "789394a9b63f852e",
         "ice": "d4d9aee1c2a0bcef",
         "necrotic": "524e2c5c4bc7f335",
-        "stun": "58b3a2f866de07bf",
         "shrapnel": "52382bbad9402e34"
       },
       "customConfig": [

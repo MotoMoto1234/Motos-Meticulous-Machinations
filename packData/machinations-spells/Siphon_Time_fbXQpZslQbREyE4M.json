@@ -193,7 +193,7 @@
     "chris-premades": {
       "info": {
         "identifier": "siphonTime",
-        "version": "1.0",
+        "version": "1.1",
         "rules": "modern"
       },
       "macros": {
@@ -202,6 +202,18 @@
             "mmmSiphonTime"
           ]
         }
+      },
+      "customConfig": [
+        {
+          "value": "applyCurse",
+          "label": "Apply Cursed",
+          "type": "checkbox",
+          "default": false,
+          "category": "mechanics"
+        }
+      ],
+      "config": {
+        "applyCurse": false
       }
     }
   },

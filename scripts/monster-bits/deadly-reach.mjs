@@ -1,4 +1,4 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
 async function deadlyReach({trigger}) {
     let {actorUtils, dialogUtils, socketUtils, tokenUtils} = chrisPremades.utils;

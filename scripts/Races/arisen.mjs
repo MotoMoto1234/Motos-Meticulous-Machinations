@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {grantRolledAdvantage} from "../feats/luck-feats.mjs?mmm=c2c558221e75cd487e16";
-import {buttons} from "../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {grantRolledAdvantage} from "../feats/luck-feats.mjs?mmm=4f20b322f76d35425579";
+import {buttons} from "../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
 
 export const inuredOption = "flags.midi-qol.optional.mmmArisenInured";
 const pendingApproval = new WeakMap();

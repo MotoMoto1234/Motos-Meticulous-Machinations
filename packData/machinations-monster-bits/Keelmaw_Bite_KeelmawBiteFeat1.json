@@ -1,0 +1,202 @@
+{
+  "_id": "KeelmawBiteFeat1",
+  "name": "Keelmaw Bite",
+  "type": "feat",
+  "img": "icons/creatures/abilities/mouth-teeth-rows-red.webp",
+  "folder": "7ba4da05e5a073b9",
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "dnd5e",
+    "systemVersion": "5.2.5"
+  },
+  "system": {
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    },
+    "identifier": "keelmaw-bite",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "description": {
+      "value": "<p><strong><em>Keelmaw Bite.</em></strong> The bow of [[lookup @name]] splits along a seam in the planks, revealing a maw lined with hooked teeth. [[/attack extended]]. Reach 15 ft., one target. <em>Hit:</em> [[/damage 2d10 + @abilities.str.mod type=piercing average=true]] damage plus [[/damage 1d8 type=acid average=true]] damage. If the target is a creature, it also has the &Reference[Grappled] condition (escape DC [[lookup @abilities.str.dc]]).</p>",
+      "chat": ""
+    },
+    "activities": {
+      "KeelmawAttack001": {
+        "_id": "KeelmawAttack001",
+        "name": "Keelmaw Bite",
+        "type": "attack",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          },
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "range": {
+          "value": "15",
+          "units": "ft",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "any",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "type": ""
+          },
+          "prompt": false,
+          "override": true
+        },
+        "effects": [],
+        "midiProperties": {
+          "autoConsume": false,
+          "confirmTargets": "default",
+          "otherActivityCompatible": false
+        },
+        "attack": {
+          "ability": "str",
+          "bonus": "",
+          "flat": false,
+          "critical": {},
+          "type": {
+            "value": "melee",
+            "classification": "weapon"
+          }
+        },
+        "damage": {
+          "includeBase": false,
+          "critical": {},
+          "parts": [
+            {
+              "number": 2,
+              "denomination": 10,
+              "types": [
+                "piercing"
+              ],
+              "bonus": "@mod",
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "number": 1
+              }
+            },
+            {
+              "number": 1,
+              "denomination": 8,
+              "types": [
+                "acid"
+              ],
+              "bonus": "",
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": ""
+  },
+  "effects": [],
+  "flags": {
+    "autoanimations": {
+      "isEnabled": false,
+      "isCustomized": false,
+      "fromAmmo": false,
+      "version": 5
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "massiveGargantuanMimicKeelmawBite",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "bite": "KeelmawAttack001"
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmKeelmawBite"
+          ]
+        }
+      },
+      "customConfig": [
+        {
+          "category": "animation",
+          "value": "playAnimation",
+          "type": "checkbox",
+          "label": "Animate Keelmaw Bite",
+          "default": true
+        },
+        {
+          "category": "animation",
+          "value": "mawFile",
+          "type": "text",
+          "label": "Jaw animation key, path or URL (blank for hooked teeth)",
+          "default": ""
+        },
+        {
+          "category": "animation",
+          "value": "size",
+          "type": "number",
+          "label": "Animation size as a percentage of the target (50–300)",
+          "default": 145
+        },
+        {
+          "category": "animation",
+          "value": "opacity",
+          "type": "number",
+          "label": "Animation opacity (%)",
+          "default": 95
+        }
+      ],
+      "config": {
+        "playAnimation": true,
+        "mawFile": "",
+        "size": 145,
+        "opacity": 95
+      }
+    }
+  },
+  "_key": "!items!KeelmawBiteFeat1"
+}

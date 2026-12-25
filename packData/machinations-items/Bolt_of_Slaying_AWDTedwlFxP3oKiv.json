@@ -1,0 +1,251 @@
+{
+  "_id": "AWDTedwlFxP3oKiv",
+  "name": "Bolt of Slaying",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {
+      "saveBoltOfSlayII": {
+        "_id": "saveBoltOfSlayII",
+        "name": "Slaying",
+        "type": "save",
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "17"
+          }
+        },
+        "activation": {
+          "type": "special",
+          "override": true
+        },
+        "consumption": {
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "range": {
+          "units": "any",
+          "override": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "effects": [],
+        "damage": {
+          "parts": [
+            {
+              "number": 6,
+              "denomination": 10,
+              "types": [
+                "force"
+              ]
+            }
+          ],
+          "critical": {
+            "allow": false
+          },
+          "onSave": "half"
+        },
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "magicEffect": true,
+          "magicDamage": true
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bolt-of-slaying",
+    "source": {
+      "book": "DMG 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 40000,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "crossbowBolt"
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "boltOfSlaying",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "activityIdentifiers": {
+        "slayingSave": "saveBoltOfSlayII"
+      },
+      "customConfig": [
+        {
+          "value": "slayingType",
+          "label": "Creature type",
+          "category": "mechanics",
+          "type": "select",
+          "default": "random",
+          "options": [
+            {
+              "label": "Roll once (1d100)",
+              "value": "random"
+            },
+            {
+              "label": "Aberration",
+              "value": "aberration"
+            },
+            {
+              "label": "Beast",
+              "value": "beast"
+            },
+            {
+              "label": "Celestial",
+              "value": "celestial"
+            },
+            {
+              "label": "Construct",
+              "value": "construct"
+            },
+            {
+              "label": "Dragon",
+              "value": "dragon"
+            },
+            {
+              "label": "Elemental",
+              "value": "elemental"
+            },
+            {
+              "label": "Fey",
+              "value": "fey"
+            },
+            {
+              "label": "Fiend",
+              "value": "fiend"
+            },
+            {
+              "label": "Giant",
+              "value": "giant"
+            },
+            {
+              "label": "Humanoid",
+              "value": "humanoid"
+            },
+            {
+              "label": "Monstrosity",
+              "value": "monstrosity"
+            },
+            {
+              "label": "Ooze",
+              "value": "ooze"
+            },
+            {
+              "label": "Plant",
+              "value": "plant"
+            },
+            {
+              "label": "Undead",
+              "value": "undead"
+            }
+          ]
+        },
+        {
+          "value": "playAnimation",
+          "label": "Play Slaying impact",
+          "category": "animation",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "value": "impactAnimation",
+          "label": "Impact animation",
+          "category": "animation",
+          "type": "text",
+          "default": "jb2a.impact.006.yellow"
+        },
+        {
+          "value": "opacity",
+          "label": "Impact opacity (0 to 1)",
+          "category": "animation",
+          "type": "number",
+          "default": 0.9
+        }
+      ],
+      "config": {
+        "slayingType": "random",
+        "playAnimation": true,
+        "impactAnimation": "jb2a.impact.006.yellow",
+        "opacity": 0.9
+      }
+    },
+    "autoanimations": {
+      "isEnabled": false
+    },
+    "midi-qol": {
+      "onUseMacroName": "[preDamageApplication]function.CONFIG.MachinationsAmmunition.slaying,[postRollFinished]function.CONFIG.MachinationsAmmunition.slaying"
+    }
+  },
+  "img": "icons/weapons/ammunition/arrow-head-war-flight.webp",
+  "folder": "31e9da14a1a0a8be",
+  "sort": -100000,
+  "_key": "!items!AWDTedwlFxP3oKiv"
+}

@@ -1,4 +1,4 @@
-import {currentClientId, registerRequest, requestUser} from "./user-requests.mjs?mmm=c2c558221e75cd487e16";
+import {currentClientId, registerRequest, requestUser} from "./user-requests.mjs?mmm=4f20b322f76d35425579";
 
 let grants = new Map();
 let approvalDuration = 60000;
@@ -8,16 +8,19 @@ let actions = new Map([
     ["riskGunslinger", ["use", "Spend one Reaction and one Risk Die on Skin of Your Teeth"]],
     ["bendLuck", ["approve", "Spend one Reaction and one Sorcery Point on Bend Luck"]],
     ["countercharm", ["sing", "Spend one Reaction on Countercharm"]],
+    ["counterMage", ["inured", "Spend one Reaction to add 1d6 with Inured to Magic"]],
     ["persistentDrakeInfusedStrikes", ["yes", "Spend one Reaction on Infused Strikes"]],
     ["persistentSteelDeflect", ["deflect", "Spend one Reaction on Deflect Attack"]],
     ["primalBodyBlock", ["use", "Spend one Reaction on Body Block"]],
     ["primalHarry", ["use", "Spend one Reaction on Harry"]],
     ["dragonTouchedFocusStirring", ["protect", "Spend one Reaction to grant advantage on this saving throw"]],
     ["guardianCoil", ["use", "Spend one Reaction on Guardian Coil"]],
+    ["shieldMaster", ["use", "Spend one Reaction on Interpose Shield"]],
     ["defenderHoneyEffect", ["protect", "Spend one Reaction on Defender Honey"]],
     ["luck", ["spend", "Spend one Luck Point"]],
     ["spellResistant", ["resist", "Spend one use of Magic Resistant to add 1d6"]],
     ["blueDragonMask", ["succeed", "Spend the Blue Dragon Mask’s Legendary Resistance"]],
+    ["fourBellsOfTheLeviathan", ["succeed", "Spend one Legendary Resistance from Legendary Resolve"]],
     ["indomitable", ["reroll", "Spend one use of Indomitable"]]
 ]);
 

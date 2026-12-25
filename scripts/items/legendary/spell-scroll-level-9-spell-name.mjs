@@ -1,9 +1,9 @@
-import {registerMedkitRule, keepBoundActivities} from "../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
-import {inscribeSpell, getInscribedSpell, inscribedCast} from "../../lib/utilities/inscription.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {action, warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
-import {identifier, moduleId} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
+import {registerMedkitRule, keepBoundActivities} from "../../lib/utilities/medkit.mjs?mmm=4f20b322f76d35425579";
+import {inscribeSpell, getInscribedSpell, inscribedCast} from "../../lib/utilities/inscription.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {action, warn} from "../../lib/utilities/activity.mjs?mmm=4f20b322f76d35425579";
+import {identifier, moduleId} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
 
 async function bindScroll({workflow}) {
     let item = workflow.actor.items.get(workflow.item.id);

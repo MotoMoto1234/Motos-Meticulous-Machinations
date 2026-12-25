@@ -1,109 +1,60 @@
-# Moto’s Meticulous Machinations 1.0.4 for Foundry V13
+# Moto’s Meticulous Machinations 1.0.5 for Foundry V13
 
-I’ve added **48 automations**, bringing the [catalog](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/blob/v1.0.4/wiki/Catalog.md) to **935 entries across eight packs**. Highlights include Apocalypse Sorcery, College of Swords, Dhampir traits and six pieces of adventuring gear.
+I’ve added **30 entries** to the [catalog](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/blob/v1.0.5/wiki/Catalog.md), bringing it to **965 across eight packs**. This includes 15 ammunition variants, two granted actions and eight Monster Bits for a ship that bites back.
 
-## Updating from 1.0.3
+## Updating from 1.0.4
 
-Restart the world and reload all clients. Check older actor and inventory copies in the **CPR Medkit**. Use **Machinations Species Traits** for Arisen’s Magical Fortification and **Machinations Items** for the scrolls, tattoos and Unified Might. Apply only the updates you need.
+Restart the world and reload all clients. Check these **15 existing copies** in the CPR Medkit. Choose **Machinations Items** for ammunition and **Machinations Spells** for spells. Apply the updates you use.
 
-| Existing copy | Medkit upgrade | What to check |
+| Existing copy | Medkit upgrade | What changed |
 | --- | --- | --- |
-| Spell Scroll, cantrip or level 9 | 1.2 → 1.3 | Choose Inscribed Spell and Random Inscribed Spell |
-| Spell Scroll, levels 1–3 | 1.3 → 1.4 | Both inscription activities |
-| Spell Scroll, levels 4–5 | 1.1 → 1.2 | Both inscription activities |
-| Spellwrought Tattoo, cantrip | 1.2 → 1.3 | Both inscription activities |
-| Spellwrought Tattoo, levels 1–3 | 1.3 → 1.4 | Both inscription activities |
-| Spellwrought Tattoo, levels 4–5 | 1.0 → 1.1 | Both inscription activities |
-| Unified Might | 1.4 → 1.5 | Drink Yourself and Feed To Other |
-| Magical Fortification (Arisen) | 1.0 → 1.1 | Saving Throw Ability in Configuration |
+| Cataclysm Arrows, Bolts, Blowgun Needles, Firearm Bullets and Sling Bullets | 1.0 → 1.1 | Necrotic Pulse now handles damage and the stun save together. A successful save prevents the stun and still takes full damage. |
+| Orros Mark of Fate | 1.5 → 1.6 | Cast Orros Mark of Fate avoids a second Reaction charge when the cast already spends one. |
+| Angrboda’s Fury, Contagion, Grievous Wounds, Ray of Enfeeblement, Siphon Time and Weave Detonation | 1.0 → 1.1 | Adds Apply Cursed in Mechanics. |
+| Bone-Chilling Smite | 1.3 → 1.4 | Adds Apply Cursed to the smite’s lasting effect. |
+| Vile Necrosis | 1.1 → 1.2 | Adds Apply Cursed. |
+| Wilting Smite | 1.1.15 → 1.1.16 | Adds Apply Cursed. |
 
-### What changes when you reapply
+**Spell curses are optional.** Check **Apply Cursed** on individual spells or enable **Health & Conditions → Force Cursed on Supported Spells** for all nine. Both start off. The world setting overrides individual choices for new effects and preserves those choices when turned off. Ray of Enfeeblement marks only the failed-save effect. Siphon Time marks only Time Stolen.
 
-- **Spell Scrolls and Spellwrought Tattoos** — These 13 Medkits support both manual selection and a GM-only random roll. Use **Random Inscribed Spell** to generate loot or reroll an inscription. Use **Choose Inscribed Spell** when you already know the spell. Reapplying the Medkit keeps the inscribed name.
-- **Unified Might** — With **Increase Current HP When Constitution Raises Maximum HP** enabled, gaining 12 maximum HP from the potion also raises current HP by 12, up to the new maximum. This defaults to on and works whether you drink it yourself or feed it to another creature.
-- **Magical Fortification** — MMM can now prepare the actor safely while their inventory is still loading. Check **Saving Throw Ability** after applying the update. If you choose Wisdom, for example, you get advantage on magical Wisdom saves. Ordinary Wisdom saves and magical saves using other abilities are unchanged.
+**Remove Curse** or clearing Cursed on a creature ends its marked effects. Removing a cursed Contagion this way skips its poison recovery save. Other ways of removing Poisoned still use that save.
 
-**Coming from 1.0.3.preview.3?** If you already applied the other updates, only Magical Fortification changed after that preview.
+## Spell, feat and Gunslinger features
 
-## 15 new spells
+- **Hypnotic Pattern** shows creatures immune to Charmed as immune on the save card and skips their rolls.
+- **Shield Master** offers Shield Bash after a qualifying hit. Confirm it was part of the Attack action, then choose a push or knockdown on a failed Strength save. Interpose Shield can spend a Reaction to prevent damage on a qualifying successful save. Equip a shield to use these benefits.
+- **Gut Shot** slows the victim and imposes disadvantage on attacks. The victim gets **Dislodge Projectile** and can replace one attack to end the effect. You can turn off the start-of-turn reminder in the Medkit.
+- **Counter-Mage** adds Abjuration-Breaker, Antimagic Shot and Inured to Magic. Abjuration-Breaker suppresses magical defenses for the ranged attack. Antimagic Shot works with Gut Shot. When a failed save against magic is close enough, Inured to Magic offers a Reaction to add 1d6.
 
-- **Angrboda’s Fury** — Pick a vulnerability. Immunity drops to normal damage.
-- **Contagion** — Choose which ability the disease weakens.
-- **Dispel Magic** — Target one creature. MMM groups ongoing effects from the same casting and checks each spell separately. The GM can supply unknown levels or resolve magic on an object. Higher-level spells use the caster’s spellcasting ability against DC 10 + the spell’s level.
-- **Dissonant Whispers** — After a failed save, the target’s owner can pick a straight path or use the ruler for turns, hazards or a different movement mode. If the path fails validation, the owner can finish the movement manually.
-- **Firther’s Shadow** — Probe memories with a private d6 roll for the GM.
-- **Friends** — Check for combat and notify the target when the charm ends.
-- **Lesser Restoration** — Pick one eligible condition to remove.
-- **Message** — Send a private message to the target’s active owner or to the GM for an NPC. The target can reply immediately. Check silence and intervening barriers before sending.
-- **Ray of Enfeeblement** — The 2024 spell calls for a Constitution save. A failed save applies disadvantage on Strength tests and subtracts 1d8 from damage rolls. The target gets a repeat save prompt at the end of its turn.
-- **Reflect Magic** — Consume a polished silver mirror worth 100+ gp to redirect a spell if its caster fails an INT save.
-- **Shadow Armor** — Gain radiant resistance and give attackers disadvantage.
-- **Storm of Contamination** — Chain bolts to five more targets and track Contamination.
-- **Vicious Mockery** — You can post a taunt before the save. The message follows the spell card’s visibility settings. Leave the text blank to skip it once, or disable **Offer to post a taunt in chat** in the Medkit.
-- **Waves of Exhaustion** — Aim repeatable 60-foot cones of temporary Exhaustion.
-- **Weave Detonation** — Pick who to spare inside the sphere.
+## 16 new items
 
-## 10 new items
+- **Boots of Speed** use **Click Heels** to toggle the effect, track time remaining and recharge on a Long Rest.
+- **Slaying ammunition** rolls a creature type when created. You can set it in the Medkit. A damaging hit against the matching type triggers the Slaying save. Available as Arrow of Slaying, Bolt of Slaying, Needle of Slaying, Firearm Bullet of Slaying and Sling Bullet of Slaying.
+- **Bloodseeker ammunition** checks the selected stack and grants advantage against wounded creatures. Available as Bloodseeker Arrows, Bloodseeker Crossbow Bolts, Bloodseeker Blowgun Needles, Bloodseeker Firearm Bullets and Bloodseeker Sling Bullets.
+- **Althemone ammunition** uses **Open Pouch** to roll a mix of Banishment, Fulguration, Stunning and Tracking ammunition. GMs can choose the mix. Tracking grants a temporary action to locate the marked creature. Available as Arrows of Althemone, Bolts of Althemone, Blowgun Needles of Althemone, Firearm Bullets of Althemone and Sling Bullets of Althemone.
 
-- **Blue Dragon Mask** — Dragon Sight, breath recharge and Legendary Resistance.
-- **Cloak of Displacement** — When the wearer loses HP or temporary HP, the illusion drops until their next turn. An optional sound can play when an NPC attacks the displaced wearer.
-- **Dragon-Touched Focus (Stirring)** — Select Chromatic for elemental damage, Gem for teleportation or Metallic for a saving throw ward. The Metallic option supports ally requests.
-- **Strig Feather Robe** — Set INT or CHA to 22 and gain +1 to saves.
-- **Caltrops** — Spread 20 caltrops to create a hazard. To recover them, use **Gather Caltrops** on their square. After 10 minutes of world time the stack regains 20.
-- **Crowbar** — Claim advantage when leverage applies.
-- **Oil** — Throw it, pour it or refill a lantern.
-- **Rope** — Tie a knot or bind a creature. The bound creature gets **Rope · Break Free** with Acrobatics DC 15 to escape or Athletics DC 20 to burst the rope.
-- **Tinderbox** — Kindle fuel or build a fire.
-- **Torch** — Light the torch to use **Ignite Oil** or **Strike with Lit Torch**. When igniting oil, pick the square you want to light.
+## Eight new Monster Bits
 
-## 8 new class features
+- **Anchor Smash**, **Broadside** and **Tail Strike** give the ship melee and ranged attacks with weapon masteries. Tail Strike also tracks recharge.
+- **Keelmaw Bite** grapples a victim for **Swallow**. Keep a GM connected and CPR’s Grapple: Escape entry available. While inside, the victim takes acid damage and gains **Escape the Keelmaw**. Choose Strength or Dexterity to escape, then place the creature beside the mimic on a success.
+- **Strangling Sails** restrains creatures and deals damage at the end of their turns. **Undertow of the Damned** pulls victims and can prevent Reactions.
+- **Legendary Resolve** gives the monster turns at configurable initiative counts. The GM can trade a turn for healing and Legendary Resistance, then spend a use on a failed save. The Medkit includes lair options.
 
-### Bard
+Both granted actions live in **Machinations Granted Items**. Gut Shot and Swallow grant them automatically.
 
-- **Blade Flourish** — Track extra movement and choose Defensive, Slashing or Mobile. With Mobile Flourish, choose how far to push the target, then decide whether to spend your Reaction to follow. The movement picker checks for an open space within 5 feet of the target and spends the Reaction when you move.
-- **Fighting Style: Two-Weapon Fighting** — Add your ability modifier to offhand damage, even on throws.
-- **Countercharm** — The new **Countercharm Reaction Requests** world setting defaults to off. Turn it on to let an ally who fails a save against charm or fear ask for help first. The Bard still decides whether to spend the Reaction for a reroll with advantage.
+## New world settings and controls
 
-### Apocalypse Sorcery
+Open [MMM settings](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/blob/v1.0.5/wiki/GM-Settings.md). Search opens matching sections. Clearing the search restores the previous layout, and saving includes changes in collapsed sections. The new options start off. If you use standalone encounter, Medkit color or Medkit shortcut scripts, disable the corresponding scripts and reload clients before enabling their MMM equivalents.
 
-- **Unhinged Asservations** — Use **Create Spell Scroll** to scribe a spell with eligible Metamagic. The scribing step pays for the chosen option so reading that scroll won’t charge for it a second time.
-- **Arcane Apocrypha** — Make a free scroll that expires at your next Long Rest.
-- **Bear Witness** — Read a scroll as a Bonus Action during Innate Sorcery.
-- **Forbidden Magic** — Use **Toggle Forbidden Magic Prompt** to control when you see the options. **Excessive** waives a costly material component for 2 Force damage per spell level. **Inexorable** prevents damage from breaking concentration and adds 1 Exhaustion when the spell ends. **Pyrrhic** makes every attack from the casting a critical hit at a cost of 4 maximum HP per spell level until the next Long Rest.
-- **The End is Nigh** — Frighten chosen creatures and deal psychic and force damage.
+- **Encounters & Combat Tracker** has seven independent switches. Exclude tokens at exactly 0 HP before combat, link combat to the viewed scene, deselect tokens on encounter creation, open the floating tracker on creation, close it on deletion, skip Dead turns or show combatants individually. Skipping checks Dead status. An unconscious creature still gets its turn.
+- **Reaction Used** on the token HUD lets owners and GMs correct the count when multi-reaction icons and Midi reaction tracking are enabled. Left-click to spend one, right-click to restore one and hover to check the count. Manual changes leave HP and Focus alone.
+- **Cast Activity Spell Tooltips** previews spells in the activity picker. **Activity-Only Chat Card Titles** uses the activity’s name and icon on new cards when Midi’s Display Activity Name is enabled.
+- **Custom Medkit Colors** marks current MMM copies in turquoise, adds a blue dot for configuration and shows available updates in orange. **Medkit Shortcuts** lets GMs right-click for Embedded Macros, Shift-click for Dev Tools or Shift-right-click on an NPC item for Generic Features.
 
-## 3 new feats
+## Fixes that take effect after a reload
 
-- **Blessing of Angrboda and Bergelmir** — Prophetic Vision and Thunderous Strike.
-- **Skirmisher** — Move 15 feet to unlock Strike and Fade.
-- **Spell Resistant** — Pick a resistance and add 1d6 to a failed save against magic.
+- **Liquid Arcana** and **Potion of Spell Recovery** distinguish Pact Magic from ordinary spell slots and recheck the available slots before restoring them.
+- **Weavebend** avoids charging the same Reaction twice. Follow-up weapon attacks from **Touched by Vecna** and **Blood Fury Tattoo** use a special activation for that attack, leaving the original weapon unchanged.
+- Remote spell selection stays open for the player without the normal prompt timeout.
 
-## 7 new Dhampir traits
-
-- **Natural Attack (Fangs)** — Choose Strength or Dexterity for the attack.
-- **Draining Attack** — Qualifying unarmed damage can grant temporary HP. You keep a higher existing total. The Medkit requires Natural Attack by default and can cap the drain at the HP and temporary HP the target actually lost.
-- **Climber** — Climbing speed follows walking speed.
-- **Well Protected** — Wearing armor switches the special AC calculation back to the standard one.
-- **Eager Deceiver** — Adds Deception proficiency.
-- **Magical Savvy (Friends)** and **Magical Savant (Charm Person)** — Each trait supplies its own Cast activity for the named spell.
-
-## 5 new Monster Bits
-
-- **Agile Predator** — Make the monster harder to hit during its own turn.
-- **Ball Lightning Breath** — Let each target choose Dexterity or Constitution, then resolve the push and collisions.
-- **Cinderbarb Sting** — A failed save leaves a burning wound for three turns. Another failure refreshes it.
-- **Deadly Reach** — When an enemy enters the 15-foot radius in combat, choose an attack from the monster’s **Tidy5e Actions** section that can reach it.
-- **Magic Reflection** — Reflect a single-target magical effect after a missed attack or successful save.
-
-## Other changes on reload
-
-- **Metamagic** shows timing, cost and remaining Sorcery Points for all ten options. Open an individual option for a reminder about when it applies and which key skips the opening chooser.
-- **Counterspell** waits for Reflect Magic to resolve before offering a response.
-- **Potion of Exertion** lets players advance past the extra action at initiative 1.
-- **Ready Gunk** now uses the same CPR Medkit lookup as scrolls and tattoos.
-- **Dialog styles** now use versioned filenames so clients pick up changes after an upgrade, including the Mass Cure Wounds and Mass Healing Word dialogs.
-- **Rollies** supports item previews, recipient choices and GM handoffs when a separate macro requests them. The macro and world ledger are separate from MMM.
-
-## Foundry V13
-
-This release targets Foundry **13.351** and D&D 5e **5.2.5**. [V13 manifest](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/download/latest-v13/module.json) · [Setup and dependencies](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/blob/v1.0.4/README.md#compatibility) · [Report an issue](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues)
+Built for **Foundry VTT 13.351** and **D&D 5e 5.2.5**. [V13 manifest](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/releases/download/latest-v13/module.json) · [Setup and dependencies](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/blob/v1.0.5/README.md#compatibility) · [Report an issue](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues)

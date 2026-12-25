@@ -1,9 +1,9 @@
-import {dice, chat} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
-import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {registerD20Wrapper} from "../../lib/utilities/roll.mjs?mmm=c2c558221e75cd487e16";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {spendOne} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
+import {dice, chat} from "../../lib/utilities/activity.mjs?mmm=4f20b322f76d35425579";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {registerD20Wrapper} from "../../lib/utilities/roll.mjs?mmm=4f20b322f76d35425579";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {spendOne} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
 
 let pending = new Set();
 let used = new WeakSet();

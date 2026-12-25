@@ -1,9 +1,9 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=c2c558221e75cd487e16";
-import {identifier, wearing} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {qualifiedDamageTotal} from "../../lib/utilities/damage.mjs?mmm=c2c558221e75cd487e16";
-import {distanceInFeet} from "../../lib/utilities/token.mjs?mmm=c2c558221e75cd487e16";
-import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {buttons, promptSession} from "../../lib/utilities/prompts.mjs?mmm=4f20b322f76d35425579";
+import {identifier, wearing} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {qualifiedDamageTotal} from "../../lib/utilities/damage.mjs?mmm=4f20b322f76d35425579";
+import {distanceInFeet} from "../../lib/utilities/token.mjs?mmm=4f20b322f76d35425579";
+import {registerMedkitRule} from "../../lib/utilities/medkit.mjs?mmm=4f20b322f76d35425579";
 
 let tattoo = "bloodFuryTattoo";
 let marker = "mmmBloodFury";
@@ -120,7 +120,12 @@ async function strikeBack({workflow}) {
     if (!chosen || workflow.aborted) return;
     retaliation.delete(workflow);
     void animate(workflow.item, workflow.token, "reactionAnimation");
-    await MidiQOL.completeActivityUse(chosen.attack, {
+    let activation = `system.activities.${chosen.attack.id}.activation`;
+    let weapon = chrisPremades.utils.itemUtils.cloneItem(chosen.attack.item, {
+        [activation + ".override"]: true,
+        [activation + ".type"]: "special"
+    });
+    await MidiQOL.completeActivityUse(weapon.system.activities.get(chosen.attack.id), {
         consume: {action: false, resources: true, spellSlot: false},
         midiOptions: {ignoreUserTargets: true, targetUuids: [chosen.target.document.uuid],
             workflowOptions: {notReaction: true, notBonusAction: true, advantage: true,

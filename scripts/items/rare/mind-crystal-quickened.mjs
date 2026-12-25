@@ -1,5 +1,5 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {castWithCrystal, exchangeCrystal} from "../shared/mind-crystal-casting.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {castWithCrystal, exchangeCrystal} from "../shared/mind-crystal-casting.mjs?mmm=4f20b322f76d35425579";
 
 function quicken({workflow}) {
     return castWithCrystal(workflow, "mmmQuickenedCrystalSpell", id => ({

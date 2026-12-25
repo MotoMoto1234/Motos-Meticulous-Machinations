@@ -1,7 +1,7 @@
-import {checkDischarge, finishDischarge} from "../../lib/utilities/damage.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {prepareIntake} from "../../lib/utilities/recipient.mjs?mmm=c2c558221e75cd487e16";
-import {grantDrinkerAction} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
+import {checkDischarge, finishDischarge} from "../../lib/utilities/damage.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {prepareIntake} from "../../lib/utilities/recipient.mjs?mmm=4f20b322f76d35425579";
+import {grantDrinkerAction} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
 
 registerItemMacros({
     identifier: "mmmUncommonEnhancedStaticShock",

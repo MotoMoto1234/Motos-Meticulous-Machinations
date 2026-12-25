@@ -1,6 +1,11 @@
 export let moduleId = "motos-meticulous-machinations";
 export let cpr = "chris-premades";
 export let feature = (actor, id) => chrisPremades.utils.itemUtils.getItemByIdentifier(actor, id);
+export function counterMage(actor) {
+    let candidates = actor?.identifiedItems?.get("counter-mage");
+    if (!candidates) return;
+    for (let item of candidates) if (item.flags[cpr]?.info?.identifier === "counterMage" && actor.items.get(item.id) === item) return item;
+}
 export let risk = actor => feature(actor, "riskGunslinger");
 export let faces = actor => Number(actor.system.scale?.gunslinger?.risk?.faces) || 0;
 export let turn = () => game.combat?.started ? [game.combat.uuid, game.combat.round, game.combat.turn].join(":") : null;
@@ -37,14 +42,14 @@ export function privateRoll(workflow) {
             .some(mode => ["blindroll", "gmroll", "selfroll"].includes(mode));
 }
 
-export async function animate(item, source, target, workflow) {
+export async function animate(item, source, target, workflow, impactKey = "impactAnimation") {
     if (!source || !target || source.document.hidden || target.document.hidden || privateRoll(workflow) || !globalThis.Sequence) return;
     try {
         if (!config(item, "playAnimation") || item.flags.autoanimations?.isEnabled) return;
         let sequence = new Sequence();
         let valid = file => file && (!file.startsWith("jb2a.") || globalThis.Sequencer?.Database?.entryExists(file));
         let path = config(item, "projectileAnimation")?.trim();
-        let impact = config(item, "impactAnimation")?.trim();
+        let impact = config(item, impactKey)?.trim();
         if (valid(path)) sequence.effect().file(path).atLocation(source).stretchTo(target);
         if (valid(impact)) sequence.effect().file(impact).atLocation(target).delay(200);
         if (valid(path) || valid(impact)) await sequence.play();

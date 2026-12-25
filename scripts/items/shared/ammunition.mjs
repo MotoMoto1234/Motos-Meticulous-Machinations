@@ -1,22 +1,25 @@
-import {commitExpansion, prepareCannonball} from "../uncommon/portable-cannonballs.mjs?mmm=c2c558221e75cd487e16";
-import {announceFanfare, prepareFanfare} from "../common/shared/fanfare-arrow.mjs?mmm=c2c558221e75cd487e16";
-import {applyIcedSteel} from "../common/shared/iced-steel-arrows.mjs?mmm=c2c558221e75cd487e16";
-import {impact} from "../common/shared/walloping-ammunition.mjs?mmm=c2c558221e75cd487e16";
-import {applyAcidlight} from "../rare/shared/acidlight-ammunition.mjs?mmm=c2c558221e75cd487e16";
-import {chooseDragonShot} from "../rare/shared/dragonbreath-ammunition.mjs?mmm=c2c558221e75cd487e16";
-import {checkPhoenixRange,preparePhoenix} from "../rare/shared/phoenix-ammunition.mjs?mmm=c2c558221e75cd487e16";
-import {markRunicHit} from "../rare/shared/runic-ammunition.mjs?mmm=c2c558221e75cd487e16";
-import {prepareWildfire} from "../rare/shared/wildfire-ammunition.mjs?mmm=c2c558221e75cd487e16";
-import {trapInIce} from "../rare/arrow-of-ice-trapping.mjs?mmm=c2c558221e75cd487e16";
-import {arc} from "../legendary/chainbreaker-bolt.mjs?mmm=c2c558221e75cd487e16";
-import {cataclysmImpact} from "../very-rare/cataclysm-ammunition.mjs?mmm=c2c558221e75cd487e16";
-import {arrowOfEchoedWounds} from "../legendary/arrow-of-echoed-wounds.mjs?mmm=c2c558221e75cd487e16";
-import {starfallBullet} from "../legendary/starfall-bullet.mjs?mmm=c2c558221e75cd487e16";
-import {isHealingShot, prepareHealingAmmoAttack, registerHealingAmmunition} from "../uncommon/shared/healing-arrow.mjs?mmm=c2c558221e75cd487e16";
-import {resolveParalyzingAmmunitionAfterDamage} from "../uncommon/shared/paralyzing-arrow.mjs?mmm=c2c558221e75cd487e16";
-import {ammunition} from "./selected-ammunition.mjs?mmm=c2c558221e75cd487e16";
-import {prepareTorpedo} from "../common/shared/torpedo-arrow.mjs?mmm=c2c558221e75cd487e16";
-import {registerD20Wrapper} from "../../lib/utilities/roll.mjs?mmm=c2c558221e75cd487e16";
+import {commitExpansion, prepareCannonball} from "../uncommon/portable-cannonballs.mjs?mmm=4f20b322f76d35425579";
+import {announceFanfare, prepareFanfare} from "../common/shared/fanfare-arrow.mjs?mmm=4f20b322f76d35425579";
+import {applyIcedSteel} from "../common/shared/iced-steel-arrows.mjs?mmm=4f20b322f76d35425579";
+import {impact} from "../common/shared/walloping-ammunition.mjs?mmm=4f20b322f76d35425579";
+import {applyAcidlight} from "../rare/shared/acidlight-ammunition.mjs?mmm=4f20b322f76d35425579";
+import {chooseDragonShot} from "../rare/shared/dragonbreath-ammunition.mjs?mmm=4f20b322f76d35425579";
+import {checkPhoenixRange,preparePhoenix} from "../rare/shared/phoenix-ammunition.mjs?mmm=4f20b322f76d35425579";
+import {markRunicHit} from "../rare/shared/runic-ammunition.mjs?mmm=4f20b322f76d35425579";
+import {prepareWildfire} from "../rare/shared/wildfire-ammunition.mjs?mmm=4f20b322f76d35425579";
+import {trapInIce} from "../rare/arrow-of-ice-trapping.mjs?mmm=4f20b322f76d35425579";
+import {arc} from "../legendary/chainbreaker-bolt.mjs?mmm=4f20b322f76d35425579";
+import {cataclysmImpact} from "../very-rare/cataclysm-ammunition.mjs?mmm=4f20b322f76d35425579";
+import {slayingShot} from "../very-rare/ammunition-of-slaying.mjs?mmm=4f20b322f76d35425579";
+import {althemoneShot} from "../very-rare/ammunition-of-althemone.mjs?mmm=4f20b322f76d35425579";
+import {prepareBloodseeker} from "../very-rare/bloodseeker-ammunition.mjs?mmm=4f20b322f76d35425579";
+import {arrowOfEchoedWounds} from "../legendary/arrow-of-echoed-wounds.mjs?mmm=4f20b322f76d35425579";
+import {starfallBullet} from "../legendary/starfall-bullet.mjs?mmm=4f20b322f76d35425579";
+import {isHealingShot, prepareHealingAmmoAttack, registerHealingAmmunition} from "../uncommon/shared/healing-arrow.mjs?mmm=4f20b322f76d35425579";
+import {resolveParalyzingAmmunitionAfterDamage} from "../uncommon/shared/paralyzing-arrow.mjs?mmm=4f20b322f76d35425579";
+import {ammunition} from "./selected-ammunition.mjs?mmm=4f20b322f76d35425579";
+import {prepareTorpedo} from "../common/shared/torpedo-arrow.mjs?mmm=4f20b322f76d35425579";
+import {registerD20Wrapper} from "../../lib/utilities/roll.mjs?mmm=4f20b322f76d35425579";
 
 function registerItemMacroAPI() {
     let module = game.modules.get("motos-meticulous-machinations");
@@ -34,12 +37,15 @@ function registerItemMacroAPI() {
         iceTrapping: trapInIce,
         chainbreaker: arc,
         cataclysm: cataclysmImpact,
+        slaying: slayingShot,
+        althemone: althemoneShot,
         starfall: starfallBullet,
         selected: ammunition
     };
 }
 
 function shotPreparation(flags) {
+    if (flags?.bloodseeker) return prepareBloodseeker;
     if (flags?.wildfire) return prepareWildfire;
     if (flags?.phoenix) return preparePhoenix;
     if (flags?.dragonbreath) return chooseDragonShot;

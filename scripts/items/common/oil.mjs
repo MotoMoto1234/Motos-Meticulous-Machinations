@@ -1,8 +1,8 @@
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {workflowDamageReaction} from "../../lib/utilities/damage.mjs?mmm=c2c558221e75cd487e16";
-import {animate, exclusive, gear, inReach, remove, state, update, utils, warn} from "../shared/adventuring-gear.mjs?mmm=c2c558221e75cd487e16";
-import {place} from "../shared/gear-hazards.mjs?mmm=c2c558221e75cd487e16";
-import {pickLight} from "../shared/gear-lights.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {workflowDamageReaction} from "../../lib/utilities/damage.mjs?mmm=4f20b322f76d35425579";
+import {animate, exclusive, gear, inReach, remove, state, update, utils, warn} from "../shared/adventuring-gear.mjs?mmm=4f20b322f76d35425579";
+import {place} from "../shared/gear-hazards.mjs?mmm=4f20b322f76d35425579";
+import {pickLight} from "../shared/gear-lights.mjs?mmm=4f20b322f76d35425579";
 
 let burn = workflowDamageReaction("mmmOiled", effect => effect.active && state(effect).oiled, ["fire"],
     (effect, hit) => exclusive(effect, async () => {

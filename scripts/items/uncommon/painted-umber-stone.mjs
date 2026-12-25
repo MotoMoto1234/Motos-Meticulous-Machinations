@@ -1,6 +1,6 @@
-import {grantAction} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {stoneActivities} from "../shared/painted-stones.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {grantAction} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {stoneActivities} from "../shared/painted-stones.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
 async function grantSpike(effect, {item}) {
     let activity = item.system.activities.get?.("mmmUmberSpike001") ?? item.system.activities.mmmUmberSpike001;

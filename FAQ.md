@@ -6,7 +6,7 @@
 
 Enable **Moto’s Meticulous Machinations**, **Cauldron of Plentiful Resources (CPR)**, **Midi-QOL**, **Dynamic Active Effects (DAE)**, **Times Up**, **SocketLib**, and **libWrapper** in your D&D 5e world. Keep **Enable Times Up** checked in the Times Up settings so timed effects expire. Keep an active GM connected during play so automations can update actors that players do not own.
 
-The 1.0.4 development versions are Foundry **13.351**, D&D 5e **5.2.5**, Midi-QOL **13.0.74**, CPR **1.5.55**, DAE **13.0.34**, and Times Up **13.1.9**. See [compatibility](README.md#compatibility) for the minimum versions.
+The 1.0.5 development versions are Foundry **13.351**, D&D 5e **5.2.5**, Midi-QOL **13.0.74**, CPR **1.5.55**, DAE **13.0.34**, and Times Up **13.1.9**. See [compatibility](README.md#compatibility) for the minimum versions.
 
 I’m not testing D&D 5e **5.3.3** myself. If you run into a compatibility issue, please [report it](https://github.com/MotoMoto1234/Motos-Meticulous-Machinations/issues) with steps to reproduce it. I expect most fixes to be straightforward.
 
@@ -147,6 +147,8 @@ Open **Configure Settings → Moto’s Meticulous Machinations → Bleeding Out 
 With **Active Token Effects** enabled, check **Use Bleeding Out Image as Token Art** to use that same image as the token’s texture. Newly applied Bleeding Out effects set both texture scales to 1.6 and release the overrides when the effect ends.
 
 ## What happens if a player leaves an automation dialog open?
+
+The spell browser has no time limit. Players can browse until they select a spell or close the window. This applies to Spell Scrolls, Spellwrought Tattoos, the Robe of Useful Items scroll patch, and both Apocalypse Sorcery features that create scrolls. If a player disconnects during a remote inscription request, the active GM can still take over.
 
 Supported prompts such as Weavebend, Corrupting Ichor, Marrow Transplant, Guardian Coil, and Hex Slinger’s **Just Select** picker use Midi-QOL’s **Reaction check timeout** for player decisions. MMM uses 30 seconds if that setting is zero or unset. If a player times out or disconnects, MMM closes their prompt and sends the decision to the active GM. **GM Fallback** identifies who was asked first. GM prompts wait for a response. For Weavebend, the remaining decisions stay with the GM after a handoff.
 

@@ -1,7 +1,7 @@
-import {itemUse, roll, warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
-import {state} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
-import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {itemUse, roll, warn} from "../../lib/utilities/activity.mjs?mmm=4f20b322f76d35425579";
+import {state} from "../../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {moduleId as mod} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
 let resetAtDawnId = "4f5c548654299cf3";
 

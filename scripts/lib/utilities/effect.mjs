@@ -1,5 +1,19 @@
 let moduleId = "motos-meticulous-machinations";
 
+export function spellCurseEnabled(item) {
+    let medkit = item?.flags?.["chris-premades"];
+    return medkit?.customConfig?.some(field => field.value === "applyCurse") &&
+        (medkit.config?.applyCurse === true || game.settings?.get(moduleId, "forceSpellCurses") === true);
+}
+
+export function applySpellCurse(item, data) {
+    if (!spellCurseEnabled(item)) return;
+    data.statuses = [...new Set([...(data.statuses ?? []), "cursed"])];
+    data.flags ??= {};
+    data.flags[moduleId] ??= {};
+    data.flags[moduleId].spellCurse = item.flags["chris-premades"].info.identifier;
+}
+
 export async function reviewTemporaryHP({trigger: {entity: effect}}) {
     if (!game.user.isGM) return;
     let actor = effect.parent;

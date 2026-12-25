@@ -1,0 +1,323 @@
+{
+  "name": "Boots of Speed",
+  "type": "equipment",
+  "effects": [
+    {
+      "name": "Boots of Speed",
+      "img": "icons/equipment/feet/boots-collared-blue-gold.webp",
+      "origin": null,
+      "_id": "4MWaqwin1ny5WN8B",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.movement.walk",
+          "mode": 1,
+          "value": "2",
+          "priority": 30
+        },
+        {
+          "key": "flags.midi-qol.grants.disadvantage.attack.mwak",
+          "mode": 0,
+          "value": "workflow?.AoO && !workflow.workflowOptions?.isReaction && !workflow.activity.effectiveActivationType?.startsWith(\"reaction\")",
+          "priority": 20
+        }
+      ],
+      "disabled": false,
+      "duration": {},
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "stackable": "noneNameOnly",
+          "showIcon": true,
+          "specialDuration": [
+            "longRest",
+            "combatEnd"
+          ],
+          "dontApply": true
+        },
+        "chris-premades": {
+          "rules": "modern",
+          "info": {
+            "identifier": "mmmBootsOfSpeedActive"
+          },
+          "macros": {
+            "effect": [
+              "mmmBootsOfSpeedActive"
+            ]
+          }
+        }
+      },
+      "_key": "!items.effects!NOqlnRhIgp0oEg9t.4MWaqwin1ny5WN8B"
+    }
+  ],
+  "system": {
+    "activities": {
+      "dnd5eactivity000": {
+        "_id": "dnd5eactivity000",
+        "type": "utility",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "m"
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "sort": 0,
+        "name": "Click Heels",
+        "useConditionText": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "identifier": "mmmClickHeels",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "autoConsume": false,
+          "forceConsumeDialog": "never",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "skipConcentrationCheck": false
+        },
+        "useConditionReason": "",
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": true,
+          "requireIdentification": false,
+          "requireMagic": true
+        }
+      }
+    },
+    "uses": {
+      "max": "600",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "boots-of-speed",
+    "source": {
+      "book": "DMG 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "required",
+    "attuned": true,
+    "equipped": true,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": [
+      "mgc"
+    ],
+    "strength": 0,
+    "type": {
+      "value": "clothing",
+      "baseItem": ""
+    },
+    "cover": null,
+    "hp": {
+      "value": null,
+      "max": null,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": "",
+      "units": "ft"
+    }
+  },
+  "flags": {
+    "chris-premades": {
+      "info": {
+        "identifier": "bootsOfSpeed",
+        "version": "1.0",
+        "rules": "modern",
+        "hasAnimation": true
+      },
+      "macros": {
+        "midi": {
+          "item": [
+            "mmmBootsOfSpeed"
+          ]
+        },
+        "item": [
+          "mmmBootsOfSpeed"
+        ]
+      },
+      "config": {
+        "playAnimation": true,
+        "burstFile": "",
+        "size": 150,
+        "opacity": 90
+      },
+      "customConfig": [
+        {
+          "value": "playAnimation",
+          "label": "CHRISPREMADES.Config.PlayAnimation",
+          "type": "checkbox",
+          "default": true,
+          "category": "animation"
+        },
+        {
+          "value": "burstFile",
+          "label": "Speed burst key, path or URL (blank for the built-in burst)",
+          "type": "text",
+          "default": "",
+          "category": "animation"
+        },
+        {
+          "value": "size",
+          "label": "Burst size (% of token)",
+          "type": "number",
+          "default": 150,
+          "category": "animation"
+        },
+        {
+          "value": "opacity",
+          "label": "Burst opacity (%)",
+          "type": "number",
+          "default": 90,
+          "category": "animation"
+        }
+      ]
+    },
+    "autoanimations": {
+      "isEnabled": false
+    }
+  },
+  "img": "icons/equipment/feet/boots-collared-blue-gold.webp",
+  "folder": "c030bc1936f2a23b",
+  "_id": "NOqlnRhIgp0oEg9t",
+  "_key": "!items!NOqlnRhIgp0oEg9t"
+}

@@ -1,0 +1,95 @@
+{
+  "_id": "nWq18Hs0nTJqvIRa",
+  "name": "Bloodseeker Firearm Bullets",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bloodseeker-modern-bullets",
+    "source": {
+      "book": "TBoMT",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "firearmBullet"
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "bloodseekerFirearmBullets",
+        "version": "1.0",
+        "rules": "legacy",
+        "aliases": [
+          "Bloodseeker Modern Bullets"
+        ]
+      }
+    },
+    "motos-meticulous-machinations": {
+      "bloodseeker": true
+    },
+    "midi-qol": {
+      "advantage": {
+        "attack": {
+          "rwak": "target.system.attributes.hp.damage > 0"
+        }
+      }
+    }
+  },
+  "img": "icons/weapons/ammunition/bullets-cartridge-shell-gray.webp",
+  "folder": "31e9da14a1a0a8be",
+  "sort": -200000,
+  "_key": "!items!nWq18Hs0nTJqvIRa"
+}

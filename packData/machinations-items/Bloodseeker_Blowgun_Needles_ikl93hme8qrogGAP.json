@@ -1,0 +1,92 @@
+{
+  "_id": "ikl93hme8qrogGAP",
+  "name": "Bloodseeker Blowgun Needles",
+  "type": "consumable",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bloodseeker-blowgun-needles",
+    "source": {
+      "book": "TBoMT",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "type": {
+      "value": "ammo",
+      "subtype": "blowgunNeedle"
+    }
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "chris-premades": {
+      "info": {
+        "identifier": "bloodseekerBlowgunNeedles",
+        "version": "1.0",
+        "rules": "legacy"
+      }
+    },
+    "motos-meticulous-machinations": {
+      "bloodseeker": true
+    },
+    "midi-qol": {
+      "advantage": {
+        "attack": {
+          "rwak": "target.system.attributes.hp.damage > 0"
+        }
+      }
+    }
+  },
+  "img": "icons/weapons/ammunition/arrow-simple-grey.webp",
+  "folder": "31e9da14a1a0a8be",
+  "sort": 0,
+  "_key": "!items!ikl93hme8qrogGAP"
+}

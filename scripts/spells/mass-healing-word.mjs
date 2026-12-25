@@ -1,6 +1,6 @@
-import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {feetLabel, rangeInFeet, withinFeet} from "../lib/utilities/distance.mjs?mmm=c2c558221e75cd487e16";
-import {animationSource, imageSource} from "../lib/utilities/local-media.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {feetLabel, rangeInFeet, withinFeet} from "../lib/utilities/distance.mjs?mmm=4f20b322f76d35425579";
+import {animationSource, imageSource} from "../lib/utilities/local-media.mjs?mmm=4f20b322f76d35425579";
 
 let casts = new WeakMap();
 let animated = new WeakSet();

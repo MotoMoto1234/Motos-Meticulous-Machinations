@@ -1,9 +1,11 @@
-import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
-import {claim} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
-import {changeRisk, feature, privateRoll, rangedWeapon} from "./risk.mjs?mmm=c2c558221e75cd487e16";
-import "./trick-shot.mjs?mmm=c2c558221e75cd487e16";
-import "./deflection.mjs?mmm=c2c558221e75cd487e16";
-import "./pinball.mjs?mmm=c2c558221e75cd487e16";
+import {registerItemMacros} from "../../items/shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
+import {claim} from "../../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {changeRisk, feature, privateRoll, rangedWeapon} from "./risk.mjs?mmm=4f20b322f76d35425579";
+import "./trick-shot.mjs?mmm=4f20b322f76d35425579";
+import "./deflection.mjs?mmm=4f20b322f76d35425579";
+import "./pinball.mjs?mmm=4f20b322f76d35425579";
+import "./gut-shot.mjs?mmm=4f20b322f76d35425579";
+import "./counter-mage.mjs?mmm=4f20b322f76d35425579";
 
 async function recover(actor, reason, hidden) {
     if (!await changeRisk(actor, -1)) return;

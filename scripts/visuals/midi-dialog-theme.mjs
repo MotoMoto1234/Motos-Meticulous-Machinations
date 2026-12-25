@@ -1,4 +1,4 @@
-import {imageSource} from "../lib/utilities/local-media.mjs?mmm=c2c558221e75cd487e16";
+import {imageSource} from "../lib/utilities/local-media.mjs?mmm=4f20b322f76d35425579";
 
 let moduleId = "motos-meticulous-machinations";
 let setting = "enhancedMidiDialogs";

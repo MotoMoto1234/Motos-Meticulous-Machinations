@@ -28,6 +28,13 @@ To compare two automations, use separate copies of the actor and verify the sele
 
 A change of priority affects source selection. To change an existing actor’s automation, use **Apply** on the chosen entry or use the Medkit’s update control when it offers a newer version. For linked sets such as [paladin smites](../README.md#paladin-smites), update the related features and spells together.
 
+## Upgrade from 1.0.4
+
+Restart the world and reload all clients. In the CPR Medkit, update existing copies from **Machinations Items** or **Machinations Spells**. The [release notes](../RELEASE_NOTES.md) list all 15 changes. If you skipped releases, also check the earlier sections below.
+
+- **Cataclysm ammunition** (all five types) and **Orros Mark of Fate** need versions **1.1** and **1.6** respectively.
+- For [spell curses](GM-Settings.md#spell-curses), update Angrboda’s Fury, Contagion, Grievous Wounds, Ray of Enfeeblement, Siphon Time and Weave Detonation to **1.1**, Bone-Chilling Smite to **1.4**, Vile Necrosis to **1.2** and Wilting Smite to **1.1.16**. **Apply Cursed** starts off.
+
 ## Upgrade from 1.0.3
 
 Restart the world and reload all clients. Check older actor and inventory copies in the **CPR Medkit**. Select **Machinations Items** for the first six rows or **Machinations Species Traits** for Magical Fortification. Apply only the updates you need.
@@ -65,7 +72,7 @@ End any active Mislead spells. Follow the [1.0.2 upgrade steps](#upgrade-from-10
 
 ## Upgrade from 1.0.0
 
-Include the [six spell updates](#upgrade-from-102) when upgrading directly to 1.0.4.
+Include the [six spell updates](#upgrade-from-102) when upgrading directly to 1.0.5.
 
 Back up the world and save any custom activities and effects. Update MMM, restart the world and reload all clients. On actors using these automations, update **Risk 1.2**, **Mislead 1.10**, **Elixir of Life Protection 1.1** and **Culling Sickle 1.2** in the CPR Medkit. For **Touched by Vecna 1.3**, follow the rename steps below.
 

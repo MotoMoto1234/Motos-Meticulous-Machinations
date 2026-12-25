@@ -53,4 +53,4 @@ If the player times out or disconnects, their prompt closes. **GM Fallback** tel
 1. Verify that the actor actually has the matching MMM automation, a connected owner or GM, and the required resources.
 2. Check whether the roll has reached the relevant step. Smites need a confirmed hit. Automatic Bend Luck needs a result the d4 could change.
 3. Check range, visibility, disposition, and combat state for the feature. Review [Midi-QOL’s reaction settings](../FAQ.md#which-midi-qol-settings-should-i-use) for built-in prompts.
-4. If the character has an extra Reaction, check [Severed Reaction](../FAQ.md#how-does-severed-reaction-track-the-extra-reaction) and [the token indicators](GM-Settings.md#reaction-icons-and-vex).
+4. If the character has an extra Reaction, check [Severed Reaction](../FAQ.md#how-does-severed-reaction-track-the-extra-reaction). With [multi-reaction icons enabled](GM-Settings.md#reaction-used-on-the-token-hud), hover over **Reaction Used** in the token’s status HUD to check the count. If it’s wrong, right-click to restore one Reaction or left-click to mark one spent.

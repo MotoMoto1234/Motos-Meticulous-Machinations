@@ -1,4 +1,4 @@
-import {animate, caster, escape, registerSpell, setting, single, words} from "./spell-prompts.mjs?mmm=c2c558221e75cd487e16";
+import {animate, caster, escape, registerSpell, setting, single, words} from "./spell-prompts.mjs?mmm=4f20b322f76d35425579";
 
 let spoken = new WeakSet();
 

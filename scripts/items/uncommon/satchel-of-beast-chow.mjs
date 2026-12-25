@@ -1,7 +1,7 @@
-import {itemUse, warn} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
-import {targetType} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
-import {manualStock} from "../../lib/utilities/stock.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {itemUse, warn} from "../../lib/utilities/activity.mjs?mmm=4f20b322f76d35425579";
+import {targetType} from "../../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {manualStock} from "../../lib/utilities/stock.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
 async function extendedPreparationBeastChow(w, p) {
     let {target} = p;

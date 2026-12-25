@@ -1,12 +1,12 @@
-import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=c2c558221e75cd487e16";
-import {applyPreparedEffect} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
-import {checkStock} from "../../lib/utilities/stock.mjs?mmm=c2c558221e75cd487e16";
-import {attachGrantedItem, checkGrantedAction} from "../../lib/utilities/item.mjs?mmm=c2c558221e75cd487e16";
-import {startPotionLight, endPotionLight} from "../../lib/utilities/token.mjs?mmm=c2c558221e75cd487e16";
-import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=c2c558221e75cd487e16";
+import {stageItemUse, takeItemUse} from "../../lib/utilities/recipient.mjs?mmm=4f20b322f76d35425579";
+import {applyPreparedEffect} from "../../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {checkStock} from "../../lib/utilities/stock.mjs?mmm=4f20b322f76d35425579";
+import {attachGrantedItem, checkGrantedAction} from "../../lib/utilities/item.mjs?mmm=4f20b322f76d35425579";
+import {startPotionLight, endPotionLight} from "../../lib/utilities/token.mjs?mmm=4f20b322f76d35425579";
+import {registerItemMacros} from "../shared/register-item-macros.mjs?mmm=4f20b322f76d35425579";
 
-import {change} from "../../lib/utilities/effect.mjs?mmm=c2c558221e75cd487e16";
-import {dice, utility} from "../../lib/utilities/activity.mjs?mmm=c2c558221e75cd487e16";
+import {change} from "../../lib/utilities/effect.mjs?mmm=4f20b322f76d35425579";
+import {dice, utility} from "../../lib/utilities/activity.mjs?mmm=4f20b322f76d35425579";
 
 async function applyTreat(w, p) {
     let {actor} = p;
